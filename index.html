@@ -490,55 +490,82 @@
   .privacy-link:hover{color:var(--ink)}
   .privacy-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* ---------- Join us sticky button (WhatsApp community) ----------
-     Hidden while the popup is open. 2s after the popup is
-     dismissed it gradually fades/slides in at the bottom right
-     showing "Join us"; after 6s the text slides off and only
-     the icon remains. JS drives the timing (see joinBtn below). */
+  /* ---------- Join us sticky button (WhatsApp channel) ----------
+     Hidden while the popup is open. 0.5s after the popup is
+     dismissed it fades/slides in at the bottom right showing
+     the full "Join us" text. Once the page is scrolled past
+     80% of the screen height the text smoothly shrinks away,
+     leaving a round icon button; scrolling back up towards
+     the top expands it to full text again. JS drives the
+     timing and scroll state (see joinBtn below). */
   .join-btn{
     position:fixed;right:1rem;z-index:40;
     bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:inline-flex;align-items:center;justify-content:center;
-    height:3rem;padding:0 1.05rem;border-radius:999px;
-    background:#128c4b;color:#fff;text-decoration:none;
-    font-weight:800;font-size:.95rem;line-height:1;
-    border:1px solid rgba(255,255,255,.25);
-    box-shadow:0 8px 22px rgba(18,140,75,.35),0 2px 6px rgba(0,0,0,.18);
+    height:3rem;padding:0 1.1rem 0 .55rem;border-radius:999px;
+    background:linear-gradient(135deg,#17a85c,#0b7a43);
+    color:#fff;text-decoration:none;
+    font-weight:800;font-size:.95rem;line-height:1;letter-spacing:.01em;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 10px 26px rgba(11,122,67,.38),0 2px 8px rgba(0,0,0,.2),
+      inset 0 1px 0 rgba(255,255,255,.35);
     opacity:0;visibility:hidden;pointer-events:none;
     transform:translateY(22px) scale(.94);
-    transition:opacity .85s cubic-bezier(.22,1,.36,1),
-      transform .85s cubic-bezier(.22,1,.36,1),
-      visibility 0s linear .85s,
-      padding 1.15s cubic-bezier(.22,1,.36,1),background-color .25s ease;
+    transition:opacity .6s cubic-bezier(.22,1,.36,1),
+      transform .6s cubic-bezier(.22,1,.36,1),
+      visibility 0s linear .6s,
+      padding .7s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s ease,filter .25s ease;
   }
   .join-btn.show{
     opacity:1;visibility:visible;pointer-events:auto;transform:none;
-    transition:opacity .85s cubic-bezier(.22,1,.36,1),
-      transform .85s cubic-bezier(.22,1,.36,1),
+    transition:opacity .6s cubic-bezier(.22,1,.36,1),
+      transform .6s cubic-bezier(.22,1,.36,1),
       visibility 0s,
-      padding 1.15s cubic-bezier(.22,1,.36,1),background-color .25s ease;
+      padding .7s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s ease,filter .25s ease;
   }
-  .join-btn:hover{background:#0f7a40}
-  .join-btn:focus-visible{outline:2px solid #128c4b;outline-offset:3px}
-  .join-btn svg{width:22px;height:22px;flex:none}
-  /* "Join us" text: after 6s it fades out while sliding off to
-     the side and collapsing — a slow, gentle hide (1.15s, long
-     enough to notice, short enough not to drag) — leaving only
-     the icon in a round button */
+  .join-btn.show:hover{
+    transform:translateY(-2px);filter:brightness(1.06);
+    box-shadow:0 14px 32px rgba(11,122,67,.45),0 3px 10px rgba(0,0,0,.22),
+      inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .join-btn.show:active{transform:scale(.97)}
+  .join-btn:focus-visible{outline:2px solid #0b7a43;outline-offset:3px}
+  /* WhatsApp icon sits in a soft white disc */
+  .join-icon{
+    flex:none;width:2rem;height:2rem;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.22);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+    transition:background-color .3s ease;
+  }
+  .join-btn svg{width:19px;height:19px;flex:none}
+  /* "Join us" text: past 80% of a screen of scrolling it fades
+     out while sliding off and collapsing, leaving only the
+     icon in a round button; back near the top it returns */
   .join-label{
     max-width:5rem;opacity:1;overflow:hidden;white-space:nowrap;
-    margin-left:.5rem;transform:translateX(0);filter:blur(0);
-    transition:max-width 1.15s cubic-bezier(.22,1,.36,1),
-      opacity 1s ease,
-      transform 1.15s cubic-bezier(.22,1,.36,1),
-      margin-left 1.15s cubic-bezier(.22,1,.36,1),
-      filter 1s ease;
+    margin-left:.55rem;transform:translateX(0);filter:blur(0);
+    transition:max-width .7s cubic-bezier(.22,1,.36,1),
+      opacity .55s ease,
+      transform .7s cubic-bezier(.22,1,.36,1),
+      margin-left .7s cubic-bezier(.22,1,.36,1),
+      filter .55s ease;
   }
-  .join-btn.collapsed{padding:0;width:3rem}
+  .join-btn.collapsed{padding:0 .5rem}
+  .join-btn.collapsed .join-icon{background:transparent;box-shadow:none}
   .join-btn.collapsed .join-label{
     max-width:0;opacity:0;margin-left:0;transform:translateX(14px);
     filter:blur(2px);
   }
+  /* gentle attention ring around the shrunken round button */
+  @keyframes join-ring{
+    0%{box-shadow:0 10px 26px rgba(11,122,67,.38),0 0 0 0 rgba(23,168,92,.45)}
+    70%{box-shadow:0 10px 26px rgba(11,122,67,.38),0 0 0 12px rgba(23,168,92,0)}
+    100%{box-shadow:0 10px 26px rgba(11,122,67,.38),0 0 0 0 rgba(23,168,92,0)}
+  }
+  .join-btn.show.collapsed{animation:join-ring 2.6s ease-out infinite}
 
   /* ---------- popup notice (shows on every open) ---------- */
   body.popup-open{overflow:hidden}
@@ -719,10 +746,11 @@
     .dev p{font-size:.8rem;gap:.1rem .65rem}
     .popup{padding:1.1rem 1rem 1rem}
     .popup h2{font-size:1.12rem}
-    .join-btn{height:2.75rem;padding:0 .9rem;font-size:.9rem;right:.75rem;
+    .join-btn{height:2.75rem;padding:0 .95rem 0 .45rem;font-size:.9rem;right:.75rem;
       bottom:calc(.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .join-btn.collapsed{padding:0;width:2.75rem}
-    .join-btn svg{width:20px;height:20px}
+    .join-icon{width:1.85rem;height:1.85rem}
+    .join-btn svg{width:18px;height:18px}
   }
 
   /* very narrow screens: developer card stacks and centres */
@@ -746,7 +774,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
-    .brand,.controls,main,footer,.list-enter,.heart,.theme-btn.spin svg,
+    .brand,.controls,main,footer,.list-enter,.heart,.theme-btn.spin svg,.join-btn.show.collapsed,
     .popup-backdrop,.popup,.dev,.dev-photo::before,.row-name.is-scrolling .row-name-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
@@ -843,8 +871,8 @@
   <button class="privacy-link" id="privacy-open" type="button">Privacy policy</button>
 </footer>
 
-<a class="join-btn" id="join-btn" href="https://chat.whatsapp.com/L7hy2eSN6MEKfPhFpmyxwG" target="_blank" rel="noopener" aria-label="Join us on WhatsApp" aria-hidden="true" tabindex="-1">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+<a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
+  <span class="join-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
   <span class="join-label" aria-hidden="true">Join us</span>
 </a>
 
@@ -1352,41 +1380,31 @@ themeBtn.addEventListener("click", function(){
   document.getElementById("theme-icon-sun").style.display = dark ? "" : "none";
 });
 
-/* ---------- Join us sticky button (WhatsApp community) ----------
-   Never shown while the popup is open. 2s after the popup is
-   dismissed it gradually comes in at the bottom right showing
-   "Join us"; after 6s of being visible the text slides off and
-   only the icon remains. If the popup is opened again (privacy
-   policy), the button hides and returns 2s after that dismiss,
-   keeping whatever text time it had left.                    */
+/* ---------- Join us sticky button (WhatsApp channel) ----------
+   Never shown while the popup is open. 0.5s after the popup is
+   dismissed it comes in at the bottom right showing the full
+   "Join us" text. Scrolling past 80% of the screen height
+   shrinks it to a round icon button; scrolling back up towards
+   the top expands it to full text again. If the popup is opened
+   again (privacy policy), the button hides and returns 0.5s
+   after that dismiss, in whatever state the scroll position
+   calls for.                                                 */
 var joinBtn = document.getElementById("join-btn");
 var joinShowTimer = null;
-var joinCollapseTimer = null;
-var joinCollapseRemaining = 6000;
-var joinCollapseStartedAt = null;
-var joinCollapsed = false;
-function startJoinCollapseTimer(){
-  if (joinCollapsed || joinCollapseTimer) return;
-  joinCollapseStartedAt = Date.now();
-  joinCollapseTimer = setTimeout(function(){
-    joinCollapseTimer = null;
-    joinCollapsed = true;
-    joinBtn.classList.add("collapsed");
-  }, joinCollapseRemaining);
+var joinScrollQueued = false;
+function updateJoinBtnForScroll(){
+  joinScrollQueued = false;
+  var pastThreshold = window.scrollY > window.innerHeight * 0.8;
+  joinBtn.classList.toggle("collapsed", pastThreshold);
 }
-function pauseJoinCollapseTimer(){
-  if (!joinCollapseTimer) return;
-  clearTimeout(joinCollapseTimer);
-  joinCollapseTimer = null;
-  if (joinCollapseStartedAt){
-    joinCollapseRemaining = Math.max(0,
-      joinCollapseRemaining - (Date.now() - joinCollapseStartedAt));
-    joinCollapseStartedAt = null;
-  }
-}
+window.addEventListener("scroll", function(){
+  if (joinScrollQueued) return;
+  joinScrollQueued = true;
+  requestAnimationFrame(updateJoinBtnForScroll);
+}, { passive: true });
+window.addEventListener("resize", updateJoinBtnForScroll);
 function hideJoinBtn(){
   if (joinShowTimer) { clearTimeout(joinShowTimer); joinShowTimer = null; }
-  pauseJoinCollapseTimer();
   joinBtn.classList.remove("show");
   joinBtn.setAttribute("aria-hidden", "true");
   joinBtn.setAttribute("tabindex", "-1");
@@ -1395,11 +1413,11 @@ function scheduleJoinBtn(){
   if (joinShowTimer) clearTimeout(joinShowTimer);
   joinShowTimer = setTimeout(function(){
     joinShowTimer = null;
+    updateJoinBtnForScroll();
     joinBtn.classList.add("show");
     joinBtn.removeAttribute("aria-hidden");
     joinBtn.removeAttribute("tabindex");
-    startJoinCollapseTimer();
-  }, 2000);
+  }, 500);
 }
 
 /* ---------- popup notice: opens on every page load / refresh ---------- */
