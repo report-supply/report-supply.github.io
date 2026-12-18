@@ -49,6 +49,13 @@
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  /* the Good/Bad row cascade slides in from the side; clip that
+     sideways overflow inside main so it can never widen the
+     page and drag the fixed Join us button into the corner.
+     Clipping main only (not html/body) keeps the window as the
+     scroller, so scroll position and the sticky controls —
+     which live outside main — behave normally. */
+  main{overflow-x:clip}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -493,16 +500,22 @@
   /* ---------- Join us sticky button (WhatsApp channel) ----------
      Hidden while the popup is open. 0.5s after the popup is
      dismissed it fades/slides in at the bottom right showing
-     the full "Join us" text. Once the page is scrolled past
-     80% of the screen height the text smoothly shrinks away,
-     leaving a round icon button; scrolling back up towards
-     the top expands it to full text again. JS drives the
-     timing and scroll state (see joinBtn below). */
+     the full "Join us" text. As soon as the user starts
+     scrolling down it shrinks to a round icon button;
+     scrolling back up expands it to full text again.
+     The right edge is anchored (right:1rem) and only the
+     width animates, in one .45s motion, so the button never
+     jumps into the corner or lags behind the scroll. Sizes
+     live in --join-* variables so every screen tier shrinks
+     the same way. JS drives timing and scroll direction
+     (see joinBtn below). */
   .join-btn{
+    --join-h:3rem; --join-w:8.35rem; --join-icon:2rem; --join-pad:.55rem;
     position:fixed;right:1rem;z-index:40;
     bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    display:inline-flex;align-items:center;justify-content:center;
-    height:3rem;padding:0 1.1rem 0 .55rem;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:flex-start;
+    width:var(--join-w);height:var(--join-h);
+    padding:0 0 0 var(--join-pad);border-radius:999px;overflow:hidden;
     background:linear-gradient(135deg,#17a85c,#0b7a43);
     color:#fff;text-decoration:none;
     font-weight:800;font-size:.95rem;line-height:1;letter-spacing:.01em;
@@ -511,18 +524,20 @@
       inset 0 1px 0 rgba(255,255,255,.35);
     opacity:0;visibility:hidden;pointer-events:none;
     transform:translateY(22px) scale(.94);
-    transition:opacity .6s cubic-bezier(.22,1,.36,1),
-      transform .6s cubic-bezier(.22,1,.36,1),
-      visibility 0s linear .6s,
-      padding .7s cubic-bezier(.22,1,.36,1),
+    transition:opacity .5s cubic-bezier(.22,1,.36,1),
+      transform .5s cubic-bezier(.22,1,.36,1),
+      visibility 0s linear .5s,
+      width .45s cubic-bezier(.22,1,.36,1),
+      padding-left .45s cubic-bezier(.22,1,.36,1),
       box-shadow .25s ease,filter .25s ease;
   }
   .join-btn.show{
     opacity:1;visibility:visible;pointer-events:auto;transform:none;
-    transition:opacity .6s cubic-bezier(.22,1,.36,1),
-      transform .6s cubic-bezier(.22,1,.36,1),
+    transition:opacity .5s cubic-bezier(.22,1,.36,1),
+      transform .5s cubic-bezier(.22,1,.36,1),
       visibility 0s,
-      padding .7s cubic-bezier(.22,1,.36,1),
+      width .45s cubic-bezier(.22,1,.36,1),
+      padding-left .45s cubic-bezier(.22,1,.36,1),
       box-shadow .25s ease,filter .25s ease;
   }
   .join-btn.show:hover{
@@ -534,31 +549,30 @@
   .join-btn:focus-visible{outline:2px solid #0b7a43;outline-offset:3px}
   /* WhatsApp icon sits in a soft white disc */
   .join-icon{
-    flex:none;width:2rem;height:2rem;border-radius:50%;
+    flex:none;width:var(--join-icon);height:var(--join-icon);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;
     background:rgba(255,255,255,.22);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
     transition:background-color .3s ease;
   }
   .join-btn svg{width:19px;height:19px;flex:none}
-  /* "Join us" text: past 80% of a screen of scrolling it fades
-     out while sliding off and collapsing, leaving only the
-     icon in a round button; back near the top it returns */
+  /* "Join us" text: scrolling down fades/slides it out while
+     the button width shrinks around the icon, leaving a round
+     icon button; scrolling up brings the full text back.
+     The label itself never resizes — the button clips it —
+     so there is no second, slower animation to catch up. */
   .join-label{
-    max-width:5rem;opacity:1;overflow:hidden;white-space:nowrap;
-    margin-left:.55rem;transform:translateX(0);filter:blur(0);
-    transition:max-width .7s cubic-bezier(.22,1,.36,1),
-      opacity .55s ease,
-      transform .7s cubic-bezier(.22,1,.36,1),
-      margin-left .7s cubic-bezier(.22,1,.36,1),
-      filter .55s ease;
+    flex:none;opacity:1;white-space:nowrap;
+    margin-left:.55rem;transform:translateX(0);
+    transition:opacity .3s ease,
+      transform .45s cubic-bezier(.22,1,.36,1);
   }
-  .join-btn.collapsed{padding:0 .5rem}
+  .join-btn.collapsed{
+    width:var(--join-h);
+    padding-left:calc((var(--join-h) - var(--join-icon)) / 2);
+  }
   .join-btn.collapsed .join-icon{background:transparent;box-shadow:none}
-  .join-btn.collapsed .join-label{
-    max-width:0;opacity:0;margin-left:0;transform:translateX(14px);
-    filter:blur(2px);
-  }
+  .join-btn.collapsed .join-label{opacity:0;transform:translateX(10px)}
   /* gentle attention ring around the shrunken round button */
   @keyframes join-ring{
     0%{box-shadow:0 10px 26px rgba(11,122,67,.38),0 0 0 0 rgba(23,168,92,.45)}
@@ -659,9 +673,8 @@
     .dev-photo{width:72px;height:72px}
     .dev img{width:68px;height:68px}
     .popup{max-width:500px;padding:1.6rem 1.55rem 1.4rem}
-    .join-btn{height:3.2rem;right:1.25rem;
+    .join-btn{--join-h:3.2rem;right:1.25rem;
       bottom:calc(1.25rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .join-btn.collapsed{width:3.2rem}
   }
 
   /* large tablets in landscape / laptops / PC:
@@ -746,10 +759,9 @@
     .dev p{font-size:.8rem;gap:.1rem .65rem}
     .popup{padding:1.1rem 1rem 1rem}
     .popup h2{font-size:1.12rem}
-    .join-btn{height:2.75rem;padding:0 .95rem 0 .45rem;font-size:.9rem;right:.75rem;
+    .join-btn{--join-h:2.75rem;--join-w:7.7rem;--join-icon:1.85rem;--join-pad:.45rem;
+      font-size:.9rem;right:.75rem;
       bottom:calc(.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .join-btn.collapsed{padding:0;width:2.75rem}
-    .join-icon{width:1.85rem;height:1.85rem}
     .join-btn svg{width:18px;height:18px}
   }
 
@@ -767,8 +779,7 @@
     .meta{margin-top:.5rem}
     .popup{padding:1rem 1.15rem}
     .popup-head{margin-bottom:.6rem}
-    .join-btn{height:2.75rem}
-    .join-btn.collapsed{width:2.75rem}
+    .join-btn{--join-h:2.75rem}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -1282,11 +1293,27 @@ function render(){
 function setTab(tab){
   if (tab === state.tab) return;
   var dir = tab === "bad" ? "switch-to-bad" : "switch-to-good";
+  /* swapping the list changes the page height; keep the scroll
+     position exactly where the user left it. Without this the
+     browser's scroll anchoring shifts the page (animated by
+     the smooth scroll-behavior, so it drifts for seconds) and
+     the Join us button reacts to that phantom scroll. */
+  var keepY = joinScrollTop();
   state.tab = tab;
   document.body.dataset.tab = tab;
   document.getElementById("pill-good").setAttribute("aria-selected", tab === "good" ? "true" : "false");
   document.getElementById("pill-bad").setAttribute("aria-selected", tab === "bad" ? "true" : "false");
   render();
+  if (Math.abs(joinScrollTop() - keepY) > 1){
+    var root = document.documentElement;
+    var prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    joinSetScrollTop(keepY);
+    root.style.scrollBehavior = prevBehavior;
+  }
+  /* the swap itself is not a user scroll: hold the Join us
+     button in its current state and re-sync its scroll tracker */
+  holdJoinBtnForLayoutShift();
   var targets = [listEl, emptyBox, document.querySelector(".result-line")];
   void listEl.offsetWidth; /* restart the cascade from the tapped side */
   targets.forEach(function(el){ el.classList.add(dir); });
@@ -1383,26 +1410,77 @@ themeBtn.addEventListener("click", function(){
 /* ---------- Join us sticky button (WhatsApp channel) ----------
    Never shown while the popup is open. 0.5s after the popup is
    dismissed it comes in at the bottom right showing the full
-   "Join us" text. Scrolling past 80% of the screen height
-   shrinks it to a round icon button; scrolling back up towards
-   the top expands it to full text again. If the popup is opened
-   again (privacy policy), the button hides and returns 0.5s
-   after that dismiss, in whatever state the scroll position
-   calls for.                                                 */
+   "Join us" text. As soon as the user starts scrolling down
+   it shrinks to a round icon button; scrolling back up
+   expands it to full text again, and it is always expanded
+   near the top of the page. Direction is measured from real
+   scroll movement (a short run in one direction, so small
+   jitters and rubber-banding don't flip it). Layout shifts
+   that are not user scrolls — switching Good/Bad swaps the
+   whole list — hold the button still instead of letting it
+   jump into the corner and recover seconds later. If the
+   popup is opened again (privacy policy), the button hides
+   and returns expanded 0.5s after that dismiss.            */
 var joinBtn = document.getElementById("join-btn");
 var joinShowTimer = null;
-var joinScrollQueued = false;
-function updateJoinBtnForScroll(){
-  joinScrollQueued = false;
-  var pastThreshold = window.scrollY > window.innerHeight * 0.8;
-  joinBtn.classList.toggle("collapsed", pastThreshold);
+var joinRun = 0;          /* signed px scrolled in the current direction */
+var joinHoldUntil = 0;    /* ignore scroll reactions until this time */
+/* read the position from the element that actually scrolls —
+   in some webviews that is not window, and window.scrollY
+   would sit at 0 while the page moves under it */
+var joinScroller = document.scrollingElement || document.documentElement;
+function joinScrollTop(){
+  return joinScroller.scrollTop || 0;
 }
-window.addEventListener("scroll", function(){
-  if (joinScrollQueued) return;
-  joinScrollQueued = true;
-  requestAnimationFrame(updateJoinBtnForScroll);
-}, { passive: true });
-window.addEventListener("resize", updateJoinBtnForScroll);
+function joinSetScrollTop(y){
+  joinScroller.scrollTop = y;
+}
+var joinLastY = joinScrollTop();
+function updateJoinBtnForScroll(){
+  var y = joinScrollTop();
+  var delta = y - joinLastY;
+  joinLastY = y;
+  if (y <= 24){ /* at / near the top: always full text */
+    joinRun = 0;
+    joinBtn.classList.remove("collapsed");
+    return;
+  }
+  if (!delta) return;
+  /* a change of direction starts a fresh run */
+  if ((delta > 0) !== (joinRun > 0)) joinRun = 0;
+  joinRun += delta;
+  if (Date.now() < joinHoldUntil){
+    /* just after a Good/Bad swap, small shifts are the layout
+       settling, not the user — ignore them. A long downward
+       run in that window is a real scroll the user started
+       right after tapping the tab, so still shrink for it. */
+    if (joinRun >= 160 && y > 90) joinBtn.classList.add("collapsed");
+    return;
+  }
+  if (joinRun >= 28 && y > 90){
+    joinBtn.classList.add("collapsed");    /* scrolling down: shrink */
+  } else if (joinRun <= -28){
+    joinBtn.classList.remove("collapsed"); /* scrolling up: full text */
+  }
+}
+/* capture phase on document, so the scroll is heard whichever
+   element the browser/webview uses as the page scroller.
+   Handled directly, not via requestAnimationFrame: the work
+   is a few comparisons, and the button should start shrinking
+   the moment scrolling starts, even where rAF is throttled. */
+document.addEventListener("scroll", updateJoinBtnForScroll,
+  { passive: true, capture: true });
+/* called after a Good/Bad swap (and any similar layout shift):
+   keep the button as it is, forget the phantom scroll the swap
+   caused, and only react to scrolls the user makes after it */
+function holdJoinBtnForLayoutShift(){
+  /* just long enough to swallow the swap's own scroll shift;
+     a real scroll the user starts right after tapping a tab
+     must still shrink/expand the button */
+  joinHoldUntil = Date.now() + 150;
+  joinRun = 0;
+  joinLastY = joinScrollTop();
+}
 function hideJoinBtn(){
   if (joinShowTimer) { clearTimeout(joinShowTimer); joinShowTimer = null; }
   joinBtn.classList.remove("show");
@@ -1413,7 +1491,10 @@ function scheduleJoinBtn(){
   if (joinShowTimer) clearTimeout(joinShowTimer);
   joinShowTimer = setTimeout(function(){
     joinShowTimer = null;
-    updateJoinBtnForScroll();
+    /* always come in expanded; the next scroll down shrinks it */
+    joinBtn.classList.remove("collapsed");
+    joinRun = 0;
+    joinLastY = joinScrollTop();
     joinBtn.classList.add("show");
     joinBtn.removeAttribute("aria-hidden");
     joinBtn.removeAttribute("tabindex");
