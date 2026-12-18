@@ -14,7 +14,7 @@ A community-reported supplier directory for Jubail, Saudi Arabia — helping wor
 - Labels: blue **TRUSTED** with shield for verified good suppliers, red **FRAUD** for critical fraud, yellow icons for other bad suppliers.
 - Fuzzy search (partial words and small typos match, e.g. "Fah te" finds "Fahim Tech") with an A–Z sort button inside the search bar.
 - Light theme by default, dark theme toggle, responsive for small phones, large phones, tablets, laptops, PC (two-column list) and large monitors.
-- Welcome popup on every open/refresh, privacy policy in the footer, total visit counter, and a sticky "Join us" WhatsApp community button.
+- Welcome popup on every open/refresh, privacy policy in the footer, total visit counter, and a sticky "Join us" WhatsApp channel button.
 - "Want to add more suppliers? Report us." opens WhatsApp with a prefilled report message.
 
 ## Contributing
