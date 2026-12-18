@@ -32,10 +32,10 @@ label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px}
 input,textarea{width:100%;padding:10px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
 input:focus,textarea:focus{outline:none;border-color:var(--good);box-shadow:0 0 0 3px var(--good-bg)}
 body.bad input:focus,body.bad textarea:focus{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-bg)}
-.pills{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+.pills{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;overflow:hidden}.pills::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--good);transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .35s}body.bad .pills::before{transform:translateX(100%);background:var(--bad)}
 .pill{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;font-size:.9rem;border-radius:999px;font-weight:800;cursor:pointer;transition:.3s;z-index:1}
-.pill.active.good{background:var(--good);color:#fff}
-.pill.active.bad{background:var(--bad);color:#fff}
+.pill.active{color:#fff}
+
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 9px;font-size:.78rem;border-radius:999px;font-weight:650;cursor:pointer;transition:.25s;animation:chipIn .35s ease both}
 @keyframes chipIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
