@@ -64,7 +64,7 @@
   .detail-chip,.supply-photo,.sort-btn,.clear-btn,.theme-btn{
     transition:background-color .3s ease,border-color .3s ease,color .3s ease;
   }
-  .pill:active,.report-btn:active,.sort-btn:active,.theme-btn:active,
+  .pill:active,.sort-btn:active,.theme-btn:active,
   .popup-btn:active,.empty button:active{transform:scale(.98)}
 
   /* ---------- brand header ---------- */
@@ -159,60 +159,24 @@
 
   /* report button below the list, stretched to the full list width,
      simple chip style like the top meta chips; colour follows the
-     Good/Bad tab and a soft glow + sheen sweep keep it animated */
+     Good/Bad tab. No animation — only the border. */
   .report-btn{
-    position:relative;
     display:flex;align-items:center;justify-content:center;gap:.5rem;
     width:100%;min-height:2.7rem;
     margin:.9rem 0 0;padding:.55rem .9rem;
     border-radius:8px;
     background:var(--surface);border:1px solid var(--accent);color:var(--ink);
     font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;
-    line-height:1.4;text-decoration:none;overflow:hidden;
-    animation:report-glow 2.8s ease-in-out infinite;
-    transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .15s ease;
+    line-height:1.4;text-align:center;text-decoration:none;
+    transition:background-color .3s ease,border-color .3s ease,color .3s ease;
   }
-  @keyframes report-glow{
-    0%,100%{box-shadow:0 0 0 0 transparent}
-    50%{box-shadow:0 0 0 3px var(--accent-bg),0 4px 16px -4px var(--accent)}
-  }
-  /* light sheen sweeping across, then resting before the next pass */
-  .report-btn::after{
-    content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
-    background:linear-gradient(100deg,transparent,var(--accent-bg),transparent);
-    transform:translateX(-160%) skewX(-18deg);pointer-events:none;
-    animation:report-sheen 3.6s ease-in-out infinite;
-  }
-  @keyframes report-sheen{
-    0%,55%{transform:translateX(-160%) skewX(-18deg)}
-    90%,100%{transform:translateX(320%) skewX(-18deg)}
-  }
-  .report-btn svg,.report-marquee{position:relative;z-index:1}
   .report-btn:hover{color:var(--ink);border-color:var(--accent);background:var(--accent-bg)}
   .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .report-btn svg{width:16px;height:16px;flex:none;color:var(--accent-ink)}
-  .report-marquee{
-    min-width:0;overflow:hidden;white-space:nowrap;text-align:center;
-  }
-  .report-track{display:inline-flex;white-space:nowrap}
-  .report-track span{white-space:nowrap}
-  /* text fits fully: show it still, no duplicate, no sliding */
-  .report-btn:not(.is-scrolling) .report-track span:last-child{display:none}
-  /* text does not fit (JS adds .is-scrolling): slide one loop in 9s,
-     then hold still for 3s before the next loop, for easy reading */
-  .report-btn.is-scrolling .report-marquee{
-    text-align:left;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  }
-  .report-btn.is-scrolling .report-track{animation:report-slide 12s linear infinite}
-  .report-btn.is-scrolling .report-track span{padding-right:3rem}
-  .report-btn:hover .report-track,.report-btn:focus-visible .report-track{animation-play-state:paused}
-  @keyframes report-slide{
-    0%{transform:translateX(0)}
-    75%{transform:translateX(-50%)}
-    100%{transform:translateX(-50%)}
-  }
+  .report-marquee{min-width:0;text-align:center}
+  .report-track{display:block}
+  /* duplicate span was for the old sliding text; never shown now */
+  .report-track span:last-child{display:none}
 
   /* compact search, A–Z inside */
   .search{position:relative;margin-top:.55rem}
@@ -444,28 +408,33 @@
     display:flex;gap:1rem;align-items:center;
     border:1px solid var(--line);border-radius:10px;
     box-shadow:var(--shadow);padding:1rem;margin-top:.85rem;margin-bottom:.85rem;
-    /* still background (fixed blue tint, both tabs) — no animation */
-    background:linear-gradient(120deg,var(--dev-bg-a),var(--dev-bg-c) 55%,var(--dev-bg-b));
+    /* simple, still card — the only animation in it is the thin
+       rotating blue border around the picture */
+    background:var(--surface);
   }
   .dev>*{position:relative;z-index:1}
-  /* picture stays fixed in place — no ring around it, no float,
-     shake or rotation. Only a soft, slow glow animation. */
+  /* picture stays fixed in place. Around it, a thin (2px) elegant
+     blue border slowly rotates: a conic-gradient disc sits behind
+     the round picture, so only its 2px edge shows as the border,
+     with the light and deep blue tones travelling around it. */
   .dev-photo{
-    position:relative;flex:none;width:84px;height:84px;
+    position:relative;flex:none;width:88px;height:88px;
     display:grid;place-items:center;
   }
+  .dev-photo::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,
+      #93c5fd 0deg,#2563eb 90deg,#dbeafe 180deg,#1d4ed8 270deg,#93c5fd 360deg);
+    animation:dev-border-spin 4s linear infinite;
+  }
+  @keyframes dev-border-spin{to{transform:rotate(360deg)}}
   .dev img{
     width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;
     position:relative;z-index:1;
-    animation:dev-photo-glow 4.5s ease-in-out infinite;
-  }
-  @keyframes dev-photo-glow{
-    0%,100%{box-shadow:0 4px 14px rgba(37,99,235,.18);transform:scale(1)}
-    50%{box-shadow:0 6px 22px rgba(37,99,235,.38);transform:scale(1.02)}
   }
   @media (max-width:420px){
     .dev{gap:.8rem;padding:.9rem}
-    .dev-photo{width:78px;height:78px}
+    .dev-photo{width:82px;height:82px}
     .dev img{width:78px;height:78px}
   }
   .dev .label{
@@ -500,6 +469,46 @@
   }
   .privacy-link:hover{color:var(--ink)}
   .privacy-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- Join us sticky button (WhatsApp community) ----------
+     Hidden while the popup is open. 2s after the popup is
+     dismissed it gradually fades/slides in at the bottom left
+     showing "Join us"; after 6s the text slides off and only
+     the icon remains. JS drives the timing (see joinBtn below). */
+  .join-btn{
+    position:fixed;left:1rem;z-index:40;
+    bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;justify-content:center;
+    height:3rem;padding:0 1.05rem;border-radius:999px;
+    background:#128c4b;color:#fff;text-decoration:none;
+    font-weight:800;font-size:.95rem;line-height:1;
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 8px 22px rgba(18,140,75,.35),0 2px 6px rgba(0,0,0,.18);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(16px) scale(.96);
+    transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.3,1),
+      visibility 0s linear .65s,padding .5s ease,background-color .2s ease;
+  }
+  .join-btn.show{
+    opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.3,1),
+      visibility 0s,padding .5s ease,background-color .2s ease;
+  }
+  .join-btn:hover{background:#0f7a40}
+  .join-btn:focus-visible{outline:2px solid #128c4b;outline-offset:3px}
+  .join-btn svg{width:22px;height:22px;flex:none}
+  /* "Join us" text: slides off to the side and collapses after 6s,
+     leaving only the icon in a round button */
+  .join-label{
+    max-width:5rem;opacity:1;overflow:hidden;white-space:nowrap;
+    margin-left:.5rem;transform:translateX(0);
+    transition:max-width .55s ease,opacity .35s ease,
+      transform .55s ease,margin-left .55s ease;
+  }
+  .join-btn.collapsed{padding:0;width:3rem}
+  .join-btn.collapsed .join-label{
+    max-width:0;opacity:0;margin-left:0;transform:translateX(-10px);
+  }
 
   /* ---------- popup notice (shows on every open) ---------- */
   body.popup-open{overflow:hidden}
@@ -562,20 +571,13 @@
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.theme-btn.spin svg,
-    .popup-backdrop,.popup,.dev,.dev img,.sort-btn.glow,.report-btn,.report-btn::after,.row-name.is-scrolling .row-name-track,
+    .popup-backdrop,.popup,.dev,.dev-photo::before,.sort-btn.glow,.row-name.is-scrolling .row-name-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
     .row-name-track{display:block}
     .row-name-text{display:block;overflow:hidden;text-overflow:ellipsis}
     .row-name-track .row-name-text:last-child{display:none !important}
-    .report-btn.is-scrolling .report-track{animation:none}
-    .report-marquee{white-space:normal}
-    .report-track{display:block;text-align:center}
-    .report-track span:last-child{display:none}
-    .report-btn.is-scrolling .report-marquee{
-      -webkit-mask-image:none;mask-image:none;text-align:center;
-    }
   }
 </style>
 </head>
@@ -664,6 +666,11 @@
   <p>© <span id="year">2026</span> All Rights Reserved.</p>
   <button class="privacy-link" id="privacy-open" type="button">Privacy policy</button>
 </footer>
+
+<a class="join-btn" id="join-btn" href="https://chat.whatsapp.com/L7hy2eSN6MEKfPhFpmyxwG" target="_blank" rel="noopener" aria-label="Join us on WhatsApp" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  <span class="join-label" aria-hidden="true">Join us</span>
+</a>
 
 <div class="popup-backdrop" id="popup" hidden>
   <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
@@ -1119,20 +1126,6 @@ listEl.addEventListener("click", function(e){
   }
 });
 
-/* ---------- report text: slide only if it does not fit fully ----------
-   When it fits, it stays still. When it slides, the CSS loop is
-   9s of sliding + a 3s pause before repeating. Re-checked on
-   resize and after fonts load, since both change the fit.       */
-var reportBtn = document.querySelector(".report-btn");
-var reportMarquee = document.querySelector(".report-marquee");
-var reportFirstText = document.querySelector(".report-track span");
-function updateReportText(){
-  if (!reportBtn || !reportMarquee || !reportFirstText) return;
-  var range = document.createRange();
-  range.selectNodeContents(reportFirstText);
-  var textWidth = range.getBoundingClientRect().width;
-  reportBtn.classList.toggle("is-scrolling", textWidth > reportMarquee.clientWidth + 1);
-}
 /* ---------- supplier names: slide only when too long for one line ----------
    Names always stay on a single line. The CSS loop holds still for
    3s, then slides; names that fit never move. Re-measured after
@@ -1148,15 +1141,8 @@ function updateNameMarquees(){
     names[i].classList.toggle("is-scrolling", textWidth > names[i].clientWidth + 1);
   }
 }
-updateReportText();
-window.addEventListener("resize", function(){
-  updateReportText();
-  updateNameMarquees();
-});
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
-  updateReportText();
-  updateNameMarquees();
-});
+window.addEventListener("resize", updateNameMarquees);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNameMarquees);
 
 /* ---------- light / dark theme (light by default) ---------- */
 var themeBtn = document.getElementById("theme-btn");
@@ -1173,12 +1159,63 @@ themeBtn.addEventListener("click", function(){
   document.getElementById("theme-icon-sun").style.display = dark ? "" : "none";
 });
 
+/* ---------- Join us sticky button (WhatsApp community) ----------
+   Never shown while the popup is open. 2s after the popup is
+   dismissed it gradually comes in at the bottom left showing
+   "Join us"; after 6s of being visible the text slides off and
+   only the icon remains. If the popup is opened again (privacy
+   policy), the button hides and returns 2s after that dismiss,
+   keeping whatever text time it had left.                    */
+var joinBtn = document.getElementById("join-btn");
+var joinShowTimer = null;
+var joinCollapseTimer = null;
+var joinCollapseRemaining = 6000;
+var joinCollapseStartedAt = null;
+var joinCollapsed = false;
+function startJoinCollapseTimer(){
+  if (joinCollapsed || joinCollapseTimer) return;
+  joinCollapseStartedAt = Date.now();
+  joinCollapseTimer = setTimeout(function(){
+    joinCollapseTimer = null;
+    joinCollapsed = true;
+    joinBtn.classList.add("collapsed");
+  }, joinCollapseRemaining);
+}
+function pauseJoinCollapseTimer(){
+  if (!joinCollapseTimer) return;
+  clearTimeout(joinCollapseTimer);
+  joinCollapseTimer = null;
+  if (joinCollapseStartedAt){
+    joinCollapseRemaining = Math.max(0,
+      joinCollapseRemaining - (Date.now() - joinCollapseStartedAt));
+    joinCollapseStartedAt = null;
+  }
+}
+function hideJoinBtn(){
+  if (joinShowTimer) { clearTimeout(joinShowTimer); joinShowTimer = null; }
+  pauseJoinCollapseTimer();
+  joinBtn.classList.remove("show");
+  joinBtn.setAttribute("aria-hidden", "true");
+  joinBtn.setAttribute("tabindex", "-1");
+}
+function scheduleJoinBtn(){
+  if (joinShowTimer) clearTimeout(joinShowTimer);
+  joinShowTimer = setTimeout(function(){
+    joinShowTimer = null;
+    joinBtn.classList.add("show");
+    joinBtn.removeAttribute("aria-hidden");
+    joinBtn.removeAttribute("tabindex");
+    startJoinCollapseTimer();
+  }, 2000);
+}
+
 /* ---------- popup notice: opens on every page load / refresh ---------- */
 var popup = document.getElementById("popup");
 var popupClose = document.getElementById("popup-close");
 var popupTimer = null;
 function openPopup(showPrivacy){
   if (popupTimer) { clearTimeout(popupTimer); popupTimer = null; }
+  hideJoinBtn();
   popup.classList.remove("closing");
   document.getElementById("popup-welcome").hidden = !!showPrivacy;
   document.getElementById("popup-privacy").hidden = !showPrivacy;
@@ -1196,6 +1233,7 @@ function closePopup(){
   if (reduceMotion){
     popup.hidden = true;
     document.body.classList.remove("popup-open");
+    scheduleJoinBtn();
     return;
   }
   popup.classList.add("closing");
@@ -1204,6 +1242,7 @@ function closePopup(){
     popup.hidden = true;
     popup.classList.remove("closing");
     document.body.classList.remove("popup-open");
+    scheduleJoinBtn();
   }, 200);
 }
 popupClose.addEventListener("click", closePopup);
