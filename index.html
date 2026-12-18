@@ -1,115 +1,588 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KSA Supplier Information</title>
-<meta name="description" content="KSA supplier information and community voting directory. Created by Muaz">
-<link rel="stylesheet" href="style.css">
-<script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})(); window.SUPPLIERS_DATA_PATH='suppliers-info.txt'; window.SUPPLIER_EXTRA_INFO_PATH='supplier-extra-info/data.json';</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>KSA Supplier Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa;
+    --ink:#141a21; --muted:#5b6774; --faint:#8a95a3;
+    --line:#dde3ea;
+    --good:#0d7a43; --good-bg:#e2f4e9; --good-ink:#0a5c33;
+    --bad:#c22727; --bad-bg:#fbe7e7; --bad-ink:#8f1b1b;
+    --accent:var(--good); --accent-bg:var(--good-bg); --accent-ink:var(--good-ink);
+    --header-bg:rgba(238,241,244,.88);
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0e13; --surface:#141a22; --surface-2:#1a212c;
+      --ink:#e8edf3; --muted:#9aa7b6; --faint:#6b7889;
+      --line:#242e3b;
+      --good:#2fbf71; --good-bg:#0e2a1c; --good-ink:#5fd598;
+      --bad:#f0564f; --bad-bg:#331514; --bad-ink:#ff8a84;
+      --header-bg:rgba(11,14,19,.88);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);
+    }
+  }
+  body[data-tab="bad"]{ --accent:var(--bad); --accent-bg:var(--bad-bg); --accent-ink:var(--bad-ink); }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{min-height:2.25rem;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- sticky header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:var(--header-bg);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{max-width:1120px;margin:0 auto;padding:.85rem 1rem .8rem}
+  .pills{
+    display:flex; gap:.35rem; padding:.35rem;
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:999px; max-width:520px; margin:0 auto;
+  }
+  .pill{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:.5rem;
+    border:0; border-radius:999px; background:transparent; color:var(--muted);
+    font-weight:800; font-size:1rem; letter-spacing:.01em;
+    padding:.65rem .5rem; min-height:3rem;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .pill svg{width:19px;height:19px;flex:none}
+  .pill .count{
+    font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600;
+    padding:.08rem .5rem; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+  }
+  .pill[aria-selected="true"]{color:#fff; box-shadow:var(--shadow)}
+  .pill[aria-selected="true"] .count{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+  #pill-good[aria-selected="true"]{background:var(--good)}
+  #pill-bad[aria-selected="true"]{background:var(--bad)}
+  .pill:focus-visible,.sort-btn:focus-visible,.group-btn:focus-visible,input:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+
+  .tools{
+    display:flex; gap:.6rem; max-width:520px; margin:.7rem auto 0;
+  }
+  .search{position:relative; flex:1}
+  .search svg{
+    position:absolute; left:.85rem; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; color:var(--faint); pointer-events:none;
+  }
+  .search input{
+    width:100%; min-height:2.9rem; padding:.65rem 2.6rem .65rem 2.5rem;
+    border:1px solid var(--line); border-radius:999px;
+    background:var(--surface); color:var(--ink); font-size:1rem;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .clear-btn{
+    position:absolute; right:.3rem; top:50%; transform:translateY(-50%);
+    width:2.25rem; height:2.25rem; min-height:2.25rem;
+    border:0; border-radius:999px; background:var(--surface-2); color:var(--muted);
+    display:none; align-items:center; justify-content:center; font-size:1.05rem; line-height:1;
+  }
+  .search.has-text .clear-btn{display:flex}
+  .sort-btn{
+    flex:none; min-height:2.9rem; padding:.65rem 1rem;
+    border:1px solid var(--line); border-radius:999px;
+    background:var(--surface); color:var(--muted); font-weight:700; font-size:.9rem;
+    white-space:nowrap;
+  }
+  .sort-btn[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
+
+  /* ---------- intro ---------- */
+  main{max-width:1120px;margin:0 auto;padding:1.4rem 1rem 2.5rem}
+  .intro{text-align:center;max-width:640px;margin:0 auto 1.5rem}
+  .intro h1{font-size:clamp(1.55rem,5vw,2.3rem);line-height:1.15;margin:0 0 .5rem;font-weight:800;letter-spacing:-.02em}
+  .intro h1 .hl{color:var(--accent);transition:color .18s ease}
+  .intro p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.55}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; margin-top:1rem;
+  }
+  .meta span{
+    font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:500;
+    padding:.32rem .7rem; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+  }
+  .meta b{color:var(--ink);font-weight:600}
+
+  .result-line{
+    display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+    margin:0 0 .8rem; padding:0 .15rem;
+  }
+  .result-line h2{font-size:1.05rem;margin:0;font-weight:800}
+  .result-line p{margin:0;color:var(--faint);font-size:.86rem;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:1rem 1rem .9rem; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:.45rem;
+  }
+  .card-top{display:flex;align-items:flex-start;gap:.7rem}
+  .badge{
+    flex:none; width:34px; height:34px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--accent-bg); color:var(--accent-ink);
+  }
+  .badge svg{width:18px;height:18px}
+  .card h3{margin:.15rem 0 0;font-size:1.02rem;line-height:1.3;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .num{
+    margin-left:auto; flex:none; padding-top:.3rem;
+    font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--faint);
+  }
+  .desc{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
+  .desc.unknown{color:var(--faint);font-style:italic}
+  .phone{
+    margin:0; font-family:"IBM Plex Mono",monospace; font-size:.86rem;
+  }
+  .phone a{color:var(--accent-ink);text-decoration:none;font-weight:600;padding:.35rem 0;display:inline-block}
+  .card-foot{margin-top:auto;padding-top:.55rem}
+  .group-btn{
+    display:inline-flex; align-items:center; gap:.45rem;
+    min-height:2.5rem; padding:.5rem .95rem;
+    border-radius:999px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink);
+    font-size:.88rem; font-weight:700; text-decoration:none;
+  }
+  .group-btn svg{width:16px;height:16px;color:var(--accent)}
+  .group-btn .soon{color:var(--faint);font-weight:600;font-size:.8rem}
+
+  .empty{
+    display:none; text-align:center; padding:3rem 1rem;
+    background:var(--surface); border:1px dashed var(--line); border-radius:16px;
+    color:var(--muted);
+  }
+  .empty.show{display:block}
+  .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.35rem}
+  .empty button{
+    margin-top:1rem; padding:.6rem 1.2rem; border-radius:999px; border:0;
+    background:var(--accent); color:#fff; font-weight:800;
+  }
+
+  footer{
+    max-width:1120px; margin:0 auto; padding:0 1rem 2.2rem;
+    color:var(--faint); font-size:.85rem; line-height:1.6; text-align:center;
+  }
+  footer .rule{height:1px;background:var(--line);margin:0 auto 1.2rem;max-width:520px}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,1rem); z-index:40;
+    background:var(--ink); color:var(--bg);
+    padding:.7rem 1.15rem; border-radius:999px; font-weight:700; font-size:.92rem;
+    opacity:0; pointer-events:none; transition:opacity .2s ease,transform .2s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.25); max-width:calc(100vw - 2rem); text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
 </head>
-<body>
-<div class="container">
-<header class="header"><div class="header-top">
-<div class="brand"><div class="brand-mark">⚠</div><div class="title-area"><h1>Suppliers Information</h1><p>Community supplier directory</p></div></div>
-<button class="theme-btn" id="themeToggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span> <span id="themeText">Dark</span></button>
-</div>
-<div class="stat-strip" id="statStrip"></div>
+<body data-tab="good">
+
+<header>
+  <div class="header-in">
+    <div class="pills" role="tablist" aria-label="Supplier list">
+      <button class="pill" id="pill-good" role="tab" aria-selected="true" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Good <span class="count" id="count-good"></span>
+      </button>
+      <button class="pill" id="pill-bad" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        Bad <span class="count" id="count-bad"></span>
+      </button>
+    </div>
+    <div class="tools">
+      <div class="search" id="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search supplier name…" autocomplete="off" aria-label="Search suppliers" />
+        <button class="clear-btn" id="clear" type="button" aria-label="Clear search">✕</button>
+      </div>
+      <button class="sort-btn" id="sort" type="button" aria-pressed="false">A–Z</button>
+    </div>
+  </div>
 </header>
-<section class="toolbar"><div class="count-badge"><span id="visibleCount">0</span> suppliers listed</div><div class="search-box"><input id="search" type="search" placeholder="Search supplier name..." aria-label="Search suppliers"></div></section>
-<main id="list" class="supplier-list"><div class="empty-state">Loading suppliers…</div></main>
 
-<div class="modal" id="reportModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop" onclick="closeAllModals()"></div><div class="modal-card"><button class="modal-close" onclick="closeAllModals()" aria-label="Close">×</button><div class="modal-label">SUPPLIER INFORMATION</div><h2 id="modalTitle"></h2><div id="modalContent"></div></div></div>
+<main>
+  <section class="intro">
+    <h1>Check a supplier <span class="hl" id="intro-hl">before you join</span></h1>
+    <p id="intro-text">Suppliers reported as good to work with in Saudi Arabia. Tap <b>Bad</b> above to see the fraud / no-salary list.</p>
+    <div class="meta">
+      <span><b id="meta-good"></b> good</span>
+      <span><b id="meta-bad"></b> bad</span>
+      <span>Updated <b>18 Dec 2026</b></span>
+    </div>
+  </section>
 
-<div class="modal" id="unknownModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop" onclick="closeAllModals()"></div><div class="modal-card"><button class="modal-close" onclick="closeAllModals()" aria-label="Close">×</button><div class="unknown-icon" id="unknownIcon"></div><div class="modal-label">STATUS: UNKNOWN</div><h2 id="unknownTitle"></h2><p class="modal-body-text">We don't have enough community votes yet to call this supplier reliable or a fraud risk — the status stays <strong>UNKNOWN</strong> until enough people weigh in.</p><p class="modal-body-text">Worked with them, or know their payment/salary track record? Vote below, or send in what you know and help the community get a clearer picture.</p><div class="modal-actions"><a class="btn-primary" href="submit/index.html">Submit info</a><button class="btn-secondary" onclick="closeAllModals()">Close</button></div></div></div>
+  <div class="result-line">
+    <h2 id="list-title">Good suppliers</h2>
+    <p id="result-count"></p>
+  </div>
 
-<div class="modal" id="devModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop" onclick="closeAllModals()"></div><div class="modal-card"><button class="modal-close" onclick="closeAllModals()" aria-label="Close">×</button><img class="dev-photo" src="https://files.catbox.moe/2qklbv.jpg" alt="Habibullah Muaz"><div class="dev-name">Habibullah Muaz</div><div class="dev-role">Builder &amp; maintainer of KSA Supplier Watch</div><p class="modal-body-text">This site is an independent, community-run directory — not a government or legal record. It exists to help workers and businesses in Jubail/Dammam share honest experiences with suppliers before doing business with them.</p><p class="modal-body-text">Found an issue, have a suggestion, or want to help maintain the list? Reach out through the submit page.</p><div class="modal-actions"><a class="btn-primary" href="submit/index.html">Contact / submit</a><button class="btn-secondary" onclick="closeAllModals()">Close</button></div></div></div>
+  <div class="grid" id="grid"></div>
 
-<div class="modal" id="welcomeModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop"></div><div class="modal-card welcome-card"><div class="welcome-icon">⚠</div><h2>Welcome</h2><p>This is a supplier list rated by a large community. Statuses like <strong>HIGH REPUTATION</strong> and <strong>100% FRAUD</strong> come from real Like/Dislike votes, not from us — always read the community report and verify independently before doing business.</p><button class="btn-primary" onclick="closeAllModals()">Got it, show me the list</button></div></div>
+  <div class="empty" id="empty">
+    <strong id="empty-title">No match in this list</strong>
+    <span id="empty-text"></span>
+    <br />
+    <button id="empty-switch" type="button"></button>
+  </div>
+</main>
 
-<footer><button class="copyright" id="copyrightText" onclick="openModal('devModal')"></button></footer>
-</div>
+<footer>
+  <div class="rule"></div>
+  Community-reported list — always verify a supplier yourself before joining or paying anything.
+  Names and notes are shown as reported; “Unknown” means no description was given.
+</footer>
 
-<div class="sticky-bar"><span>Want to report more suppliers?</span><a class="submit-btn" href="submit/index.html">Submit</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="theme.js"></script><script src="shared.js"></script>
 <script>
-const list=document.getElementById('list'),search=document.getElementById('search'),count=document.getElementById('visibleCount');
-document.getElementById('copyrightText').textContent=`©${new Date().getFullYear()} - All Rights Reserved by Muaz.`;
-document.getElementById('unknownIcon').innerHTML=ICON_UNKNOWN;
+/* ============================================================
+   Muaz: paste the real group link here later.
+   It will be used on every supplier card automatically.
+   Leave it as "#" while there is no link yet.
+   ============================================================ */
+var GROUP_LINK = "#";
 
-function statusTagHtml(id){
-  const c=classify(id), label=statusLabel(id);
-  if(c==='unknown') return `<button type="button" class="status-tag unknown" onclick="event.stopPropagation();showUnknown(${id})">${label}</button>`;
-  return `<span class="status-tag ${c}">${label}</span>`;
+/* ---------- GOOD SUPPLIERS ----------
+   [name, description]  — description "" shows as "Unknown".
+   Green dot kept here; ELITEX and Middle Bahrain MBCE moved
+   to the bad list, as decided. EGC duplicate merged.        */
+var GOOD = [
+  ["AAC",""],
+  ["AFCO",""],
+  ["Afnan",""],
+  ["Al AMANA Contracting CO",""],
+  ["Al bish",""],
+  ["Al RWAD",""],
+  ["AMCON work begins",""],
+  ["AMPLITUDI",""],
+  ["ASMCS",""],
+  ["Attiq Rehman Gen. Con.",""],
+  ["BARCO Supply",""],
+  ["Eternity Gulf Co. (EGC)","Also listed as EGC"],
+  ["Blue Glitz",""],
+  ["Desert Solutions",""],
+  ["Al-EMAAR General Contracting Company",""],
+  ["EGT",""],
+  ["EWGC",""],
+  ["Golden Zone",""],
+  ["Grabi al jubail",""],
+  ["Green dot",""],
+  ["Green Network",""],
+  ["Gulfams",""],
+  ["In group",""],
+  ["INDEX Trading",""],
+  ["ITC kashmiri naeem",""],
+  ["Just Brilliant Co Ltd",""],
+  ["Kalma Supplier",""],
+  ["KCC",""],
+  ["Ascent",""],
+  ["Magco",""],
+  ["MIG ARABIA",""],
+  ["MOSA Abdul kareem",""],
+  ["MSA MOHMD AL",""],
+  ["Musa abdul krm",""],
+  ["Najee cont",""],
+  ["NATAJ",""],
+  ["NO-LIMIT Gen. Con.",""],
+  ["Noura Eissa Alsalim Contracting",""],
+  ["Ocean blitz",""],
+  ["Arabian Falcon","Bin Fahad"],
+  ["Perl index",""],
+  ["PRO INN Professional Innovance",""],
+  ["Prospect Gen. Cont",""],
+  ["RAMS",""],
+  ["Rawdha",""],
+  ["Saham Al Jubail",""],
+  ["SAMCO Group of companies",""],
+  ["SHAMLAL",""],
+  ["SR engineering",""],
+  ["Taj Engineering",""],
+  ["Technicon",""],
+  ["Toq Al Jubail Taj Engineering",""],
+  ["United Ark",""],
+  ["United Jubail",""],
+  ["White stone",""],
+  ["Yas International",""],
+  ["Fame",""],
+  ["Skywalk",""],
+  ["Noori Requirements",""],
+  ["IP Supply","Industrial Planet"],
+  ["Asian Innovation",""]
+];
+
+/* ---------- BAD / FRAUD SUPPLIERS ----------
+   [name, description, phone] — phone optional.
+   GreenDot removed (kept in good). Ex Elitex and Middle
+   Bahrain MBCE kept here. Repeated names merged into one:
+   Brickstone, EAC, Eastern Link, MMGC, Sahara.             */
+var BAD = [
+  ["ARD",""],
+  ["Sahara General Contracting","Reported as a bad company"],
+  ["Al-Faidi","Yanbu"],
+  ["Gulf Globe Cont. (GGC)",""],
+  ["Focous",""],
+  ["MGC Tamimi",""],
+  ["Dhabi Al Jubail",""],
+  ["Dharat",""],
+  ["Al Shaheen",""],
+  ["Skyme",""],
+  ["Lumac",""],
+  ["Global Key",""],
+  ["TSC Supply",""],
+  ["Gulf Prix",""],
+  ["Noor United General Con. Est.",""],
+  ["Eiwan Al Jubail General Est.",""],
+  ["Brickstone",""],
+  ["EAC","New name: Target Future"],
+  ["GPC",""],
+  ["Al Sadd Industrial Services",""],
+  ["Umar Al Jubail",""],
+  ["Vapcon Gen Const",""],
+  ["Mirza Suplair & Contract",""],
+  ["Sad Al Arabia",""],
+  ["Explore the Future",""],
+  ["Al Manar Supplier",""],
+  ["NAYS Supplier",""],
+  ["Gulf Mountain",""],
+  ["Fast Way Arabia",""],
+  ["ANCC",""],
+  ["Emad Nayed Al Rasheed",""],
+  ["NMC gen. Cont.",""],
+  ["Golden Flag",""],
+  ["Global Industrial Solution",""],
+  ["Naif Al Anazi",""],
+  ["MSH",""],
+  ["Iscom",""],
+  ["Safe Arabia",""],
+  ["Green Engineering Construction Company",""],
+  ["GGC Global Value Company",""],
+  ["Bright Solution",""],
+  ["Bright Arabia",""],
+  ["AMA Ali mohsan",""],
+  ["Firststep",""],
+  ["Al Balatin",""],
+  ["Prompt",""],
+  ["Agror General Contracting",""],
+  ["Multi Nova Engineering services",""],
+  ["Sit Arabian Cont. Co. Ltd.",""],
+  ["A Silver Contracting Est",""],
+  ["Utilities & Industrial Power Services",""],
+  ["Bright Plus Contracting Est.",""],
+  ["Middle East Star General Contracting Co.",""],
+  ["FASTEC",""],
+  ["Al-Isha Contacting Est.",""],
+  ["ANFA engineering",""],
+  ["Future Ambition Contracting Company",""],
+  ["Sebsco",""],
+  ["Sumoua",""],
+  ["Core Team",""],
+  ["Value Star",""],
+  ["MAAS Industrial Service",""],
+  ["NABATAT Contracting Company",""],
+  ["Telekom Company Mk",""],
+  ["Eastern Link General Contracting",""],
+  ["MMGC","No salary for 4 months"],
+  ["Ex Elitex",""],
+  ["AMF GEN Cont Co",""],
+  ["Titan Contracting Companey",""],
+  ["Jamal Jaafar Jamal For Cont. Est",""],
+  ["Spire",""],
+  ["Middle Bahrain Contracting EST (MBCE)","","+966 53 001 8713"],
+  ["Adnoc Arabia for Operation and Maintenance",""],
+  ["Ajasco",""],
+  ["Sinopec",""],
+  ["Allied Star",""],
+  ["Whitepaper","Supply — 3 months' salary not paid"],
+  ["Rasha",""],
+  ["Fmfyc Company",""],
+  ["Elite Support Contracting Company LLC",""],
+  ["Craft Innovation Contracting","Supply — 10 months' salary not paid"],
+  ["Altayar Nahdat Contracting Company","Payment late by 4 months"],
+  ["Jvr Global Company","Fraud company"],
+  ["Smartech","Payment issue"],
+  ["Alkaabi","Payment issue — 10 months' salary"],
+  ["Amaziy Global Limited Company","Salary issue"],
+  ["Middle East Con Company","Salary issue — 8 months"],
+  ["SINOHYDRO","Salary issue"],
+  ["MEG Mubadala East General Contracting Co","Salary issue"],
+  ["Expert Arabia","Salary issue — 6 months"],
+  ["Innovative Solution","Salary issue, and causes a lot of trouble"],
+  ["MSQUARE","Salary issue — 8 months"],
+  ["Saleh Faraj al Amiri Al Khaldi","G.E.C"],
+  ["ASB Shamukh Al Barzco","Salary issue — 6 months"],
+  ["Saqco Arabia","Khobar — does not pay; described as a major fraud"],
+  ["Makhavi Arabia","Khobar — fraud"],
+  ["ISD","Salary issue","+966 53 764 0882"],
+  ["Primera","Fraud","+966 53 071 8580"],
+  ["Green Asia","Not a good supplier","+966 58 040 4430"],
+  ["Zuwa Group","Late payment"],
+  ["The Choice Supplier","Does not pay","+92 300 4762875"],
+  ["Expert Unity Supplier",""],
+  ["ASGC",""],
+  ["RAMA Gulf Contracting Company",""]
+];
+
+var ICON_GOOD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+var ICON_BAD  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+
+var state = { tab: "good", query: "", az: false };
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,""); }
+
+var grid = document.getElementById("grid");
+var emptyBox = document.getElementById("empty");
+var toast = document.getElementById("toast");
+var toastTimer = null;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
 }
 
-function renderStats(){
-  let unknown=0, good=0, fraud=0;
-  SUPPLIERS.forEach(s=>{ const c=classify(s.id); if(c==='unknown') unknown++; else if(c==='fraud') fraud++; else good++; });
-  document.getElementById('statStrip').innerHTML=`
-    <div class="stat-chip"><div class="stat-num">${SUPPLIERS.length}</div><div class="stat-label">Total</div></div>
-    <div class="stat-chip good"><div class="stat-num">${good}</div><div class="stat-label">Good standing</div></div>
-    <div class="stat-chip fraud"><div class="stat-num">${fraud}</div><div class="stat-label">Fraud flagged</div></div>
-    <div class="stat-chip unknown"><div class="stat-num">${unknown}</div><div class="stat-label">Unknown</div></div>`;
+function cardHTML(item, index){
+  var name = item[0], desc = item[1] || "", phone = item[2] || "";
+  var icon = state.tab === "good" ? ICON_GOOD : ICON_BAD;
+  var html = '<article class="card">'
+    + '<div class="card-top"><span class="badge">' + icon + '</span>'
+    + '<h3>' + esc(name) + '</h3>'
+    + '<span class="num">#' + (index + 1) + '</span></div>';
+  if (desc) html += '<p class="desc">' + esc(desc) + '</p>';
+  else html += '<p class="desc unknown">Unknown</p>';
+  if (phone) html += '<p class="phone"><a href="tel:' + esc(phone.replace(/\s+/g,"")) + '">' + esc(phone) + '</a></p>';
+  html += '<div class="card-foot">'
+    + '<a class="group-btn" href="' + esc(GROUP_LINK) + '" data-group="1">'
+    + ICON_LINK + 'Group link'
+    + (GROUP_LINK === "#" ? ' <span class="soon">· coming soon</span>' : '')
+    + '</a></div></article>';
+  return html;
 }
 
-function render(filter=''){
-  const q=filter.trim().toLowerCase();
-  const rows=SUPPLIERS.filter(s=>(s.name+' '+s.info).toLowerCase().includes(q));
-  count.textContent=rows.length;
-  if(!rows.length){ list.innerHTML='<div class="empty-state">No suppliers found matching your query.</div>'; return; }
-  list.innerHTML=rows.map((s,idx)=>{
-    const v=getVotes(s.id), la=v.myVote==='like'?' active':'', da=v.myVote==='dislike'?' active':'';
-    return `<article class="supplier-card" style="animation-delay:${Math.min(idx*.012,.24)}s" onclick="showInfo(${s.id})">
-      <div class="supplier-top">
-        <div class="supplier-main"><span class="supplier-num">${String(s.id+1).padStart(2,'0')}</span><button class="supplier-name" onclick="event.stopPropagation();showInfo(${s.id})">${escapeHtml(s.name)}</button></div>
-        ${statusTagHtml(s.id)}
-      </div>
-      <div class="vote-row">
-        <button class="vote-btn like${la}" onclick="event.stopPropagation();handleVote(${s.id},'like')">${ICON_LIKE}<span class="vc">${v.likes||0}</span></button>
-        <button class="vote-btn dislike${da}" onclick="event.stopPropagation();handleVote(${s.id},'dislike')">${ICON_DISLIKE}<span class="vc">${v.dislikes||0}</span></button>
-      </div>
-    </article>`;
-  }).join('');
+function render(){
+  var list = state.tab === "good" ? GOOD : BAD;
+  var q = norm(state.query);
+  var rows = list.map(function(item, i){ return { item: item, i: i }; });
+  if (q) rows = rows.filter(function(r){
+    return norm(r.item[0]).indexOf(q) !== -1 || norm(r.item[1] || "").indexOf(q) !== -1;
+  });
+  if (state.az) rows = rows.slice().sort(function(a, b){
+    return a.item[0].localeCompare(b.item[0], undefined, { sensitivity: "base" });
+  });
+
+  grid.innerHTML = rows.map(function(r){ return cardHTML(r.item, r.i); }).join("");
+
+  document.getElementById("list-title").textContent =
+    state.tab === "good" ? "Good suppliers" : "Bad / fraud suppliers";
+  document.getElementById("result-count").textContent =
+    rows.length + " of " + list.length + " shown";
+
+  if (rows.length === 0){
+    var other = state.tab === "good" ? "bad" : "good";
+    var otherList = other === "good" ? GOOD : BAD;
+    var inOther = otherList.some(function(it){ return norm(it[0]).indexOf(q) !== -1; });
+    document.getElementById("empty-title").textContent =
+      "“" + state.query + "” is not in the " + state.tab + " list";
+    document.getElementById("empty-text").textContent = inOther
+      ? "It does appear in the " + other + " list — check there before you decide."
+      : "It is not in either list. That does not prove it is safe — verify it yourself first.";
+    var btn = document.getElementById("empty-switch");
+    btn.textContent = "Check the " + other + " list";
+    btn.onclick = function(){ setTab(other); };
+    emptyBox.classList.add("show");
+  } else {
+    emptyBox.classList.remove("show");
+  }
 }
 
-function infoBlock(label,value){return `<div class="detail-row"><span>${label}</span><div>${value}</div></div>`;}
-
-function showInfo(id){
-  const s=SUPPLIERS[id], ex=getSupplierExtra(id), v=getVotes(id);
-  document.getElementById('modalTitle').textContent=s.name;
-  let photo=ex.photo?`<img class="office-photo" src="${escapeAttr(ex.photo)}" alt="${escapeAttr(s.name)} supply office">`:`<div class="office-photo placeholder">Photo is not available at the moment <a href="submit/index.html">&lt;try submit?&gt;</a></div>`;
-  let map=ex.mapLocation?`<a class="detail-link" href="${escapeAttr(ex.mapLocation)}" target="_blank" rel="noopener">Open Google Maps Location</a>`:'I will add Location later';
-  let phone=ex.phoneNumber?`<a class="detail-link" href="tel:${escapeAttr(ex.phoneNumber)}">${escapeHtml(ex.phoneNumber)}</a>`:'Not available at the moment';
-  let wa=ex.whatsappLink?`<a class="detail-link" href="${escapeAttr(ex.whatsappLink)}" target="_blank" rel="noopener">Open WhatsApp Channel / Group</a>`:'Not available at the moment';
-  document.getElementById('modalContent').innerHTML=`<div class="detail-photo-wrap"><div class="detail-heading">Supply Office Photo</div>${photo}</div><div class="detail-grid">${infoBlock('Google Map Location',map)}${infoBlock('Phone Number',phone)}${infoBlock('WhatsApp Channel / Group',wa)}</div>${s.info?`<div class="modal-report"><strong>Community report</strong><p>${escapeHtml(s.info)}</p></div>`:''}<div class="modal-votes">${ICON_LIKE} ${v.likes} likes &nbsp; ${ICON_DISLIKE} ${v.dislikes} dislikes</div><p class="modal-footnote">Community information and voting reflects user submissions and sentiment; verify independently.</p>`;
-  openModal('reportModal');
-}
-
-function showUnknown(id){
-  const s=SUPPLIERS[id];
-  document.getElementById('unknownTitle').textContent=s.name;
-  openModal('unknownModal');
-}
-
-function openModal(id){
-  closeAllModals();
-  const m=document.getElementById(id);
-  m.classList.add('open'); m.setAttribute('aria-hidden','false');
-}
-function closeAllModals(){
-  document.querySelectorAll('.modal.open').forEach(m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true');});
-  sessionStorage.setItem('ksaWelcomeShown','1');
-}
-
-async function handleVote(id,type){await castVote(id,type);render(search.value);renderStats();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllModals();});
-search.addEventListener('input',e=>render(e.target.value));
-
-initSuppliers().then(()=>{
+function setTab(tab){
+  state.tab = tab;
+  document.body.dataset.tab = tab;
+  document.getElementById("pill-good").setAttribute("aria-selected", tab === "good" ? "true" : "false");
+  document.getElementById("pill-bad").setAttribute("aria-selected", tab === "bad" ? "true" : "false");
+  document.getElementById("intro-hl").textContent =
+    tab === "good" ? "before you join" : "before you get trapped";
+  document.getElementById("intro-text").innerHTML = tab === "good"
+    ? "Suppliers reported as good to work with in Saudi Arabia. Tap <b>Bad</b> above to see the fraud / no-salary list."
+    : "Suppliers reported for fraud, unpaid salary and late payment in Saudi Arabia. Tap <b>Good</b> above for the safer list.";
   render();
-  renderStats();
-  if(!sessionStorage.getItem('ksaWelcomeShown')) openModal('welcomeModal');
+}
+
+document.getElementById("pill-good").addEventListener("click", function(){ setTab("good"); });
+document.getElementById("pill-bad").addEventListener("click", function(){ setTab("bad"); });
+
+var searchInput = document.getElementById("search");
+var searchWrap = document.getElementById("search-wrap");
+searchInput.addEventListener("input", function(){
+  state.query = searchInput.value.trim();
+  searchWrap.classList.toggle("has-text", state.query.length > 0);
+  render();
 });
+document.getElementById("clear").addEventListener("click", function(){
+  searchInput.value = "";
+  state.query = "";
+  searchWrap.classList.remove("has-text");
+  render();
+  searchInput.focus();
+});
+
+var sortBtn = document.getElementById("sort");
+sortBtn.addEventListener("click", function(){
+  state.az = !state.az;
+  sortBtn.setAttribute("aria-pressed", state.az ? "true" : "false");
+  render();
+});
+
+grid.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("[data-group]") : null;
+  if (!a) return;
+  if (GROUP_LINK === "#"){
+    e.preventDefault();
+    showToast("Group link coming soon");
+  }
+});
+
+document.getElementById("count-good").textContent = GOOD.length;
+document.getElementById("count-bad").textContent = BAD.length;
+document.getElementById("meta-good").textContent = GOOD.length;
+document.getElementById("meta-bad").textContent = BAD.length;
+
+render();
 </script>
-</body></html>
+</body>
+</html>
