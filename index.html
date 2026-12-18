@@ -51,13 +51,23 @@
   .wrap{max-width:760px;margin:0 auto;padding:0 1rem}
 
   /* ---------- brand header ---------- */
-  .brand{position:relative;text-align:center;padding:2.9rem 1rem .4rem}
+  .brand{position:relative;text-align:center;padding:3.6rem 1rem .4rem}
+  .views{
+    position:absolute;top:1rem;left:1rem;
+    display:inline-flex;align-items:center;gap:.35rem;
+    min-height:2.4rem;padding:.3rem .55rem;border-radius:8px;
+    background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    box-shadow:var(--shadow);max-width:calc(100vw - 5.5rem);
+  }
+  .views svg{width:16px;height:16px;flex:none;color:var(--muted)}
+  .views img{display:block;border-radius:4px;max-width:100%;height:22px}
+  html[data-theme="dark"] .views img{filter:brightness(.92)}
   .theme-btn{
     position:absolute;top:1rem;right:1rem;
-    display:inline-flex;align-items:center;gap:.4rem;
-    min-height:2.4rem;padding:.45rem .75rem;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
-    font-weight:700;font-size:.85rem;box-shadow:var(--shadow);
+    box-shadow:var(--shadow);
   }
   .theme-btn svg{width:16px;height:16px}
   .theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -77,8 +87,6 @@
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
   }
   .meta b{color:var(--ink);font-weight:600}
-  .meta .visits{padding:.16rem .3rem;display:inline-flex;align-items:center}
-  .meta .visits img{display:block;border-radius:4px}
 
   /* ---------- sticky controls ---------- */
   .controls{
@@ -193,6 +201,7 @@
   .row-detail{display:none;padding:0 .85rem .8rem 3.35rem}
   .row.open .row-detail{display:block}
   .detail-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+  .detail-unknown{margin:0;color:var(--faint);font-size:.85rem;font-style:italic}
   .phone-btn{
     display:inline-flex;align-items:center;gap:.45rem;
     min-height:2.4rem;padding:.45rem .9rem;border-radius:7px;
@@ -216,7 +225,7 @@
   .dev{
     display:flex;gap:1rem;align-items:center;
     background:var(--surface);border:1px solid var(--line);border-radius:10px;
-    box-shadow:var(--shadow);padding:1rem;margin-top:1.2rem;
+    box-shadow:var(--shadow);padding:1rem;margin-top:1.2rem;margin-bottom:1.6rem;
   }
   .dev img{
     width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;
@@ -237,7 +246,7 @@
   .dev a:hover{color:var(--ink)}
 
   footer{
-    padding:1.2rem 1rem 2.2rem;text-align:center;
+    padding:1.8rem 1rem 2.4rem;text-align:center;
     color:var(--faint);font-size:.84rem;line-height:1.6;
   }
   .privacy-link{
@@ -269,6 +278,7 @@
     font-size:.72rem;font-weight:600;letter-spacing:.14em;
     text-transform:uppercase;color:var(--faint);
   }
+  .popup-privacy[hidden]{display:none}
   .popup-btn{
     width:100%;min-height:2.8rem;margin-top:.6rem;border:0;border-radius:8px;
     background:var(--ink);color:var(--bg);font-weight:800;font-size:.97rem;
@@ -285,10 +295,13 @@
 <body data-tab="good">
 
 <header class="brand">
+  <span class="views" aria-label="Total views">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=report-supply.github.io&amp;left_text=Total%20visits&amp;left_color=%235b6774&amp;right_color=%23334155" alt="Total visits" height="22" />
+  </span>
   <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
     <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    <span id="theme-label">Dark</span>
   </button>
   <h1><span class="ksa">KSA</span> Supply Info</h1>
   <p class="motto">Together, we will help to get jobs.</p>
@@ -296,7 +309,6 @@
     <span><b id="meta-good"></b> good</span>
     <span><b id="meta-bad"></b> bad</span>
     <span>Updated <b>18 Dec 2026</b></span>
-    <span class="visits"><img src="https://visitor-badge.laobi.icu/badge?page_id=report-supply.github.io&amp;left_text=Total%20visits&amp;left_color=%23111&amp;right_color=%23334155" alt="Total visits" height="22" /></span>
   </div>
 </header>
 
@@ -342,8 +354,8 @@
       <span class="label">Developer</span>
       <h2>Habibullah Muaz</h2>
       <p>
-        <a href="tel:+966545016052">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="https://wa.me/966545016052" target="_blank" rel="noopener" aria-label="Chat with Habibullah Muaz on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           +966 54 501 6052
         </a>
         <a href="mailto:ksa.official.report@gmail.com">
@@ -363,11 +375,14 @@
 
 <div class="popup-backdrop" id="popup" hidden>
   <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-    <h2 id="popup-title">Please read before you check</h2>
-    <p>Community-reported list — always verify a supplier yourself before joining or paying anything.</p>
-    <p>Names and notes are shown as reported; “Unknown” means no description was given.</p>
-    <h3>Privacy policy</h3>
-    <p>The author is not responsible for any negative reports; all lists are based on community reports.</p>
+    <h2 id="popup-title">Before you join any supplier</h2>
+    <p>This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.</p>
+    <p>Before you join or pay anything, ask clearly about salary date, iqama, transfer and accommodation, and confirm the answers yourself. Where you see “Unknown”, no note has been shared yet — treat it as a question still to ask, not as a clean record.</p>
+    <p>Stay safe, look out for each other, and may your hard work always be paid on time.</p>
+    <div class="popup-privacy" id="popup-privacy" hidden>
+      <h3>Privacy policy</h3>
+      <p>The author is not responsible for any negative reports; all lists are based on community reports.</p>
+    </div>
     <button class="popup-btn" id="popup-close" type="button">I understand</button>
   </div>
 </div>
@@ -375,8 +390,8 @@
 <script>
 /* ---------- GOOD SUPPLIERS ----------
    [name, description]  — description "" shows as "Unknown".
-   Green dot kept here; ELITEX and Middle Bahrain MBCE moved
-   to the bad list, as decided. EGC duplicate merged.        */
+   Green dot kept here; ELITEX, Middle Bahrain MBCE and
+   Skywalk moved to the bad list, as decided. EGC merged.    */
 var GOOD = [
   ["AAC",""],
   ["AFCO",""],
@@ -435,7 +450,6 @@ var GOOD = [
   ["White stone",""],
   ["Yas International",""],
   ["Fame",""],
-  ["Skywalk",""],
   ["Noori Requirements",""],
   ["IP Supply","Industrial Planet"],
   ["Asian Innovation",""]
@@ -553,7 +567,8 @@ var BAD = [
   ["The Choice Supplier","Does not pay","+92 300 4762875"],
   ["Expert Unity Supplier",""],
   ["ASGC",""],
-  ["RAMA Gulf Contracting Company",""]
+  ["RAMA Gulf Contracting Company",""],
+  ["Skywalk","Salary due for 5 months · Not fraud — you'll eventually get payment"]
 ];
 
 var ICON_GOOD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -643,17 +658,15 @@ function rowHTML(item, index, score){
     + '</span>';
   if (score !== null) inner += '<span class="match">' + Math.round(score * 100) + '%</span>';
   inner += '<span class="num">#' + (index + 1) + '</span>';
-  var html = '<div class="row' + (critical ? ' critical' : '') + '">';
-  if (phone){
-    html += '<button class="row-main" type="button" aria-expanded="false">'
-      + inner + ICON_CHEV + '</button>'
-      + '<div class="row-detail"><div class="detail-actions">'
+  var detail = phone
+    ? '<div class="detail-actions">'
       + '<a class="phone-btn" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">' + esc(phone) + '</a>'
-      + '</div></div>';
-  } else {
-    html += '<div class="row-main static">' + inner + '</div>';
-  }
-  return html + '</div>';
+      + '</div>'
+    : '<p class="detail-unknown">Unknown — no contact details reported yet.</p>';
+  return '<div class="row' + (critical ? ' critical' : '') + '">'
+    + '<button class="row-main" type="button" aria-expanded="false">'
+    + inner + ICON_CHEV + '</button>'
+    + '<div class="row-detail">' + detail + '</div></div>';
 }
 
 function render(){
@@ -754,7 +767,6 @@ themeBtn.addEventListener("click", function(){
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
   themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  document.getElementById("theme-label").textContent = dark ? "Light" : "Dark";
   document.getElementById("theme-icon-moon").style.display = dark ? "none" : "";
   document.getElementById("theme-icon-sun").style.display = dark ? "" : "none";
 });
@@ -762,7 +774,8 @@ themeBtn.addEventListener("click", function(){
 /* ---------- popup notice: opens on every page load / refresh ---------- */
 var popup = document.getElementById("popup");
 var popupClose = document.getElementById("popup-close");
-function openPopup(){
+function openPopup(showPrivacy){
+  document.getElementById("popup-privacy").hidden = !showPrivacy;
   popup.hidden = false;
   document.body.classList.add("popup-open");
   popupClose.focus();
@@ -776,7 +789,7 @@ popup.addEventListener("click", function(e){ if (e.target === popup) closePopup(
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !popup.hidden) closePopup();
 });
-document.getElementById("privacy-open").addEventListener("click", openPopup);
+document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("count-good").textContent = GOOD.length;
@@ -785,7 +798,7 @@ document.getElementById("meta-good").textContent = GOOD.length;
 document.getElementById("meta-bad").textContent = BAD.length;
 
 render();
-openPopup();
+openPopup(false);
 </script>
 </body>
 </html>
