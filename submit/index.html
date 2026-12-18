@@ -98,7 +98,7 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
 <svg class="check" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40"/><path id="checkPath" d="M28 46 L40 58 L64 32"/></svg>
 <h2 id="ptitle">Report submitted!</h2><p id="ptext"></p>
-<button id="ok">Done</button><button class="ghost" id="home">Back to supplier list</button>
+<button id="ok">Done</button>
 </div></div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -127,7 +127,6 @@ function show(ok,title,text){
 }
 document.getElementById('privacy-open').onclick=function(){show(true,'Privacy policy','The author is not responsible for any negative reports; all lists are based on community reports.');};
 document.getElementById('ok').onclick=function(){overlay.classList.remove('show');};
-document.getElementById('home').onclick=function(){location.href='../';};
 overlay.onclick=function(e){if(e.target===overlay)overlay.classList.remove('show');};
 document.getElementById('form').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='Submitting…';
