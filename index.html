@@ -60,8 +60,11 @@
     box-shadow:var(--shadow);max-width:calc(100vw - 5.5rem);
   }
   .views svg{width:16px;height:16px;flex:none;color:var(--muted)}
-  .views img{display:block;border-radius:4px;max-width:100%;height:22px}
-  html[data-theme="dark"] .views img{filter:brightness(.92)}
+  /* counter badge is transparent, number only: crop its empty left
+     segment, invert the white digits for the light theme */
+  .views-num{display:inline-flex;overflow:hidden}
+  .views img{display:block;height:20px;width:auto;margin-left:-13.5px;filter:invert(1)}
+  html[data-theme="dark"] .views img{filter:none}
   .theme-btn{
     position:absolute;top:1rem;right:1rem;
     display:inline-flex;align-items:center;justify-content:center;
@@ -120,6 +123,27 @@
   .pill:focus-visible,.row-main:focus-visible,input:focus-visible,.dev a:focus-visible{
     outline:2px solid var(--accent);outline-offset:2px;
   }
+
+  /* report pill with sliding text, below Good / Bad */
+  .report-btn{
+    display:flex;align-items:center;gap:.55rem;
+    margin-top:.55rem;min-height:2.6rem;padding:0 .95rem;
+    border-radius:999px;background:#0e7c46;color:#fff;
+    font-weight:800;font-size:.95rem;text-decoration:none;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .report-btn:hover{background:#0a6a3b}
+  .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .report-btn svg{width:17px;height:17px;flex:none}
+  .report-marquee{
+    flex:1;min-width:0;overflow:hidden;white-space:nowrap;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  }
+  .report-track{display:inline-flex;animation:report-slide 14s linear infinite}
+  .report-btn:hover .report-track,.report-btn:focus-visible .report-track{animation-play-state:paused}
+  .report-track span{padding-right:3rem}
+  @keyframes report-slide{to{transform:translateX(-50%)}}
 
   /* compact search, A–Z inside */
   .search{position:relative;margin-top:.55rem}
@@ -289,6 +313,8 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
+    .report-track{animation:none}
+    .report-track span:last-child{display:none}
   }
 </style>
 </head>
@@ -297,7 +323,7 @@
 <header class="brand">
   <span class="views" aria-label="Total views">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
-    <img src="https://visitor-badge.laobi.icu/badge?page_id=report-supply.github.io&amp;left_text=Total%20visits&amp;left_color=%235b6774&amp;right_color=%23334155" alt="Total visits" height="22" />
+    <span class="views-num"><img src="https://visitor-badge.laobi.icu/badge?page_id=report-supply.github.io&amp;left_text=%20&amp;left_color=%2300000000&amp;right_color=%2300000000" alt="Total visits" height="20" /></span>
   </span>
   <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
     <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -324,6 +350,10 @@
         Bad <span class="count" id="count-bad"></span>
       </button>
     </div>
+    <a class="report-btn" href="https://wa.me/966545016052?text=Assalamu%20alaikum%2C%20I%20want%20to%20report%20a%20supplier%20for%20KSA%20Supply%20Info." target="_blank" rel="noopener" aria-label="Want to add more suppliers? Report us on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <span class="report-marquee" aria-hidden="true"><span class="report-track"><span>Want to add more suppliers? Report us.</span><span>Want to add more suppliers? Report us.</span></span></span>
+    </a>
     <div class="search" id="search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers" />
