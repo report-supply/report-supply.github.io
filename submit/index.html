@@ -130,7 +130,7 @@ document.getElementById('ok').onclick=function(){overlay.classList.remove('show'
 overlay.onclick=function(e){if(e.target===overlay)overlay.classList.remove('show');};
 document.getElementById('form').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='Submitting…';
- var data={access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Supply Report [Web]',from_name:'Jubail Supply Web',supplier_type:type,reasons:Array.from(selected).join(', ')||'Not selected',name:document.getElementById('name').value,message:document.getElementById('message').value};
+ var data={access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Supply Report [Web]',from_name:'Sent from supply website',supplier_type:type,reasons:Array.from(selected).join(', ')||'Not selected',name:document.getElementById('name').value,message:document.getElementById('message').value};
  try{
   var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
   var j=await r.json();
