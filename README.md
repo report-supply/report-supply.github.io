@@ -15,11 +15,11 @@ A community-reported supplier directory for Jubail, Saudi Arabia — helping wor
 - Fuzzy search (partial words and small typos match, e.g. "Fah te" finds "Fahim Tech") with an A–Z sort button inside the search bar.
 - Light theme by default, dark theme toggle, responsive for small phones, large phones, tablets, laptops, PC (two-column list) and large monitors.
 - Welcome popup on every open/refresh, privacy policy in the footer, total visit counter, and a sticky "Join us" WhatsApp channel button.
-- "Want to add more suppliers? Report us." opens WhatsApp with a prefilled report message.
+- "Want to add more suppliers? Report us." opens the [submit page](https://report-supply.github.io/submit/) — report a Good or Bad/Fraud supplier there and a success popup confirms it, no redirect.
 
 ## Contributing
 
-Lists are based on community reports. To add or correct a supplier, report via WhatsApp or email from the site's developer card.
+Lists are based on community reports. To add or correct a supplier, use the [submit page](https://report-supply.github.io/submit/), or report via WhatsApp or email from the site's developer card.
 
 **Privacy policy:** The author is not responsible for any negative reports; all lists are based on community reports. Always verify a supplier yourself before joining or paying anything.
 
