@@ -176,41 +176,48 @@
   }
 
   /* report button below the list, stretched to the full list width;
-     colour follows the Good/Bad tab. It glows with a faint, gentle
-     pulsing halo in the tab accent so people notice and tap it. */
+     colour follows the Good/Bad tab. Thin, slightly darker border,
+     with a soft tint slowly drifting across the background and only
+     a faint halo, so people notice it without a heavy glow. */
   .report-btn{
     display:flex;align-items:center;justify-content:center;gap:.5rem;
     width:100%;min-height:2.7rem;
     margin:.9rem 0 0;padding:.55rem .9rem;
     border-radius:8px;
-    background:var(--accent-bg);border:1.5px solid var(--accent);color:var(--ink);
+    background:var(--accent-bg);
+    background-image:linear-gradient(110deg,
+      var(--accent-bg) 0%,
+      color-mix(in srgb,var(--accent-bg) 82%,var(--accent)) 50%,
+      var(--accent-bg) 100%);
+    background-size:220% 100%;
+    border:1px solid var(--accent-ink);
+    border-color:color-mix(in srgb,var(--accent) 72%,#000);
+    color:var(--ink);
     font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:700;
     line-height:1.4;text-align:center;text-decoration:none;
-    box-shadow:0 0 0 1px var(--accent),0 0 8px 1px var(--accent);
-    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),
-      0 0 8px 1px color-mix(in srgb,var(--accent) 30%,transparent),
-      0 4px 14px -6px color-mix(in srgb,var(--accent) 40%,transparent);
-    animation:report-glow 2.6s ease-in-out infinite;
-    transition:background-color .3s ease,border-color .3s ease,color .3s ease;
+    box-shadow:0 0 8px 1px color-mix(in srgb,var(--accent) 24%,transparent),
+      0 4px 14px -6px color-mix(in srgb,var(--accent) 36%,transparent);
+    animation:report-glow 4.5s ease-in-out infinite;
+    transition:border-color .3s ease,color .3s ease;
   }
   @keyframes report-glow{
     0%,100%{
-      box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),
-        0 0 6px 0 color-mix(in srgb,var(--accent) 22%,transparent),
-        0 3px 10px -6px color-mix(in srgb,var(--accent) 32%,transparent);
+      background-position:0% 50%;
+      box-shadow:0 0 6px 0 color-mix(in srgb,var(--accent) 18%,transparent),
+        0 3px 10px -6px color-mix(in srgb,var(--accent) 28%,transparent);
     }
     50%{
-      box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 38%,transparent),
-        0 0 14px 3px color-mix(in srgb,var(--accent) 40%,transparent),
-        0 5px 18px -5px color-mix(in srgb,var(--accent) 48%,transparent);
+      background-position:100% 50%;
+      box-shadow:0 0 12px 2px color-mix(in srgb,var(--accent) 30%,transparent),
+        0 5px 16px -5px color-mix(in srgb,var(--accent) 40%,transparent);
     }
   }
   .report-btn:hover,.report-btn:active{
-    color:var(--ink);border-color:var(--accent);background:var(--accent-bg);
+    color:var(--ink);
+    border-color:color-mix(in srgb,var(--accent) 72%,#000);
     animation-play-state:paused;
-    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),
-      0 0 16px 4px color-mix(in srgb,var(--accent) 45%,transparent),
-      0 6px 20px -5px color-mix(in srgb,var(--accent) 55%,transparent);
+    box-shadow:0 0 14px 3px color-mix(in srgb,var(--accent) 36%,transparent),
+      0 6px 18px -5px color-mix(in srgb,var(--accent) 46%,transparent);
   }
   .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .report-btn svg{width:16px;height:16px;flex:none;color:var(--accent-ink)}
