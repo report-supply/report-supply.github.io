@@ -61,7 +61,7 @@
   footer{animation-delay:.24s}
   /* surfaces ease between light / dark instead of snapping */
   .list,.dev,.meta span,.pills,.search input,.popup,.badge,.empty,
-  .phone-btn,.sort-btn,.clear-btn,.theme-btn{
+  .detail-chip,.supply-photo,.sort-btn,.clear-btn,.theme-btn{
     transition:background-color .3s ease,border-color .3s ease,color .3s ease;
   }
   .pill:active,.report-btn:active,.sort-btn:active,.theme-btn:active,
@@ -157,23 +157,42 @@
     outline:2px solid var(--accent);outline-offset:2px;
   }
 
-  /* simple report chip below the list, same style as the top meta
-     chips (60 good / 105 bad / Updated); only the icon follows the tab */
+  /* report button below the list, stretched to the full list width,
+     simple chip style like the top meta chips; colour follows the
+     Good/Bad tab and a soft glow + sheen sweep keep it animated */
   .report-btn{
-    display:flex;align-items:center;gap:.4rem;
-    width:fit-content;max-width:100%;
-    margin:.9rem auto 0;padding:.28rem .65rem;
-    border-radius:7px;
-    background:var(--surface);border:1px solid var(--line);color:var(--muted);
-    font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:500;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    width:100%;min-height:2.7rem;
+    margin:.9rem 0 0;padding:.55rem .9rem;
+    border-radius:8px;
+    background:var(--surface);border:1px solid var(--accent);color:var(--ink);
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;
     line-height:1.4;text-decoration:none;overflow:hidden;
+    animation:report-glow 2.8s ease-in-out infinite;
     transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .15s ease;
   }
-  .report-btn:hover{color:var(--ink);border-color:var(--accent)}
+  @keyframes report-glow{
+    0%,100%{box-shadow:0 0 0 0 transparent}
+    50%{box-shadow:0 0 0 3px var(--accent-bg),0 4px 16px -4px var(--accent)}
+  }
+  /* light sheen sweeping across, then resting before the next pass */
+  .report-btn::after{
+    content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+    background:linear-gradient(100deg,transparent,var(--accent-bg),transparent);
+    transform:translateX(-160%) skewX(-18deg);pointer-events:none;
+    animation:report-sheen 3.6s ease-in-out infinite;
+  }
+  @keyframes report-sheen{
+    0%,55%{transform:translateX(-160%) skewX(-18deg)}
+    90%,100%{transform:translateX(320%) skewX(-18deg)}
+  }
+  .report-btn svg,.report-marquee{position:relative;z-index:1}
+  .report-btn:hover{color:var(--ink);border-color:var(--accent);background:var(--accent-bg)}
   .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .report-btn svg{width:14px;height:14px;flex:none;color:var(--accent-ink)}
+  .report-btn svg{width:16px;height:16px;flex:none;color:var(--accent-ink)}
   .report-marquee{
-    flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-align:center;
+    min-width:0;overflow:hidden;white-space:nowrap;text-align:center;
   }
   .report-track{display:inline-flex;white-space:nowrap}
   .report-track span{white-space:nowrap}
@@ -196,7 +215,7 @@
   }
 
   /* compact search, A–Z inside */
-  .search{position:relative;margin-top:.55rem;perspective:420px}
+  .search{position:relative;margin-top:.55rem}
   .search>svg{
     position:absolute;left:.8rem;top:50%;transform:translateY(-50%);
     width:16px;height:16px;color:var(--faint);pointer-events:none;
@@ -231,13 +250,13 @@
     background:var(--accent);color:#fff;
     box-shadow:0 2px 8px rgba(0,0,0,.18);
   }
-  /* flip on toggle, always landing back centred and upright */
-  .sort-btn.flip{animation:sort-flip .45s ease}
-  @keyframes sort-flip{
-    0%{transform:translateY(-50%) rotateX(0) scale(1)}
-    45%{transform:translateY(-50%) rotateX(90deg) scale(.92)}
-    55%{transform:translateY(-50%) rotateX(-90deg) scale(.92)}
-    100%{transform:translateY(-50%) rotateX(0) scale(1)}
+  /* on toggle the button only glows, then the glow fades back out —
+     no rotation or flip */
+  .sort-btn.glow{animation:sort-glow .9s ease-out}
+  @keyframes sort-glow{
+    0%{box-shadow:0 0 0 0 transparent}
+    35%{box-shadow:0 0 0 4px var(--accent-bg),0 0 16px 2px var(--accent)}
+    100%{box-shadow:0 0 0 0 transparent}
   }
 
   /* ---------- compact list ---------- */
@@ -351,23 +370,55 @@
   }
   .row-detail-inner{overflow:hidden;min-height:0}
   .detail-content{
-    padding:0 .85rem .8rem 3.35rem;
+    padding:0 .85rem .85rem;
     opacity:0;transform:translateY(-4px);
     transition:opacity .25s ease,transform .25s ease;
   }
   .row.open .detail-content{opacity:1;transform:none}
-  .detail-actions{display:flex;flex-wrap:wrap;gap:.5rem}
-  .detail-unknown{margin:0;color:var(--faint);font-size:.85rem;font-style:italic}
-  .phone-btn{
-    display:inline-flex;align-items:center;gap:.45rem;
-    min-height:2.4rem;padding:.45rem .9rem;border-radius:7px;
-    font-size:.87rem;font-weight:700;text-decoration:none;
-    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
-    font-family:"IBM Plex Mono",monospace;font-size:.84rem;
-    transition:background-color .2s ease,border-color .2s ease,transform .15s ease;
+  /* expanded placeholder layout: Supply Photo box on the left,
+     simple chip tabs (Location / Contact info / Group-Channel
+     Link) stacked on the right */
+  .detail-grid{display:flex;gap:.75rem;align-items:stretch}
+  .supply-photo{
+    flex:0 0 104px;min-height:104px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.3rem;padding:.6rem .4rem;text-align:center;
+    background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;
+    color:var(--faint);overflow:hidden;
   }
-  .phone-btn:hover{background:var(--accent-bg);border-color:transparent}
-  .phone-btn:active{transform:scale(.98)}
+  .supply-photo svg{width:26px;height:26px;color:var(--faint)}
+  .supply-photo .photo-label{font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.25}
+  .supply-photo .photo-note{font-size:.68rem;font-style:italic;line-height:1.25}
+  .supply-photo.has-photo{padding:0;border-style:solid}
+  .supply-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail-chips{
+    flex:1;min-width:0;
+    display:flex;flex-direction:column;justify-content:center;gap:.45rem;
+  }
+  .detail-chip{
+    display:flex;align-items:center;gap:.5rem;
+    min-height:2.15rem;padding:.42rem .65rem;border-radius:7px;
+    background:var(--surface-2);border:1px solid var(--line);
+    color:var(--muted);font-size:.82rem;line-height:1.35;text-decoration:none;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;
+  }
+  .detail-chip svg{width:15px;height:15px;flex:none;color:var(--accent-ink)}
+  .detail-chip .chip-text{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .4rem;min-width:0;
+  }
+  .detail-chip b{color:var(--ink);font-weight:700;white-space:nowrap}
+  .detail-chip .chip-value{overflow-wrap:anywhere}
+  .detail-chip .chip-value.mono{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+  .detail-chip.is-placeholder .chip-value{color:var(--faint);font-style:italic}
+  .detail-chip.is-placeholder svg{color:var(--faint)}
+  a.detail-chip:hover{background:var(--accent-bg);border-color:transparent;color:var(--ink)}
+  a.detail-chip:active{transform:scale(.99)}
+  a.detail-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:420px){
+    .detail-grid{gap:.6rem}
+    .supply-photo{flex-basis:88px;min-height:96px}
+    .detail-chip{font-size:.78rem;padding:.38rem .55rem}
+  }
 
   .empty{
     display:none;text-align:center;padding:2.4rem 1rem;
@@ -504,7 +555,7 @@
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.theme-btn.spin svg,
-    .popup-backdrop,.popup,.dev,.dev img,.sort-btn.flip,.row-name.is-scrolling .row-name-track,
+    .popup-backdrop,.popup,.dev,.dev img,.sort-btn.glow,.report-btn,.report-btn::after,.row-name.is-scrolling .row-name-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
@@ -632,7 +683,12 @@
 
 <script>
 /* ---------- GOOD SUPPLIERS ----------
-   [name, description]  — description "" shows no description line.
+   [name, description, phone, critical, location, groupLink, photo]
+   Only the name is required. Empty fields show placeholders in the
+   expanded row: Supply Photo box, Location chip, Contact info chip
+   and Group/Channel Link chip. Fill them in as details arrive, e.g.
+   ["Name", "note", "+966 ...", "", "Jubail", "https://...", "assets/name.jpg"]
+   description "" shows no description line.
    Green dot kept here; ELITEX, Middle Bahrain MBCE and
    Skywalk moved to the bad list, as decided. EGC merged.    */
 var GOOD = [
@@ -699,7 +755,10 @@ var GOOD = [
 ];
 
 /* ---------- BAD / FRAUD SUPPLIERS ----------
-   [name, description, phone] — phone optional.
+   [name, description, phone, critical, location, groupLink, photo]
+   Only the name is required; empty fields show the same expanded
+   placeholders as the good list (photo box + Location / Contact
+   info / Group-Channel Link chips).
    Bad icons are yellow by default. For a critical fraud,
    add "critical" as a 4th item to make its icon red:
    ["Name", "description", "phone or empty", "critical"]
@@ -816,6 +875,10 @@ var BAD = [
 
 var ICON_GOOD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 var ICON_BAD  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
+var ICON_PHOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>';
+var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
+var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 var state = { tab: "good", query: "", az: false };
@@ -875,7 +938,7 @@ function tokenScore(token, words){
 function matchScore(query, item){
   var tokens = wordsOf(query);
   if (!tokens.length) return 1;
-  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || ""));
+  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || ""));
   var joined = words.join("");
   var total = 0;
   for (var i = 0; i < tokens.length; i++){
@@ -902,11 +965,33 @@ function rowHTML(item, index, score){
     + '</span>';
   if (score !== null) inner += '<span class="match">' + Math.round(score * 100) + '%</span>';
   inner += '<span class="num">#' + (index + 1) + '</span>';
-  var detail = phone
-    ? '<div class="detail-actions">'
-      + '<a class="phone-btn" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">' + esc(phone) + '</a>'
-      + '</div>'
-    : '<p class="detail-unknown">No contact details reported yet.</p>';
+  var location = item[4] || "", groupLink = item[5] || "", photo = item[6] || "";
+  var photoBox = photo
+    ? '<div class="supply-photo has-photo"><img src="' + esc(photo) + '" alt="'
+      + esc(name) + ' supply photo" loading="lazy" /></div>'
+    : '<div class="supply-photo" aria-label="Supply photo placeholder">' + ICON_PHOTO
+      + '<span class="photo-label">Supply Photo</span>'
+      + '<span class="photo-note">No photo yet</span></div>';
+  var locationChip = '<span class="detail-chip' + (location ? '' : ' is-placeholder') + '">'
+    + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
+    + '<span class="chip-value">' + esc(location || "Not added yet") + '</span></span></span>';
+  var contactChip = phone
+    ? '<a class="detail-chip" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">'
+      + ICON_PHONE + '<span class="chip-text"><b>Contact info:</b>'
+      + '<span class="chip-value mono">' + esc(phone) + '</span></span></a>'
+    : '<span class="detail-chip is-placeholder">' + ICON_PHONE
+      + '<span class="chip-text"><b>Contact info:</b>'
+      + '<span class="chip-value">Not added yet</span></span></span>';
+  var groupChip = groupLink
+    ? '<a class="detail-chip" href="' + esc(groupLink) + '" target="_blank" rel="noopener">'
+      + ICON_LINK + '<span class="chip-text"><b>Group/Channel Link:</b>'
+      + '<span class="chip-value">Open</span></span></a>'
+    : '<span class="detail-chip is-placeholder">' + ICON_LINK
+      + '<span class="chip-text"><b>Group/Channel Link:</b>'
+      + '<span class="chip-value">Coming soon</span></span></span>';
+  var detail = '<div class="detail-grid">' + photoBox
+    + '<div class="detail-chips">' + locationChip + contactChip + groupChip
+    + '</div></div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
     + inner + ICON_CHEV + '</button>'
@@ -997,20 +1082,20 @@ document.getElementById("clear").addEventListener("click", function(){
 });
 
 var sortBtn = document.getElementById("sort");
-sortBtn.addEventListener("animationend", function(){ sortBtn.classList.remove("flip"); });
+sortBtn.addEventListener("animationend", function(){ sortBtn.classList.remove("glow"); });
 sortBtn.addEventListener("click", function(){
   state.az = !state.az;
   sortBtn.setAttribute("aria-pressed", state.az ? "true" : "false");
-  sortBtn.classList.remove("flip");
-  void sortBtn.offsetWidth; /* restart the flip so it lands upright */
-  sortBtn.classList.add("flip");
+  sortBtn.classList.remove("glow");
+  void sortBtn.offsetWidth; /* restart the glow so it fades out cleanly */
+  sortBtn.classList.add("glow");
   render();
   listEl.classList.remove("list-enter");
   void listEl.offsetWidth;
   listEl.classList.add("list-enter");
 });
 
-/* tap a row with a phone number to open its detail */
+/* tap any row to expand its photo / location / contact / group placeholders */
 listEl.addEventListener("click", function(e){
   var main = e.target.closest ? e.target.closest("button.row-main") : null;
   if (!main) return;
