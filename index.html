@@ -292,9 +292,15 @@
     background:var(--critical);color:#fff;line-height:1.2;
   }
   .row-label svg{width:12px;height:12px;flex:none}
-  /* trusted suppliers: blue label with a shield logo */
-  .row-label--trusted{background:var(--trusted);color:#fff;padding-left:.28rem}
-  .row-label--trusted svg{width:13px;height:13px}
+  /* trusted suppliers: blue label with a shield logo.
+     The shield SVG viewBox is cropped to the shield itself, so
+     there is no dead space inside the icon box — the label's
+     own padding is the only inset, kept even on both sides. */
+  .row-label--trusted{
+    background:var(--trusted);color:#fff;
+    gap:.3rem;padding:.18rem .42rem .18rem .38rem;line-height:1;
+  }
+  .row-label--trusted svg{width:10px;height:13px;display:block}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
@@ -698,6 +704,8 @@
     .row-name{font-size:.92rem}
     .row-desc{font-size:.76rem}
     .row-label{font-size:.62rem;padding:.12rem .35rem}
+    .row-label--trusted{gap:.26rem;padding:.14rem .36rem .14rem .32rem}
+    .row-label--trusted svg{width:9px;height:12px}
     .num{font-size:.68rem}
     .detail-content{padding:.45rem .65rem .75rem}
     .detail-grid{gap:.55rem}
@@ -927,7 +935,6 @@ var GOOD = [
   ["SR engineering",""],
   ["Taj Engineering",""],
   ["Technicon",""],
-  ["Toq Al Jubail Taj Engineering",""],
   ["United Ark",""],
   ["United Jubail",""],
   ["White stone",""],
@@ -937,7 +944,8 @@ var GOOD = [
   ["IP Supply","Industrial Planet"],
   ["Asian Innovation","","+966 56 331 9002","","","","","trusted"],
   ["Al Mirza Supply",""],
-  ["SKC","","","","","","","trusted"]
+  ["SKC","","","","","","","trusted"],
+  ["SRC Gen Con. LTD",""]
 ];
 
 /* ---------- BAD / FRAUD SUPPLIERS ----------
@@ -1068,7 +1076,7 @@ var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 /* shield logo inside the blue TRUSTED label: solid shield with
    a check cut through it in the label's blue */
-var ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2 4.8 4.9v6.2c0 4.7 3 8.6 7.2 10.7 4.2-2.1 7.2-6 7.2-10.7V4.9Z"/><path d="m8.6 11.8 2.4 2.4 4.5-4.8" fill="none" style="stroke:var(--trusted)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICON_SHIELD = '<svg viewBox="4.6 2 14.8 20" fill="currentColor" aria-hidden="true"><path d="M12 2.2 4.8 4.9v6.2c0 4.7 3 8.6 7.2 10.7 4.2-2.1 7.2-6 7.2-10.7V4.9Z"/><path d="m8.6 11.8 2.4 2.4 4.5-4.8" fill="none" style="stroke:var(--trusted)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 var state = { tab: "good", query: "", az: false };
