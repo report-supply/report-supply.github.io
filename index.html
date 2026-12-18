@@ -667,6 +667,18 @@
     text-transform:uppercase;color:var(--faint);
   }
   .popup-privacy[hidden],#popup-welcome[hidden]{display:none}
+  /* Privacy policy: same centred pop-in card as the submit page popup */
+  .popup.is-privacy{
+    text-align:center;border-top:5px solid var(--accent);
+    animation:popup-pop .38s cubic-bezier(.2,.9,.3,1.15) both;
+  }
+  @keyframes popup-pop{
+    0%{opacity:0;transform:translateY(12px) scale(.92)}
+    70%{opacity:1;transform:translateY(0) scale(1.02)}
+    100%{opacity:1;transform:none}
+  }
+  .popup.is-privacy .popup-head{flex-direction:column;justify-content:center;gap:.65rem}
+  .popup.is-privacy .popup-privacy p{margin-bottom:.2rem}
   .popup-btn{
     width:100%;min-height:2.8rem;margin-top:.6rem;border:0;border-radius:8px;
     background:var(--accent);color:#fff;font-weight:800;font-size:.97rem;
@@ -928,7 +940,7 @@
 </a>
 
 <div class="popup-backdrop" id="popup" hidden>
-  <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+  <div class="popup" id="popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-title">
     <div class="popup-head">
       <span class="popup-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
@@ -1554,7 +1566,8 @@ function openPopup(showPrivacy){
   document.getElementById("popup-title").textContent =
     showPrivacy ? "Privacy policy" : "Before you join any supplier";
   document.getElementById("popup-close-label").textContent =
-    showPrivacy ? "Close" : "I understand";
+    showPrivacy ? "Done" : "I understand";
+  document.getElementById("popup-card").classList.toggle("is-privacy", !!showPrivacy);
   popup.hidden = false;
   document.body.classList.add("popup-open");
   popupClose.focus();
