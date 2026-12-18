@@ -17,6 +17,8 @@
     --good:#0d7a43; --good-bg:#e2f4e9; --good-ink:#0a5c33;
     --bad:#b45309; --bad-bg:#fef3c7; --bad-ink:#92400e; --bad-icon:#eab308;
     --critical:#c22727; --critical-bg:#fbe7e7;
+    --trusted:#1d6fe0;
+    --shell:760px;
     --dev:#2563eb; --dev-bg-a:#ffffff; --dev-bg-b:#d7e6ff; --dev-bg-c:#eef5ff;
     --dev-sheen:rgba(255,255,255,.45);
     color-scheme:light;
@@ -57,7 +59,7 @@
   button,input{font:inherit}
   button{cursor:pointer}
   a{color:inherit}
-  .wrap{max-width:760px;margin:0 auto;padding:0 1rem}
+  .wrap{max-width:var(--shell);margin:0 auto;padding:0 1rem}
 
   /* smooth entrance, staggered top to bottom */
   @keyframes rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -74,7 +76,7 @@
   .popup-btn:active,.empty button:active{transform:scale(.98)}
 
   /* ---------- brand header ---------- */
-  .brand{position:relative;text-align:center;padding:3.6rem 1rem .4rem}
+  .brand{position:relative;max-width:var(--shell);margin:0 auto;text-align:center;padding:3.6rem 1rem .4rem}
   .views{
     position:absolute;top:1rem;left:1rem;
     display:inline-flex;align-items:center;gap:.35rem;
@@ -127,7 +129,7 @@
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .controls-in{max-width:760px;margin:0 auto;padding:.6rem 1rem .65rem}
+  .controls-in{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem .65rem}
   .pills{
     position:relative;
     display:flex;gap:.3rem;padding:.3rem;
@@ -283,11 +285,15 @@
   .row-name-line .row-name{flex:1;min-width:0}
   /* red label chip, e.g. "fraud" (8th item field) */
   .row-label{
-    flex:none;font-family:"IBM Plex Mono",monospace;
+    flex:none;display:inline-flex;align-items:center;gap:.28rem;
+    font-family:"IBM Plex Mono",monospace;
     font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     padding:.14rem .45rem;border-radius:6px;
     background:var(--critical);color:#fff;line-height:1.2;
   }
+  .row-label svg{width:12px;height:12px;flex:none}
+  /* trusted suppliers: blue label with a verified mark */
+  .row-label--trusted{background:var(--trusted);color:#fff}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
@@ -495,31 +501,35 @@
     transition:opacity .85s cubic-bezier(.22,1,.36,1),
       transform .85s cubic-bezier(.22,1,.36,1),
       visibility 0s linear .85s,
-      padding .7s cubic-bezier(.22,1,.36,1),background-color .25s ease;
+      padding 1.15s cubic-bezier(.22,1,.36,1),background-color .25s ease;
   }
   .join-btn.show{
     opacity:1;visibility:visible;pointer-events:auto;transform:none;
     transition:opacity .85s cubic-bezier(.22,1,.36,1),
       transform .85s cubic-bezier(.22,1,.36,1),
       visibility 0s,
-      padding .7s cubic-bezier(.22,1,.36,1),background-color .25s ease;
+      padding 1.15s cubic-bezier(.22,1,.36,1),background-color .25s ease;
   }
   .join-btn:hover{background:#0f7a40}
   .join-btn:focus-visible{outline:2px solid #128c4b;outline-offset:3px}
   .join-btn svg{width:22px;height:22px;flex:none}
-  /* "Join us" text: slides off to the side and collapses after 6s,
-     leaving only the icon in a round button */
+  /* "Join us" text: after 6s it fades out while sliding off to
+     the side and collapsing — a slow, gentle hide (1.15s, long
+     enough to notice, short enough not to drag) — leaving only
+     the icon in a round button */
   .join-label{
     max-width:5rem;opacity:1;overflow:hidden;white-space:nowrap;
-    margin-left:.5rem;transform:translateX(0);
-    transition:max-width .7s cubic-bezier(.22,1,.36,1),
-      opacity .45s ease,
-      transform .7s cubic-bezier(.22,1,.36,1),
-      margin-left .7s cubic-bezier(.22,1,.36,1);
+    margin-left:.5rem;transform:translateX(0);filter:blur(0);
+    transition:max-width 1.15s cubic-bezier(.22,1,.36,1),
+      opacity 1s ease,
+      transform 1.15s cubic-bezier(.22,1,.36,1),
+      margin-left 1.15s cubic-bezier(.22,1,.36,1),
+      filter 1s ease;
   }
   .join-btn.collapsed{padding:0;width:3rem}
   .join-btn.collapsed .join-label{
-    max-width:0;opacity:0;margin-left:0;transform:translateX(10px);
+    max-width:0;opacity:0;margin-left:0;transform:translateX(14px);
+    filter:blur(2px);
   }
 
   /* ---------- popup notice (shows on every open) ---------- */
@@ -578,6 +588,148 @@
   .popup-btn:hover{filter:brightness(1.08)}
   .popup-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+
+
+  /* ---------- device screen support ----------
+     Extra-small phones, small/large phones, tablets (portrait and
+     landscape), laptops and large PC monitors. --shell is the
+     content width; each tier widens it and re-spaces the layout,
+     and on PC widths the supplier list becomes two columns so the
+     screen is actually used instead of a narrow centred strip. */
+
+  /* large phones / small tablets */
+  @media (min-width:600px){
+    .wrap{padding:0 1.25rem}
+    .controls-in{padding:.65rem 1.25rem .7rem}
+    .brand{padding-left:1.25rem;padding-right:1.25rem}
+  }
+
+  /* tablets */
+  @media (min-width:768px){
+    :root{--shell:860px}
+    .brand{padding-top:4.4rem}
+    .brand h1{font-size:3.15rem}
+    .motto{font-size:2.2rem}
+    .views{top:1.25rem;left:1.25rem}
+    .theme-btn{top:1.25rem;right:1.25rem;width:2.6rem;height:2.6rem}
+    .row-main{padding:.75rem 1rem;min-height:3.35rem;gap:.8rem}
+    .badge{width:28px;height:28px}
+    .row-name{font-size:1.02rem}
+    .row-desc{font-size:.84rem}
+    .detail-content{padding:.6rem 1rem 1rem}
+    .supply-photo{flex-basis:128px;min-height:128px}
+    .detail-chip{min-height:2.35rem;font-size:.86rem}
+    .report-btn{min-height:2.9rem;font-size:.86rem}
+    .dev{padding:1.25rem;gap:1.25rem}
+    .popup{max-width:500px;padding:1.6rem 1.55rem 1.4rem}
+    .join-btn{height:3.2rem;right:1.25rem;
+      bottom:calc(1.25rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .join-btn.collapsed{width:3.2rem}
+  }
+
+  /* large tablets in landscape / laptops / PC:
+     controls sit side by side, list flows in two columns */
+  @media (min-width:1024px){
+    :root{--shell:1080px}
+    .brand{padding-top:4.8rem}
+    .brand h1{font-size:3.45rem}
+    .controls-in{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;align-items:center}
+    .search{margin-top:0}
+    main{padding-top:1.35rem}
+    .list{
+      display:grid;grid-template-columns:1fr 1fr;gap:.65rem;
+      align-items:start;background:transparent;border:0;
+      box-shadow:none;overflow:visible;
+    }
+    .row{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:10px;box-shadow:var(--shadow);overflow:hidden;
+    }
+    .row:first-child{border-top:1px solid var(--line)}
+    .row.open{background:var(--surface-2)}
+    .dev{padding:1.35rem 1.5rem}
+    .join-btn{right:1.5rem;
+      bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+
+  /* large PC monitors */
+  @media (min-width:1440px){
+    :root{--shell:1280px}
+    html{font-size:17px}
+    .brand{padding-top:5.4rem}
+    .brand h1{font-size:3.7rem}
+    .motto{font-size:2.4rem}
+  }
+
+  /* extra-large / 4K-class screens */
+  @media (min-width:1920px){
+    :root{--shell:1420px}
+    html{font-size:18px}
+  }
+
+  /* small phones */
+  @media (max-width:479px){
+    .brand{padding-top:3.4rem}
+    .views{left:.75rem}
+    .theme-btn{right:.75rem}
+  }
+
+  /* extra-small phones (narrow / older devices) */
+  @media (max-width:359px){
+    .wrap{padding:0 .65rem}
+    .controls-in{padding:.5rem .65rem .55rem}
+    .brand{padding:3.2rem .65rem .2rem}
+    .views{top:.65rem;left:.65rem}
+    .theme-btn{top:.65rem;right:.65rem;width:2.25rem;height:2.25rem}
+    .brand h1{font-size:1.72rem}
+    .motto{font-size:1.38rem}
+    .meta{gap:.3rem;margin-top:.65rem}
+    .meta span{font-size:.7rem;padding:.24rem .5rem}
+    .pill{font-size:.9rem;gap:.3rem;padding:.45rem .25rem;min-height:2.45rem}
+    .pill svg{width:15px;height:15px}
+    .pill .count{font-size:.68rem;padding:.03rem .35rem}
+    .search input{height:2.45rem;font-size:.9rem;padding-left:2.1rem;padding-right:5.9rem}
+    .row-main{gap:.5rem;padding:.55rem .65rem;min-height:2.85rem}
+    .badge{width:24px;height:24px;border-radius:6px}
+    .row-name{font-size:.92rem}
+    .row-desc{font-size:.76rem}
+    .row-label{font-size:.62rem;padding:.12rem .35rem}
+    .num{font-size:.68rem}
+    .detail-content{padding:.45rem .65rem .75rem}
+    .detail-grid{gap:.55rem}
+    .supply-photo{flex-basis:76px;min-height:88px}
+    .detail-chip{font-size:.76rem;padding:.36rem .5rem}
+    .report-btn{font-size:.76rem;padding:.5rem .6rem}
+    .dev{gap:.75rem;padding:.85rem}
+    .dev-photo{width:72px;height:72px}
+    .dev img{width:68px;height:68px}
+    .dev h2{font-size:1.05rem}
+    .dev p{font-size:.84rem;gap:.3rem .7rem}
+    .popup{padding:1.1rem 1rem 1rem}
+    .popup h2{font-size:1.12rem}
+    .join-btn{height:2.75rem;padding:0 .9rem;font-size:.9rem;right:.75rem;
+      bottom:calc(.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .join-btn.collapsed{padding:0;width:2.75rem}
+    .join-btn svg{width:20px;height:20px}
+  }
+
+  /* very narrow screens: developer card stacks and centres */
+  @media (max-width:340px){
+    .dev{flex-direction:column;text-align:center;gap:.6rem}
+    .dev p{justify-content:center}
+  }
+
+  /* phones in landscape (short screens): keep header and popup compact */
+  @media (max-height:500px) and (orientation:landscape){
+    .brand{padding-top:2.6rem}
+    .brand h1{font-size:2rem}
+    .motto{font-size:1.5rem}
+    .meta{margin-top:.5rem}
+    .popup{padding:1rem 1.15rem}
+    .popup-head{margin-bottom:.6rem}
+    .join-btn{height:2.75rem}
+    .join-btn.collapsed{width:2.75rem}
+  }
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -715,10 +867,13 @@
    and Channel Link chip. Fill them in as details arrive, e.g.
    ["Name", "note", "+966 ...", "", "Jubail", "https://...", "assets/name.jpg"]
    description "" shows no description line.
+   An 8th item "trusted" shows a blue Trusted label with a
+   verified mark beside the name (AAC, EGT, MOSA Abdul kareem
+   and Asian Innovation).
    Green dot kept here; ELITEX, Middle Bahrain MBCE and
    Skywalk moved to the bad list, as decided. EGC merged.    */
 var GOOD = [
-  ["AAC",""],
+  ["AAC","","","","","","","trusted"],
   ["AFCO",""],
   ["Afnan",""],
   ["Al AMANA Contracting CO",""],
@@ -733,7 +888,7 @@ var GOOD = [
   ["Blue Glitz",""],
   ["Desert Solutions",""],
   ["Al-EMAAR General Contracting Company",""],
-  ["EGT",""],
+  ["EGT","","","","","","","trusted"],
   ["EWGC",""],
   ["Golden Zone",""],
   ["Grabi al jubail",""],
@@ -748,7 +903,7 @@ var GOOD = [
   ["Ascent",""],
   ["Magco",""],
   ["MIG ARABIA",""],
-  ["MOSA Abdul kareem",""],
+  ["MOSA Abdul kareem","","","","","","","trusted"],
   ["MSA MOHMD AL",""],
   ["Musa abdul krm",""],
   ["Najee cont",""],
@@ -776,7 +931,7 @@ var GOOD = [
   ["Fame",""],
   ["Noori Requirements",""],
   ["IP Supply","Industrial Planet"],
-  ["Asian Innovation",""]
+  ["Asian Innovation","","","","","","","trusted"]
 ];
 
 /* ---------- BAD / FRAUD SUPPLIERS ----------
@@ -792,7 +947,6 @@ var GOOD = [
    Bahrain MBCE kept here. Repeated names merged into one:
    Brickstone, EAC, Eastern Link, MMGC, Sahara.             */
 var BAD = [
-  ["INDEX supply","Avoid this supplier at any cost.","","critical","","","","fraud"],
   ["ARD",""],
   ["Sahara General Contracting","Reported as a bad company"],
   ["Al-Faidi","Yanbu"],
@@ -864,6 +1018,7 @@ var BAD = [
   ["Titan Contracting Companey",""],
   ["Jamal Jaafar Jamal For Cont. Est",""],
   ["Spire",""],
+  ["INDEX supply","Avoid this supplier at any cost.","","critical","","","","fraud"],
   ["Middle Bahrain Contracting EST (MBCE)","","+966 53 001 8713"],
   ["Adnoc Arabia for Operation and Maintenance",""],
   ["Ajasco",""],
@@ -906,6 +1061,7 @@ var ICON_PHOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
 var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+var ICON_VERIFIED = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 var state = { tab: "good", query: "", az: false };
@@ -965,7 +1121,7 @@ function tokenScore(token, words){
 function matchScore(query, item){
   var tokens = wordsOf(query);
   if (!tokens.length) return 1;
-  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || ""));
+  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || ""));
   var joined = words.join("");
   var total = 0;
   for (var i = 0; i < tokens.length; i++){
@@ -983,13 +1139,18 @@ function rowHTML(item, index, score){
   var name = item[0], desc = item[1] || "", phone = item[2] || "";
   var critical = item[3] === "critical";
   var label = item[7] || "";
+  var labelHTML = !label ? ""
+    : label.toLowerCase() === "trusted"
+      ? '<span class="row-label row-label--trusted" aria-label="Trusted supplier">'
+        + ICON_VERIFIED + 'Trusted</span>'
+      : '<span class="row-label">' + esc(label) + '</span>';
   var icon = state.tab === "good" ? ICON_GOOD : ICON_BAD;
   var inner = '<span class="badge">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
     + '</span></span>'
-    + (label ? '<span class="row-label">' + esc(label) + '</span>' : '')
+    + labelHTML
     + '</span>'
     + (desc ? '<span class="row-desc">' + esc(desc) + '</span>' : '')
     + '</span>';
