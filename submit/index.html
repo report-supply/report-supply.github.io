@@ -70,16 +70,13 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 <body>
 <div class="wrap">
 <header class="brand">
-<button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
-<svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-<svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-</button>
 
-<h1><span class="jubail">Jubail</span> Supply Info</h1>
+
+<h1><a href="../" style="color:inherit;text-decoration:none"><span class="jubail">Jubail</span> Supply Info</a></h1>
 <p class="motto">Together, we will help to get jobs.</p>
 </header>
 <main class="card">
-<a class="back" href="../">← Back to supplier list</a>
+
 <p class="lede">Report a supplier. Reviewed before the list updates.</p>
 <form id="form">
 <label>Supplier type</label>
@@ -105,11 +102,8 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 </div></div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-var tb=document.getElementById('themeBtn');
-function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('iconMoon').style.display=d?'none':'';document.getElementById('iconSun').style.display=d?'':'none';}sync();
-tb.onclick=function(){tb.classList.remove('spin');void tb.offsetWidth;tb.classList.add('spin');var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}sync();};
 var type='Good',selected=new Set();
-var reasons={'Good':['Trusted Supply','Payment on-time','Good Reputation','Good Behaviour'],'Bad / Fraud':['Payment issues','Alibaba Supply','Bad Behaviour','Salary Delay','Fake Job Offer']};
+var reasons={'Good':['Trusted Supply','Payment on-time','Good Reputation'],'Bad / Fraud':['Payment issues','Salary Delay','Fake Job Offer']};
 function renderChips(){
  var box=document.getElementById('chips');box.innerHTML='';selected.clear();
  reasons[type].forEach(function(r,i){
