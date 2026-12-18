@@ -43,6 +43,7 @@
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
+    transition:background-color .3s ease,color .3s ease;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button,input{font:inherit}
@@ -50,14 +51,28 @@
   a{color:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:0 1rem}
 
+  /* smooth entrance, staggered top to bottom */
+  @keyframes rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .brand,.controls,main,footer{animation:rise-in .55s ease both}
+  .controls{animation-delay:.08s}
+  main{animation-delay:.16s}
+  footer{animation-delay:.24s}
+  /* surfaces ease between light / dark instead of snapping */
+  .list,.dev,.meta span,.pills,.search input,.popup,.badge,.empty,
+  .phone-btn,.sort-btn,.clear-btn,.theme-btn{
+    transition:background-color .3s ease,border-color .3s ease,color .3s ease;
+  }
+  .pill:active,.report-btn:active,.sort-btn:active,.theme-btn:active,
+  .popup-btn:active,.empty button:active{transform:scale(.98)}
+
   /* ---------- brand header ---------- */
   .brand{position:relative;text-align:center;padding:3.6rem 1rem .4rem}
   .views{
     position:absolute;top:1rem;left:1rem;
     display:inline-flex;align-items:center;gap:.35rem;
-    min-height:2.4rem;padding:.3rem .55rem;border-radius:8px;
-    background:var(--surface);border:1px solid var(--line);color:var(--muted);
-    box-shadow:var(--shadow);max-width:calc(100vw - 5.5rem);
+    min-height:2.4rem;padding:.3rem .2rem;
+    background:transparent;border:0;color:var(--muted);
+    max-width:calc(100vw - 5.5rem);
   }
   .views svg{width:16px;height:16px;flex:none;color:var(--muted)}
   /* counter badge is transparent, number only: crop its empty left
@@ -71,7 +86,9 @@
     width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
     box-shadow:var(--shadow);
+    transition:background-color .3s ease,border-color .3s ease,color .2s ease,transform .2s ease;
   }
+  .theme-btn:hover{color:var(--ink);transform:rotate(15deg)}
   .theme-btn svg{width:16px;height:16px}
   .theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .brand h1{
@@ -131,19 +148,33 @@
     border-radius:999px;background:#0e7c46;color:#fff;
     font-weight:800;font-size:.95rem;text-decoration:none;
     box-shadow:var(--shadow);overflow:hidden;
+    transition:background-color .2s ease,transform .15s ease;
   }
   .report-btn:hover{background:#0a6a3b}
   .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .report-btn svg{width:17px;height:17px;flex:none}
   .report-marquee{
-    flex:1;min-width:0;overflow:hidden;white-space:nowrap;
+    flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-align:center;
+  }
+  .report-track{display:inline-flex;white-space:nowrap}
+  .report-track span{white-space:nowrap}
+  /* text fits fully: show it still, no duplicate, no sliding */
+  .report-btn:not(.is-scrolling) .report-track span:last-child{display:none}
+  /* text does not fit (JS adds .is-scrolling): slide one loop in 9s,
+     then hold still for 3s before the next loop, for easy reading */
+  .report-btn.is-scrolling .report-marquee{
+    text-align:left;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
     mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
   }
-  .report-track{display:inline-flex;animation:report-slide 14s linear infinite}
+  .report-btn.is-scrolling .report-track{animation:report-slide 12s linear infinite}
+  .report-btn.is-scrolling .report-track span{padding-right:3rem}
   .report-btn:hover .report-track,.report-btn:focus-visible .report-track{animation-play-state:paused}
-  .report-track span{padding-right:3rem}
-  @keyframes report-slide{to{transform:translateX(-50%)}}
+  @keyframes report-slide{
+    0%{transform:translateX(0)}
+    75%{transform:translateX(-50%)}
+    100%{transform:translateX(-50%)}
+  }
 
   /* compact search, A–Z inside */
   .search{position:relative;margin-top:.55rem}
@@ -157,6 +188,10 @@
     background:var(--surface);color:var(--ink);font-size:.95rem;
   }
   .search input::placeholder{color:var(--faint)}
+  .search input:focus{
+    outline:none;border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-bg);
+  }
   .clear-btn{
     position:absolute;right:3.55rem;top:50%;transform:translateY(-50%);
     width:1.9rem;height:1.9rem;border:0;border-radius:7px;
@@ -185,13 +220,17 @@
     background:var(--surface);border:1px solid var(--line);
     border-radius:10px;box-shadow:var(--shadow);overflow:hidden;
   }
+  @keyframes list-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .list-enter{animation:list-in .35s ease both}
   .row{border-top:1px solid var(--line)}
   .row:first-child{border-top:0}
   .row-main{
     width:100%;display:flex;align-items:center;gap:.65rem;
     padding:.6rem .85rem;min-height:3rem;
     background:transparent;border:0;text-align:left;color:var(--ink);
+    transition:background-color .18s ease;
   }
+  .row-main:hover{background:var(--surface-2)}
   .row-main:active{background:var(--surface-2)}
   .row-main.static{cursor:default}
   .row-main.static:active{background:transparent}
@@ -219,11 +258,34 @@
     background:var(--accent-bg);color:var(--accent-ink);
   }
   .num{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint)}
-  .chev{flex:none;width:16px;height:16px;color:var(--faint);transition:transform .18s ease}
-  .row.open .chev{transform:rotate(180deg)}
+  .chev{
+    flex:none;width:22px;height:22px;padding:4px;box-sizing:border-box;
+    border-radius:6px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);
+    transition:transform .25s ease,background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .row-main:hover .chev{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
+  .row.open .chev{
+    transform:rotate(180deg);
+    background:var(--accent);color:#fff;border-color:transparent;
+  }
+  body[data-tab="bad"] .row.open .chev{background:#f2b705;color:#33270a}
 
-  .row-detail{display:none;padding:0 .85rem .8rem 3.35rem}
-  .row.open .row-detail{display:block}
+  .row-detail{
+    display:grid;grid-template-rows:0fr;visibility:hidden;
+    transition:grid-template-rows .3s ease,visibility 0s linear .3s;
+  }
+  .row.open .row-detail{
+    grid-template-rows:1fr;visibility:visible;
+    transition:grid-template-rows .3s ease,visibility 0s;
+  }
+  .row-detail-inner{overflow:hidden;min-height:0}
+  .detail-content{
+    padding:0 .85rem .8rem 3.35rem;
+    opacity:0;transform:translateY(-4px);
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .row.open .detail-content{opacity:1;transform:none}
   .detail-actions{display:flex;flex-wrap:wrap;gap:.5rem}
   .detail-unknown{margin:0;color:var(--faint);font-size:.85rem;font-style:italic}
   .phone-btn{
@@ -232,7 +294,10 @@
     font-size:.87rem;font-weight:700;text-decoration:none;
     background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
     font-family:"IBM Plex Mono",monospace;font-size:.84rem;
+    transition:background-color .2s ease,border-color .2s ease,transform .15s ease;
   }
+  .phone-btn:hover{background:var(--accent-bg);border-color:transparent}
+  .phone-btn:active{transform:scale(.98)}
 
   .empty{
     display:none;text-align:center;padding:2.4rem 1rem;
@@ -273,6 +338,14 @@
     padding:1.8rem 1rem 2.4rem;text-align:center;
     color:var(--faint);font-size:.84rem;line-height:1.6;
   }
+  footer p{margin:.15rem 0}
+  .footer-made{color:var(--muted);font-weight:600}
+  .heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}
+  @keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    25%{transform:scale(1.18)}
+    45%{transform:scale(1)}
+  }
   .privacy-link{
     background:none;border:0;padding:.2rem;color:var(--muted);
     font-weight:700;text-decoration:underline;text-underline-offset:3px;
@@ -287,34 +360,69 @@
     display:flex;align-items:center;justify-content:center;
     padding:1rem;background:rgba(10,15,20,.55);
     backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    opacity:1;transition:opacity .2s ease;
+    animation:backdrop-in .25s ease both;
   }
   .popup-backdrop[hidden]{display:none}
+  .popup-backdrop.closing{opacity:0}
+  @keyframes backdrop-in{from{opacity:0}to{opacity:1}}
   .popup{
     width:100%;max-width:440px;max-height:calc(100dvh - 2rem);overflow:auto;
     background:var(--surface);color:var(--ink);
-    border:1px solid var(--line);border-radius:12px;
+    border:1px solid var(--line);border-top:4px solid var(--accent);
+    border-radius:14px;
     box-shadow:0 18px 50px rgba(0,0,0,.3);padding:1.4rem 1.35rem 1.25rem;
+    animation:popup-in .35s cubic-bezier(.2,.9,.3,1.15) both;
   }
-  .popup h2{margin:0 0 .7rem;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+  @keyframes popup-in{
+    from{opacity:0;transform:translateY(14px) scale(.97)}
+    to{opacity:1;transform:none}
+  }
+  .popup-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.9rem}
+  .popup-icon{
+    flex:none;width:46px;height:46px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent-bg);color:var(--accent-ink);
+  }
+  .popup-icon svg{width:24px;height:24px}
+  .popup h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .popup p{margin:0 0 .7rem;color:var(--muted);font-size:.93rem;line-height:1.55}
+  .popup p strong{color:var(--ink)}
+  .popup-note{
+    background:var(--surface-2);border:1px solid var(--line);
+    border-radius:9px;padding:.8rem .9rem;color:var(--ink) !important;
+    font-weight:600;
+  }
   .popup h3{
-    margin:1.1rem 0 .4rem;font-family:"IBM Plex Mono",monospace;
+    margin:0 0 .4rem;font-family:"IBM Plex Mono",monospace;
     font-size:.72rem;font-weight:600;letter-spacing:.14em;
     text-transform:uppercase;color:var(--faint);
   }
+  .popup-privacy{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
   .popup-privacy[hidden]{display:none}
   .popup-btn{
     width:100%;min-height:2.8rem;margin-top:.6rem;border:0;border-radius:8px;
-    background:var(--ink);color:var(--bg);font-weight:800;font-size:.97rem;
+    background:var(--accent);color:#fff;font-weight:800;font-size:.97rem;
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    transition:background-color .2s ease,filter .2s ease,transform .15s ease;
   }
+  .popup-btn svg{width:17px;height:17px;flex:none}
+  .popup-btn:hover{filter:brightness(1.08)}
   .popup-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
-    .report-track{animation:none}
+    .brand,.controls,main,footer,.list-enter,.heart,
+    .popup-backdrop,.popup{animation:none}
+    .report-btn.is-scrolling .report-track{animation:none}
+    .report-marquee{white-space:normal}
+    .report-track{display:block;text-align:center}
     .report-track span:last-child{display:none}
+    .report-btn.is-scrolling .report-marquee{
+      -webkit-mask-image:none;mask-image:none;text-align:center;
+    }
   }
 </style>
 </head>
@@ -398,22 +506,30 @@
 </main>
 
 <footer class="wrap">
-  © <span id="year">2026</span> KSA Supply Info. All rights reserved.
-  <br />
+  <p class="footer-made">Made with <span class="heart" aria-hidden="true">❤️</span> from Bangladesh.</p>
+  <p>© <span id="year">2026</span> All Rights Reserved.</p>
   <button class="privacy-link" id="privacy-open" type="button">Privacy policy</button>
 </footer>
 
 <div class="popup-backdrop" id="popup" hidden>
   <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-    <h2 id="popup-title">Before you join any supplier</h2>
+    <div class="popup-head">
+      <span class="popup-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+      </span>
+      <h2 id="popup-title">Before you join any supplier</h2>
+    </div>
     <p>This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.</p>
     <p>Before you join or pay anything, ask clearly about salary date, iqama, transfer and accommodation, and confirm the answers yourself. Where you see “Unknown”, no note has been shared yet — treat it as a question still to ask, not as a clean record.</p>
-    <p>Stay safe, look out for each other, and may your hard work always be paid on time.</p>
+    <p class="popup-note">Stay safe, look out for each other, and may your hard work always be paid on time.</p>
     <div class="popup-privacy" id="popup-privacy" hidden>
       <h3>Privacy policy</h3>
       <p>The author is not responsible for any negative reports; all lists are based on community reports.</p>
     </div>
-    <button class="popup-btn" id="popup-close" type="button">I understand</button>
+    <button class="popup-btn" id="popup-close" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      I understand
+    </button>
   </div>
 </div>
 
@@ -696,7 +812,9 @@ function rowHTML(item, index, score){
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
     + inner + ICON_CHEV + '</button>'
-    + '<div class="row-detail">' + detail + '</div></div>';
+    + '<div class="row-detail"><div class="row-detail-inner">'
+    + '<div class="detail-content">' + detail + '</div>'
+    + '</div></div></div>';
 }
 
 function render(){
@@ -746,6 +864,9 @@ function setTab(tab){
   document.getElementById("pill-good").setAttribute("aria-selected", tab === "good" ? "true" : "false");
   document.getElementById("pill-bad").setAttribute("aria-selected", tab === "bad" ? "true" : "false");
   render();
+  listEl.classList.remove("list-enter");
+  void listEl.offsetWidth;
+  listEl.classList.add("list-enter");
 }
 
 document.getElementById("pill-good").addEventListener("click", function(){ setTab("good"); });
@@ -790,6 +911,24 @@ listEl.addEventListener("click", function(e){
   }
 });
 
+/* ---------- report text: slide only if it does not fit fully ----------
+   When it fits, it stays still. When it slides, the CSS loop is
+   9s of sliding + a 3s pause before repeating. Re-checked on
+   resize and after fonts load, since both change the fit.       */
+var reportBtn = document.querySelector(".report-btn");
+var reportMarquee = document.querySelector(".report-marquee");
+var reportFirstText = document.querySelector(".report-track span");
+function updateReportText(){
+  if (!reportBtn || !reportMarquee || !reportFirstText) return;
+  var range = document.createRange();
+  range.selectNodeContents(reportFirstText);
+  var textWidth = range.getBoundingClientRect().width;
+  reportBtn.classList.toggle("is-scrolling", textWidth > reportMarquee.clientWidth + 1);
+}
+updateReportText();
+window.addEventListener("resize", updateReportText);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateReportText);
+
 /* ---------- light / dark theme (light by default) ---------- */
 var themeBtn = document.getElementById("theme-btn");
 themeBtn.addEventListener("click", function(){
@@ -804,15 +943,30 @@ themeBtn.addEventListener("click", function(){
 /* ---------- popup notice: opens on every page load / refresh ---------- */
 var popup = document.getElementById("popup");
 var popupClose = document.getElementById("popup-close");
+var popupTimer = null;
 function openPopup(showPrivacy){
+  if (popupTimer) { clearTimeout(popupTimer); popupTimer = null; }
+  popup.classList.remove("closing");
   document.getElementById("popup-privacy").hidden = !showPrivacy;
   popup.hidden = false;
   document.body.classList.add("popup-open");
   popupClose.focus();
 }
 function closePopup(){
-  popup.hidden = true;
-  document.body.classList.remove("popup-open");
+  if (popup.hidden || popupTimer) return;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion){
+    popup.hidden = true;
+    document.body.classList.remove("popup-open");
+    return;
+  }
+  popup.classList.add("closing");
+  popupTimer = setTimeout(function(){
+    popupTimer = null;
+    popup.hidden = true;
+    popup.classList.remove("closing");
+    document.body.classList.remove("popup-open");
+  }, 200);
 }
 popupClose.addEventListener("click", closePopup);
 popup.addEventListener("click", function(e){ if (e.target === popup) closePopup(); });
@@ -820,6 +974,7 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !popup.hidden) closePopup();
 });
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
+/* footer year follows the real calendar year automatically */
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("count-good").textContent = GOOD.length;
