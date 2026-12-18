@@ -3,42 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Submit Supplier Information — KSA Supplier Watch</title>
-<meta name="description" content="Report a supplier or add missing information to the KSA Supplier Watch community directory.">
-<link rel="stylesheet" href="../style.css">
-<script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<title>Submit Supplier — Jubail Supply Info</title>
+<meta name="description" content="Report a supplier or add missing information to Jubail Supply Info.">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6fb;--surface:#fff;--text:#14213d;--muted:#5b6b82;--border:#d7dee9;--good:#16a34a;--bad:#dc2626;--accent:#2563eb}
+html[data-theme="dark"]{--bg:#0b1220;--surface:#131c2e;--text:#e8eef7;--muted:#9fb0c3;--border:#26344d}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 18px}
+h1{font-size:26px;margin:0}
+.motto{font-family:cursive;color:var(--muted);margin:2px 0 0}
+.theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;width:42px;height:42px;font-size:18px;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.back{color:var(--accent);text-decoration:none;font-weight:600;display:inline-block;margin-bottom:14px}
+.lede{color:var(--muted);line-height:1.55;margin:0 0 18px}
+label{display:block;font-weight:650;margin:16px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pills{display:flex;gap:10px}
+.pill{flex:1;padding:12px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer}
+.pill.good.active{background:var(--good);border-color:var(--good);color:#fff}
+.pill.bad.active{background:var(--bad);border-color:var(--bad);color:#fff}
+.submit{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;background:var(--good);color:#fff;font-size:16px;font-weight:750;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+footer{text-align:center;color:var(--muted);margin-top:26px;font-size:14px}
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.overlay.show{display:flex}
+.popup{background:var(--surface);color:var(--text);border-radius:16px;border-top:5px solid var(--good);max-width:420px;width:100%;padding:28px 24px;text-align:center;animation:pop .3s ease}
+.popup.error{border-top-color:var(--bad)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.popup .icon{font-size:52px;line-height:1}
+.popup h2{margin:12px 0 8px}
+.popup p{color:var(--muted);line-height:1.55}
+.popup button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--good);color:#fff;font-weight:750;font-size:15px;cursor:pointer;margin-top:10px}
+.popup.error button{background:var(--bad)}
+.popup .ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+</style>
 </head>
 <body>
-<div class="container">
-  <header class="header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-mark">⚠</div>
-        <div class="title-area"><h1>Submit a report</h1><p>Help keep the directory accurate</p></div>
-      </div>
-      <button class="theme-btn" onclick="toggleTheme()"><span id="themeIcon">🌙</span> <span id="themeText">Dark</span></button>
-    </div>
-  </header>
-
-  <main class="form-container">
-    <a href="../index.html" class="back-link">← Back to supplier list</a>
-    <p class="form-lede">Add a new supplier, flag a payment or salary issue, or fill in details we're missing — photo, phone, WhatsApp group, map location. Reports are reviewed before the list is updated.</p>
-    <form action="https://api.web3forms.com/submit" method="POST" class="submit-form">
-      <input type="hidden" name="access_key" value="1005f395-35e8-449a-bfdb-fb4f43a3c2ea">
-      <div class="form-group"><label for="name">Supplier name</label><input id="name" name="name" required></div>
-      <div class="form-group"><label for="email">Your email</label><input id="email" name="email" type="email" required></div>
-      <div class="form-group"><label for="message">Information / issue details</label><textarea id="message" name="message" rows="6" placeholder="Payment status, salary issues, photo link, map location, phone, WhatsApp group…" required></textarea></div>
-      <button class="form-submit-btn" type="submit">Submit report</button>
-    </form>
-  </main>
-
-  <footer>
-    <div class="copyright" id="copyrightText"></div>
-  </footer>
+<div class="wrap">
+<header>
+<div><h1>Jubail Supply Info</h1><p class="motto">Together, we will help to get jobs.</p></div>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+</header>
+<main class="card">
+<a class="back" href="../">← Back to supplier list</a>
+<p class="lede">Add a new supplier, flag a payment or salary issue, or fill in missing details — photo, phone, WhatsApp group, map location. Reports are reviewed before the list is updated.</p>
+<form id="reportForm">
+<label>Supplier type</label>
+<div class="pills">
+<button type="button" class="pill good active" data-type="Good">Good</button>
+<button type="button" class="pill bad" data-type="Bad / Fraud">Bad / Fraud</button>
 </div>
-<script src="../theme.js"></script>
+<label for="name">Supplier name</label>
+<input id="name" name="name" required autocomplete="off">
+<label for="email">Your email</label>
+<input id="email" name="email" type="email" required>
+<label for="message">Information / issue details</label>
+<textarea id="message" name="message" rows="6" placeholder="Payment status, salary issues, photo link, map location, phone, WhatsApp group…" required></textarea>
+<button class="submit" id="submitBtn" type="submit">Submit report</button>
+</form>
+</main>
+<footer>Made with ❤️ from Bangladesh. © <span id="year"></span> All Rights Reserved.</footer>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+<div class="popup" id="popup">
+<div class="icon" id="popupIcon">✅</div>
+<h2 id="popupTitle">Report submitted!</h2>
+<p id="popupText">Thank you. Your report was received and will be reviewed before the list is updated.</p>
+<button id="popupOk">Done</button>
+<button class="ghost" id="popupHome">Back to supplier list</button>
+</div>
+</div>
 <script>
-document.getElementById('copyrightText').textContent = `©${new Date().getFullYear()} - All Rights Reserved by Muaz.`;
+document.getElementById('year').textContent=new Date().getFullYear();
+var themeBtn=document.getElementById('themeBtn');
+function syncIcon(){themeBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙';}
+syncIcon();
+themeBtn.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}syncIcon();});
+var type='Good';
+document.querySelectorAll('.pill').forEach(function(p){p.addEventListener('click',function(){document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('active');});p.classList.add('active');type=p.dataset.type;});});
+var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
+function showPopup(ok,title,text){popup.classList.toggle('error',!ok);document.getElementById('popupIcon').textContent=ok?'✅':'⚠️';document.getElementById('popupTitle').textContent=title;document.getElementById('popupText').textContent=text;overlay.classList.add('show');}
+document.getElementById('popupOk').addEventListener('click',function(){overlay.classList.remove('show');});
+document.getElementById('popupHome').addEventListener('click',function(){location.href='../';});
+overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('show');});
+document.getElementById('reportForm').addEventListener('submit',async function(e){
+e.preventDefault();
+var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting…';
+var data={access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Jubail Supply Info report: '+document.getElementById('name').value,supplier_type:type,name:document.getElementById('name').value,email:document.getElementById('email').value,message:document.getElementById('message').value};
+try{
+var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+var j=await r.json();
+if(j.success){e.target.reset();showPopup(true,'Report submitted!','Thank you. Your report was received and will be reviewed before the list is updated.');}
+else{showPopup(false,'Could not submit','Something went wrong. Please check your details and try again.');}
+}catch(err){showPopup(false,'Could not submit','Network problem. Please try again, or report on WhatsApp from the main page.');}
+btn.disabled=false;btn.textContent='Submit report';
+});
 </script>
 </body>
 </html>
