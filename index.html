@@ -877,7 +877,7 @@
    Green dot kept here; ELITEX, Middle Bahrain MBCE and
    Skywalk moved to the bad list, as decided. EGC merged.    */
 var GOOD = [
-  ["AAC","","","","","","","trusted"],
+  ["AAC","","+966 59 208 4538","","","","","trusted"],
   ["AFCO",""],
   ["Afnan",""],
   ["Al AMANA Contracting CO",""],
@@ -907,7 +907,7 @@ var GOOD = [
   ["Ascent",""],
   ["Magco",""],
   ["MIG ARABIA",""],
-  ["MOSA Abdul kareem","","","","","","","trusted"],
+  ["MOSA Abdul kareem","","+966 54 618 5575","","","","","trusted"],
   ["MSA MOHMD AL",""],
   ["Musa abdul krm",""],
   ["Najee cont",""],
@@ -1173,14 +1173,14 @@ function rowHTML(item, index, score){
     + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
     + '<span class="chip-value">' + esc(location || "Not added yet") + '</span></span></span>';
   var contactChip = phone
-    ? '<a class="detail-chip" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">'
+    ? '<a class="detail-chip" tabindex="-1" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">'
       + ICON_PHONE + '<span class="chip-text"><b>Contact info:</b>'
       + '<span class="chip-value mono">' + esc(phone) + '</span></span></a>'
     : '<span class="detail-chip is-placeholder">' + ICON_PHONE
       + '<span class="chip-text"><b>Contact info:</b>'
       + '<span class="chip-value">Not added yet</span></span></span>';
   var groupChip = groupLink
-    ? '<a class="detail-chip" href="' + esc(groupLink) + '" target="_blank" rel="noopener">'
+    ? '<a class="detail-chip" tabindex="-1" href="' + esc(groupLink) + '" target="_blank" rel="noopener">'
       + ICON_LINK + '<span class="chip-text"><b>Channel Link:</b>'
       + '<span class="chip-value">Open</span></span></a>'
     : '<span class="detail-chip is-placeholder">' + ICON_LINK
@@ -1192,7 +1192,7 @@ function rowHTML(item, index, score){
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
     + inner + ICON_CHEV + '</button>'
-    + '<div class="row-detail"><div class="row-detail-inner">'
+    + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
     + '<div class="detail-content">' + detail + '</div>'
     + '</div></div></div>';
 }
@@ -1298,10 +1298,16 @@ listEl.addEventListener("click", function(e){
   for (var i = 0; i < open.length; i++){
     open[i].classList.remove("open");
     open[i].querySelector(".row-main").setAttribute("aria-expanded", "false");
+    open[i].querySelector(".row-detail").setAttribute("aria-hidden", "true");
+    var closedLinks = open[i].querySelectorAll("a.detail-chip");
+    for (var j = 0; j < closedLinks.length; j++) closedLinks[j].setAttribute("tabindex", "-1");
   }
   if (!wasOpen){
     row.classList.add("open");
     main.setAttribute("aria-expanded", "true");
+    row.querySelector(".row-detail").removeAttribute("aria-hidden");
+    var openLinks = row.querySelectorAll("a.detail-chip");
+    for (var k = 0; k < openLinks.length; k++) openLinks[k].removeAttribute("tabindex");
   }
 });
 
