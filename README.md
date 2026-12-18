@@ -1,28 +1,32 @@
-# KSA Supplier Watch
+# Jubail Supply Info
 
-A single-page supplier information directory for KSA. The homepage lists every supplier; there are no Good/Fraud navigation tabs. `/good/` and `/fraud/` are kept only as redirect stubs so old links still land on the directory.
+A community-reported supplier directory for Jubail, Saudi Arabia — helping workers check Good suppliers and avoid Bad/Fraud suppliers before joining or paying anything.
 
-## Current behavior
-- All suppliers are listed on `/index.html`, one per card, full-width on mobile.
-- The whole card is clickable and opens the supplier detail modal — not just the name.
-- Statuses: `UNKNOWN`, `DECENT`, `HIGH REPUTATION`, and `100% FRAUD`.
-- A supplier needs at least **5 total votes** before it can be marked `HIGH REPUTATION` or `100% FRAUD`. Below that floor — or whenever neither side has a clear lead — the status is `UNKNOWN`. (Previously a single vote could trigger a verdict; this floor fixes that.)
-- `100% FRAUD` appears when dislikes are at least 30% higher than likes (and the vote floor is met).
-- `HIGH REPUTATION` appears when likes are at least 40% higher than dislikes (and the vote floor is met).
-- The `UNKNOWN` tag is its own clickable button — tapping it opens a popup explaining why the supplier has no verdict yet and links to the submit page.
-- A sticky bottom bar ("Want to report more suppliers? Submit") links to `/submit/`.
-- The footer copyright is clickable and opens a small popup with the maintainer's photo and info.
-- A welcome popup appears once per browser session, with the whole page blurred behind it.
-- Supplier detail data lives in `supplier-extra-info/data.json`.
-- Extra fields: office photo, Google Maps location, phone number, WhatsApp channel/group link.
-- Empty photo fields show `Photo is not available at the moment <try submit?>`; empty map fields show `I will add Location later`.
-- Copyright year updates automatically.
-- Dark/light theme remains available.
-- Design uses a modern, low-radius visual style (Space Grotesk headings, IBM Plex Sans body).
+**Live site:** https://report-supply.github.io/
 
-## Supplier data
-`suppliers-info.txt` remains the main supplier list and supports:
-`Name | Info | BaseLikes | BaseDislikes`
+> Together, we will help to get jobs.
 
-## Cloudflare KV voting
-The frontend uses `/api/votes` and `/api/vote` when the configured `SUPPLY_KV` binding is available. If the API is unavailable, voting falls back to browser local storage.
+## What it shows
+
+- **Good suppliers** and **Bad / fraud suppliers** lists, switched with pill buttons in the header.
+- Compact single-line rows; long names slide after a short pause.
+- Tap any row to expand: Supply Photo, Location, Contact info, and Channel Link placeholders (filled in as details are reported).
+- Labels: blue **TRUSTED** with shield for verified good suppliers, red **FRAUD** for critical fraud, yellow icons for other bad suppliers.
+- Fuzzy search (partial words and small typos match, e.g. "Fah te" finds "Fahim Tech") with an A–Z sort button inside the search bar.
+- Light theme by default, dark theme toggle, responsive for small phones, large phones, tablets, laptops, PC (two-column list) and large monitors.
+- Welcome popup on every open/refresh, privacy policy in the footer, total visit counter, and a sticky "Join us" WhatsApp community button.
+- "Want to add more suppliers? Report us." opens WhatsApp with a prefilled report message.
+
+## Contributing
+
+Lists are based on community reports. To add or correct a supplier, report via WhatsApp or email from the site's developer card.
+
+**Privacy policy:** The author is not responsible for any negative reports; all lists are based on community reports. Always verify a supplier yourself before joining or paying anything.
+
+## Developer
+
+- **Habibullah Muaz**
+- WhatsApp: +966 57 049 3263
+- Email: ksa.official.report@gmail.com
+
+Made with ❤️ from Bangladesh. © All Rights Reserved.
