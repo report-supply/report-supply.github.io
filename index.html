@@ -1055,7 +1055,7 @@ var GOOD = [
   ["Al Bish",""],
   ["Al RWAD",""],
   ["AMCON Work Begins",""],
-  ["Amplitude","","","","","","","trusted"],
+  ["Amplitude","","+966 55 147 0857 / +966 58 397 7685","","","","","trusted"],
   ["ASMCS",""],
   ["Attiq Rehman Gen. Con.",""],
   ["BARCO Supply",""],
@@ -1063,10 +1063,10 @@ var GOOD = [
   ["Blue Glitz",""],
   ["Desert Solutions",""],
   ["Al-EMAAR General Contracting Company",""],
-  ["EGT","","","","","","","trusted"],
+  ["EGT","","+966 56 838 6044","","","","","trusted"],
   ["EWGC",""],
   ["Golden Zone","","","","","","","trusted"],
-  ["Grabi Al Jubail",""],
+  ["Grabi Al Jubail","","+966 59 064 2864"],
   ["Green Dot","","","","","","","trusted"],
   ["Green Network",""],
   ["Gulfams",""],
@@ -1104,7 +1104,7 @@ var GOOD = [
   ["Noori Requirements","","","","","","","trusted"],
   ["IP Supply","Industrial Planet","","","","","","trusted"],
   ["Asian Innovation","","+966 56 331 9002","","","","","trusted"],
-  ["Al Mirza Supply",""],
+  ["Al Mirza Supply","","+966 54 684 7591"],
   ["SKC","","","","","","","trusted"],
   ["SRC Gen Con. LTD","","","","","","","trusted"],
   ["Eid Al Arabia","","+966 57 488 9297","","","","","trusted"],
@@ -1115,7 +1115,7 @@ var GOOD = [
   ["Accel Service",""],
   ["MIS - Manal Industrial Service","Salary is sometimes a little late"],
   ["Skywalk","Salary late up-to 5 months.","+966 53 936 2275"],
-  ["Hassan Al Aithan Contracting Ltd",""],
+  ["Hassan Al Aithan Contracting Ltd","","+966 13 362 7147"],
   ["GCC Supply","","","","","","","trusted"],
   ["JB Global",""],
   ["Safa Supply","","+966 53 603 4066","","Kala Building"]
@@ -1149,7 +1149,7 @@ var BAD = [
   ["TSC Supply",""],
   ["Gulf Prix",""],
   ["Noor United General Con. Est.",""],
-  ["Eiwan Al Jubail General Est.",""],
+  ["Eiwan Al Jubail General Est.","","+966 57 345 0436"],
   ["Brickstone",""],
   ["EAC","New name: Target Future"],
   ["GPC",""],
@@ -1353,10 +1353,15 @@ function rowHTML(item, index, score){
   var locationChip = '<span class="detail-chip' + (location ? '' : ' is-placeholder') + '">'
     + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
     + '<span class="chip-value">' + esc(location || "Not added yet") + '</span></span></span>';
-  var contactChip = phone
-    ? '<a class="detail-chip" tabindex="-1" href="tel:' + esc(phone.replace(/\s+/g,"")) + '">'
-      + ICON_PHONE + '<span class="chip-text"><b>Contact info:</b>'
-      + '<span class="chip-value mono">' + esc(phone) + '</span></span></a>'
+  /* phone may hold several numbers separated by " / " — each
+     gets its own tappable Contact info chip */
+  var phones = phone ? phone.split(" / ") : [];
+  var contactChip = phones.length
+    ? phones.map(function(ph){
+        return '<a class="detail-chip" tabindex="-1" href="tel:' + esc(ph.replace(/\s+/g,"")) + '">'
+          + ICON_PHONE + '<span class="chip-text"><b>Contact info:</b>'
+          + '<span class="chip-value mono">' + esc(ph) + '</span></span></a>';
+      }).join("")
     : '<span class="detail-chip is-placeholder">' + ICON_PHONE
       + '<span class="chip-text"><b>Contact info:</b>'
       + '<span class="chip-value">Not added yet</span></span></span>';
