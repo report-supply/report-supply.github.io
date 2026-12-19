@@ -265,6 +265,11 @@
     background:var(--surface);color:var(--ink);font-size:.95rem;
   }
   .search input::placeholder{color:var(--faint);transition:color var(--theme-dur) var(--theme-ease)}
+  /* hide the browser's own small clear (x) for type=search — the
+     custom .clear-btn beside the A–Z toggle is the only dismiss */
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search input::-ms-clear{display:none;width:0;height:0}
   .search input:focus{
     outline:none;border-color:var(--accent);
     box-shadow:0 0 0 3px var(--accent-bg);
