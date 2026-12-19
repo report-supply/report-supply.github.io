@@ -27,14 +27,15 @@
     color-scheme:light;
     --accent:var(--good); --accent-bg:var(--good-bg); --accent-ink:var(--good-ink);
     --bar-bg:rgba(238,241,244,.9);
-    --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05);
-    /* one timing for the whole light/dark switch: fast to start
-       (so a tap feels answered at once), gentle to settle, and
-       every surface lands together instead of trailing behind.
-       --spread-dur is the magical part: how long the new theme
-       takes to spread from the button across the whole UI. */
-    --theme-dur:.32s;
-    --spread-dur:.68s;
+    /* one card shadow shared by the supplier list card, the
+       report button and the developer card, so they all sit on
+       the page at the same depth in either theme */
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);
+    /* one timing for the whole light/dark switch: every surface
+       in the document eases together on this clock, so the new
+       theme is already correct everywhere — on screen, below
+       the fold, wherever a fast scroll lands mid-switch */
+    --theme-dur:.38s;
     --theme-ease:cubic-bezier(.22,1,.36,1);
   }
   html[data-theme="dark"]{
@@ -48,7 +49,7 @@
       --dev-sheen:rgba(147,197,253,.16);
       color-scheme:dark;
     --bar-bg:rgba(11,14,19,.9);
-    --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);
   }
   body[data-tab="bad"]{ --accent:var(--bad); --accent-bg:var(--bad-bg); --accent-ink:var(--bad-ink); }
   /* developer card accents follow the Good/Bad tab:
@@ -88,153 +89,38 @@
   /* Every surface that changes colour between light / dark eases
      on the same timing, so nothing snaps instantly while the rest
      is still fading (that mismatch is what made the switch feel
-     laggy). Shadows and gradients are left out on purpose:
-     animating them repaints large areas every frame, and their
-     light/dark difference is subtle enough to land at once. */
+     laggy). Card shadows ease on the same clock too, so the
+     list card, report button and developer card deepen and
+     soften together instead of snapping. */
   .controls,.list,.dev,.meta span,.meta b,.pills,.pill .count,
   .search input,.search>svg,.clear-btn,.popup,.popup-icon,.popup p,
-  .popup p strong,.popup-note,.popup h3,.badge,.match,.row-label,
-  .row-desc,.num,.empty,.empty strong,.empty button,.report-btn,
-  .report-btn svg,.supply-photo,.supply-photo svg,
+  .popup p strong,.popup-note,.popup h3,.popup-btn,.badge,.match,
+  .row-label,.row-desc,.num,.empty,.empty strong,.empty button,
+  .report-btn,.report-btn svg,.supply-photo,.supply-photo svg,
   .supply-photo .photo-label,.supply-photo .photo-note,
-  .motto,.views,.views svg,.views-num,.result-line p,
-  .detail-chip b,footer,.footer-made,.privacy-link,.dev a{
-    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
+  .motto,.views,.views svg,.views-num,.brand h1,
+  .result-line h2,.result-line p,.detail-chip svg,
+  .detail-chip b,.detail-chip .chip-value,.dev h2,
+  footer,.footer-made,.privacy-link,.dev a{
+    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease);
   }
-  /* Magical switch: the button is the source. Where View
-     Transitions are available the new theme is revealed inside
-     a circle that spreads from the button's centre until it
-     covers the whole UI — sunlight flooding in when going
-     light, nightfall spreading out when going dark — while the
-     old theme waits underneath. It is a single compositor
-     clip of the viewport snapshot, so no element repaints
-     mid-spread and it stays smooth however long the list is.
-     JS sets --theme-x/--theme-y (button centre) and --theme-r
-     (distance to the farthest corner) on <html> before the
-     transition starts. Normal blending instead of the default
-     plus-lighter keeps the spread from flashing bright. */
-  ::view-transition-old(root),::view-transition-new(root){
-    animation:none;
-    mix-blend-mode:normal;
-  }
-  ::view-transition-old(root){z-index:1}
-  ::view-transition-new(root){z-index:2}
-  /* the button itself floats above the spreading circle: it
-     changes first, like the switch that cast the light, and
-     the new theme pours out from under it */
-  .theme-btn{view-transition-name:theme-switch}
-  ::view-transition-group(theme-switch){
-    z-index:3;animation-duration:var(--spread-dur);
-  }
-  ::view-transition-old(theme-switch),
-  ::view-transition-new(theme-switch){
-    animation:none;mix-blend-mode:normal;
-  }
-  /* inside the circle the fresh light starts a touch too
-     bright and settles, like eyes adjusting to sunrise; fresh
-     dark starts deeper than itself and lifts, like night
-     settling in. The old theme outside the circle recedes:
-     dimming as light approaches, glowing faintly for a moment
-     before the dark reaches it. */
-  @keyframes theme-spread-light{
-    from{
-      clip-path:circle(0px at var(--theme-x,50%) var(--theme-y,0px));
-      filter:brightness(1.14) saturate(1.06);
-    }
-    to{
-      clip-path:circle(var(--theme-r,150vmax) at var(--theme-x,50%) var(--theme-y,0px));
-      filter:brightness(1) saturate(1);
-    }
-  }
-  @keyframes theme-spread-dark{
-    from{
-      clip-path:circle(0px at var(--theme-x,50%) var(--theme-y,0px));
-      filter:brightness(.72) saturate(.85);
-    }
-    to{
-      clip-path:circle(var(--theme-r,150vmax) at var(--theme-x,50%) var(--theme-y,0px));
-      filter:brightness(1) saturate(1);
-    }
-  }
-  @keyframes theme-recede-to-light{
-    from{filter:brightness(1)}
-    to{filter:brightness(.9) saturate(.92)}
-  }
-  @keyframes theme-recede-to-dark{
-    from{filter:brightness(1)}
-    to{filter:brightness(1.07) saturate(.95)}
-  }
-  html.theme-spreading.to-light::view-transition-new(root){
-    animation:theme-spread-light var(--spread-dur) var(--theme-ease) both;
-  }
-  html.theme-spreading.to-dark::view-transition-new(root){
-    animation:theme-spread-dark var(--spread-dur) var(--theme-ease) both;
-  }
-  html.theme-spreading.to-light::view-transition-old(root){
-    animation:theme-recede-to-light var(--spread-dur) var(--theme-ease) both;
-  }
-  html.theme-spreading.to-dark::view-transition-old(root){
-    animation:theme-recede-to-dark var(--spread-dur) var(--theme-ease) both;
-  }
-  /* while the snapshot spreads, the live page underneath must
-     already BE the new theme: kill its colour transitions so
-     the snapshot captures final colours (and so nothing is
-     still easing when the circle finishes and the real page
-     takes over). Removed the moment the spread lands. */
-  html.theme-vt body,html.theme-vt body *{transition:none !important}
-  /* Fallback where View Transitions are unavailable: a glowing
-     wave rolls out from the button across the whole UI while
-     the colours ease underneath it on a stretched timing, so
-     the change still feels cast from the button — golden for
-     light, indigo for dark. One fixed disc, transform only. */
-  html.theme-wave-on{--theme-dur:.6s}
-  .theme-wave{
-    position:fixed;z-index:55;pointer-events:none;border-radius:50%;
-    transform:scale(0);opacity:1;will-change:transform,opacity;
-  }
-  .theme-wave.to-light{
-    background:radial-gradient(circle closest-side,
-      rgba(255,196,64,.20) 0%,rgba(255,196,64,.08) 52%,
-      rgba(255,176,32,.42) 76%,rgba(255,176,32,.14) 84%,
-      rgba(255,176,32,0) 92%);
-  }
-  .theme-wave.to-dark{
-    background:radial-gradient(circle closest-side,
-      rgba(76,86,180,.28) 0%,rgba(40,48,110,.14) 52%,
-      rgba(99,102,241,.45) 76%,rgba(99,102,241,.16) 84%,
-      rgba(99,102,241,0) 92%);
-  }
-  .theme-wave.go{animation:theme-wave var(--spread-dur) var(--theme-ease) both}
-  @keyframes theme-wave{
-    0%{transform:scale(0);opacity:1}
-    70%{opacity:1}
-    100%{transform:scale(1);opacity:0}
-  }
-  /* afterglow on the button itself: a soft ring of the light
-     (or night) it just cast, expanding and fading away */
-  @keyframes theme-cast-light{
-    0%{box-shadow:0 0 0 0 rgba(255,190,60,.55),0 0 18px 2px rgba(255,190,60,.45)}
-    100%{box-shadow:0 0 0 14px rgba(255,190,60,0),0 0 0 0 rgba(255,190,60,0)}
-  }
-  @keyframes theme-cast-dark{
-    0%{box-shadow:0 0 0 0 rgba(129,140,248,.55),0 0 18px 2px rgba(129,140,248,.45)}
-    100%{box-shadow:0 0 0 14px rgba(129,140,248,0),0 0 0 0 rgba(129,140,248,0)}
-  }
-  .theme-btn.cast-light{animation:theme-cast-light .55s var(--theme-ease) both}
-  .theme-btn.cast-dark{animation:theme-cast-dark .55s var(--theme-ease) both}
-  /* Fallback path (no View Transitions): while the colour
-     transitions run, drop the sticky bar's backdrop blur — the
-     one effect that would repaint the list behind it every
-     frame — and pause the looping animations, so the switch
-     gets the whole frame budget. Restored as soon as it lands. */
-  html.theme-switching .controls{
-    backdrop-filter:none;-webkit-backdrop-filter:none;
-  }
-  html.theme-switching .dev-photo::before,
-  html.theme-switching .heart,
-  html.theme-switching .join-btn.show.collapsed,
-  html.theme-switching .row-name.is-scrolling .row-name-track{
-    animation-play-state:paused;
+  /* Renewed switch — a soft, even fade, nothing cast from a
+     corner. The old circular spread was a viewport snapshot:
+     its far corner (bottom-left) landed last, and scrolling
+     mid-spread revealed screen the snapshot never covered, so
+     part of the page lagged a second behind the rest. Now the
+     theme flips on the live document at tap time and every
+     surface above eases to it together, on- and off-screen,
+     so any scroll position is already in the new theme.
+     The only overlay is this neutral veil: one fixed,
+     full-viewport sheet in the destination background colour
+     that breathes in and out over the fade — no neon, no
+     splash, no ring. Being fixed, it covers the screen
+     wherever the user scrolls to; rapid taps simply cancel
+     it and start the next breath (see the theme script). */
+  .theme-veil{
+    position:fixed;inset:0;z-index:56;pointer-events:none;
+    opacity:0;background:var(--bg);
   }
   .pill:active,.sort-btn:active,.theme-btn:active,
   .popup-btn:active,.empty button:active{transform:scale(.98)}
@@ -260,18 +146,21 @@
     width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
     box-shadow:var(--shadow);
-    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
+    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease),transform .18s ease;
   }
   .theme-btn:hover{color:var(--ink)}
-  /* moon and sun stacked in the button, cross-fading with a
-     quarter turn, driven purely by data-theme: no display swap
-     and no forced reflow to restart a spin on every tap */
+  .theme-btn:active{transform:scale(.92)}
+  /* moon and sun stacked in the button, swapping like a coin
+     turning over: the outgoing icon rolls away shrinking, the
+     incoming one rolls in with a slight overshoot and settles.
+     Driven purely by data-theme, so rapid taps just retarget
+     the same transition — nothing to restart or get stuck. */
   .theme-btn svg{
     position:absolute;inset:0;margin:auto;width:16px;height:16px;
-    transition:opacity .22s ease,transform .45s var(--theme-ease);
+    transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.3,.64,1);
   }
-  #theme-icon-sun{opacity:0;transform:rotate(-90deg) scale(.55)}
-  html[data-theme="dark"] #theme-icon-moon{opacity:0;transform:rotate(90deg) scale(.55)}
+  #theme-icon-sun{opacity:0;transform:rotate(-120deg) scale(.4) translateY(5px)}
+  html[data-theme="dark"] #theme-icon-moon{opacity:0;transform:rotate(120deg) scale(.4) translateY(-5px)}
   html[data-theme="dark"] #theme-icon-sun{opacity:1;transform:none}
   .theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .brand h1{
@@ -339,7 +228,10 @@
      section's colour mixed in through the --accent variables:
      barely-green on Good, barely-amber on Bad (dark theme included).
      No gradient, glow, or animation — just a plain colour change
-     when the tab switches. */
+     when the tab switches. It carries the same --shadow as the
+     supplier list card above it (and the developer card below),
+     easing with the theme like theirs, so the three read as one
+     stack of cards at the same depth. */
   .report-btn{
     display:flex;align-items:center;justify-content:center;gap:.5rem;
     width:100%;min-height:3rem;
@@ -350,7 +242,7 @@
     font-size:.95rem;font-weight:800;letter-spacing:.01em;
     line-height:1.35;text-align:center;text-decoration:none;
     box-shadow:var(--shadow);
-    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
+    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease),transform .15s ease;
   }
   .report-btn:hover{filter:brightness(.98)}
   .report-btn:active{transform:scale(.99)}
@@ -1002,11 +894,11 @@
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,
-    .theme-btn.cast-light,.theme-btn.cast-dark,.theme-wave,
     .popup-backdrop,.popup,.dev,.dev-photo::before,.row-name.is-scrolling .row-name-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
+    .theme-veil{display:none}
     /* no draw animation: show the privacy check already drawn */
     .check-privacy circle,.check-privacy path{animation:none;stroke-dashoffset:0}
     .row-name-track{display:block}
@@ -1621,107 +1513,51 @@ window.addEventListener("resize", updateNameMarquees);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNameMarquees);
 
 /* ---------- light / dark theme (light by default) ----------
-   The button is a magical switch: tapping it casts the new
-   theme out from the button itself, spreading in a circle
-   until it covers the whole UI — like a sun rising when
-   going light, nightfall when going dark. Where View
-   Transitions are supported the new theme is clip-revealed
-   inside that growing circle (see the theme-spread keyframes
-   in the CSS); otherwise a glowing wave rolls out from the
-   button while the colours ease underneath it. The moon/sun
-   icon follows data-theme in CSS, so a tap needs no icon swap.
-   A tap mid-spread finishes the current spread instantly and
-   casts the next one, so the button never feels like it is
-   ignoring input. */
+   Renewed switch: a soft, even fade across the whole page.
+   The theme flips on the live document the instant the button
+   is tapped and every surface eases to it together on the
+   --theme-dur clock (see the CSS) — on screen and below the
+   fold alike, so scrolling mid-switch, however fast, only
+   ever reveals the new theme. No viewport snapshot, so no
+   corner lands last and nothing is left uncovered; no neon
+   splash or afterglow ring either. Over the fade, one fixed
+   neutral veil in the destination background colour breathes
+   in and out; it follows the viewport while scrolling, and a
+   rapid tap cancels the current breath and starts the next
+   from the new destination colour. The moon/sun icon follows
+   data-theme in CSS, so a tap needs no icon swap. */
 var themeBtn = document.getElementById("theme-btn");
 var themeRoot = document.documentElement;
-var themeSpread = null;     /* in-flight View Transition, if any */
-var themeSettleTimer = null;
-var themeCastTimer = null;
-var themeWaveEl = null;     /* fallback wave disc, if any */
+var themeMeta = document.querySelector('meta[name="color-scheme"]');
 var themeReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+var themeVeil = null;      /* the fixed fade sheet, built once */
+var themeVeilAnim = null;  /* its in-flight breath, if any */
 
 function applyTheme(dark){
   themeRoot.dataset.theme = dark ? "dark" : "light";
   themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
   themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-}
-/* where the magic starts: the button's centre, and how far
-   the circle must grow to reach the farthest screen corner */
-function themeOrigin(){
-  var r = themeBtn.getBoundingClientRect();
-  var x = r.left + r.width / 2;
-  var y = r.top + r.height / 2;
-  var dx = Math.max(x, window.innerWidth - x);
-  var dy = Math.max(y, window.innerHeight - y);
-  return { x: x, y: y, r: Math.hypot(dx, dy) + 24 };
-}
-/* soft afterglow ring on the button, in the colour it cast */
-function castGlow(dark){
-  themeBtn.classList.remove("cast-light", "cast-dark");
-  void themeBtn.offsetWidth; /* restart the ring on rapid taps */
-  themeBtn.classList.add(dark ? "cast-dark" : "cast-light");
-  clearTimeout(themeCastTimer);
-  themeCastTimer = setTimeout(function(){
-    themeBtn.classList.remove("cast-light", "cast-dark");
-  }, 600);
-}
-function settleThemeSwitch(){
-  themeSpread = null;
-  themeRoot.classList.remove(
-    "theme-switching", "theme-spreading", "theme-vt",
-    "theme-wave-on", "to-light", "to-dark"
-  );
-  if(themeWaveEl){ themeWaveEl.remove(); themeWaveEl = null; }
+  if(themeMeta) themeMeta.setAttribute("content", dark ? "dark" : "light");
 }
 themeBtn.addEventListener("click", function(){
   var dark = themeRoot.dataset.theme !== "dark";
-  if(themeReduceMotion.matches){ applyTheme(dark); return; }
-  var o = themeOrigin();
-  /* rapid tap: land the current spread right now, then cast
-     the next one from the same button */
-  if(themeSpread){ themeSpread.skipTransition(); themeSpread = null; }
-  clearTimeout(themeSettleTimer);
-  settleThemeSwitch();
-  if(document.startViewTransition){
-    themeRoot.style.setProperty("--theme-x", o.x + "px");
-    themeRoot.style.setProperty("--theme-y", o.y + "px");
-    themeRoot.style.setProperty("--theme-r", o.r + "px");
-    themeRoot.classList.add(
-      "theme-vt", "theme-spreading", dark ? "to-dark" : "to-light"
-    );
-    try{
-      var spread = document.startViewTransition(function(){ applyTheme(dark); });
-      themeSpread = spread;
-      var settle = function(){
-        if(themeSpread !== spread) return; /* a newer tap took over */
-        settleThemeSwitch();
-        castGlow(dark);
-      };
-      spread.finished.then(settle, settle);
-      return;
-    }catch(e){
-      themeRoot.classList.remove(
-        "theme-vt", "theme-spreading", "to-light", "to-dark"
-      );
-    }
-  }
-  /* fallback: glowing wave out from the button while the
-     colours ease underneath; pause the expensive effects
-     (sticky blur, looping animations) for the duration */
-  themeRoot.classList.add("theme-switching", "theme-wave-on");
-  var wave = document.createElement("div");
-  wave.className = "theme-wave " + (dark ? "to-dark" : "to-light");
-  wave.setAttribute("aria-hidden", "true");
-  wave.style.width = wave.style.height = (o.r * 2) + "px";
-  wave.style.left = (o.x - o.r) + "px";
-  wave.style.top = (o.y - o.r) + "px";
-  document.body.appendChild(wave);
-  themeWaveEl = wave;
   applyTheme(dark);
-  castGlow(dark);
-  requestAnimationFrame(function(){ wave.classList.add("go"); });
-  themeSettleTimer = setTimeout(settleThemeSwitch, 720);
+  if(themeReduceMotion.matches || !document.body.animate) return;
+  if(!themeVeil){
+    themeVeil = document.createElement("div");
+    themeVeil.className = "theme-veil";
+    themeVeil.setAttribute("aria-hidden", "true");
+    document.body.appendChild(themeVeil);
+  }
+  /* destination background, read after the flip so the veil
+     always matches the theme it is settling into */
+  themeVeil.style.background =
+    getComputedStyle(themeRoot).getPropertyValue("--bg").trim();
+  if(themeVeilAnim) themeVeilAnim.cancel();
+  themeVeilAnim = themeVeil.animate(
+    [{ opacity: 0 }, { opacity: 0.16, offset: 0.35 }, { opacity: 0 }],
+    { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" }
+  );
 });
 
 /* ---------- Join us sticky button (WhatsApp channel) ----------
