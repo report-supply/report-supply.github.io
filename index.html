@@ -61,6 +61,10 @@
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  /* no scroll anchoring: swapping the Good/Bad list replaces every
+     row, and the browser's anchor adjustment afterwards would drag
+     the page away from where the user was reading (see setTab) */
+  html,body{overflow-anchor:none}
   /* the Good/Bad row cascade slides in from the side; clip that
      sideways overflow inside main so it can never widen the
      page and drag the fixed Join us button into the corner.
@@ -1410,27 +1414,68 @@ function render(){
   requestAnimationFrame(updateNameMarquees);
 }
 
+/* Pin the page at keepY for a short window after a Good/Bad swap.
+   Restoring once, synchronously, is not enough: the browser moves
+   the page AFTER the tap handler returns — focusing the sticky
+   Good/Bad bar scrolls towards the bar's original spot near the
+   top, and scroll anchoring adjusts once the new list lays out —
+   so the page jumped to the top even though the position had
+   been "restored". Holding the position every frame until those
+   late adjustments have passed keeps the user exactly where they
+   were, whichever section they tap. A real scroll gesture from
+   the user cancels the pin at once, so it never fights them.
+   Switching from the bottom of the longer Bad list to Good lands
+   at the bottom of Good: keepY is past its end and the browser
+   clamps it, which is as close to the old spot as the page gets. */
+var tabPinCleanup = null;
+function pinScrollForTabSwitch(keepY){
+  if (tabPinCleanup) tabPinCleanup(); /* a newer tap takes over */
+  var root = document.documentElement;
+  root.style.scrollBehavior = "auto"; /* restores must not glide */
+  var userMoved = false, done = false;
+  function onUserMove(){ userMoved = true; }
+  var moveEvents = ["touchmove", "wheel", "pointerdown", "keydown"];
+  moveEvents.forEach(function(type){
+    document.addEventListener(type, onUserMove, { passive: true, capture: true });
+  });
+  function cleanup(){
+    if (done) return;
+    done = true;
+    moveEvents.forEach(function(type){
+      document.removeEventListener(type, onUserMove, { capture: true });
+    });
+    root.style.scrollBehavior = "";
+    joinLastY = joinScrollTop(); /* Join us tracker follows the pin */
+    if (tabPinCleanup === cleanup) tabPinCleanup = null;
+  }
+  tabPinCleanup = cleanup;
+  var start = (window.performance && performance.now) ? performance.now() : Date.now();
+  function enforce(now){
+    if (done) return;
+    if (!userMoved && Math.abs(joinScrollTop() - keepY) > 1){
+      joinSetScrollTop(keepY);
+      joinLastY = joinScrollTop();
+    }
+    var t = typeof now === "number" ? now : start;
+    if (!userMoved && t - start < 450) requestAnimationFrame(enforce);
+    else cleanup();
+  }
+  enforce(start);
+  requestAnimationFrame(enforce);
+}
+
 function setTab(tab){
   if (tab === state.tab) return;
   var dir = tab === "bad" ? "switch-to-bad" : "switch-to-good";
-  /* swapping the list changes the page height; keep the scroll
-     position exactly where the user left it. Without this the
-     browser's scroll anchoring shifts the page (animated by
-     the smooth scroll-behavior, so it drifts for seconds) and
-     the Join us button reacts to that phantom scroll. */
+  /* keep the scroll position exactly where the user left it:
+     tapping Good/Bad must never move the page (see the pin above) */
   var keepY = joinScrollTop();
   state.tab = tab;
   document.body.dataset.tab = tab;
   document.getElementById("pill-good").setAttribute("aria-selected", tab === "good" ? "true" : "false");
   document.getElementById("pill-bad").setAttribute("aria-selected", tab === "bad" ? "true" : "false");
   render();
-  if (Math.abs(joinScrollTop() - keepY) > 1){
-    var root = document.documentElement;
-    var prevBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    joinSetScrollTop(keepY);
-    root.style.scrollBehavior = prevBehavior;
-  }
+  pinScrollForTabSwitch(keepY);
   /* the swap itself is not a user scroll: hold the Join us
      button in its current state and re-sync its scroll tracker */
   holdJoinBtnForLayoutShift();
@@ -1445,6 +1490,16 @@ function setTab(tab){
 
 document.getElementById("pill-good").addEventListener("click", function(){ setTab("good"); });
 document.getElementById("pill-bad").addEventListener("click", function(){ setTab("bad"); });
+/* a tap must not focus the pill: the bar is sticky, and browsers
+   scroll a newly focused sticky element towards its original,
+   unstuck position near the top of the page. Preventing the
+   mousedown default stops the focus (and that jump) for mouse
+   and touch, while keyboard focus still works as normal. */
+["pill-good", "pill-bad"].forEach(function(id){
+  document.getElementById(id).addEventListener("mousedown", function(e){
+    e.preventDefault();
+  });
+});
 
 var searchInput = document.getElementById("search");
 var searchWrap = document.getElementById("search-wrap");
