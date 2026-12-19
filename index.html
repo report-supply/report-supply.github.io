@@ -1029,7 +1029,8 @@
    [name, description, phone, critical, location, groupLink, "", label]
    Only the name is required. Empty fields show placeholders in the
    expanded row, in this order: Contact info chip(s), Location chip,
-   Channel Link chip, then a Report mistakes button to submit/.
+   Channel Link chip, then a Report mistakes button to
+   submit/?name=<exact name>&type=<opposite of this list>.
    Fill them in as details arrive, e.g.
    ["Name", "note", "+966 ...", "", "Jubail", "https://..."]
    (the 7th slot is unused — it keeps the label in 8th place)
@@ -1360,8 +1361,13 @@ function rowHTML(item, index, score){
     : '<span class="detail-chip is-placeholder">' + ICON_LINK
       + '<span class="chip-text"><b>Channel Link:</b>'
       + '<span class="chip-value">Coming soon</span></span></span>';
-  var reportChip = '<a class="detail-chip report-mistake" tabindex="-1" href="submit/"'
-    + ' aria-label="Report a mistake about ' + esc(name) + '">'
+  /* Report mistakes carries this row to the submit page: the exact
+     list name prefilled as Supplier name, with the opposite type
+     preselected (a Good-list row reports as Bad, and vice versa) */
+  var reportType = state.tab === "good" ? "bad" : "good";
+  var reportChip = '<a class="detail-chip report-mistake" tabindex="-1"'
+    + ' href="submit/?name=' + encodeURIComponent(name) + '&amp;type=' + reportType + '"'
+    + ' aria-label="Report a mistake about ' + esc(name) + '">' 
     + ICON_FLAG + '<span>Report mistakes</span></a>';
   var detail = '<div class="detail-chips">'
     + contactChip + locationChip + groupChip + reportChip

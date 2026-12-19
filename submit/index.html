@@ -118,6 +118,7 @@ document.querySelectorAll('.pill').forEach(function(p){p.onclick=function(){
  p.classList.add('active');type=p.dataset.type;
  document.body.classList.toggle('bad',type!=='Good');renderChips();
 };});
+(function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var t=(q.get('type')||'').toLowerCase();if(t==='bad'||t==='good'){var want=t==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
 var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
 function show(ok,title,text){
  popup.classList.toggle('error',!ok);
