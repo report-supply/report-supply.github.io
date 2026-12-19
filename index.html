@@ -334,22 +334,74 @@
     outline:2px solid var(--accent);outline-offset:2px;
   }
 
-  /* report button below the list, stretched to the full list width;
-     plain flat style, tint follows the Good/Bad tab. */
+  /* report button below the list, stretched to the full list width.
+     Always the default Good green (like the Good pill / Join us
+     button), whichever tab is open — it never takes the Bad tint.
+     Layered shadow for depth, a soft glow held close to the button,
+     and a gentle ring pulse that spreads only a few pixels. */
   .report-btn{
-    display:flex;align-items:center;justify-content:center;gap:.5rem;
-    width:100%;min-height:2.7rem;
-    margin:.9rem 0 0;padding:.55rem .9rem;
-    border-radius:8px;
-    background:var(--accent-bg);
-    border:1px solid var(--line);
-    color:var(--ink);
-    font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:700;
-    line-height:1.4;text-align:center;text-decoration:none;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+    width:100%;min-height:3.15rem;
+    margin:1rem 0 .35rem;padding:.7rem 1rem;
+    border-radius:12px;
+    background:
+      radial-gradient(120% 160% at 50% -40%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),
+      linear-gradient(135deg,#128a4e,#0a6b3a);
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+    font-size:.95rem;font-weight:800;letter-spacing:.01em;
+    line-height:1.35;text-align:center;text-decoration:none;
+    box-shadow:
+      0 10px 24px rgba(10,107,58,.30),
+      0 3px 8px rgba(10,107,58,.22),
+      0 0 18px rgba(18,138,78,.28),
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(0,0,0,.12);
+    animation:report-glow 2.8s ease-out infinite;
+    transition:transform .2s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s ease,filter .2s ease;
   }
-  .report-btn:hover,.report-btn:active{background:var(--surface-2)}
-  .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .report-btn svg{width:16px;height:16px;flex:none;color:var(--accent-ink)}
+  /* tight halo: the ring fades out within 6px, no wide spread */
+  @keyframes report-glow{
+    0%{box-shadow:0 10px 24px rgba(10,107,58,.30),0 3px 8px rgba(10,107,58,.22),
+      0 0 18px rgba(18,138,78,.28),0 0 0 0 rgba(18,138,78,.35),
+      inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12)}
+    70%{box-shadow:0 10px 24px rgba(10,107,58,.30),0 3px 8px rgba(10,107,58,.22),
+      0 0 18px rgba(18,138,78,.28),0 0 0 6px rgba(18,138,78,0),
+      inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12)}
+    100%{box-shadow:0 10px 24px rgba(10,107,58,.30),0 3px 8px rgba(10,107,58,.22),
+      0 0 18px rgba(18,138,78,.28),0 0 0 0 rgba(18,138,78,0),
+      inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12)}
+  }
+  html[data-theme="dark"] .report-btn{
+    background:
+      radial-gradient(120% 160% at 50% -40%,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),
+      linear-gradient(135deg,#159457,#0b7a43);
+    box-shadow:
+      0 10px 24px rgba(0,0,0,.45),
+      0 3px 8px rgba(0,0,0,.35),
+      0 0 20px rgba(47,191,113,.35),
+      inset 0 1px 0 rgba(255,255,255,.30),
+      inset 0 -1px 0 rgba(0,0,0,.18);
+  }
+  .report-btn:hover{
+    animation:none;transform:translateY(-2px);filter:brightness(1.05);
+    box-shadow:
+      0 14px 30px rgba(10,107,58,.36),
+      0 4px 10px rgba(10,107,58,.24),
+      0 0 22px rgba(18,138,78,.36),
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(0,0,0,.12);
+  }
+  .report-btn:active{animation:none;transform:translateY(0) scale(.99);filter:brightness(.98)}
+  .report-btn:focus-visible{outline:2px solid var(--good);outline-offset:3px}
+  /* chat icon in a soft white disc, same as the Join us button */
+  .report-btn svg{
+    width:30px;height:30px;flex:none;padding:6px;border-radius:50%;
+    background:rgba(255,255,255,.20);color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  }
 
   /* compact search, A–Z inside */
   .search{position:relative;margin-top:.55rem}
@@ -878,7 +930,7 @@
     .detail-content{padding:.6rem 1rem 1rem}
     .supply-photo{flex-basis:128px;min-height:128px}
     .detail-chip{min-height:2.35rem;font-size:.86rem}
-    .report-btn{min-height:2.9rem;font-size:.86rem}
+    .report-btn{min-height:3.3rem;font-size:1rem}
     .dev{padding:.85rem 1rem;gap:1rem}
     .dev-photo{width:72px;height:72px}
     .dev img{width:68px;height:68px}
@@ -961,7 +1013,7 @@
     .detail-grid{gap:.55rem}
     .supply-photo{flex-basis:76px;min-height:88px}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
-    .report-btn{font-size:.76rem;padding:.5rem .6rem}
+    .report-btn{font-size:.86rem;padding:.6rem .7rem;min-height:3rem}
     .dev{gap:.6rem;padding:.6rem .7rem}
     .dev-photo{width:54px;height:54px}
     .dev img{width:50px;height:50px}
@@ -995,7 +1047,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
-    .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,
+    .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,.report-btn,
     .theme-btn.cast-light,.theme-btn.cast-dark,.theme-wave,
     .popup-backdrop,.popup,.dev,.dev-photo::before,.row-name.is-scrolling .row-name-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
