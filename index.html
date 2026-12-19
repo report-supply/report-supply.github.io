@@ -335,16 +335,18 @@
   }
 
   /* report button below the list, stretched to the full list width.
-     Simple flat tint that follows the open section through the
-     --accent variables: pale green on Good, pale amber on Bad
-     (dark theme included). No gradient, glow, or animation —
-     just a plain colour change when the tab switches. */
+     Mostly neutral surface/ink, with only a faint hint of the open
+     section's colour mixed in through the --accent variables:
+     barely-green on Good, barely-amber on Bad (dark theme included).
+     No gradient, glow, or animation — just a plain colour change
+     when the tab switches. */
   .report-btn{
     display:flex;align-items:center;justify-content:center;gap:.5rem;
     width:100%;min-height:3rem;
     margin:1rem 0 .35rem;padding:.7rem 1rem;
-    border:1px solid var(--accent);border-radius:10px;
-    background:var(--accent-bg);color:var(--accent-ink);
+    border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:10px;
+    background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));
+    color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink));
     font-size:.95rem;font-weight:800;letter-spacing:.01em;
     line-height:1.35;text-align:center;text-decoration:none;
     box-shadow:var(--shadow);
@@ -352,7 +354,7 @@
   }
   .report-btn:hover{filter:brightness(.98)}
   .report-btn:active{transform:scale(.99)}
-  .report-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .report-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,var(--line));outline-offset:3px}
   .report-btn svg{width:19px;height:19px;flex:none}
 
   /* compact search, A–Z inside */
