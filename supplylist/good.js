@@ -80,5 +80,6 @@ var GOOD = [
   ["JB Global",""],
   ["Safa Supply","","+966 53 603 4066","","Kala Building"],
   ["Delta Gulf Contracting Co","","+966 59 737 9260 / +966 53 693 8441"],
-  ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7"]
+  ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7"],
+  ["Suhana Global",""]
 ];
