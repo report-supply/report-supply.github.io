@@ -572,8 +572,8 @@
      pfp. Physics in the script at the end: no gravity, no bounce
      effects, and no collision between the balls — they pass
      through each other. overflow:hidden on .dev clips both to the
-     card, so the part of a ball past an edge (at most 30% of the
-     big ball's width, 5% of the small one's) is only ever visible
+     card, so the part of a ball past an edge (at most 10% of the
+     big ball's width, 8% of the small one's) is only ever visible
      inside the profile container and never on the page background.
      Both balls are the same solid accent (--dev, following the
      Good/Bad tab) at the same 10% opacity, with no border or rim,
@@ -649,11 +649,23 @@
     .dev-links{align-items:center}
   }
 
+  /* footer sits well clear of the developer card above it.
+     Mobile: the three parts stack centred with even spacing.
+     Desktop/big screens: one single centred line, no wrapping,
+     with equal gaps between the three parts. */
   footer{
-    padding:1.8rem 1rem 2.4rem;text-align:center;
-    color:var(--faint);font-size:.84rem;line-height:1.6;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.4rem;margin-top:1.4rem;
+    padding:2.1rem 1rem 2.6rem;text-align:center;
+    color:var(--faint);font-size:.84rem;line-height:1.5;
   }
-  footer p{margin:.15rem 0}
+  footer p{margin:0}
+  .footer-privacy{display:inline-flex;align-items:center;gap:.4rem;margin:0}
+  .footer-dot{color:var(--faint);line-height:1}
+  @media (min-width:768px){
+    footer{flex-direction:row;flex-wrap:nowrap;gap:1rem;white-space:nowrap}
+    footer p,.footer-privacy{white-space:nowrap}
+  }
   .footer-made{color:var(--muted);font-weight:600}
   .heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}
   @keyframes heartbeat{
@@ -663,8 +675,8 @@
   }
   /* blue like the submit page footer (--trusted #1d6fe0), no underline */
   .privacy-link{
-    background:none;border:0;padding:.2rem;color:var(--trusted);
-    font-weight:650;cursor:pointer;
+    background:none;border:0;padding:0 .1rem;color:var(--trusted);
+    font:inherit;font-weight:650;line-height:inherit;cursor:pointer;
   }
   .privacy-link:hover{text-decoration:underline;text-underline-offset:3px}
   .privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
@@ -1076,7 +1088,7 @@
 <footer class="wrap">
   <p class="footer-made">Made with <span class="heart" aria-hidden="true">❤️</span> from Bangladesh.</p>
   <p>© <span id="year">2026</span> All Rights Reserved.</p>
-  <button class="privacy-link" id="privacy-open" type="button">Privacy policy</button>
+  <p class="footer-privacy"><span class="footer-dot" aria-hidden="true">•</span><button class="privacy-link" id="privacy-open" type="button">Privacy policy</button></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1913,7 +1925,7 @@ openPopup(false);
    behind it (CSS z-index) and pass behind the pfp.
    The big ball is 150% of the small one's size and moves slower
    (15px/s against 30px/s). Each may travel a little past an edge
-   before reflecting — at most 17% of the big ball's width and 8%
+   before reflecting — at most 10% of the big ball's width and 8%
    of the small one's — and the card's overflow:hidden clips them
    there, so the part past the edge is never visible on the page
    background; they only ever show inside the profile container.
@@ -1926,9 +1938,9 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, ready = false, last = 0, raf = 0, onScreen = false;
   /* overflow: fraction of the ball's width allowed past an edge
-     before it reflects (.17 = at most 17% out, .08 = at most 8%) */
+     before it reflects (.10 = at most 10% out, .08 = at most 8%) */
   var balls = [
-    { el: bigEl,   scale: 1.5, speed: 15, overflow: 0.17, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
+    { el: bigEl,   scale: 1.5, speed: 15, overflow: 0.10, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
     { el: smallEl, scale: 1,   speed: 30, overflow: 0.08, r: 22, x: 0, y: 0, vx: 0, vy: 0 }
   ];
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
@@ -1987,7 +1999,7 @@ openPopup(false);
       b.x += b.vx * dt; b.y += b.vy * dt;
       /* reflect off the walls: mirror the overshoot back inside
          the travel bounds and flip that velocity component. Those
-         bounds sit slightly past the card edges (17% of the big
+         bounds sit slightly past the card edges (10% of the big
          ball's width, 8% of the small one's), and the card's
          overflow:hidden hides whatever crosses them. */
       var xLo = lo(b), xHi = hi(b, W), yLo = lo(b), yHi = hi(b, H);
