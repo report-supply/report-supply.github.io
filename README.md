@@ -17,6 +17,15 @@ A community-reported supplier directory for Jubail, Saudi Arabia — helping wor
 - Welcome popup on every open/refresh, privacy policy in the footer, total visit counter, and a sticky "Join us" WhatsApp channel button.
 - "Want to add more suppliers? Report us." opens the [submit page](https://report-supply.github.io/submit/) — report a Good or Bad/Fraud supplier there and a success popup confirms it, no redirect.
 
+## Maintaining the lists
+
+Supplier data lives outside `index.html`:
+
+- `supplylist/good.js` — Good suppliers (`var GOOD`)
+- `supplylist/bad.js` — Bad / fraud suppliers (`var BAD`)
+
+`index.html` loads both files with script tags. To add or edit a supplier, edit the matching file in `supplylist/` — each entry is `[name, description, phone, critical, location, channelLink, "", label]` and only the name is required. The format is also documented at the top of each file.
+
 ## Contributing
 
 Lists are based on community reports. To add or correct a supplier, use the [submit page](https://report-supply.github.io/submit/), or report via WhatsApp or email from the site's developer card.
@@ -29,6 +38,4 @@ Lists are based on community reports. To add or correct a supplier, use the [sub
 - WhatsApp: +966 57 049 3263
 - Email: ksa.official.report@gmail.com
 
-Made with ❤️ from Bangladesh. 
-
-© All Rights Reserved.
+Made with ❤️ from Bangladesh. © All Rights Reserved.
