@@ -1876,23 +1876,24 @@ document.getElementById("meta-bad").textContent = BAD.length;
 render();
 openPopup(false);
 
-/* ---------- developer card: bouncing circle ----------
-   No gravity: the ball travels in straight lines at a constant
-   speed and reflects off the card walls (angle in = angle out,
-   speed preserved), with a slight random deflection on each
-   bounce so the path never settles into a repeating loop. It
-   never slows down or stops. There is no collision with the
-   photo — the ball sits behind it (CSS z-index) and passes
-   behind the pfp, while the card's overflow:hidden and the
-   wall reflection keep it inside the container. Only runs
+/* ---------- developer card: drifting circle ----------
+   No gravity, no bounce effects: the ball travels in straight
+   lines at a slow constant speed and smoothly reflects off the
+   card walls (angle in = angle out, speed preserved, no squash
+   or stretch on impact), with a slight random deflection on
+   each reflection so the path never settles into a repeating
+   loop. It never slows down or stops. There is no collision
+   with the photo — the ball sits behind it (CSS z-index) and
+   passes behind the pfp, while the card's overflow:hidden and
+   the wall reflection keep it inside the container. Only runs
    while the card is on screen. */
 (function(){
   var card = document.querySelector(".dev");
   var ball = card && card.querySelector(".dev-ball");
   if (!card || !ball) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var W = 0, H = 0, R = 22, x = 0, y = 0, vx = 0, vy = 0, sx = 1, sy = 1;
-  var SPEED = 130; /* px/s, constant — no gravity, no drag, no energy loss */
+  var W = 0, H = 0, R = 22, x = 0, y = 0, vx = 0, vy = 0;
+  var SPEED = 85; /* px/s, constant — no gravity, no drag, no energy loss */
   var ready = false, last = 0, raf = 0, onScreen = false;
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   /* keep both components healthy so it never slides along one axis */
@@ -1929,14 +1930,12 @@ openPopup(false);
     x += vx * dt; y += vy * dt;
     /* reflect off the walls: mirror the overshoot back inside and
        flip that velocity component, so it always stays in the card */
-    if (x < R){ x = 2 * R - x; vx = Math.abs(vx); sx = 0.9; sy = 1.1; deflect(); }
-    else if (x > W - R){ x = 2 * (W - R) - x; vx = -Math.abs(vx); sx = 0.9; sy = 1.1; deflect(); }
-    if (y < R){ y = 2 * R - y; vy = Math.abs(vy); sx = 1.1; sy = 0.9; deflect(); }
-    else if (y > H - R){ y = 2 * (H - R) - y; vy = -Math.abs(vy); sx = 1.1; sy = 0.9; deflect(); }
+    if (x < R){ x = 2 * R - x; vx = Math.abs(vx); deflect(); }
+    else if (x > W - R){ x = 2 * (W - R) - x; vx = -Math.abs(vx); deflect(); }
+    if (y < R){ y = 2 * R - y; vy = Math.abs(vy); deflect(); }
+    else if (y > H - R){ y = 2 * (H - R) - y; vy = -Math.abs(vy); deflect(); }
     x = clamp(x, R, W - R); y = clamp(y, R, H - R);
-    var k = Math.min(1, dt * 9);
-    sx += (1 - sx) * k; sy += (1 - sy) * k;
-    ball.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+    ball.style.transform = "translate3d(" + (x - R).toFixed(1) + "px," + (y - R).toFixed(1) + "px,0)";
     raf = requestAnimationFrame(step);
   }
   function go(){ if (!raf && onScreen && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(step); } }
