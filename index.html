@@ -1117,7 +1117,7 @@
         <svg class="popup-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
         <svg class="check-privacy" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40"/><path d="M28 46 L40 58 L64 32"/></svg>
       </span>
-      <h2 id="popup-title">Read before visiting:</h2>
+      <h2 id="popup-title">Important Notice:</h2>
     </div>
     <div id="popup-welcome">
       <p>This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.</p>
@@ -1655,7 +1655,7 @@ function openPopup(showPrivacy){
   document.getElementById("popup-welcome").hidden = !!showPrivacy;
   document.getElementById("popup-privacy").hidden = !showPrivacy;
   document.getElementById("popup-title").textContent =
-    showPrivacy ? "Privacy Policy" : "Read before visiting:";
+    showPrivacy ? "Privacy Policy" : "Important Notice:";
   document.getElementById("popup-close-label").textContent =
     showPrivacy ? "Done" : "I understand";
   document.getElementById("popup-card").classList.toggle("is-privacy", !!showPrivacy);
