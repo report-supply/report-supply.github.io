@@ -113,5 +113,6 @@ var BAD = [
   ["Arab Planet Cont. Co. LLC","","","critical","","","","fraud"],
   ["Source Experts Con. Co.",""],
   ["Blue Lines",""],
-  ["EYC - ESHRAQA Supply",""]
+  ["EYC - ESHRAQA Supply",""],
+  ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"]
 ];
