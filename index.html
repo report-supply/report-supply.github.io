@@ -1098,7 +1098,7 @@ var GOOD = [
   ["Yas International",""],
   ["Fame",""],
   ["Noori Requirements","","","","","","","trusted"],
-  ["IP - Industrial Plannet Gen. Co. Est.","","","","","","","trusted"],
+  ["IP - Industrial Plannet Gen. Co. Est.","","","","https://maps.app.goo.gl/8jJL3crgbuVmFBr76","https://whatsapp.com/channel/0029VbBU9UH0wak1ccrSDA3S","","trusted"],
   ["Asian Innovation","","+966 56 331 9002 / +966 58 013 3908","","","","","trusted"],
   ["Al Mirza Supply","","+966 54 684 7591"],
   ["SKC","","","","","","","trusted"],
@@ -1340,9 +1340,15 @@ function rowHTML(item, index, score){
   if (score !== null) inner += '<span class="match">' + Math.round(score * 100) + '%</span>';
   inner += '<span class="num">#' + (index + 1) + '</span>';
   var location = item[4] || "", groupLink = item[5] || "";
-  var locationChip = '<span class="detail-chip' + (location ? '' : ' is-placeholder') + '">'
-    + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
-    + '<span class="chip-value">' + esc(location || "Not added yet") + '</span></span></span>';
+  /* a location that is a URL (e.g. a Maps link) becomes a tappable
+     chip opening it; plain text locations show as-is */
+  var locationChip = /^https?:\/\//.test(location)
+    ? '<a class="detail-chip" tabindex="-1" href="' + esc(location) + '" target="_blank" rel="noopener">'
+      + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
+      + '<span class="chip-value">View on Maps</span></span></a>'
+    : '<span class="detail-chip' + (location ? '' : ' is-placeholder') + '">'
+      + ICON_PIN + '<span class="chip-text"><b>Location:</b>'
+      + '<span class="chip-value">' + esc(location || "Not added yet") + '</span></span></span>';
   /* phone may hold several numbers separated by " / " — each
      gets its own tappable Contact info chip */
   var phones = phone ? phone.split(" / ") : [];
