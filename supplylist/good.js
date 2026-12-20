@@ -85,5 +85,7 @@ var GOOD = [
   ["Highness Development",""],
   ["Gulf Island Supply","Make some troubles sometimes."],
   ["MZZ Supply",""],
-  ["SMB Requirements",""]
+  ["SMB Requirements",""],
+  ["Mechsolvix Gen Con. Est.",""],
+  ["BLUETECH Pro Con. Co.",""]
 ];
