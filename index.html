@@ -907,8 +907,7 @@
     .row-name-track .row-name-text:last-child{display:none !important}
   }
 </style>
-<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script></head>
 <body data-tab="good">
 
 <header class="brand">
@@ -1192,7 +1191,7 @@ var BAD = [
   ["Sumoua",""],
   ["Core Team",""],
   ["Value Star",""],
-  ["MAAS Industrial Service",""],
+  ["MAAS Industrial Service","7 months' salary delayed"],
   ["NABATAT Contracting Company",""],
   ["Telekom Company Mk",""],
   ["Eastern Link General Contracting",""],
@@ -1807,6 +1806,5 @@ document.getElementById("meta-bad").textContent = BAD.length;
 render();
 openPopup(false);
 </script>
-<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#theme-btn")){setTimeout(function(){try{localStorage.setItem("theme",document.documentElement.dataset.theme||"light")}catch(_){}},80)}},true);</script>
-</body>
+<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#theme-btn")){setTimeout(function(){try{localStorage.setItem("theme",document.documentElement.dataset.theme||"light")}catch(_){}},80)}},true);</script></body>
 </html>
