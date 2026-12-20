@@ -1892,7 +1892,7 @@ openPopup(false);
   if (!card || !ball) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, R = 22, x = 0, y = 0, vx = 0, vy = 0, sx = 1, sy = 1;
-  var SPEED = 165; /* px/s, constant — no gravity, no drag, no energy loss */
+  var SPEED = 130; /* px/s, constant — no gravity, no drag, no energy loss */
   var ready = false, last = 0, raf = 0, onScreen = false;
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   /* keep both components healthy so it never slides along one axis */
