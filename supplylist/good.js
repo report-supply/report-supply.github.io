@@ -83,5 +83,6 @@ var GOOD = [
   ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7"],
   ["Suhana Global",""],
   ["Highness Development",""],
-  ["Gulf Island Supply","Make some troubles sometimes."]
+  ["Gulf Island Supply","Make some troubles sometimes."],
+  ["MZZ Supply",""]
 ];
