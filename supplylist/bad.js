@@ -110,5 +110,6 @@ var BAD = [
   ["Expert Unity Supplier",""],
   ["ASGC",""],
   ["RAMA Gulf Contracting Company",""],
-  ["Red Allied International","Salary issue"]
+  ["Red Allied International","Salary issue"],
+  ["Arab Planet Cont. Co. LLC",""]
 ];
