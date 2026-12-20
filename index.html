@@ -633,6 +633,9 @@
     transition:color .2s ease,transform .2s ease;
   }
   .dev a:hover{color:var(--ink);transform:translateX(2px)}
+  /* "(Don't Call)" beside the number, in the card accent that
+     follows the Good/Bad tab (green on Good, amber on Bad) */
+  .dev-no-call{color:var(--dev);font-weight:700;white-space:nowrap;transition:color var(--theme-dur) var(--theme-ease)}
   .dev a:focus-visible{outline-color:var(--dev)}
 
   @media (min-width:768px){
@@ -1088,7 +1091,7 @@
       <div class="dev-links">
         <a href="https://wa.me/966570493263?text=-From%20Jubail%20Supply%20Web%2C%20I%20want%20to%20report%20something!" target="_blank" rel="noopener" aria-label="Chat with Habibullah Muaz on WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          +966 57 049 3263
+          <span>+966 57 049 3263 <span class="dev-no-call">(Don't Call)</span></span>
         </a>
         <a href="mailto:ksa.official.report@gmail.com?subject=Report%20for%20Jubail%20Supply%20Info&amp;body=Assalamu%20alaikum%2C%0A%0A-From%20Jubail%20Supply%20Web%2C%20I%20want%20to%20report%20something!%0A%0ASupplier%20name%3A%0AGood%20or%20bad%3A%0AWhat%20happened%20(salary%2C%20payment%2C%20other)%3A%0A">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
