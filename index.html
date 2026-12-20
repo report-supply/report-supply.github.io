@@ -814,7 +814,7 @@
   .popup-note{
     background:var(--surface-2);border:1px solid var(--line);
     border-radius:9px;padding:.8rem .9rem;color:var(--critical) !important;
-    font-weight:700;text-align:center;font-size:1.08rem;line-height:1.4;
+    font-weight:700;text-align:center;font-size:1.25rem;line-height:1.4;
   }
   .popup h3{
     margin:0 0 .4rem;font-family:"IBM Plex Mono",monospace;
@@ -1030,7 +1030,7 @@
     <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
   </button>
   <h1><span class="jubail">Jubail</span> Supply Info</h1>
-  <p class="motto">Together, we will help to get jobs.</p>
+  <p class="motto">Together, we can help you find jobs.</p>
   <div class="meta">
     <span><b id="meta-good"></b> good</span>
     <span><b id="meta-bad"></b> bad</span>
@@ -1117,7 +1117,7 @@
         <svg class="popup-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
         <svg class="check-privacy" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40"/><path d="M28 46 L40 58 L64 32"/></svg>
       </span>
-      <h2 id="popup-title">Before you join any supplier</h2>
+      <h2 id="popup-title">Read before visiting:</h2>
     </div>
     <div id="popup-welcome">
       <p>This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.</p>
@@ -1655,7 +1655,7 @@ function openPopup(showPrivacy){
   document.getElementById("popup-welcome").hidden = !!showPrivacy;
   document.getElementById("popup-privacy").hidden = !showPrivacy;
   document.getElementById("popup-title").textContent =
-    showPrivacy ? "Privacy Policy" : "Before you join any supplier";
+    showPrivacy ? "Privacy Policy" : "Read before visiting:";
   document.getElementById("popup-close-label").textContent =
     showPrivacy ? "Done" : "I understand";
   document.getElementById("popup-card").classList.toggle("is-privacy", !!showPrivacy);
