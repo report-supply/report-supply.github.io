@@ -83,7 +83,6 @@ var BAD = [
   ["MBCE - Middle Bahrain Contracting EST","","+966 53 001 8713"],
   ["Adnoc Arabia for Operation and Maintenance",""],
   ["Ajasco",""],
-  ["Allied Star",""],
   ["Whitepaper","Supply — 3 months' salary not paid"],
   ["Rasha",""],
   ["Fmfyc Company",""],
@@ -113,5 +112,6 @@ var BAD = [
   ["Red Allied International","Salary issue"],
   ["Arab Planet Cont. Co. LLC","","","critical","","","","fraud"],
   ["Source Experts Con. Co.",""],
-  ["Blue Lines",""]
+  ["Blue Lines",""],
+  ["EYC - ESHRAQA Supply",""]
 ];

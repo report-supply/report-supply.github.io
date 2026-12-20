@@ -87,5 +87,6 @@ var GOOD = [
   ["MZZ Supply",""],
   ["SMB Requirements",""],
   ["Mechsolvix Gen Con. Est.",""],
-  ["BLUETECH Pro Con. Co.",""]
+  ["BLUETECH Pro Con. Co.",""],
+  ["Allied Star",""]
 ];
