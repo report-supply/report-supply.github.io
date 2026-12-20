@@ -82,5 +82,6 @@ var GOOD = [
   ["Delta Gulf Contracting Co","","+966 59 737 9260 / +966 53 693 8441"],
   ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7"],
   ["Suhana Global",""],
-  ["Highness Development",""]
+  ["Highness Development",""],
+  ["Gulf Island Supply","Make some troubles sometimes."]
 ];
