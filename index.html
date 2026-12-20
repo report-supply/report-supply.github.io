@@ -661,18 +661,20 @@
 
   /* Footer: plain centred text with natural spacing.
      Small screens stack the three parts, each on its own line;
-     wider screens read as one line. The gap above comes mostly
-     from main's bottom padding, so the footer adds only a little
-     of its own — no big empty band under the profile card. */
-  footer{
+     wider screens read as one line. A clear gap sits between
+     the profile card above and the footer text. The selector
+     is footer.wrap on purpose: the plain footer rule lost to
+     .wrap's padding shorthand, which zeroed this spacing and
+     left the footer text touching the profile card. */
+  footer.wrap{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:.3rem;margin-top:0;
-    padding:.5rem 1rem 2.4rem;text-align:center;
+    gap:.3rem;margin-top:2rem;
+    padding-top:.45rem;padding-bottom:2.4rem;text-align:center;
     color:var(--faint);font-size:.84rem;line-height:1.45;
   }
   footer p{margin:0}
   @media (min-width:640px){
-    footer{flex-direction:row;flex-wrap:wrap;column-gap:.5rem;row-gap:.3rem}
+    footer.wrap{flex-direction:row;flex-wrap:wrap;column-gap:.5rem;row-gap:.3rem}
     footer p{white-space:nowrap}
   }
   .footer-made{color:var(--muted);font-weight:600}
@@ -857,8 +859,11 @@
     animation:check-draw .45s .65s ease forwards;
   }
   @keyframes check-draw{to{stroke-dashoffset:0}}
+  /* generous top margin so the button never crowds the text
+     above it (this margin collapses with the note's bottom
+     margin, so this value is the actual gap) */
   .popup-btn{
-    width:100%;min-height:2.8rem;margin-top:.6rem;border:0;border-radius:8px;
+    width:100%;min-height:2.8rem;margin-top:1.35rem;border:0;border-radius:8px;
     background:var(--accent);color:#fff;font-weight:800;font-size:.97rem;
     display:flex;align-items:center;justify-content:center;gap:.5rem;
     transition:background-color var(--theme-dur) var(--theme-ease),filter .2s ease,transform .15s ease;
@@ -1095,9 +1100,9 @@
 </main>
 
 <footer class="wrap">
-  <p class="footer-made">Made with <span class="heart" aria-hidden="true">❤️</span> from Bangladesh.</p>
-  <p>© <span id="year">2026</span> All Rights Reserved.</p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy policy</button></p>
+  <p class="footer-made">Made with <span class="heart" aria-hidden="true">❤️</span> from Bangladesh</p>
+  <p>© <span id="year">2026</span> All Rights Reserved</p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1853,7 +1858,7 @@ function openPopup(showPrivacy){
   document.getElementById("popup-welcome").hidden = !!showPrivacy;
   document.getElementById("popup-privacy").hidden = !showPrivacy;
   document.getElementById("popup-title").textContent =
-    showPrivacy ? "Privacy policy" : "Before you join any supplier";
+    showPrivacy ? "Privacy Policy" : "Before you join any supplier";
   document.getElementById("popup-close-label").textContent =
     showPrivacy ? "Done" : "I understand";
   document.getElementById("popup-card").classList.toggle("is-privacy", !!showPrivacy);
