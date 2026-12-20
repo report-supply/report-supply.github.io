@@ -507,30 +507,30 @@
   /* ---------- developer ---------- */
   .dev{
     position:relative;overflow:hidden;
-    display:flex;gap:.7rem;align-items:center;
+    display:flex;gap:.95rem;align-items:center;
     /* simple border in the same line colour as the list and
        chips elsewhere on the site — not the Good/Bad accent */
     border:1px solid var(--line);border-radius:10px;
-    box-shadow:var(--shadow);padding:.6rem .75rem;margin-top:.7rem;margin-bottom:.7rem;
-    /* a little more compact — label, icons and the picture
-       frame shimmer follow the Good/Bad tab and theme */
+    box-shadow:var(--shadow);padding:.9rem 1rem .9rem 1.3rem;margin-top:.85rem;margin-bottom:.85rem;
+    /* roomier again, with extra left inset so the picture and
+       text sit clear of the card edge; label, icons and the
+       picture frame follow the Good/Bad tab and theme */
     background:var(--surface);
   }
   .dev>*{position:relative;z-index:1}
   /* picture stays completely still, shown vertical 5:4 portrait
-     (height:width = 5:4, taller than wide) with only slightly
-     rounded corners. Around it, a thinner (1px) accent frame
-     layer sits behind the picture, so only its edge shows as
-     the border, coloured by the Good/Bad tab and light/dark
-     theme (see the --dev-frame-* variables above). Instead of
-     rotating, a soft diagonal light sweep shimmers across the
-     frame — brightening each rounded edge as it passes, then
-     resting — while small glows at the four corners pulse in the
-     order the light reaches them (top-left, then top-right and
-     bottom-left together, then bottom-right). Only the frame
-     layer and corner glows animate, never the picture. */
+     (60x75, taller than wide) with only slightly rounded
+     corners. Around it, a thin (1px) accent frame layer sits
+     behind the picture, so only its edge shows as the border,
+     coloured by the Good/Bad tab and light/dark theme (see the
+     --dev-frame-* variables above: Good green, Bad amber).
+     The frame breathes in a continuous, elegant pulse - its
+     glow and brightness swell and soften smoothly, never
+     resting, never shaking/floating/rotating the picture.
+     Only the frame layer animates, never the picture itself.
+     Reduced-motion users get the static frame (see below). */
   .dev-photo{
-    position:relative;flex:none;width:58px;height:72px;
+    position:relative;flex:none;width:62px;height:77px;
     display:grid;place-items:center;
     /* profile picture is display-only: no select, no iOS long-press
        callout (Save Image / Copy), no drag */
@@ -540,45 +540,24 @@
   /* transparent shield over the photo itself, so right-click and
      long-press never land on the <img> (no Save / Copy image menu) */
   .dev-photo::after{
-    content:"";position:absolute;inset:1px;border-radius:6px;z-index:2;
+    content:"";position:absolute;inset:1px;border-radius:4px;z-index:2;
     -webkit-touch-callout:none;
   }
   .dev-photo::before{
-    content:"";position:absolute;inset:0;border-radius:7px;
-    /* top layer: the travelling light band, parked off-frame at
-       rest; bottom layer: the steady accent frame gradient */
-    background:
-      linear-gradient(115deg,transparent 42%,var(--dev-sheen-strong) 50%,transparent 58%),
-      linear-gradient(160deg,var(--dev-frame-a),var(--dev-frame-b) 55%,var(--dev-frame-a));
-    background-size:260% 260%,100% 100%;
-    background-position:140% 140%,0 0;
-    animation:dev-shimmer 4.6s cubic-bezier(.45,0,.25,1) infinite;
+    content:"";position:absolute;inset:0;border-radius:5px;
+    background:linear-gradient(160deg,var(--dev-frame-a),var(--dev-frame-b) 55%,var(--dev-frame-a));
+    animation:dev-pulse 2.8s ease-in-out infinite;
   }
-  @keyframes dev-shimmer{
-    0%{background-position:140% 140%,0 0;box-shadow:0 0 0 transparent}
-    27%{box-shadow:0 0 8px var(--dev-glow)}
-    55%,100%{background-position:-40% -40%,0 0;box-shadow:0 0 0 transparent}
+  /* continuous breathing pulse: glow swells and softens */
+  @keyframes dev-pulse{
+    0%,100%{box-shadow:0 0 3px 0 var(--dev-glow);filter:brightness(1)}
+    50%{box-shadow:0 0 14px 2px var(--dev-glow);filter:brightness(1.28)}
   }
-  /* soft glow centred on each rounded corner of the frame,
-     pulsing as the sweep reaches it */
-  .dev-corner{
-    position:absolute;width:7px;height:7px;border-radius:50%;z-index:3;
-    pointer-events:none;opacity:.15;
-    background:radial-gradient(circle,var(--dev-sheen-strong) 0%,var(--dev-glow) 45%,transparent 72%);
-    animation:dev-corner-pulse 4.6s ease-in-out infinite;
-  }
-  .dev-corner-tl{top:0;left:0}
-  .dev-corner-tr{top:0;right:0;animation-delay:.45s}
-  .dev-corner-bl{bottom:0;left:0;animation-delay:.45s}
-  .dev-corner-br{bottom:0;right:0;animation-delay:.9s}
-  @keyframes dev-corner-pulse{
-    0%,30%,100%{opacity:.15;transform:scale(.8)}
-    12%{opacity:.95;transform:scale(1.2)}
-  }
+  .dev-corner{display:none}
   .dev img{
-    /* exactly vertical 5:4 portrait (56 wide x 70 tall); the 1px
+    /* exactly vertical 5:4 portrait (60 wide x 75 tall); the 1px
        border layer peeks out around it */
-    width:56px;height:70px;border-radius:6px;object-fit:cover;flex:none;
+    width:60px;height:75px;border-radius:4px;object-fit:cover;flex:none;
     /* square source cropped to portrait: centred, so the sides
        take the crop and the subject stays fully in frame */
     object-position:center center;
@@ -589,16 +568,16 @@
     -webkit-touch-callout:none;
   }
   @media (max-width:420px){
-    .dev{gap:.6rem;padding:.55rem .65rem}
-    .dev-photo{width:54px;height:67px}
-    .dev img{width:52px;height:65px}
+    .dev{gap:.85rem;padding:.8rem .9rem .8rem 1.1rem}
+    .dev-photo{width:58px;height:72px}
+    .dev img{width:56px;height:70px}
   }
   .dev .label{
     font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;
     letter-spacing:.14em;text-transform:uppercase;color:var(--dev);transition:color var(--theme-dur) var(--theme-ease);
   }
-  .dev h2{margin:.05rem 0 .2rem;font-size:1.02rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-  .dev p{margin:0;display:flex;flex-wrap:wrap;gap:.15rem .85rem;font-size:.84rem;line-height:1.4}
+  .dev h2{margin:.1rem 0 .3rem;font-size:1.02rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .dev p{margin:0;display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.84rem;line-height:1.45}
   .dev a{
     color:var(--muted);text-decoration:none;font-weight:600;
     display:inline-flex;align-items:center;gap:.32rem;padding:.1rem 0;overflow-wrap:anywhere;
@@ -916,9 +895,9 @@
     .detail-content{padding:.45rem .65rem .75rem}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
     .report-btn{font-size:.86rem;padding:.6rem .7rem;min-height:3rem}
-    .dev{gap:.55rem;padding:.5rem .6rem}
-    .dev-photo{width:50px;height:62px}
-    .dev img{width:48px;height:60px}
+    .dev{gap:.75rem;padding:.75rem .8rem .75rem 1rem}
+    .dev-photo{width:54px;height:67px}
+    .dev img{width:52px;height:65px}
     .dev h2{font-size:.98rem}
     .dev p{font-size:.8rem;gap:.1rem .65rem}
     .popup{padding:1.1rem 1rem 1rem}
@@ -931,7 +910,7 @@
 
   /* very narrow screens: developer card stacks and centres */
   @media (max-width:340px){
-    .dev{flex-direction:column;text-align:center;gap:.6rem}
+    .dev{flex-direction:column;text-align:center;gap:.7rem;padding:.9rem 1rem}
     .dev p{justify-content:center}
   }
 
