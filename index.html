@@ -567,19 +567,19 @@
   }
   @keyframes dev-photo-in{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
 
-  /* Two soft circles drifting inside the card, behind the photo
+  /* Two solid circles drifting inside the card, behind the photo
      and text (z-index 0, siblings are 1) so they pass behind the
      pfp. Physics in the script at the end: no gravity, no bounce
      effects, and no collision between the balls — they pass
      through each other. overflow:hidden on .dev clips both to the
-     card, so even the big ball, which is allowed to travel up to
-     30% of its diameter past an edge (small ball: 5%), is only ever visible inside
-     the profile container and never on the page background.
-     --dev-ball-alpha is both balls' opacity: 10% each, equal.
-     Both tints are translucent, so where the balls overlap they
-     stack into a deeper mixed lens instead of one covering the other.
-     No blend modes:
-     they let the big ball paint outside the card's clip. */
+     card, so the part of a ball past an edge (at most 30% of the
+     big ball's width, 5% of the small one's) is only ever visible
+     inside the profile container and never on the page background.
+     Both balls are the same solid accent (--dev, following the
+     Good/Bad tab) at the same 10% opacity, with no border or rim,
+     so where they overlap the two translucent fills simply stack
+     into a deeper lens. No blend modes: they let a ball paint
+     outside the card's clip. */
   /* inner clip layer: the balls live in here so the part of the
      big ball past an edge is cut off at the card's rounded
      boundary, never showing on the page background */
@@ -588,18 +588,14 @@
   }
   .dev-balls>.dev-ball{
     position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;
-    width:44px;height:44px;background:var(--dev);opacity:var(--dev-ball-alpha,.1);
+    width:44px;height:44px;background:var(--dev);opacity:.1;
+    border:0;box-shadow:none;
     transition:background-color var(--theme-dur) var(--theme-ease);
   }
-  /* The big ball: 150% of the small one's size (set in the script),
-     slower, solid accent fill at the same 10% opacity as the small
-     ball, no border/rim/outline/shadow. */
-  .dev-balls>.dev-ball--big{
-    width:66px;height:66px;overflow:hidden;
-    background:var(--dev);opacity:var(--dev-ball-alpha,.1);
-    border:none;box-shadow:none;outline:none;
-    transition:background-color var(--theme-dur) var(--theme-ease);
-  }
+  /* The big ball: 150% of the small one's size (set in the script)
+     and slower, but otherwise identical — same solid accent fill
+     at the same 10% opacity, no border, rim, sheen or highlight. */
+  .dev-balls>.dev-ball--big{width:66px;height:66px}
   @media (prefers-reduced-motion: reduce){.dev-balls{display:none}}
 
   .dev-info{min-width:0;flex:1}
@@ -612,11 +608,11 @@
     content:"";width:6px;height:6px;border-radius:50%;background:var(--dev);
     box-shadow:0 0 0 3px color-mix(in srgb,var(--dev) 18%,transparent);
   }
-  /* Name on its own (no user icon), indented by one icon + gap so
-     its text starts in the same column as the call / mail text
-     below it. The gap under the name matches the gap between the
-     call and mail rows, so the three rows are evenly spaced. */
-  .dev h2{margin:.18rem 0 .42rem;padding-left:calc(16px + .5rem);font-size:1.08rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  /* Name on its own (no user icon), flush with the left edge of
+     the call / mail column below it — no indent before the name.
+     The gap under the name matches the gap between the call and
+     mail rows, so the three rows are evenly spaced. */
+  .dev h2{margin:.18rem 0 .42rem;padding-left:0;font-size:1.08rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   /* call / mail icons: one shared size, no background chip, same
      gap — so the icons and their text line up in columns */
   .dev a svg{display:block;width:16px;height:16px;flex:none;color:var(--dev);transition:color var(--theme-dur) var(--theme-ease)}
@@ -1912,16 +1908,16 @@ openPopup(false);
    on each reflection so the paths never settle into repeating
    loops. They never slow down or stop, and there is no collision
    between the two balls — they pass straight through each other,
-   their translucent tints mixing where they overlap.
+   their equal 10%-opacity solid fills stacking where they overlap.
    There is also no collision with the photo — the balls sit
    behind it (CSS z-index) and pass behind the pfp.
-   The small ball may travel up to 5% of its diameter past any
-   edge. The big ball is 150% of its size, moves slower, and may
-   travel up to 30% of its diameter past any edge before reflecting; the card's
-   overflow:hidden clips it there, so the part past the edge is
-   never visible on the page background — it only ever shows
-   inside the profile container. Only runs while the card is
-   on screen. */
+   The big ball is 150% of the small one's size and moves slower
+   (30px/s against 60px/s). Each may travel a little past an edge
+   before reflecting — at most 30% of the big ball's width and 5%
+   of the small one's — and the card's overflow:hidden clips them
+   there, so the part past the edge is never visible on the page
+   background; they only ever show inside the profile container.
+   Only runs while the card is on screen. */
 (function(){
   var card = document.querySelector(".dev");
   var smallEl = card && card.querySelector(".dev-ball:not(.dev-ball--big)");
@@ -1930,10 +1926,10 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, ready = false, last = 0, raf = 0, onScreen = false;
   /* overflow: fraction of the ball's width allowed past an edge
-     before it reflects (0 = kept fully inside, .3 = 30% of diameter out) */
+     before it reflects (.3 = at most 30% out, .05 = at most 5%) */
   var balls = [
-    { el: bigEl,   scale: 1.5, speed: 30, overflow: 0.3, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
-    { el: smallEl, scale: 1,   speed: 60, overflow: 0.05,   r: 22, x: 0, y: 0, vx: 0, vy: 0 }
+    { el: bigEl,   scale: 1.5, speed: 30, overflow: 0.3,  r: 33, x: 0, y: 0, vx: 0, vy: 0 },
+    { el: smallEl, scale: 1,   speed: 60, overflow: 0.05, r: 22, x: 0, y: 0, vx: 0, vy: 0 }
   ];
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   /* travel bounds for a ball's centre on one axis of length len */
@@ -1990,9 +1986,10 @@ openPopup(false);
     balls.forEach(function(b){
       b.x += b.vx * dt; b.y += b.vy * dt;
       /* reflect off the walls: mirror the overshoot back inside
-         the travel bounds and flip that velocity component. For
-         the big ball those bounds sit past the card edges, and
-         the card's overflow:hidden hides whatever crosses them. */
+         the travel bounds and flip that velocity component. Those
+         bounds sit slightly past the card edges (30% of the big
+         ball's width, 5% of the small one's), and the card's
+         overflow:hidden hides whatever crosses them. */
       var xLo = lo(b), xHi = hi(b, W), yLo = lo(b), yHi = hi(b, H);
       if (b.x < xLo){ b.x = 2 * xLo - b.x; b.vx = Math.abs(b.vx); deflect(b); }
       else if (b.x > xHi){ b.x = 2 * xHi - b.x; b.vx = -Math.abs(b.vx); deflect(b); }
@@ -2005,6 +2002,7 @@ openPopup(false);
       b.el.style.left = (b.x - b.r).toFixed(1) + "px";
       b.el.style.top = (b.y - b.r).toFixed(1) + "px";
     });
+    /* no ball-to-ball collision check: they pass through each other */
     raf = requestAnimationFrame(step);
   }
   function go(){ if (!raf && onScreen && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(step); } }
