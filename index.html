@@ -573,13 +573,12 @@
      effects, and no collision between the balls — they pass
      through each other. overflow:hidden on .dev clips both to the
      card, so even the big ball, which is allowed to travel up to
-     70% of its width past an edge, is only ever visible inside
+     30% of its diameter past an edge (small ball: 5%), is only ever visible inside
      the profile container and never on the page background.
-     --dev-ball-alpha is the small ball's opacity: 10%.
+     --dev-ball-alpha is both balls' opacity: 10% each, equal.
      Both tints are translucent, so where the balls overlap they
-     stack into a deeper mixed lens instead of one covering the
-     other, and the big ball's rim glow intensifies with the
-     overlap (the script feeds it --mix, 0 to 1). No blend modes:
+     stack into a deeper mixed lens instead of one covering the other.
+     No blend modes:
      they let the big ball paint outside the card's clip. */
   /* inner clip layer: the balls live in here so the part of the
      big ball past an edge is cut off at the card's rounded
@@ -593,34 +592,13 @@
     transition:background-color var(--theme-dur) var(--theme-ease);
   }
   /* The big ball: 150% of the small one's size (set in the script),
-     slower, and 10% more transparent — its fill is 9% alpha against
-     the small ball's 10%. It uses the brighter frame tint so the
-     overlap lens shifts hue as well as deepening, and carries the
-     extra effects: a faint rim, a soft inner glow, a slow sheen
-     sweeping round it and a gentle breathing highlight. The rim
-     and sheen sit above the fill's alpha so they stay readable
-     even though the fill itself is fainter. */
+     slower, solid accent fill at the same 10% opacity as the small
+     ball, no border/rim/outline/shadow. */
   .dev-balls>.dev-ball--big{
-    width:66px;height:66px;opacity:1;overflow:hidden;
-    background:color-mix(in srgb,var(--dev-frame-a) 9%,transparent);
-    border:1px solid color-mix(in srgb,var(--dev-frame-a) calc(30% + var(--mix,0) * 35%),transparent);
-    box-shadow:inset 0 0 calc(24px + var(--mix,0) * 20px) color-mix(in srgb,var(--dev-frame-a) calc(24% + var(--mix,0) * 34%),transparent);
-    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease);
-  }
-  .dev-balls>.dev-ball--big::before{ /* slow sheen sweeping round the orb */
-    content:"";position:absolute;inset:0;border-radius:50%;
-    background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,255,255,.38) 82%,transparent 100%);
-    animation:dev-ball-sheen 14s linear infinite;
-  }
-  .dev-balls>.dev-ball--big::after{ /* breathing highlight, upper left */
-    content:"";position:absolute;inset:12% 38% 38% 12%;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent);
-    animation:dev-ball-breathe 7s ease-in-out infinite alternate;
-  }
-  @keyframes dev-ball-sheen{to{transform:rotate(360deg)}}
-  @keyframes dev-ball-breathe{
-    from{transform:scale(.82);opacity:.55}
-    to{transform:scale(1.12);opacity:1}
+    width:66px;height:66px;overflow:hidden;
+    background:var(--dev);opacity:var(--dev-ball-alpha,.1);
+    border:none;box-shadow:none;outline:none;
+    transition:background-color var(--theme-dur) var(--theme-ease);
   }
   @media (prefers-reduced-motion: reduce){.dev-balls{display:none}}
 
@@ -1934,14 +1912,12 @@ openPopup(false);
    on each reflection so the paths never settle into repeating
    loops. They never slow down or stop, and there is no collision
    between the two balls — they pass straight through each other,
-   their translucent tints mixing where they overlap; the overlap
-   depth is fed to the big ball as --mix so its rim glow deepens
-   while the small ball is inside it.
+   their translucent tints mixing where they overlap.
    There is also no collision with the photo — the balls sit
    behind it (CSS z-index) and pass behind the pfp.
-   The small ball stays fully inside the card. The big ball is
-   150% of its size, moves slower, and may travel up to 70% of
-   its width past any edge before reflecting; the card's
+   The small ball may travel up to 5% of its diameter past any
+   edge. The big ball is 150% of its size, moves slower, and may
+   travel up to 30% of its diameter past any edge before reflecting; the card's
    overflow:hidden clips it there, so the part past the edge is
    never visible on the page background — it only ever shows
    inside the profile container. Only runs while the card is
@@ -1954,10 +1930,10 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, ready = false, last = 0, raf = 0, onScreen = false;
   /* overflow: fraction of the ball's width allowed past an edge
-     before it reflects (0 = kept fully inside, .7 = 70% out) */
+     before it reflects (0 = kept fully inside, .3 = 30% of diameter out) */
   var balls = [
-    { el: bigEl,   scale: 1.5, speed: 46, overflow: 0.7, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
-    { el: smallEl, scale: 1,   speed: 85, overflow: 0,   r: 22, x: 0, y: 0, vx: 0, vy: 0 }
+    { el: bigEl,   scale: 1.5, speed: 30, overflow: 0.3, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
+    { el: smallEl, scale: 1,   speed: 60, overflow: 0.05,   r: 22, x: 0, y: 0, vx: 0, vy: 0 }
   ];
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   /* travel bounds for a ball's centre on one axis of length len */
@@ -2029,14 +2005,6 @@ openPopup(false);
       b.el.style.left = (b.x - b.r).toFixed(1) + "px";
       b.el.style.top = (b.y - b.r).toFixed(1) + "px";
     });
-    var big = balls[0], small = balls[1];
-    var dx = big.x - small.x, dy = big.y - small.y;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    var mix = clamp((big.r + small.r - dist) / (2 * small.r), 0, 1);
-    if (Math.abs(mix - (big.mix || 0)) > 0.01){
-      big.mix = mix;
-      big.el.style.setProperty("--mix", mix.toFixed(3));
-    }
     raf = requestAnimationFrame(step);
   }
   function go(){ if (!raf && onScreen && !document.hidden){ last = performance.now(); raf = requestAnimationFrame(step); } }
