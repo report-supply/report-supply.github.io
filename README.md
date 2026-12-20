@@ -29,4 +29,5 @@ Lists are based on community reports. To add or correct a supplier, use the [sub
 - WhatsApp: +966 57 049 3263
 - Email: ksa.official.report@gmail.com
 
-Made with ❤️ from Bangladesh. © All Rights Reserved.
+Made with ❤️ from Bangladesh. 
+© All Rights Reserved.
