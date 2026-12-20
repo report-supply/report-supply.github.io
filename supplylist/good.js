@@ -88,5 +88,6 @@ var GOOD = [
   ["SMB Requirements",""],
   ["Mechsolvix Gen Con. Est.",""],
   ["BLUETECH Pro Con. Co.",""],
-  ["Allied Star",""]
+  ["Allied Star",""],
+  ["GREEN BD Supply",""]
 ];
