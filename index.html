@@ -1912,8 +1912,8 @@ openPopup(false);
    There is also no collision with the photo — the balls sit
    behind it (CSS z-index) and pass behind the pfp.
    The big ball is 150% of the small one's size and moves slower
-   (30px/s against 60px/s). Each may travel a little past an edge
-   before reflecting — at most 30% of the big ball's width and 5%
+   (15px/s against 30px/s). Each may travel a little past an edge
+   before reflecting — at most 17% of the big ball's width and 8%
    of the small one's — and the card's overflow:hidden clips them
    there, so the part past the edge is never visible on the page
    background; they only ever show inside the profile container.
@@ -1926,10 +1926,10 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, ready = false, last = 0, raf = 0, onScreen = false;
   /* overflow: fraction of the ball's width allowed past an edge
-     before it reflects (.3 = at most 30% out, .05 = at most 5%) */
+     before it reflects (.17 = at most 17% out, .08 = at most 8%) */
   var balls = [
-    { el: bigEl,   scale: 1.5, speed: 30, overflow: 0.3,  r: 33, x: 0, y: 0, vx: 0, vy: 0 },
-    { el: smallEl, scale: 1,   speed: 60, overflow: 0.05, r: 22, x: 0, y: 0, vx: 0, vy: 0 }
+    { el: bigEl,   scale: 1.5, speed: 15, overflow: 0.17, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
+    { el: smallEl, scale: 1,   speed: 30, overflow: 0.08, r: 22, x: 0, y: 0, vx: 0, vy: 0 }
   ];
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   /* travel bounds for a ball's centre on one axis of length len */
@@ -1987,8 +1987,8 @@ openPopup(false);
       b.x += b.vx * dt; b.y += b.vy * dt;
       /* reflect off the walls: mirror the overshoot back inside
          the travel bounds and flip that velocity component. Those
-         bounds sit slightly past the card edges (30% of the big
-         ball's width, 5% of the small one's), and the card's
+         bounds sit slightly past the card edges (17% of the big
+         ball's width, 8% of the small one's), and the card's
          overflow:hidden hides whatever crosses them. */
       var xLo = lo(b), xHi = hi(b, W), yLo = lo(b), yHi = hi(b, H);
       if (b.x < xLo){ b.x = 2 * xLo - b.x; b.vx = Math.abs(b.vx); deflect(b); }
