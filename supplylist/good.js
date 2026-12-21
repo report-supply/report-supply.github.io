@@ -54,7 +54,7 @@ var GOOD = [
   ["SAMCO Group Of Companies",""],
   ["SHAMLAL",""],
   ["SR Engineering",""],
-  ["Taj Engineering",""],
+  ["Taj Engineering","","","","","","","trusted"],
   ["Technicon",""],
   ["United Ark",""],
   ["United Jubail",""],
@@ -89,5 +89,6 @@ var GOOD = [
   ["Mechsolvix Gen Con. Est.",""],
   ["BLUETECH Pro Con. Co.",""],
   ["Allied Star",""],
-  ["GREEN BD Supply",""]
+  ["GREEN BD Supply",""],
+  ["Actron Global","","","","","","","trusted"]
 ];
