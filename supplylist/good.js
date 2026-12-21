@@ -2,9 +2,10 @@
    GOOD SUPPLIERS — edit this file to add / change good suppliers.
    Loaded by index.html via <script src="supplylist/good.js">.
    Each entry: [name, description, phone, critical, location,
-                channelLink, "", label]
+                channelLink, "", label, addedDate]
    Only the name is required. description "" shows no line.
    label "trusted" (8th item) shows the blue TRUSTED label.
+   addedDate "YYYY-MM-DD" (9th item, optional) shows a New badge for 7 days.
    Max 2 contact numbers, separated by " / ".
    ============================================================ */
 var GOOD = [
@@ -92,5 +93,5 @@ var GOOD = [
   ["GREEN BD Supply",""],
   ["Actron Global","","","","","","","trusted"],
   ["Safwan Supply","","","","","","","trusted"],
-  ["Sunrise Supply",""]
+  ["Sunrise Supply","","","","","","","","2026-12-21"]
 ];

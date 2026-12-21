@@ -2,11 +2,12 @@
    BAD / FRAUD SUPPLIERS — edit this file to add / change bad suppliers.
    Loaded by index.html via <script src="supplylist/bad.js">.
    Each entry: [name, description, phone, critical, location,
-                channelLink, "", label]
+                channelLink, "", label, addedDate]
    Only the name is required. description "" shows no line.
    critical "critical" (4th item) makes the icon red;
    label "fraud" (8th item) shows the red FRAUD label.
    Max 2 contact numbers, separated by " / ".
+   addedDate "YYYY-MM-DD" (9th item, optional) shows a New badge for 7 days.
    ============================================================ */
 var BAD = [
   ["ARD",""],
