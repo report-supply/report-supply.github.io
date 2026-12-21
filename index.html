@@ -11,7 +11,9 @@
 <title>Jubail Supply Info</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet" />
+<style>@font-face{font-family:"Jameel Noori Nastaleeq";src:url("https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}</style>
 <style>
   :root{
     --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa;
@@ -194,7 +196,7 @@
     font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);
     white-space:nowrap;overflow:hidden;max-width:100%;text-align:center;
   }
-  .meta{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
+  .meta{direction:ltr;display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
   .meta>.lang-wrap{flex:.9 1 0;min-width:0}
   .meta>.meta-card{flex:1.15 1 0;min-width:0}
   .meta>.meta-card:nth-child(2){flex:1.28 1 0}
@@ -226,18 +228,18 @@
   .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--surface-2);outline:none}
   .lang-menu button[aria-checked="true"]{background:var(--accent-bg);color:var(--accent-ink)}
   .lang-menu .lang-native{color:var(--muted);font-weight:500;font-size:.82rem}
-  html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input{font-family:"Noto Sans Bengali","Manrope",system-ui,sans-serif}
-  html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input{font-family:"Noto Sans Devanagari","Manrope",system-ui,sans-serif}
-  html[lang="ur"] body,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] textarea{font-family:"Noto Naskh Arabic","Manrope",system-ui,sans-serif}
-  html[lang="ur"] body{font-size:.96em;line-height:1.65}
-  html[lang="ur"] .lang-native{font-family:"Noto Naskh Arabic",sans-serif}
+  html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] textarea{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}
+  html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] textarea{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}
+  html[lang="ur"] body,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] textarea{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif}
+  html[lang="ur"] body{font-size:1.02em;line-height:1.85}
+  html[lang="ur"] .lang-native{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif}
   html[lang="bn"] .row-label,html[lang="hi"] .row-label,html[lang="ur"] .row-label,html[lang="bn"] .result-line p,html[lang="hi"] .result-line p,html[lang="ur"] .result-line p{font-family:inherit;letter-spacing:0;text-transform:none;line-height:1.55}
-  html[lang="bn"] .motto{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(.92rem,4.1vw,1.35rem);font-weight:700}
-  html[lang="hi"] .motto{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(.92rem,4.1vw,1.35rem);font-weight:700}
-  html[lang="ur"] .motto{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(.84rem,3.5vw,1.08rem);line-height:1.95;font-weight:600;margin-top:.3rem;padding:.12em 0}
+  html[lang="bn"] .motto{font-family:"Kalpurush","Noto Sans Bengali",sans-serif;font-size:clamp(1rem,4.4vw,1.45rem);font-weight:400;line-height:1.45;margin-top:.6rem}
+  html[lang="hi"] .motto{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari",serif;font-size:clamp(1rem,4.4vw,1.45rem);font-weight:400;line-height:1.45;margin-top:.6rem}
+  html[lang="ur"] .motto{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-size:clamp(.95rem,4vw,1.25rem);line-height:2;font-weight:400;margin-top:.55rem;padding:.12em 0}
   html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,
   html[lang="hi"] .meta .meta-card,html[lang="hi"] .lang-btn,
-  html[lang="ur"] .meta .meta-card,html[lang="ur"] .lang-btn{font-family:inherit}
+  html[lang="ur"] .meta .meta-card,html[lang="ur"] .lang-btn{font-family:inherit;font-size:.8rem;line-height:1.9;padding-top:.05rem;padding-bottom:.05rem}
   /* supplier names/descriptions/search stay in their original (LTR) form */
   .row-text,.search input,.dev{direction:ltr}
   .search input{text-align:left}
@@ -1108,6 +1110,7 @@
 </style>
 <script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script></head>
 <body data-tab="good">
+<noscript><div style="margin:12px auto;max-width:640px;padding:14px 16px;border:1px solid #b45309;border-radius:10px;background:#fef3c7;color:#7c2d12;font-family:system-ui,sans-serif;text-align:center;line-height:1.6"><strong>⚠️ JavaScript is disabled.</strong> Please enable JavaScript to use this website — the supplier list, search and language options will not work without it.<br><span lang="bn">JavaScript বন্ধ আছে। এই ওয়েবসাইট ব্যবহার করতে অনুগ্রহ করে JavaScript চালু করুন।</span><br><span lang="hi">JavaScript बंद है। इस वेबसाइट का उपयोग करने के लिए कृपया JavaScript चालू करें।</span><br><span lang="ur" dir="rtl">JavaScript بند ہے۔ اس ویب سائٹ کو استعمال کرنے کے لیے براہ کرم JavaScript آن کریں۔</span></div></noscript>
 
 <header class="brand">
   <span class="views" aria-label="Total views">
