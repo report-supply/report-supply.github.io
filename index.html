@@ -988,6 +988,39 @@
 
 
 
+
+  /* ---------- report-mistake popup (home) ---------- */
+  .detail-chip.report-mistake{font:inherit;cursor:pointer;width:100%}
+  .report-popup-card{max-width:460px}
+  .report-popup-card .popup-head{margin-bottom:.55rem}
+  .rp-label{display:block;font-weight:700;font-size:.84rem;margin:.8rem 0 .4rem;color:var(--ink)}
+  .rp-label .rp-optional{color:var(--muted);font-weight:500;font-size:.78rem}
+  .rp-pills{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+  .rp-pill{flex:1;border:0;background:transparent;color:var(--muted);padding:.5rem .4rem;font:inherit;font-size:.86rem;border-radius:999px;font-weight:800;cursor:pointer;transition:.25s}
+  .rp-pill.active-good{background:var(--good);color:#fff}
+  .rp-pill.active-bad{background:var(--bad);color:#fff}
+  .rp-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .rp-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .6rem;font:inherit;font-size:.78rem;border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
+  .rp-chip.selected-good{background:var(--good-bg);border-color:var(--good);color:var(--good-ink)}
+  .rp-chip.selected-bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
+  .rp-input,.rp-textarea{width:100%;padding:.6rem .7rem;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
+  .rp-input{direction:ltr;text-align:left}
+  .rp-textarea{direction:auto;resize:vertical}
+  .rp-input:focus,.rp-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+  .rp-actions{display:flex;gap:.55rem;margin-top:1.05rem}
+  .rp-actions .popup-btn{margin-top:0;flex:1}
+  #rp-submit.is-bad{background:var(--bad)}
+  .rp-cancel{flex:0 0 34%;min-height:2.8rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+  .rp-result{text-align:center;padding:.4rem 0 .2rem}
+  .rp-result[hidden],#rp-form-wrap[hidden]{display:none}
+  .rp-result .check-result{width:82px;height:82px;margin:.2rem auto .4rem;display:block}
+  .check-result circle{fill:none;stroke:var(--good);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:check-draw .7s .1s ease forwards}
+  .check-result path{fill:none;stroke:var(--good);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:check-draw .45s .65s ease forwards}
+  .rp-result.is-error .check-result circle,.rp-result.is-error .check-result path{stroke:var(--critical)}
+  .rp-result h3{font-family:inherit;text-transform:none;letter-spacing:0;font-size:1.12rem;color:var(--ink);margin:.35rem 0 .45rem}
+  .rp-result p{text-align:center}
+  .rp-result.is-error .popup-btn{background:var(--critical)}
+
   /* ---------- device screen support ----------
      Extra-small phones, small/large phones, tablets (portrait and
      landscape), laptops and large PC monitors. --shell is the
@@ -1300,6 +1333,41 @@ try{
   </div>
 </div>
 
+
+<div class="popup-backdrop" id="report-popup" hidden>
+  <div class="popup report-popup-card" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+    <div id="rp-form-wrap">
+      <div class="popup-head">
+        <span class="popup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+        <h2 id="rp-title">Report mistakes</h2>
+      </div>
+      <form id="rp-form">
+        <span class="rp-label" id="rp-label-type">Supplier type</span>
+        <div class="rp-pills">
+          <button type="button" class="rp-pill" id="rp-pill-good" data-type="Good">Good</button>
+          <button type="button" class="rp-pill" id="rp-pill-bad" data-type="Bad / Fraud">Bad / Fraud</button>
+        </div>
+        <span class="rp-label"><span id="rp-label-reason">Reason</span> <span class="rp-optional" id="rp-label-optional">(optional, choose any)</span></span>
+        <div class="rp-chips" id="rp-chips"></div>
+        <label class="rp-label" for="rp-name" id="rp-label-name">Supplier name</label>
+        <input class="rp-input" id="rp-name" required autocomplete="off">
+        <label class="rp-label" for="rp-message" id="rp-label-message">Information / issue details</label>
+        <textarea class="rp-textarea" id="rp-message" rows="4" required></textarea>
+        <div class="rp-actions">
+          <button class="rp-cancel" id="rp-cancel" type="button">Cancel</button>
+          <button class="popup-btn" id="rp-submit" type="submit">Submit report</button>
+        </div>
+      </form>
+    </div>
+    <div class="rp-result" id="rp-result" hidden>
+      <svg class="check-result" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40"/><path id="rp-check-path" d="M28 46 L40 58 L64 32"/></svg>
+      <h3 id="rp-result-title"></h3>
+      <p id="rp-result-text"></p>
+      <button class="popup-btn" id="rp-result-ok" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
 <script src="supplylist/good.js?v=20261221-85e"></script>
 <script src="supplylist/bad.js?v=20261221-107b"></script>
@@ -1352,6 +1420,16 @@ var I18N = {
     emptyNone:"It is not in either list. That does not prove it is safe — verify it yourself first.",
     checkList:function(tab){ return "Check the " + tab + " list"; },
     language:"Language", viewsAria:"Total views",
+    rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",
+    rpName:"Supplier name", rpMessage:"Information / issue details",
+    rpPlaceholder:"Payment status, salary issues, photo link, map location, phone, WhatsApp group…",
+    rpSubmit:"Submit report", rpSubmitting:"Submitting…", rpCancel:"Cancel",
+    rpSuccessTitle:"Report submitted!", rpSuccessText:"Thank you. Your report was received and will be reviewed before the list is updated.",
+    rpErrorTitle:"Could not submit", rpErrorText:"Something went wrong. Please check your details and try again.",
+    rpNetworkText:"Network problem. Please try again, or report on WhatsApp from the main page.",
+    rpDuplicateTitle:"Already submitted", rpDuplicateText:"You already sent this same report. Please wait 24 hours before sending it again.",
+    rpRateText:"Too many reports from your connection. Please try again later.",
+    rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},
     themeDark:"Switch to dark theme", themeLight:"Switch to light theme" },
   bn: { name:"বাংলা", motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",
     total:"মোট সাপ্লাই:", updated:"আপডেট", date:"২১ ডিসে ২০২৬",
@@ -1378,6 +1456,16 @@ var I18N = {
     emptyNone:"এটি কোনো তালিকাতেই নেই। তার মানে এটি নিরাপদ, এমন নয় — নিজে যাচাই করুন।",
     checkList:function(tab){ return tab + " তালিকা দেখুন"; },
     language:"ভাষা", viewsAria:"মোট ভিউ",
+    rpType:"সাপ্লাইয়ের ধরন", rpBadFraud:"খারাপ / প্রতারক", rpReason:"কারণ", rpOptional:"(ঐচ্ছিক, যেকোনো বেছে নিন)",
+    rpName:"সাপ্লাইয়ের নাম", rpMessage:"তথ্য / সমস্যার বিবরণ",
+    rpPlaceholder:"পেমেন্টের অবস্থা, বেতনের সমস্যা, ছবির লিঙ্ক, ম্যাপের অবস্থান, ফোন, WhatsApp গ্রুপ…",
+    rpSubmit:"রিপোর্ট জমা দিন", rpSubmitting:"জমা হচ্ছে…", rpCancel:"বাতিল",
+    rpSuccessTitle:"রিপোর্ট জমা হয়েছে!", rpSuccessText:"ধন্যবাদ। আপনার রিপোর্ট পাওয়া গেছে এবং তালিকা আপডেটের আগে যাচাই করা হবে।",
+    rpErrorTitle:"জমা দেওয়া যায়নি", rpErrorText:"কিছু ভুল হয়েছে। অনুগ্রহ করে আপনার তথ্য যাচাই করে আবার চেষ্টা করুন।",
+    rpNetworkText:"নেটওয়ার্ক সমস্যা। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা মূল পেজ থেকে WhatsApp-এ রিপোর্ট করুন।",
+    rpDuplicateTitle:"ইতিমধ্যে জমা হয়েছে", rpDuplicateText:"আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।",
+    rpRateText:"আপনার সংযোগ থেকে অনেক বেশি রিপোর্ট এসেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
+    rpReasons:{"Trusted Supply":"বিশ্বস্ত সাপ্লাই","Payment on-time":"সময়মতো পেমেন্ট","Good Reputation":"ভালো সুনাম","Payment issues":"পেমেন্ট সমস্যা","Salary Delay":"বেতন দেরি","Fake Job Offer":"ভুয়া চাকরির অফার"},
     themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান" },
   hi: { name:"हिन्दी", motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",
     total:"कुल सप्लाई:", updated:"अपडेट", date:"21 दिस 2026",
@@ -1404,6 +1492,16 @@ var I18N = {
     emptyNone:"यह किसी भी सूची में नहीं है। इसका मतलब यह सुरक्षित है, ऐसा नहीं — पहले खुद जाँचें।",
     checkList:function(tab){ return tab + " सूची देखें"; },
     language:"भाषा", viewsAria:"कुल व्यू",
+    rpType:"सप्लाई का प्रकार", rpBadFraud:"बुरा / धोखेबाज़", rpReason:"कारण", rpOptional:"(वैकल्पिक, कोई भी चुनें)",
+    rpName:"सप्लाई का नाम", rpMessage:"जानकारी / समस्या का विवरण",
+    rpPlaceholder:"पेमेंट स्थिति, वेतन समस्या, फोटो लिंक, मैप स्थान, फोन, WhatsApp ग्रुप…",
+    rpSubmit:"रिपोर्ट जमा करें", rpSubmitting:"जमा हो रहा है…", rpCancel:"रद्द करें",
+    rpSuccessTitle:"रिपोर्ट जमा हो गई!", rpSuccessText:"धन्यवाद। आपकी रिपोर्ट मिल गई है और सूची अपडेट होने से पहले जाँच होगी।",
+    rpErrorTitle:"जमा नहीं हो सका", rpErrorText:"कुछ गलत हो गया। कृपया अपनी जानकारी जाँचकर फिर कोशिश करें।",
+    rpNetworkText:"नेटवर्क समस्या। कृपया फिर कोशिश करें, या मुख्य पेज से WhatsApp पर रिपोर्ट करें।",
+    rpDuplicateTitle:"पहले ही जमा हो चुकी है", rpDuplicateText:"आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।",
+    rpRateText:"आपके कनेक्शन से बहुत ज़्यादा रिपोर्ट आई हैं। कृपया बाद में फिर कोशिश करें।",
+    rpReasons:{"Trusted Supply":"भरोसेमंद सप्लाई","Payment on-time":"समय पर पेमेंट","Good Reputation":"अच्छी प्रतिष्ठा","Payment issues":"पेमेंट समस्या","Salary Delay":"वेतन में देरी","Fake Job Offer":"फर्जी नौकरी ऑफर"},
     themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ" },
   ur: { name:"اردو", motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",
     total:"کل سپلائی:", updated:"اپڈیٹ", date:"۲۱ دسمبر ۲۰۲۶",
@@ -1430,6 +1528,16 @@ var I18N = {
     emptyNone:"یہ کسی فہرست میں نہیں ہے۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — پہلے خود جانچیں۔",
     checkList:function(tab){ return tab + " فہرست دیکھیں"; },
     language:"زبان", viewsAria:"کل ویوز",
+    rpType:"سپلائی کی قسم", rpBadFraud:"برا / دھوکے باز", rpReason:"وجہ", rpOptional:"(اختیاری، کوئی بھی منتخب کریں)",
+    rpName:"سپلائی کا نام", rpMessage:"معلومات / مسئلے کی تفصیل",
+    rpPlaceholder:"ادائیگی کی صورتحال، تنخواہ کے مسائل، تصویر کا لنک، نقشے کا مقام، فون، WhatsApp گروپ…",
+    rpSubmit:"رپورٹ جمع کریں", rpSubmitting:"جمع ہو رہا ہے…", rpCancel:"منسوخ کریں",
+    rpSuccessTitle:"رپورٹ جمع ہو گئی!", rpSuccessText:"شکریہ۔ آپ کی رپورٹ مل گئی ہے اور فہرست اپڈیٹ ہونے سے پہلے جانچ ہوگی۔",
+    rpErrorTitle:"جمع نہیں ہو سکا", rpErrorText:"کچھ غلط ہو گیا۔ براہ کرم اپنی معلومات جانچ کر دوبارہ کوشش کریں۔",
+    rpNetworkText:"نیٹ ورک مسئلہ۔ براہ کرم دوبارہ کوشش کریں، یا مرکزی صفحے سے WhatsApp پر رپورٹ کریں۔",
+    rpDuplicateTitle:"پہلے ہی جمع ہو چکی ہے", rpDuplicateText:"آپ یہی رپورٹ پہلے بھیج چکے ہیں۔ دوبارہ بھیجنے سے پہلے ۲۴ گھنٹے انتظار کریں۔",
+    rpRateText:"آپ کے کنکشن سے بہت زیادہ رپورٹس آئی ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+    rpReasons:{"Trusted Supply":"قابلِ اعتماد سپلائی","Payment on-time":"وقت پر ادائیگی","Good Reputation":"اچھی شہرت","Payment issues":"ادائیگی کے مسائل","Salary Delay":"تنخواہ میں تاخیر","Fake Job Offer":"جعلی نوکری کی پیشکش"},
     themeDark:"ڈارک تھیم پر جائیں", themeLight:"لائٹ تھیم پر جائیں" }
 };
 var currentLang = "en";
@@ -1570,14 +1678,13 @@ function rowHTML(item, index, score){
     : '<span class="detail-chip is-placeholder">' + ICON_LINK
       + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
       + '<span class="chip-value">' + esc(t("coming")) + '</span></span></span>';
-  /* Report mistakes carries this row to the submit page: the exact
-     list name prefilled as Supplier name, with the opposite type
-     preselected (a Good-list row reports as Bad, and vice versa) */
+  /* Report mistakes opens the home report popup: exact list name
+     prefilled, opposite type preselected (Good row -> Bad, vice versa) */
   var reportType = state.tab === "good" ? "bad" : "good";
-  var reportChip = '<a class="detail-chip report-mistake" tabindex="-1"'
-    + ' href="submit/?name=' + encodeURIComponent(name) + '&amp;type=' + reportType + '"'
+  var reportChip = '<button type="button" class="detail-chip report-mistake" tabindex="-1"'
+    + ' data-report-name="' + esc(name) + '" data-report-type="' + reportType + '"'
     + ' aria-label="' + esc(t("reportAria")(name)) + '">'
-    + ICON_FLAG + '<span>' + esc(t("reportMistakes")) + '</span></a>';
+    + ICON_FLAG + '<span>' + esc(t("reportMistakes")) + '</span></button>';
   var detail = '<div class="detail-chips">'
     + contactChip + locationChip + groupChip + reportChip
     + '</div>';
@@ -1777,6 +1884,8 @@ sortBtn.addEventListener("click", function(){
 
 /* tap any row to expand its contact / location / channel chips */
 listEl.addEventListener("click", function(e){
+  var rep = e.target.closest ? e.target.closest("button.report-mistake") : null;
+  if (rep){ openReportPopup(rep.getAttribute("data-report-name") || "", rep.getAttribute("data-report-type") || "bad"); return; }
   var main = e.target.closest ? e.target.closest("button.row-main") : null;
   if (!main) return;
   var row = main.parentElement;
@@ -1793,7 +1902,7 @@ listEl.addEventListener("click", function(e){
     row.classList.add("open");
     main.setAttribute("aria-expanded", "true");
     row.querySelector(".row-detail").removeAttribute("aria-hidden");
-    var openLinks = row.querySelectorAll("a.detail-chip");
+    var openLinks = row.querySelectorAll(".detail-chip[tabindex]");
     for (var k = 0; k < openLinks.length; k++) openLinks[k].removeAttribute("tabindex");
   }
 });
@@ -1958,6 +2067,109 @@ function scheduleJoinBtn(){
     joinBtn.removeAttribute("tabindex");
   }, 500);
 }
+
+
+/* ---------- report-mistake popup (home) ---------- */
+var rpBackdrop = document.getElementById("report-popup");
+var rpType = "Bad / Fraud", rpSelected = new Set();
+var RP_REASONS = { "Good":["Trusted Supply","Payment on-time","Good Reputation"],
+                   "Bad / Fraud":["Payment issues","Salary Delay","Fake Job Offer"] };
+function rpRenderChips(){
+  var box = document.getElementById("rp-chips"); box.innerHTML = "";
+  RP_REASONS[rpType].forEach(function(r){
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "rp-chip" + (rpSelected.has(r) ? (rpType === "Good" ? " selected-good" : " selected-bad") : "");
+    b.textContent = (t("rpReasons") && t("rpReasons")[r]) || r;
+    b.onclick = function(){ rpSelected.has(r) ? rpSelected.delete(r) : rpSelected.add(r); rpRenderChips(); };
+    box.appendChild(b);
+  });
+  document.getElementById("rp-pill-good").className = "rp-pill" + (rpType === "Good" ? " active-good" : "");
+  document.getElementById("rp-pill-bad").className = "rp-pill" + (rpType !== "Good" ? " active-bad" : "");
+  document.getElementById("rp-submit").classList.toggle("is-bad", rpType !== "Good");
+}
+function rpApplyLabels(){
+  document.getElementById("rp-title").textContent = t("reportMistakes");
+  document.getElementById("rp-label-type").textContent = t("rpType");
+  document.getElementById("rp-pill-good").textContent = t("good");
+  document.getElementById("rp-pill-bad").textContent = t("rpBadFraud");
+  document.getElementById("rp-label-reason").textContent = t("rpReason");
+  document.getElementById("rp-label-optional").textContent = t("rpOptional");
+  document.getElementById("rp-label-name").textContent = t("rpName");
+  document.getElementById("rp-label-message").textContent = t("rpMessage");
+  document.getElementById("rp-message").placeholder = t("rpPlaceholder");
+  document.getElementById("rp-cancel").textContent = t("rpCancel");
+  document.getElementById("rp-submit").textContent = t("rpSubmit");
+  document.getElementById("rp-result-ok").textContent = t("done");
+}
+function openReportPopup(name, reportType){
+  rpType = reportType === "good" ? "Good" : "Bad / Fraud";
+  rpSelected.clear();
+  rpApplyLabels(); rpRenderChips();
+  document.getElementById("rp-name").value = name;
+  document.getElementById("rp-message").value = "";
+  document.getElementById("rp-form-wrap").hidden = false;
+  document.getElementById("rp-result").hidden = true;
+  rpBackdrop.hidden = false;
+  document.body.classList.add("popup-open");
+  document.getElementById("rp-message").focus();
+}
+function closeReportPopup(){
+  rpBackdrop.hidden = true;
+  document.body.classList.remove("popup-open");
+}
+function rpShowResult(ok, title, text){
+  document.getElementById("rp-form-wrap").hidden = true;
+  var res = document.getElementById("rp-result");
+  res.hidden = false; res.classList.toggle("is-error", !ok);
+  document.getElementById("rp-check-path").setAttribute("d", ok ? "M28 46 L40 58 L64 32" : "M32 32 L58 58 M58 32 L32 58");
+  /* restart draw animation */
+  var svg = res.querySelector(".check-result"); var clone = svg.cloneNode(true);
+  clone.querySelector("path").setAttribute("d", ok ? "M28 46 L40 58 L64 32" : "M32 32 L58 58 M58 32 L32 58");
+  clone.querySelector("path").id = "rp-check-path"; svg.replaceWith(clone);
+  document.getElementById("rp-result-title").textContent = title;
+  document.getElementById("rp-result-text").textContent = text;
+  document.getElementById("rp-result-ok").textContent = t("done");
+  document.getElementById("rp-result-ok").focus();
+}
+document.getElementById("rp-pill-good").onclick = function(){ rpType = "Good"; rpSelected.clear(); rpRenderChips(); };
+document.getElementById("rp-pill-bad").onclick = function(){ rpType = "Bad / Fraud"; rpSelected.clear(); rpRenderChips(); };
+document.getElementById("rp-cancel").onclick = closeReportPopup;
+document.getElementById("rp-result-ok").onclick = closeReportPopup;
+rpBackdrop.addEventListener("click", function(e){ if (e.target === rpBackdrop) closeReportPopup(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !rpBackdrop.hidden) closeReportPopup(); });
+document.getElementById("rp-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn = document.getElementById("rp-submit");
+  var name = document.getElementById("rp-name").value;
+  var message = document.getElementById("rp-message").value;
+  btn.disabled = true; btn.textContent = t("rpSubmitting");
+  try {
+    /* duplicate / rate guard: fail-open if the worker is unreachable,
+       so a worker outage never blocks a genuine report */
+    try {
+      var chk = await fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/report-check", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, type: rpType, message: message })
+      });
+      if (chk.status === 409){ rpShowResult(false, t("rpDuplicateTitle"), t("rpDuplicateText")); return; }
+      if (chk.status === 429){ rpShowResult(false, t("rpErrorTitle"), t("rpRateText")); return; }
+    } catch (guardErr) { /* fail-open */ }
+    var data = { access_key: "1005f395-35e8-449a-bfdb-fb4f43a3c2ea",
+      subject: "Corrections from supply list", from_name: "Sent from supply website",
+      supplier_type: rpType, reasons: Array.from(rpSelected).join(", ") || "Not selected",
+      name: name, message: message };
+    var r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data) });
+    var j = await r.json();
+    if (j.success) rpShowResult(true, t("rpSuccessTitle"), t("rpSuccessText"));
+    else rpShowResult(false, t("rpErrorTitle"), t("rpErrorText"));
+  } catch (err) {
+    rpShowResult(false, t("rpErrorTitle"), t("rpNetworkText"));
+  } finally {
+    btn.disabled = false; btn.textContent = t("rpSubmit");
+  }
+});
 
 /* ---------- popup notice: opens on every page load / refresh ---------- */
 var popup = document.getElementById("popup");
