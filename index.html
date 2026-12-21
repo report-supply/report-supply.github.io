@@ -11,7 +11,7 @@
 <title>Jubail Supply Info</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa;
@@ -190,8 +190,9 @@
   }
   .brand h1 .jubail{color:var(--accent);transition:color var(--theme-dur) var(--theme-ease)}
   .motto{
-    margin:.1rem 0 0;font-family:"Caveat",cursive;font-weight:600;
+    margin:.1rem auto 0;font-family:"Caveat",cursive;font-weight:600;
     font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);
+    white-space:nowrap;overflow:hidden;max-width:100%;text-align:center;
   }
   .meta{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
   .meta>.lang-wrap{flex:.9 1 0;min-width:0}
@@ -227,10 +228,13 @@
   .lang-menu .lang-native{color:var(--muted);font-weight:500;font-size:.82rem}
   html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input{font-family:"Noto Sans Bengali","Manrope",system-ui,sans-serif}
   html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input{font-family:"Noto Sans Devanagari","Manrope",system-ui,sans-serif}
-  html[lang="ur"] body,html[lang="ur"] button,html[lang="ur"] input{font-family:"Noto Nastaliq Urdu","Manrope",system-ui,sans-serif}
-  html[lang="bn"] .motto{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(1.05rem,4.5vw,1.45rem);font-weight:700}
-  html[lang="hi"] .motto{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(1.05rem,4.5vw,1.45rem);font-weight:700}
-  html[lang="ur"] .motto{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(.95rem,4vw,1.25rem);line-height:2.1;font-weight:600;margin-top:.55rem}
+  html[lang="ur"] body,html[lang="ur"] button,html[lang="ur"] input,html[lang="ur"] textarea{font-family:"Noto Naskh Arabic","Manrope",system-ui,sans-serif}
+  html[lang="ur"] body{font-size:.96em;line-height:1.65}
+  html[lang="ur"] .lang-native{font-family:"Noto Naskh Arabic",sans-serif}
+  html[lang="bn"] .row-label,html[lang="hi"] .row-label,html[lang="ur"] .row-label,html[lang="bn"] .result-line p,html[lang="hi"] .result-line p,html[lang="ur"] .result-line p{font-family:inherit;letter-spacing:0;text-transform:none;line-height:1.55}
+  html[lang="bn"] .motto{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(.92rem,4.1vw,1.35rem);font-weight:700}
+  html[lang="hi"] .motto{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(.92rem,4.1vw,1.35rem);font-weight:700}
+  html[lang="ur"] .motto{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(.84rem,3.5vw,1.08rem);line-height:1.95;font-weight:600;margin-top:.3rem;padding:.12em 0}
   html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,
   html[lang="hi"] .meta .meta-card,html[lang="hi"] .lang-btn,
   html[lang="ur"] .meta .meta-card,html[lang="ur"] .lang-btn{font-family:inherit}
@@ -312,6 +316,21 @@
   .report-btn:active{transform:scale(.99)}
   .report-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,var(--line));outline-offset:3px}
   .report-btn svg{width:19px;height:19px;flex:none}
+  /* report label: one line always; slides like a long supplier name
+     only when the full text does not fit */
+  #report-btn-label{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-align:center;direction:ltr}
+  .report-btn-track{display:inline-flex;white-space:nowrap}
+  .report-btn-text{white-space:nowrap;unicode-bidi:isolate}
+  .report-btn-track .report-btn-text:last-child{display:none}
+  #report-btn-label.is-scrolling{
+    text-align:left;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+  }
+  #report-btn-label.is-scrolling .report-btn-track{animation:name-slide 12s linear infinite;will-change:transform}
+  #report-btn-label.is-scrolling .report-btn-text{padding-right:2.75rem}
+  #report-btn-label.is-scrolling .report-btn-text:last-child{display:block}
+  .report-btn:hover .report-btn-track,.report-btn:focus-visible .report-btn-track{animation-play-state:paused}
 
   /* compact search, A–Z inside */
   .search{position:relative;margin-top:.55rem}
@@ -1075,7 +1094,7 @@
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,
-    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,
+    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,#report-btn-label.is-scrolling .report-btn-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
@@ -1087,7 +1106,7 @@
     .row-name-track .row-name-text:last-child{display:none !important}
   }
 </style>
-<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script></head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script></head>
 <body data-tab="good">
 
 <header class="brand">
@@ -1158,7 +1177,7 @@
 
   <a class="report-btn" href="submit/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-    <span id="report-btn-label">Want to add more suppliers? Click here.</span>
+    <span id="report-btn-label"><span class="report-btn-track"><span class="report-btn-text">Want to add more suppliers? Click here.</span><span class="report-btn-text" aria-hidden="true">Want to add more suppliers? Click here.</span></span></span>
   </a>
 
   <section class="dev" aria-label="Developer">
@@ -1350,7 +1369,7 @@ var I18N = {
 };
 var currentLang = "en";
 try {
-  var savedLang = localStorage.getItem("language");
+  var savedLang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang");
   if (savedLang && I18N[savedLang]) currentLang = savedLang;
 } catch (e) {}
 function t(key){ return I18N[currentLang][key]; }
@@ -1925,20 +1944,46 @@ document.getElementById("meta-total").textContent = (Math.floor((GOOD.length + B
 
 /* ---------- apply language to the whole interface ---------- */
 function setText(id, value){ var el = document.getElementById(id); if (el) el.textContent = value; }
+
+/* motto: always one line — shrink font until it fits, every language */
+function fitMotto(){
+  var el=document.getElementById("motto"); if(!el) return;
+  el.style.fontSize="";
+  var avail=el.clientWidth; if(!avail) return;
+  var size=parseFloat(getComputedStyle(el).fontSize);
+  var guard=0;
+  while(el.scrollWidth>avail && size>10 && guard++<40){
+    size-=0.5; el.style.fontSize=size+"px";
+  }
+}
+/* report button label: one line; slide only if it overflows */
+function setReportBtn(text){
+  var label=document.getElementById("report-btn-label"); if(!label) return;
+  var texts=label.querySelectorAll(".report-btn-text");
+  for(var i=0;i<texts.length;i++) texts[i].textContent=text;
+  label.classList.remove("is-scrolling");
+  requestAnimationFrame(function(){
+    var first=label.querySelector(".report-btn-text");
+    if(first && first.scrollWidth>label.clientWidth+1) label.classList.add("is-scrolling");
+  });
+}
+window.addEventListener("resize",function(){fitMotto();setReportBtn(t("reportBtn"));});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitMotto();setReportBtn(t("reportBtn"));});
+
 function applyLanguage(lang, save){
   if (!I18N[lang]) lang = "en";
   currentLang = lang;
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === "ur") ? "rtl" : "ltr";
-  if (save) { try { localStorage.setItem("language", lang); } catch (e) {} }
-  setText("motto", t("motto"));
+  if (save) { try { localStorage.setItem("language", lang); localStorage.setItem("jubail-supply-lang", lang); } catch (e) {} }
+  setText("motto", t("motto")); fitMotto(); requestAnimationFrame(fitMotto);
   setText("lang-current", t("name"));
   setText("total-label", t("total"));
   setText("updated-label", t("updated"));
   setText("updated-date", t("date"));
   setText("pill-good-label", t("good"));
   setText("pill-bad-label", t("bad"));
-  setText("report-btn-label", t("reportBtn"));
+  setReportBtn(t("reportBtn"));
   setText("dev-no-call", t("dontCall"));
   setText("footer-made-prefix", t("madePrefix"));
   setText("footer-made-suffix", t("madeSuffix"));
