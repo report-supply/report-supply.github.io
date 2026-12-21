@@ -80,7 +80,35 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#0d7a43">
+<meta name="theme-color" id="theme-color-meta" content="#0d7a43">
+<script>
+/* Adaptive browser chrome colour: Good = green, Bad = amber,
+   with deeper variants in dark theme. Chrome/Android honours
+   dynamic theme-color updates; browsers that ignore them keep
+   the static default in the meta tag above. */
+window.updateBrowserThemeColor = function(tab){
+  var meta = document.getElementById("theme-color-meta");
+  if(!meta) return;
+  var bad = tab === "bad" ||
+    (document.body && (document.body.dataset.tab === "bad" ||
+                       document.body.classList.contains("bad")));
+  var dark = document.documentElement.dataset.theme === "dark";
+  meta.setAttribute("content",
+    bad ? (dark ? "#5c2e06" : "#b45309")
+        : (dark ? "#0a3d24" : "#0d7a43"));
+};
+window.updateBrowserThemeColor(
+  /[?&]type=bad\b/i.test(location.search) ? "bad" : "good");
+try{
+  new MutationObserver(function(){ window.updateBrowserThemeColor(); })
+    .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+  document.addEventListener("DOMContentLoaded", function(){
+    window.updateBrowserThemeColor();
+    if(document.body) new MutationObserver(function(){ window.updateBrowserThemeColor(); })
+      .observe(document.body, {attributes:true, attributeFilter:["data-tab","class"]});
+  });
+}catch(e){}
+</script>
 </head>
 <body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website. The supplier list, search and language options will not work without it.</div></noscript>
@@ -208,7 +236,7 @@ applyLanguage();
 document.querySelectorAll('.pill').forEach(function(p){p.onclick=function(){
  document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('active');});
  p.classList.add('active');type=p.dataset.type;
- document.body.classList.toggle('bad',type!=='Good');renderChips();
+ document.body.classList.toggle('bad',type!=='Good');if(window.updateBrowserThemeColor)window.updateBrowserThemeColor(type==='Good'?'good':'bad');renderChips();
 };});
 (function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
 var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
