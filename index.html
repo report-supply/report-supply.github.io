@@ -113,7 +113,7 @@
      laggy). Card shadows ease on the same clock too, so the
      list card, report button and developer card deepen and
      soften together instead of snapping. */
-  .controls,.list,.dev,.meta span,.meta b,.pills,.pill .count,
+  .controls,.list,.dev,.meta span,.meta a,.meta b,.pills,.pill .count,
   .search input,.search>svg,.clear-btn,.popup,.popup-icon,.popup p,
   .popup p strong,.popup-note,.popup h3,.popup-btn,.badge,.match,
   .row-label,.row-desc,.num,.empty,.empty strong,.empty button,
@@ -193,11 +193,13 @@
     font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);
   }
   .meta{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.8rem}
-  .meta span{
+  .meta span,.meta a{
     font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:500;
     padding:.28rem .65rem;border-radius:7px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
   }
+  .meta a{text-decoration:none;cursor:pointer}
+  .meta a:hover,.meta a:focus-visible{border-color:var(--accent);color:var(--accent-ink)}
   .meta b{color:var(--ink);font-weight:600}
 
   /* ---------- sticky controls ---------- */
@@ -982,7 +984,7 @@
     .brand h1{font-size:1.72rem}
     .motto{font-size:1.38rem}
     .meta{gap:.3rem;margin-top:.65rem}
-    .meta span{font-size:.7rem;padding:.24rem .5rem}
+    .meta span,.meta a{font-size:.7rem;padding:.24rem .5rem}
     .pill{font-size:.9rem;gap:.3rem;padding:.45rem .25rem;min-height:2.45rem}
     .pill svg{width:15px;height:15px}
     .pill .count{font-size:.68rem;padding:.03rem .35rem}
@@ -1049,8 +1051,8 @@
   <h1><span class="jubail">Jubail</span> Supply Info</h1>
   <p class="motto">Together, we can help you find jobs.</p>
   <div class="meta">
-    <span><b id="meta-good"></b> good</span>
-    <span><b id="meta-bad"></b> bad</span>
+    <a href="https://maps.app.goo.gl/tQrrmYXCbijpZjyz6" target="_blank" rel="noopener">Location: <b>Jubail</b></a>
+    <span>Total Supplies: <b id="meta-total"></b></span>
     <span>Updated <b>21 Dec 2026</b></span>
   </div>
 </header>
@@ -1723,8 +1725,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("count-good").textContent = GOOD.length;
 document.getElementById("count-bad").textContent = BAD.length;
-document.getElementById("meta-good").textContent = GOOD.length;
-document.getElementById("meta-bad").textContent = BAD.length;
+document.getElementById("meta-total").textContent = (Math.floor((GOOD.length + BAD.length) / 10) * 10) + "+";
 
 /* profile picture is display-only: block the right-click / long-press
    menu (Save image, Copy image), dragging it out, and selecting it.
