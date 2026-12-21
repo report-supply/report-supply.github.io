@@ -1,0 +1,14 @@
+{
+  "name": "Jubail Supply Info",
+  "short_name": "Supply Info",
+  "description": "Good and bad/fraud supplier lists for Jubail, shared by the community.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d7a43",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

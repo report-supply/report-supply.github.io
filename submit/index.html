@@ -79,9 +79,11 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .popup .ghost{background:transparent;color:var(--trusted);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0d7a43">
 </head>
 <body>
-<noscript><div style="margin:12px auto;max-width:640px;padding:14px 16px;border:1px solid #b45309;border-radius:10px;background:#fef3c7;color:#7c2d12;font-family:system-ui,sans-serif;text-align:center;line-height:1.6"><strong>⚠️ JavaScript is disabled.</strong> Please enable JavaScript to use this website — the supplier list, search and language options will not work without it.<br><span lang="bn">JavaScript বন্ধ আছে। এই ওয়েবসাইট ব্যবহার করতে অনুগ্রহ করে JavaScript চালু করুন।</span><br><span lang="hi">JavaScript बंद है। इस वेबसाइट का उपयोग करने के लिए कृपया JavaScript चालू करें।</span><br><span lang="ur" dir="rtl">JavaScript بند ہے۔ اس ویب سائٹ کو استعمال کرنے کے لیے براہ کرم JavaScript آن کریں۔</span></div></noscript>
+<noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website. The supplier list, search and language options will not work without it.</div></noscript>
 <div class="wrap">
 <header class="brand">
 
@@ -241,7 +243,7 @@ document.getElementById('form').addEventListener('submit',async function(e){
 @media(max-width:359px){.wrap{padding:10px 8px 26px}.card{padding:13px}h1{font-size:1.55rem}.chip{font-size:.74rem;padding:4px 8px}}
 @media(max-height:500px) and (orientation:landscape){.brand{padding:8px}.card{padding:14px}}
 </style>
-</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script></body>
 </html>
 
 <style>.privacy-link{background:none;border:0;color:var(--trusted);font-weight:650;cursor:pointer;font-size:.8rem}footer p{margin:2px 0}</style>

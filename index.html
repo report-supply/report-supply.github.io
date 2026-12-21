@@ -1109,9 +1109,11 @@
     .row-name-track .row-name-text:last-child{display:none !important}
   }
 </style>
-<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script></head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d7a43">
+</head>
 <body data-tab="good">
-<noscript><div style="margin:12px auto;max-width:640px;padding:14px 16px;border:1px solid #b45309;border-radius:10px;background:#fef3c7;color:#7c2d12;font-family:system-ui,sans-serif;text-align:center;line-height:1.6"><strong>⚠️ JavaScript is disabled.</strong> Please enable JavaScript to use this website — the supplier list, search and language options will not work without it.<br><span lang="bn">JavaScript বন্ধ আছে। এই ওয়েবসাইট ব্যবহার করতে অনুগ্রহ করে JavaScript চালু করুন।</span><br><span lang="hi">JavaScript बंद है। इस वेबसाइट का उपयोग करने के लिए कृपया JavaScript चालू करें।</span><br><span lang="ur" dir="rtl">JavaScript بند ہے۔ اس ویب سائٹ کو استعمال کرنے کے لیے براہ کرم JavaScript آن کریں۔</span></div></noscript>
+<noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website. The supplier list, search and language options will not work without it.</div></noscript>
 
 <header class="brand">
   <span class="views" aria-label="Total views">
@@ -2228,5 +2230,5 @@ openPopup(false);
   document.addEventListener("visibilitychange", go);
 })();
 </script>
-<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#theme-btn")){setTimeout(function(){try{localStorage.setItem("theme",document.documentElement.dataset.theme||"light")}catch(_){}},80)}},true);</script></body>
+<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#theme-btn")){setTimeout(function(){try{localStorage.setItem("theme",document.documentElement.dataset.theme||"light")}catch(_){}},80)}},true);</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script></body>
 </html>
