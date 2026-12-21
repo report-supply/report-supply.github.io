@@ -114,5 +114,6 @@ var BAD = [
   ["Source Experts Con. Co.",""],
   ["Blue Lines",""],
   ["EYC - ESHRAQA Supply",""],
-  ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"]
+  ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"],
+  ["Moana Al Arabia","Salary delay · Payment issues"]
 ];
