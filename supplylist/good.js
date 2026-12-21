@@ -18,7 +18,7 @@ var GOOD = [
   ["Amplitude","","+966 55 147 0857 / +966 58 397 7685","","","","","trusted"],
   ["ASMCS",""],
   ["Attiq Rehman Gen. Con.",""],
-  ["BHARCO Gen. Cont. Co.","","","","","","","trusted"],
+  ["BHARCO Gen. Cont. Co.","Alt Name: Zakiya Gen Cont","","","","","","trusted"],
   ["EGC - Eternity Gulf Co.",""],
   ["Blue Glitz",""],
   ["Desert Solutions",""],
