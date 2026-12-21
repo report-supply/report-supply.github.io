@@ -157,7 +157,7 @@
     max-width:calc(100vw - 5.5rem);
   }
   .views svg{width:16px;height:16px;flex:none;color:var(--muted)}
-  /* plain number in theme colour, no background (counted via Abacus) */
+  /* plain number in theme colour, no background (unique-IP worker count) */
   .views-num{
     font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;
     color:var(--muted);line-height:1;font-variant-numeric:tabular-nums;
@@ -1990,9 +1990,9 @@ document.getElementById("privacy-open").addEventListener("click", function(){ op
 function updateYear(){ document.getElementById("year").textContent = fmtNum(new Date().getFullYear()); }
 updateYear();
 
-/* ---------- total views (Abacus hit counter) ----------
-   Each page load hits the counter once and shows the returned
-   total as plain text; if the counter is unreachable, show a dash. */
+/* ---------- total views (Cloudflare Worker, 1 IP = 1 view) ----------
+   Worker counts each IP once; refresh does not raise the total.
+   If the worker is unreachable, show a dash. */
 function updateViews(){
   var el = document.getElementById("views-num");
   if (window.__viewsValue === undefined) return; /* fetch pending: keep "…" */
@@ -2001,10 +2001,10 @@ function updateViews(){
 }
 (function(){
   var el = document.getElementById("views-num");
-  fetch("https://abacus.jasoncameron.dev/hit/report-supply.github.io/ksa-supply-info")
+  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/count")
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
-      window.__viewsValue = (typeof d.value === "number") ? d.value : null;
+      window.__viewsValue = (typeof d.count === "number") ? d.count : null;
       updateViews();
     })
     .catch(function(){ window.__viewsValue = null; updateViews(); });
