@@ -999,8 +999,8 @@
   .rp-pill{flex:1;border:0;background:transparent;color:var(--muted);padding:.5rem .4rem;font:inherit;font-size:.86rem;border-radius:999px;font-weight:800;cursor:pointer;transition:.25s}
   .rp-pill.active-good{background:var(--good);color:#fff}
   .rp-pill.active-bad{background:var(--bad);color:#fff}
-  .rp-chips{display:flex;flex-wrap:wrap;gap:.4rem}
-  .rp-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .6rem;font:inherit;font-size:.78rem;border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
+  .rp-chips{display:flex;flex-wrap:nowrap;gap:.35rem}
+  .rp-chip{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .2rem;font:inherit;font-size:clamp(.54rem,2.6vw,.78rem);border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
   .rp-chip.selected-good{background:var(--good-bg);border-color:var(--good);color:var(--good-ink)}
   .rp-chip.selected-bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
   .rp-input,.rp-textarea{width:100%;padding:.6rem .7rem;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
