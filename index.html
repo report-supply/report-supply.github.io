@@ -607,9 +607,22 @@
     font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;
     letter-spacing:.13em;text-transform:uppercase;color:var(--dev);transition:color var(--theme-dur) var(--theme-ease);
   }
+  /* Live-event dot before the rotating title: solid core, ring
+     pulsing outward and fading, soft breathing glow, Good/Bad
+     accent (--dev). Shifted 3px right so halo aligns flush with
+     name below. Static shadow is reduced-motion look. */
   .dev .label::before{
     content:"";width:6px;height:6px;border-radius:50%;background:var(--dev);flex:none;
-    box-shadow:0 0 0 3px color-mix(in srgb,var(--dev) 18%,transparent);
+    margin-left:3px;
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--dev) 18%,transparent),
+      0 0 8px 1px color-mix(in srgb,var(--dev) 45%,transparent);
+    transition:background-color var(--theme-dur) var(--theme-ease);
+    animation:dev-live-dot 1.8s ease-out infinite;
+  }
+  @keyframes dev-live-dot{
+    0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--dev) 45%,transparent),0 0 6px 1px color-mix(in srgb,var(--dev) 55%,transparent)}
+    70%{box-shadow:0 0 0 7px color-mix(in srgb,var(--dev) 0%,transparent),0 0 11px 2px color-mix(in srgb,var(--dev) 40%,transparent)}
+    100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--dev) 0%,transparent),0 0 6px 1px color-mix(in srgb,var(--dev) 55%,transparent)}
   }
   /* blinking caret after the rotating typed title */
   .dev .label-caret{
@@ -658,6 +671,7 @@
   /* very narrow screens: card stacks and centres */
   @media (max-width:340px){
     .dev{flex-direction:column;text-align:center;gap:.9rem;padding:1.1rem .9rem}
+    .dev .label::before{margin-left:0}
     .dev h2{padding-left:0}
     .dev-links{align-items:center}
   }
