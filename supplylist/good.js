@@ -90,5 +90,6 @@ var GOOD = [
   ["BLUETECH Pro Con. Co.",""],
   ["Allied Star",""],
   ["GREEN BD Supply",""],
-  ["Actron Global","","","","","","","trusted"]
+  ["Actron Global","","","","","","","trusted"],
+  ["Safwan Supply","","","","","","","trusted"]
 ];
