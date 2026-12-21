@@ -858,6 +858,37 @@
     100%{box-shadow:0 10px 26px rgba(11,122,67,.38),0 0 0 0 rgba(23,168,92,0)}
   }
   .join-btn.show.collapsed{animation:join-ring 2.6s ease-out infinite}
+  /* Urdu (RTL): mirror the button to the bottom-left, pad the
+     icon side (right in RTL flow) instead of the left, and give
+     Nastaleeq label room so descenders are not clipped. */
+  html[dir="rtl"] .join-btn{
+    right:auto;left:1rem;
+    padding:0 var(--join-pad) 0 0;
+    transition:opacity .5s cubic-bezier(.22,1,.36,1),
+      transform .5s cubic-bezier(.22,1,.36,1),
+      visibility 0s linear .5s,
+      width .45s cubic-bezier(.22,1,.36,1),
+      padding-right .45s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s ease,filter .25s ease;
+  }
+  html[dir="rtl"] .join-btn.show{
+    transition:opacity .5s cubic-bezier(.22,1,.36,1),
+      transform .5s cubic-bezier(.22,1,.36,1),
+      visibility 0s,
+      width .45s cubic-bezier(.22,1,.36,1),
+      padding-right .45s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s ease,filter .25s ease;
+  }
+  html[dir="rtl"] .join-label{margin-left:0;margin-right:.55rem}
+  html[dir="rtl"] .join-btn.collapsed{
+    padding-right:calc((var(--join-h) - var(--join-icon)) / 2);
+    padding-left:0;
+  }
+  html[dir="rtl"] .join-btn.collapsed .join-label{transform:translateX(-10px)}
+  html[lang="ur"] .join-btn{--join-h:3.2rem;--join-w:7.9rem;font-size:1.02rem}
+  html[lang="ur"] .join-label{line-height:1.9;padding-bottom:.32em}
+  @media(min-width:768px){html[dir="rtl"] .join-btn{left:1.25rem}}
+  @media(min-width:1024px){html[dir="rtl"] .join-btn{left:1.5rem}}
 
   /* ---------- popup notice (shows on every open) ---------- */
   body.popup-open{overflow:hidden}
