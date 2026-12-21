@@ -454,8 +454,6 @@
     gap:.3rem;padding:.18rem .42rem .18rem .38rem;line-height:1;
   }
   .row-label--trusted svg{width:10px;height:13px;display:block}
-  /* recently added (within 7 days of 9th-field addedDate): muted */
-  .row-label--new{background:var(--accent-bg);color:var(--accent-ink);text-transform:none;letter-spacing:.02em}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
@@ -1303,8 +1301,8 @@ try{
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261221-85c"></script>
-<script src="supplylist/bad.js?v=20261221-107"></script>
+<script src="supplylist/good.js?v=20261221-85d"></script>
+<script src="supplylist/bad.js?v=20261221-107b"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -1346,7 +1344,7 @@ var I18N = {
     understand:"I understand", done:"Done",
     contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Open", notAdded:"Not added yet", coming:"Coming soon",
-    reportMistakes:"Report mistakes", trusted:"Trusted", fraud:"Fraud", newBadge:"New",
+    reportMistakes:"Report mistakes", trusted:"Trusted", fraud:"Fraud",
     trustedAria:"Trusted supplier",
     reportAria:function(n){ return "Report a mistake about " + n; },
     emptyTitle:function(q,tab){ return "“" + q + "” is not in the " + tab + " list"; },
@@ -1372,7 +1370,7 @@ var I18N = {
     understand:"বুঝেছি", done:"সম্পন্ন",
     contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"খুলুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
-    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", fraud:"প্রতারক", newBadge:"নতুন",
+    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", fraud:"প্রতারক",
     trustedAria:"বিশ্বস্ত সাপ্লাই",
     reportAria:function(n){ return n + " সম্পর্কে ভুল রিপোর্ট করুন"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " তালিকায় নেই"; },
@@ -1398,7 +1396,7 @@ var I18N = {
     understand:"समझ गया", done:"हो गया",
     contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"खोलें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
-    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", fraud:"धोखेबाज़", newBadge:"नया",
+    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", fraud:"धोखेबाज़",
     trustedAria:"भरोसेमंद सप्लाई",
     reportAria:function(n){ return n + " के बारे में गलती रिपोर्ट करें"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " सूची में नहीं है"; },
@@ -1424,7 +1422,7 @@ var I18N = {
     understand:"سمجھ گیا", done:"ہو گیا",
     contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"کھولیں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
-    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", fraud:"دھوکے باز", newBadge:"نیا",
+    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", fraud:"دھوکے باز",
     trustedAria:"قابلِ اعتماد سپلائی",
     reportAria:function(n){ return n + " کے بارے میں غلطی رپورٹ کریں"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " فہرست میں نہیں ہے"; },
@@ -1531,17 +1529,13 @@ function rowHTML(item, index, score){
       ? '<span class="row-label row-label--trusted" aria-label="' + esc(t("trustedAria")) + '">'
         + ICON_SHIELD + esc(t("trusted")) + '</span>'
       : '<span class="row-label">' + esc(label.toLowerCase() === "fraud" ? t("fraud") : label) + '</span>';
-  var added = item[8] ? Date.parse(item[8] + "T00:00:00") : NaN;
-  var age = Date.now() - added;
-  var newHTML = (!isNaN(added) && age >= 0 && age <= 7 * 86400000)
-    ? '<span class="row-label row-label--new">' + esc(t("newBadge")) + '</span>' : "";
   var icon = state.tab === "good" ? ICON_GOOD : ICON_BAD;
   var inner = '<span class="badge">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
     + '</span></span>'
-    + labelHTML + newHTML
+    + labelHTML
     + '</span>'
     + (desc ? '<span class="row-desc">' + esc(desc) + '</span>' : '')
     + '</span>';
