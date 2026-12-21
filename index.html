@@ -196,7 +196,7 @@
     font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);
     white-space:nowrap;overflow:hidden;max-width:100%;text-align:center;
   }
-  .meta{direction:ltr;display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
+  .meta{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
   .meta>.lang-wrap{flex:.9 1 0;min-width:0}
   .meta>.meta-card{flex:1.15 1 0;min-width:0}
   .meta>.meta-card:nth-child(2){flex:1.28 1 0}
@@ -249,6 +249,7 @@
   html[dir="rtl"] .pills::before{left:auto;right:.3rem}
   html[dir="rtl"] body[data-tab="bad"] .pills::before{transform:translateX(calc(-100% - .3rem))}
   html[dir="rtl"] .popup,html[dir="rtl"] footer{text-align:center}
+  html[lang="ur"] .num,html[lang="ur"] .match,html[lang="ur"] .count,html[lang="ur"] .views-num,html[lang="bn"] .num,html[lang="bn"] .match,html[lang="bn"] .count,html[lang="bn"] .views-num{font-family:inherit}
 
   /* ---------- sticky controls ---------- */
   .controls{
@@ -1296,7 +1297,7 @@ var I18N = {
     good:"ভালো", bad:"খারাপ", search:"সাপ্লাই খুঁজুন…", searchAria:"সাপ্লাই খুঁজুন",
     clearAria:"খোঁজ মুছুন", sortAria:"A থেকে Z সাজান", listAria:"সাপ্লাই তালিকা",
     goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:",
-    shown:function(a,b){ return b + "টির মধ্যে " + a + "টি দেখানো হচ্ছে"; },
+    shown:function(a,b){ return fmtNum(b) + "টির মধ্যে " + fmtNum(a) + "টি দেখানো হচ্ছে"; },
     reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", join:"যোগ দিন",
     joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", dontCall:"(কল করবেন না)",
     madePrefix:"বাংলাদেশ থেকে", madeSuffix:"দিয়ে তৈরি", rights:"সর্বস্বত্ব সংরক্ষিত",
@@ -1344,18 +1345,18 @@ var I18N = {
     language:"भाषा", viewsAria:"कुल व्यू",
     themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ" },
   ur: { name:"اردو", motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",
-    total:"کل سپلائی:", updated:"اپڈیٹ", date:"21 دسمبر 2026",
+    total:"کل سپلائی:", updated:"اپڈیٹ", date:"۲۱ دسمبر ۲۰۲۶",
     good:"اچھا", bad:"برا", search:"سپلائی تلاش کریں…", searchAria:"سپلائی تلاش کریں",
     clearAria:"تلاش صاف کریں", sortAria:"A سے Z ترتیب دیں", listAria:"سپلائی فہرست",
     goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:",
-    shown:function(a,b){ return b + " میں سے " + a + " دکھائے جا رہے ہیں"; },
+    shown:function(a,b){ return fmtNum(b) + " میں سے " + fmtNum(a) + " دکھائے جا رہے ہیں"; },
     reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", join:"شامل ہوں",
     joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", dontCall:"(کال نہ کریں)",
     madePrefix:"بنگلہ دیش سے", madeSuffix:"کے ساتھ بنایا گیا", rights:"جملہ حقوق محفوظ ہیں",
     privacy:"رازداری کی پالیسی", notice:"اہم اطلاع:",
     popup1:"یہ فہرست مزدوروں کے حقیقی تجربات سے بنی ہے، تاکہ اگلا شخص کھلی آنکھوں سے فیصلہ کر سکے۔ <strong>اچھی</strong> فہرست کا نام امید کی نشانی ہے، ضمانت نہیں — اور <strong>بری</strong> فہرست کا نام سنجیدگی سے لینے والی تنبیہ ہے۔",
     popup2:"سپلائی کے بارے میں اپنے دوست اور ساتھی سے ضرور پوچھیں؛ آخر میں اگر آپ کام کریں اور سپلائی دھوکے باز نکلے، تو آپ کی ساری محنت ضائع ہو سکتی ہے۔ محتاط رہیں۔ نیک خواہشات!",
-    popupNote:"معلومات 100٪ درست نہیں ہو سکتیں۔",
+    popupNote:"معلومات ۱۰۰٪ درست نہیں ہو سکتیں۔",
     privacyText:"منفی رپورٹس کے لیے مصنف ذمہ دار نہیں؛ تمام فہرستیں کمیونٹی رپورٹس پر مبنی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
     contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
@@ -1376,6 +1377,16 @@ try {
   if (savedLang && I18N[savedLang]) currentLang = savedLang;
 } catch (e) {}
 function t(key){ return I18N[currentLang][key]; }
+/* Urdu/Bangla UI numbers use Urdu numerals ۰۱۲۳۴۵۶۷۸۹ / Bangla
+   numerals ০১২৩৪৫৬৭৮৯ (names, descriptions and phone numbers stay
+   in their original English-digit form) */
+function fmtNum(v){
+  var str = String(v);
+  var digits = currentLang === "ur" ? "۰۱۲۳۴۵۶۷۸۹"
+             : currentLang === "bn" ? "০১২৩৪৫৬৭৮৯" : null;
+  if (!digits) return str;
+  return str.replace(/[0-9]/g, function(d){ return digits[+d]; });
+}
 function tabName(tab){ return tab === "good" ? t("good") : t("bad"); }
 
 
@@ -1467,8 +1478,8 @@ function rowHTML(item, index, score){
     + '</span>'
     + (desc ? '<span class="row-desc">' + esc(desc) + '</span>' : '')
     + '</span>';
-  if (score !== null) inner += '<span class="match">' + Math.round(score * 100) + '%</span>';
-  inner += '<span class="num">#' + (index + 1) + '</span>';
+  if (score !== null) inner += '<span class="match">' + fmtNum(Math.round(score * 100)) + (currentLang === "ur" ? '٪' : '%') + '</span>';
+  inner += '<span class="num">#' + fmtNum(index + 1) + '</span>';
   var location = item[4] || "", groupLink = item[5] || "";
   /* a location that is a URL (e.g. a Maps link) becomes a tappable
      chip opening it; plain text locations show as-is */
@@ -1913,25 +1924,35 @@ document.addEventListener("keydown", function(e){
 });
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
 /* footer year follows the real calendar year automatically */
-document.getElementById("year").textContent = new Date().getFullYear();
+function updateYear(){ document.getElementById("year").textContent = fmtNum(new Date().getFullYear()); }
+updateYear();
 
 /* ---------- total views (Abacus hit counter) ----------
    Each page load hits the counter once and shows the returned
    total as plain text; if the counter is unreachable, show a dash. */
+function updateViews(){
+  var el = document.getElementById("views-num");
+  if (window.__viewsValue === undefined) return; /* fetch pending: keep "…" */
+  el.textContent = (typeof window.__viewsValue === "number")
+    ? fmtNum(window.__viewsValue.toLocaleString("en-US")) : "—";
+}
 (function(){
   var el = document.getElementById("views-num");
   fetch("https://abacus.jasoncameron.dev/hit/report-supply.github.io/ksa-supply-info")
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
-      el.textContent = (typeof d.value === "number")
-        ? d.value.toLocaleString("en-US") : "—";
+      window.__viewsValue = (typeof d.value === "number") ? d.value : null;
+      updateViews();
     })
-    .catch(function(){ el.textContent = "—"; });
+    .catch(function(){ window.__viewsValue = null; updateViews(); });
 })();
 
-document.getElementById("count-good").textContent = GOOD.length;
-document.getElementById("count-bad").textContent = BAD.length;
-document.getElementById("meta-total").textContent = (Math.floor((GOOD.length + BAD.length) / 10) * 10) + "+";
+function updateCounts(){
+  document.getElementById("count-good").textContent = fmtNum(GOOD.length);
+  document.getElementById("count-bad").textContent = fmtNum(BAD.length);
+  document.getElementById("meta-total").textContent = fmtNum(Math.floor((GOOD.length + BAD.length) / 10) * 10) + "+";
+}
+updateCounts();
 
 /* profile picture is display-only: block the right-click / long-press
    menu (Save image, Copy image), dragging it out, and selecting it.
@@ -2012,6 +2033,7 @@ function applyLanguage(lang, save){
   document.querySelector(".views").setAttribute("aria-label", t("viewsAria"));
   var dark = document.documentElement.dataset.theme === "dark";
   document.getElementById("theme-btn").setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
+  updateCounts(); updateYear(); updateViews();
   var opts = document.querySelectorAll("#lang-menu button[data-lang]");
   for (var i = 0; i < opts.length; i++)
     opts[i].setAttribute("aria-checked", opts[i].dataset.lang === lang ? "true" : "false");

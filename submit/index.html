@@ -115,7 +115,8 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 <button id="ok">Done</button>
 </div></div>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
+function fmtNum(v){var str=String(v);var digits=(typeof lang!=='undefined'&&lang==='ur')?'۰۱۲۳۴۵۶۷۸۹':(typeof lang!=='undefined'&&lang==='bn')?'০১২৩৪৫৬৭৮৯':null;if(!digits)return str;return str.replace(/[0-9]/g,function(d){return digits[+d];});}
+function updateYear(){document.getElementById('year').textContent=fmtNum(new Date().getFullYear());}
 /* language carried from home page (localStorage "language",
    also accepts the artifact copy's "jubail-supply-lang") */
 var I18N={
@@ -197,7 +198,7 @@ function applyLanguage(){
  document.getElementById('message').placeholder=t('placeholder');
  setText('btn',t('submit'));setText('made-prefix',t('madePrefix'));setText('made-suffix',t('madeSuffix'));
  setText('rights',t('rights'));setText('privacy-open',t('privacy'));setText('ok',t('done'));
- renderChips(true);fitMotto();requestAnimationFrame(fitMotto);
+ updateYear();renderChips(true);fitMotto();requestAnimationFrame(fitMotto);
 }
 window.addEventListener('resize',fitMotto);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitMotto);
