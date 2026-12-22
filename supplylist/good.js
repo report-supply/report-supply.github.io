@@ -103,5 +103,20 @@ var GOOD = [
   ["Atlas Supply",""],
   ["Gulf Golden Vision",""],
   ["Pioneer Supply",""],
-  ["Al Amari Supply","Alt Name: Bokul Supply"]
+  ["Al Amari Supply","Alt Name: Bokul Supply"],
+  ["AACC",""],
+  ["Galaxy Exploring Con. Ltd",""],
+  ["NCC Supply",""],
+  ["Business Link BLC",""],
+  ["Petropan Manpower Requirement",""],
+  ["Al Ahmadi Requirement",""],
+  ["Ihtimal Company",""],
+  ["Bahrain Anvil",""],
+  ["World Way",""],
+  ["Golden Service",""],
+  ["Impex Ara",""],
+  ["Rayyan Al Jubail",""],
+  ["Techwing Engineering",""],
+  ["Seven Door",""],
+  ["Gulf Emerald",""]
 ];
