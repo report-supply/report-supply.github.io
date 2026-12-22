@@ -90,6 +90,9 @@ body.bad .popup{border-top-color:var(--bad)}
 body.bad .check circle,body.bad .check path{stroke:var(--bad)}
 body.bad .popup button{background:var(--bad)}
 body.bad .popup.error{border-top-color:var(--critical)}body.bad .popup.error button{background:var(--critical)}
+body.bad .popup:not(.error):not(.privacy){border-top-color:var(--good)}
+body.bad .popup:not(.error):not(.privacy) .check circle,body.bad .popup:not(.error):not(.privacy) .check path{stroke:var(--good)}
+body.bad .popup:not(.error):not(.privacy) button{background:var(--good)}
 .popup.error{border-top-color:var(--critical)}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(18px)}to{opacity:1;transform:none}}
 .check{width:86px;height:86px;margin:auto}

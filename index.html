@@ -1090,6 +1090,12 @@
   .rp-result h3{font-family:inherit;text-transform:none;letter-spacing:0;font-size:1.12rem;color:var(--ink);margin:.35rem 0 .45rem}
   .rp-result p{text-align:center}
   .rp-result.is-error .popup-btn{background:var(--critical)}
+  /* result state colours: error = red, success = home Good green,
+     regardless of the Good/Bad report type chosen */
+  .report-popup-card.is-result-error{box-shadow:inset 0 6px 0 var(--critical),0 18px 50px rgba(0,0,0,.3)}
+  .report-popup-card.is-result-success{box-shadow:inset 0 6px 0 var(--good),0 18px 50px rgba(0,0,0,.3)}
+  .rp-result:not(.is-error) .check-result circle,.rp-result:not(.is-error) .check-result path{stroke:var(--good)}
+  .rp-result:not(.is-error) .popup-btn{background:var(--good)}
 
   /* ---------- device screen support ----------
      Extra-small phones, small/large phones, tablets (portrait and
@@ -2176,6 +2182,7 @@ function openReportPopup(name, reportType){
   document.getElementById("rp-message").value = "";
   document.getElementById("rp-form-wrap").hidden = false;
   document.getElementById("rp-result").hidden = true;
+  document.querySelector(".report-popup-card").classList.remove("is-result-error","is-result-success");
   rpBackdrop.hidden = false;
   document.body.classList.add("popup-open");
   /* no autofocus: keyboard only when user taps a text field */
@@ -2188,6 +2195,9 @@ function rpShowResult(ok, title, text){
   document.getElementById("rp-form-wrap").hidden = true;
   var res = document.getElementById("rp-result");
   res.hidden = false; res.classList.toggle("is-error", !ok);
+  var rpCard = document.querySelector(".report-popup-card");
+  rpCard.classList.toggle("is-result-error", !ok);
+  rpCard.classList.toggle("is-result-success", !!ok);
   document.getElementById("rp-check-path").setAttribute("d", ok ? "M28 46 L40 58 L64 32" : "M32 32 L58 58 M58 32 L32 58");
   /* restart draw animation */
   var svg = res.querySelector(".check-result"); var clone = svg.cloneNode(true);
