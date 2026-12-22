@@ -110,7 +110,7 @@ var GOOD = [
   ["Business Link BLC",""],
   ["Petropan Manpower Requirement",""],
   ["Al Ahmadi Requirement",""],
-  ["Ihtimal Company",""],
+  ["Ihtimal Cont. Company",""],
   ["Bahrain Anvil",""],
   ["World Way",""],
   ["Golden Service",""],
