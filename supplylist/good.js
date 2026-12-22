@@ -92,5 +92,6 @@ var GOOD = [
   ["GREEN BD Supply",""],
   ["Actron Global","","","","","","","trusted"],
   ["Safwan Supply","","","","","","","trusted"],
-  ["Sunrise Supply",""]
+  ["Sunrise Supply",""],
+  ["Five Star","Payment on Time"]
 ];
