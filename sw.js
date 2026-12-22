@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v45-20261222';
+var CACHE = 'jubail-supply-v46-20261222';
 var CORE = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ var CORE = [
   './submit/index.html',
   './supplylist/good.js?v=20261222-111f',
   './supplylist/bad.js?v=20261222-107c',
+  './changelog.txt',
   './manifest.webmanifest',
   './icon.svg'
 ];
@@ -71,7 +72,7 @@ self.addEventListener('fetch', function (e) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   /* Never cache the live view counter or form endpoints. */
   if (url.hostname === 'jubail-supply-views.ahsanhabibmuaz.workers.dev' || url.hostname === 'api.web3forms.com') return;
-  if (req.mode === 'navigate' || url.pathname.indexOf('/supplylist/') !== -1) {
+  if (req.mode === 'navigate' || url.pathname.indexOf('/supplylist/') !== -1 || url.pathname.endsWith('/changelog.txt')) {
     e.respondWith(networkFirst(req));
   } else if (url.origin === self.location.origin || FONT_HOSTS.indexOf(url.hostname) !== -1) {
     e.respondWith(staleWhileRevalidate(req));
