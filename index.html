@@ -464,7 +464,7 @@
   .row-name-line .row-name{flex:1;min-width:0}
   /* red label chip, e.g. "fraud" (8th item field) */
   .row-label{
-    flex:none;display:inline-flex;align-items:center;gap:.28rem;
+    flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:.28rem;
     font-family:"IBM Plex Mono",monospace;
     font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     padding:.14rem .45rem;border-radius:6px;
@@ -516,9 +516,16 @@
     padding:.12rem .45rem;border-radius:7px;
     background:var(--accent-bg);color:var(--accent-ink);
   }
-  .num{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint)}
+  /* right column: smaller expand/collapse chevron on top,
+     list number below it — each in its own divided space,
+     freeing horizontal room so the TRUSTED label sits further right */
+  .row-side{
+    flex:none;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:.22rem;min-width:1.9rem;
+  }
+  .num{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1;color:var(--faint);text-align:center}
   .chev{
-    flex:none;width:22px;height:22px;padding:4px;box-sizing:border-box;
+    flex:none;width:18px;height:18px;padding:3px;box-sizing:border-box;
     border-radius:6px;background:var(--surface-2);
     border:1px solid var(--line);color:var(--muted);
     transition:transform .25s var(--theme-ease),background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
@@ -1723,7 +1730,7 @@ function rowHTML(item, index, score){
     + (desc ? '<span class="row-desc">' + esc(desc) + '</span>' : '')
     + '</span>';
   if (score !== null) inner += '<span class="match">' + fmtNum(Math.round(score * 100)) + (currentLang === "ur" ? '٪' : '%') + '</span>';
-  inner += '<span class="num">#' + fmtNum(index + 1) + '</span>';
+
   var altName = item[8] || "";
   var altNameChip = altName
     ? '<span class="detail-chip">' + ICON_TAG
@@ -1771,7 +1778,8 @@ function rowHTML(item, index, score){
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
-    + inner + ICON_CHEV + '</button>'
+    + inner + '<span class="row-side">' + ICON_CHEV
+    + '<span class="num">#' + fmtNum(index + 1) + '</span></span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
     + '<div class="detail-content">' + detail + '</div>'
     + '</div></div></div>';
