@@ -1,7 +1,7 @@
 {
   "name": "Jubail Supply Info",
   "short_name": "Supply Info",
-  "description": "Good and bad/fraud supplier lists for Jubail, shared by the community.",
+  "description": "Good and bad/fraud manpower supplier lists for Al Jubail, Dammam, Saudi Arabia, shared by the community.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -9,6 +9,11 @@
   "background_color": "#ffffff",
   "theme_color": "#0d7a43",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
