@@ -984,8 +984,8 @@
   .privacy-head{display:block;font-weight:800;color:var(--ink);margin-bottom:4px;font-size:.95rem}
   .popup.is-privacy .popup-btn{background:var(--accent);padding:14px;border-radius:12px;margin-top:14px;min-height:0;position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
   .popup.is-privacy .popup-btn svg{display:none}
-  /* welcome popup keeps its shield tile; privacy swaps in the
-     submit page's large drawing check, with no tile behind it */
+  /* privacy swaps in the submit page's large drawing check,
+     with no tile behind it */
   .popup-icon .check-privacy{display:none}
   .popup.is-privacy .popup-icon{
     width:auto;height:auto;border-radius:0;background:transparent;transition:none;
@@ -1006,6 +1006,35 @@
     animation:check-draw .45s .65s ease forwards;
   }
   @keyframes check-draw{to{stroke-dashoffset:0}}
+  /* Welcome popup uses the exact Privacy popup style (Muaz asked
+     for that card instead of the old bordered one): same 430px
+     borderless card, 18px radius, 6px accent top bar following
+     the rounded corners, 30x24 padding, centred column head,
+     large icon with no tile, pop-in animation and full-width
+     12px-radius button. Only the icon (shield, not the drawing
+     check), the text and the button label differ. Scoped to
+     #popup-card so the report popup keeps its own layout. */
+  #popup-card{
+    text-align:center;max-width:430px;padding:30px 24px;
+    border:0;border-radius:18px;
+    box-shadow:inset 0 6px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);
+    animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  #popup-card .popup-head{flex-direction:column;justify-content:center;gap:0;margin-bottom:0}
+  #popup-card h2{margin:14px 0 20px}
+  #popup-card:not(.is-privacy) .popup-icon{
+    width:86px;height:86px;border-radius:0;
+    background:transparent;color:var(--accent);transition:none;
+  }
+  #popup-card:not(.is-privacy) .popup-shield{width:76px;height:76px;stroke-width:1.6}
+  #popup-welcome p{margin:0 0 14px;text-align:start;font-size:.9rem;line-height:1.6}
+  #popup-welcome p:last-child{margin-bottom:2px}
+  #popup-card .popup-btn{
+    background:var(--accent);padding:14px;border-radius:12px;
+    margin-top:18px;min-height:0;
+  }
+  #popup-card .popup-btn svg{display:none}
+  #popup-card.is-privacy .popup-btn{margin-top:14px}
   /* generous top margin so the button never crowds the text
      above it (this margin collapses with the note's bottom
      margin, so this value is the actual gap) */
@@ -1206,7 +1235,7 @@
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
     .theme-veil{display:none}
     /* no draw animation: show the privacy check already drawn */
-    .check-privacy circle,.check-privacy path{animation:none;stroke-dashoffset:0}
+    .popup.is-privacy .check-privacy circle,.popup.is-privacy .check-privacy path{animation:none;stroke-dashoffset:0}
     .row-name-track{display:block}
     .row-name-text{display:block;overflow:hidden;text-overflow:ellipsis}
     .row-name-track .row-name-text:last-child{display:none !important}
