@@ -103,5 +103,5 @@ var GOOD = [
   ["Atlas Supply",""],
   ["Gulf Golden Vision",""],
   ["Pioneer Supply",""],
-  ["Al Amari","Alt Name: Bokul Supply"]
+  ["Al Amari Supply","Alt Name: Bokul Supply"]
 ];
