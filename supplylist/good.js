@@ -61,7 +61,7 @@ var GOOD = [
   ["White Stone","","","","","","","trusted"],
   ["Yas International",""],
   ["Fame",""],
-  ["Noori Requirements","","","","","","","trusted"],
+  ["Noori Requirements","","+966 54 507 1916","","","","","trusted"],
   ["IP - Industrial Plannet Gen. Co. Est.","","","","https://maps.app.goo.gl/8jJL3crgbuVmFBr76","https://whatsapp.com/channel/0029VbBU9UH0wak1ccrSDA3S","","trusted"],
   ["Asian Innovation","","+966 56 331 9002 / +966 58 013 3908","","","","","trusted"],
   ["Al Mirza Supply","","+966 54 684 7591"],
