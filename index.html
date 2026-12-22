@@ -941,32 +941,35 @@
      translateY 18px) and the green circle-check icon draws itself
      (circle .7s after .1s, tick .45s after .65s). */
   .popup.is-privacy{
-    text-align:center;border-top:6px solid var(--good);border-radius:18px;
+    text-align:center;max-width:430px;padding:30px 24px;
+    border:0;border-top:6px solid var(--good);border-radius:18px;
     animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;
   }
   @keyframes popup-pop{
     from{opacity:0;transform:scale(.85) translateY(18px)}
     to{opacity:1;transform:none}
   }
-  .popup.is-privacy .popup-head{flex-direction:column;justify-content:center;gap:.65rem}
-  .popup.is-privacy .popup-privacy p{margin-bottom:.2rem}
-  .popup.is-privacy .popup-btn{background:var(--good)}
+  .popup.is-privacy .popup-head{flex-direction:column;justify-content:center;gap:0;margin-bottom:0}
+  .popup.is-privacy h2{margin:14px 0 8px}
+  .popup.is-privacy .popup-privacy p{margin:0;white-space:pre-line;text-align:start;font-size:.88rem;line-height:1.6}
+  .popup.is-privacy .popup-btn{background:var(--good);padding:14px;border-radius:12px;margin-top:14px;min-height:0;position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
+  .popup.is-privacy .popup-btn svg{display:none}
   /* welcome popup keeps its shield tile; privacy swaps in the
      submit page's large drawing check, with no tile behind it */
   .popup-icon .check-privacy{display:none}
   .popup.is-privacy .popup-icon{
-    width:auto;height:auto;border-radius:0;background:transparent;
+    width:auto;height:auto;border-radius:0;background:transparent;transition:none;
   }
   .popup.is-privacy .popup-icon .popup-shield{display:none}
   .popup.is-privacy .popup-icon .check-privacy{
     display:block;width:86px;height:86px;
   }
-  .check-privacy circle{
+  .popup.is-privacy .check-privacy circle{
     fill:none;stroke:var(--good);stroke-width:3;
     stroke-dasharray:260;stroke-dashoffset:260;
     animation:check-draw .7s .1s ease forwards;
   }
-  .check-privacy path{
+  .popup.is-privacy .check-privacy path{
     fill:none;stroke:var(--good);stroke-width:5;
     stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:60;stroke-dashoffset:60;
@@ -1330,7 +1333,7 @@ try{
       <p class="popup-note" id="popup-note">Information may not be 100% accurate.</p>
     </div>
     <div class="popup-privacy" id="popup-privacy" hidden>
-      <p id="popup-privacy-text">The author is not responsible for any negative reports; all lists are based on community reports.</p>
+      <p id="popup-privacy-text">• Community reports: All lists are based on reports, opinions and experiences shared by workers and the community. A listing is not an official or legal finding, and a Good listing is not an endorsement or guarantee.\n• Not verified: Information may be incomplete, outdated or incorrect. The author does not verify every report and makes no guarantee about accuracy, payment, jobs, safety or any supplier.\n• Verify yourself: Before joining, travelling or paying anyone, ask friends and colleagues, check the supplier and contract yourself, and never rely only on this website. Your decision is your own responsibility.\n• Author not responsible: To the fullest extent permitted by law, the author is not responsible for negative reports, losses, unpaid salary, fraud, disputes or any decision made using this website.\n• Reports you submit: Only submit information you believe is true. Do not submit false, defamatory or private personal information; you are responsible for what you send. Reports may be reviewed, edited, not published or removed.\n• Correction or removal: If you believe information about you or your company is wrong, contact ksa.official.report@gmail.com with details and proof. It will be reviewed and corrected or removed if justified.\n• Data and privacy: No account is needed. The form sends only the supplier name, type, reasons and message you type, through the form provider to our email — never send passwords, ID or bank details. View counting and report limits store only a hashed IP address, never the raw IP. Search analytics store only aggregated search terms and counts, with no IP. Language and theme choices are saved in your browser.\n• External links: Phone, WhatsApp, Maps and channel links lead to third-party services we do not control; use them at your own risk.\n• Changes: These rules and the lists may be updated at any time.</p>
     </div>
     <button class="popup-btn" id="popup-close" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1414,7 +1417,7 @@ var I18N = {
     popup1:"This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.",
     popup2:"Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!",
     popupNote:"Information may not be 100% accurate.",
-    privacyText:"The author is not responsible for any negative reports; all lists are based on community reports.",
+    privacyText:"• Community reports: All lists are based on reports, opinions and experiences shared by workers and the community. A listing is not an official or legal finding, and a Good listing is not an endorsement or guarantee.\n• Not verified: Information may be incomplete, outdated or incorrect. The author does not verify every report and makes no guarantee about accuracy, payment, jobs, safety or any supplier.\n• Verify yourself: Before joining, travelling or paying anyone, ask friends and colleagues, check the supplier and contract yourself, and never rely only on this website. Your decision is your own responsibility.\n• Author not responsible: To the fullest extent permitted by law, the author is not responsible for negative reports, losses, unpaid salary, fraud, disputes or any decision made using this website.\n• Reports you submit: Only submit information you believe is true. Do not submit false, defamatory or private personal information; you are responsible for what you send. Reports may be reviewed, edited, not published or removed.\n• Correction or removal: If you believe information about you or your company is wrong, contact ksa.official.report@gmail.com with details and proof. It will be reviewed and corrected or removed if justified.\n• Data and privacy: No account is needed. The form sends only the supplier name, type, reasons and message you type, through the form provider to our email — never send passwords, ID or bank details. View counting and report limits store only a hashed IP address, never the raw IP. Search analytics store only aggregated search terms and counts, with no IP. Language and theme choices are saved in your browser.\n• External links: Phone, WhatsApp, Maps and channel links lead to third-party services we do not control; use them at your own risk.\n• Changes: These rules and the lists may be updated at any time.",
     understand:"I understand", done:"Done",
     contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Open", notAdded:"Not added yet", coming:"Coming soon",
@@ -1450,7 +1453,7 @@ var I18N = {
     popup1:"এই তালিকা শ্রমিকদের বাস্তব অভিজ্ঞতা থেকে তৈরি, যাতে পরের ব্যক্তি খোলা চোখে সিদ্ধান্ত নিতে পারেন। <strong>ভালো</strong> তালিকার নাম আশার লক্ষণ, নিশ্চয়তা নয় — আর <strong>খারাপ</strong> তালিকার নাম গুরুত্ব দিয়ে নেওয়ার মতো সতর্কবার্তা।",
     popup2:"সাপ্লাই সম্পর্কে আপনার বন্ধু ও সহকর্মীকে অবশ্যই জিজ্ঞেস করুন; শেষে যদি কাজ করেন এবং সাপ্লাই প্রতারক বের হয়, আপনার সব পরিশ্রম বৃথা যেতে পারে। সতর্ক থাকুন। শুভকামনা!",
     popupNote:"তথ্য ১০০% সঠিক নাও হতে পারে।",
-    privacyText:"নেতিবাচক রিপোর্টের জন্য লেখক দায়ী নন; সব তালিকা কমিউনিটির রিপোর্টের ভিত্তিতে তৈরি।",
+    privacyText:"• কমিউনিটি রিপোর্ট: সব তালিকা শ্রমিক ও কমিউনিটির রিপোর্ট, মতামত ও অভিজ্ঞতার ভিত্তিতে তৈরি। কোনো তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো তালিকায় থাকা সুপারিশ বা নিশ্চয়তা নয়।\n• যাচাই করা নয়: তথ্য অসম্পূর্ণ, পুরনো বা ভুল হতে পারে। লেখক প্রতিটি রিপোর্ট যাচাই করেন না এবং সঠিকতা, পেমেন্ট, চাকরি, নিরাপত্তা বা কোনো সাপ্লাই সম্পর্কে কোনো নিশ্চয়তা দেন না।\n• নিজে যাচাই করুন: যোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন, সাপ্লাই ও চুক্তি নিজে যাচাই করুন এবং শুধু এই ওয়েবসাইটের ওপর নির্ভর করবেন না। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n• লেখক দায়ী নন: আইন যতটা অনুমতি দেয়, নেতিবাচক রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া কোনো সিদ্ধান্তের জন্য লেখক দায়ী নন।\n• আপনার পাঠানো রিপোর্ট: শুধু সত্য বলে বিশ্বাস করেন এমন তথ্য পাঠান। মিথ্যা, মানহানিকর বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না; যা পাঠাবেন তার দায়িত্ব আপনার। রিপোর্ট যাচাই, সম্পাদনা, প্রকাশ না করা বা সরিয়ে ফেলা হতে পারে।\n• সংশোধন বা অপসারণ: আপনার বা আপনার কোম্পানির তথ্য ভুল মনে হলে বিস্তারিত ও প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n• ডেটা ও গোপনীয়তা: অ্যাকাউন্টের প্রয়োজন নেই। ফর্মটি শুধু আপনার লেখা সাপ্লাইয়ের নাম, ধরন, কারণ ও বার্তা ফর্ম প্রদানকারীর মাধ্যমে আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ গণনা ও রিপোর্টের সীমায় শুধু হ্যাশ করা IP ঠিকানা রাখা হয়, আসল IP নয়। সার্চ বিশ্লেষণে শুধু মোট সার্চ শব্দ ও সংখ্যা রাখা হয়, কোনো IP নয়। ভাষা ও থিমের পছন্দ আপনার ব্রাউজারে সংরক্ষিত থাকে।\n• বাইরের লিঙ্ক: ফোন, WhatsApp, ম্যাপ ও চ্যানেলের লিঙ্ক তৃতীয় পক্ষের সেবায় নিয়ে যায়, যা আমাদের নিয়ন্ত্রণে নয়; নিজের ঝুঁকিতে ব্যবহার করুন।\n• পরিবর্তন: এই নিয়ম ও তালিকা যেকোনো সময় হালনাগাদ হতে পারে।",
     understand:"বুঝেছি", done:"সম্পন্ন",
     contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"খুলুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
@@ -1486,7 +1489,7 @@ var I18N = {
     popup1:"यह सूची मज़दूरों के असली अनुभवों से बनी है, ताकि अगला व्यक्ति खुली आँखों से फ़ैसला कर सके। <strong>अच्छी</strong> सूची का नाम उम्मीद की निशानी है, गारंटी नहीं — और <strong>बुरी</strong> सूची का नाम गंभीरता से लेने वाली चेतावनी है।",
     popup2:"सप्लाई के बारे में अपने दोस्त और साथी से ज़रूर पूछें; आख़िर में अगर आप काम करें और सप्लाई धोखेबाज़ निकले, तो आपकी सारी मेहनत बेकार जा सकती है। सावधान रहें। शुभकामनाएँ!",
     popupNote:"जानकारी 100% सही नहीं हो सकती।",
-    privacyText:"नकारात्मक रिपोर्टों के लिए लेखक ज़िम्मेदार नहीं है; सभी सूचियाँ कम्युनिटी रिपोर्टों पर आधारित हैं।",
+    privacyText:"• कम्युनिटी रिपोर्ट: सभी सूचियाँ मज़दूरों और कम्युनिटी द्वारा साझा रिपोर्टों, राय और अनुभवों पर आधारित हैं। किसी सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छी सूची में होना सिफ़ारिश या गारंटी नहीं है।\n• सत्यापित नहीं: जानकारी अधूरी, पुरानी या गलत हो सकती है। लेखक हर रिपोर्ट की जाँच नहीं करता और सटीकता, पेमेंट, नौकरी, सुरक्षा या किसी सप्लाई के बारे में कोई गारंटी नहीं देता।\n• खुद जाँचें: जुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें, सप्लाई और अनुबंध खुद जाँचें, और केवल इस वेबसाइट पर निर्भर न रहें। आपका फ़ैसला आपकी अपनी ज़िम्मेदारी है।\n• लेखक ज़िम्मेदार नहीं: कानून जितनी अनुमति देता है, नकारात्मक रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट का उपयोग करके लिए गए किसी फ़ैसले के लिए लेखक ज़िम्मेदार नहीं है।\n• आपकी भेजी रिपोर्ट: केवल वही जानकारी भेजें जिसे आप सच मानते हैं। झूठी, मानहानिकारक या निजी व्यक्तिगत जानकारी न भेजें; जो आप भेजते हैं उसकी ज़िम्मेदारी आपकी है। रिपोर्टों की जाँच, संपादन, अप्रकाशन या हटाना किया जा सकता है।\n• सुधार या हटाना: यदि आपको लगता है कि आपके या आपकी कंपनी के बारे में जानकारी गलत है, तो विवरण और प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n• डेटा और गोपनीयता: खाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपके द्वारा लिखा सप्लाई नाम, प्रकार, कारण और संदेश फ़ॉर्म प्रदाता के माध्यम से हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू गिनती और रिपोर्ट सीमा में केवल हैश किया IP पता रखा जाता है, असली IP नहीं। सर्च विश्लेषण में केवल कुल सर्च शब्द और संख्या रखी जाती है, कोई IP नहीं। भाषा और थीम की पसंद आपके ब्राउज़र में सहेजी जाती है।\n• बाहरी लिंक: फोन, WhatsApp, मैप और चैनल लिंक तीसरे पक्ष की सेवाओं पर ले जाते हैं, जिन पर हमारा नियंत्रण नहीं है; अपने जोखिम पर उपयोग करें।\n• बदलाव: ये नियम और सूचियाँ किसी भी समय अपडेट हो सकती हैं।",
     understand:"समझ गया", done:"हो गया",
     contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"खोलें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
@@ -1522,7 +1525,7 @@ var I18N = {
     popup1:"یہ فہرست مزدوروں کے حقیقی تجربات سے بنی ہے، تاکہ اگلا شخص کھلی آنکھوں سے فیصلہ کر سکے۔ <strong>اچھی</strong> فہرست کا نام امید کی نشانی ہے، ضمانت نہیں — اور <strong>بری</strong> فہرست کا نام سنجیدگی سے لینے والی تنبیہ ہے۔",
     popup2:"سپلائی کے بارے میں اپنے دوست اور ساتھی سے ضرور پوچھیں؛ آخر میں اگر آپ کام کریں اور سپلائی دھوکے باز نکلے، تو آپ کی ساری محنت ضائع ہو سکتی ہے۔ محتاط رہیں۔ نیک خواہشات!",
     popupNote:"معلومات ۱۰۰٪ درست نہیں ہو سکتیں۔",
-    privacyText:"منفی رپورٹس کے لیے مصنف ذمہ دار نہیں؛ تمام فہرستیں کمیونٹی رپورٹس پر مبنی ہیں۔",
+    privacyText:"• کمیونٹی رپورٹس: تمام فہرستیں مزدوروں اور کمیونٹی کی رپورٹس، آراء اور تجربات پر مبنی ہیں۔ کسی فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھی فہرست میں ہونا سفارش یا ضمانت نہیں۔\n• تصدیق شدہ نہیں: معلومات نامکمل، پرانی یا غلط ہو سکتی ہیں۔ مصنف ہر رپورٹ کی جانچ نہیں کرتا اور درستگی، ادائیگی، نوکری، حفاظت یا کسی سپلائی کے بارے میں کوئی ضمانت نہیں دیتا۔\n• خود جانچیں: شامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں، سپلائی اور معاہدہ خود جانچیں، اور صرف اس ویب سائٹ پر انحصار نہ کریں۔ آپ کا فیصلہ آپ کی اپنی ذمہ داری ہے۔\n• مصنف ذمہ دار نہیں: قانون جتنی اجازت دیتا ہے، منفی رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ کے استعمال سے لیے گئے کسی فیصلے کے لیے مصنف ذمہ دار نہیں۔\n• آپ کی بھیجی رپورٹس: صرف وہ معلومات بھیجیں جنہیں آپ سچ سمجھتے ہیں۔ جھوٹی، بدنامی والی یا نجی ذاتی معلومات نہ بھیجیں؛ جو آپ بھیجتے ہیں اس کی ذمہ داری آپ کی ہے۔ رپورٹس کی جانچ، تدوین، عدم اشاعت یا حذف کیا جا سکتا ہے۔\n• اصلاح یا حذف: اگر آپ سمجھتے ہیں کہ آپ یا آپ کی کمپنی کے بارے میں معلومات غلط ہیں تو تفصیل اور ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n• ڈیٹا اور رازداری: اکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کا لکھا سپلائی نام، قسم، وجوہات اور پیغام فارم فراہم کنندہ کے ذریعے ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو گنتی اور رپورٹ حد میں صرف ہیش شدہ IP پتہ رکھا جاتا ہے، اصل IP نہیں۔ تلاش کے تجزیے میں صرف مجموعی تلاش کے الفاظ اور تعداد رکھی جاتی ہے، کوئی IP نہیں۔ زبان اور تھیم کی پسند آپ کے براؤزر میں محفوظ رہتی ہے۔\n• بیرونی لنکس: فون، WhatsApp، نقشے اور چینل کے لنکس تیسرے فریق کی خدمات پر لے جاتے ہیں جن پر ہمارا اختیار نہیں؛ اپنے خطرے پر استعمال کریں۔\n• تبدیلیاں: یہ قواعد اور فہرستیں کسی بھی وقت اپڈیٹ ہو سکتی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
     contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"کھولیں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
