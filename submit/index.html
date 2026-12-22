@@ -71,6 +71,10 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .privacy-sec:last-child{margin-bottom:2px}
 .privacy-head{display:block;font-weight:800;color:var(--ink);margin-bottom:4px;font-size:.95rem}
 .popup.privacy #ok{position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
+body.bad .popup{border-top-color:var(--bad)}
+body.bad .check circle,body.bad .check path{stroke:var(--bad)}
+body.bad .popup button{background:var(--bad)}
+body.bad .popup.error{border-top-color:var(--critical)}body.bad .popup.error button{background:var(--critical)}
 .popup.error{border-top-color:var(--critical)}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(18px)}to{opacity:1;transform:none}}
 .check{width:86px;height:86px;margin:auto}

@@ -663,6 +663,12 @@
      at the same 10% opacity, no border, rim, sheen or highlight. */
   .dev-balls>.dev-ball--big{width:66px;height:66px}
   @media (prefers-reduced-motion: reduce){.dev-balls{display:none}}
+  /* Profile-card animations run only while the card is in the
+     viewport: JS toggles .dev-paused via IntersectionObserver,
+     freezing halo/ring/live-dot/caret (balls + typing pause in JS). */
+  .dev.dev-paused,.dev.dev-paused *,.dev.dev-paused *::before,.dev.dev-paused *::after{
+    animation-play-state:paused !important;
+  }
 
   /* Text block lifted a bit toward the top of the card and shrunk
      a bit (title, name, mail and number); the pfp keeps its size
@@ -942,7 +948,7 @@
      (circle .7s after .1s, tick .45s after .65s). */
   .popup.is-privacy{
     text-align:center;max-width:430px;padding:30px 24px;
-    border:0;border-top:6px solid var(--good);border-radius:18px;
+    border:0;border-top:6px solid var(--accent);border-radius:18px;
     animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;
   }
   @keyframes popup-pop{
@@ -955,7 +961,7 @@
   .privacy-sec{margin:0 0 20px}
   .privacy-sec:last-child{margin-bottom:2px}
   .privacy-head{display:block;font-weight:800;color:var(--ink);margin-bottom:4px;font-size:.95rem}
-  .popup.is-privacy .popup-btn{background:var(--good);padding:14px;border-radius:12px;margin-top:14px;min-height:0;position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
+  .popup.is-privacy .popup-btn{background:var(--accent);padding:14px;border-radius:12px;margin-top:14px;min-height:0;position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
   .popup.is-privacy .popup-btn svg{display:none}
   /* welcome popup keeps its shield tile; privacy swaps in the
      submit page's large drawing check, with no tile behind it */
@@ -968,12 +974,12 @@
     display:block;width:86px;height:86px;
   }
   .popup.is-privacy .check-privacy circle{
-    fill:none;stroke:var(--good);stroke-width:3;
+    fill:none;stroke:var(--accent);stroke-width:3;transition:stroke .35s ease;
     stroke-dasharray:260;stroke-dashoffset:260;
     animation:check-draw .7s .1s ease forwards;
   }
   .popup.is-privacy .check-privacy path{
-    fill:none;stroke:var(--good);stroke-width:5;
+    fill:none;stroke:var(--accent);stroke-width:5;transition:stroke .35s ease;
     stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:60;stroke-dashoffset:60;
     animation:check-draw .45s .65s ease forwards;
@@ -1381,7 +1387,7 @@ try{
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261222-88"></script>
+<script src="supplylist/good.js?v=20261222-89"></script>
 <script src="supplylist/bad.js?v=20261221-107b"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
@@ -2396,14 +2402,19 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var titles = ["WEB DEVELOPER", "GRAPHICS DESIGNER", "PERMIT RECEIVER"];
   var TYPE_MS = 85, ERASE_MS = 45, PAUSE_MS = 450, CYCLE_MS = 6000;
-  var idx = 0;
+  var idx = 0, inView = true;
+  var card = document.querySelector(".dev");
+  if (card && "IntersectionObserver" in window){
+    inView = false;
+    new IntersectionObserver(function(e){ inView = e[0].isIntersecting; }).observe(card);
+  }
   function holdMs(title){
     var used = title.length * (TYPE_MS + ERASE_MS) + PAUSE_MS;
     return Math.max(1800, CYCLE_MS - used);
   }
   function later(fn, ms){
     setTimeout(function(){
-      if (document.hidden){ later(fn, 500); return; }
+      if (document.hidden || !inView){ later(fn, 500); return; }
       fn();
     }, ms);
   }
@@ -2539,7 +2550,7 @@ openPopup(false);
   measure();
   if ("ResizeObserver" in window) new ResizeObserver(measure).observe(card); else window.addEventListener("resize", measure);
   if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(e){ onScreen = e[0].isIntersecting; go(); }).observe(card);
+    new IntersectionObserver(function(e){ onScreen = e[0].isIntersecting; card.classList.toggle("dev-paused", !onScreen); go(); }).observe(card);
   } else { onScreen = true; go(); }
   document.addEventListener("visibilitychange", go);
 })();
