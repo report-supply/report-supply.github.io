@@ -93,5 +93,7 @@ var GOOD = [
   ["Actron Global","","","","","","","trusted"],
   ["Safwan Supply","","","","","","","trusted"],
   ["Sunrise Supply",""],
-  ["Five Star","Payment on Time"]
+  ["Five Star","Payment on Time"],
+  ["HASSCOM Supply",""],
+  ["Zak Cont. Co.",""]
 ];
