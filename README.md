@@ -39,3 +39,9 @@ Lists are based on community reports. To add or correct a supplier, use the [sub
 - Email: ksa.official.report@gmail.com
 
 Made with ❤️ from Bangladesh. © All Rights Reserved.
+
+## Changelog
+
+Full version, commit and publishing-date history: [`changelog.txt`](changelog.txt) (live: https://report-supply.github.io/changelog.txt).
+
+**Rule for every future push:** also add a new line at the end of `changelog.txt` in the same push — new version, publishing date/time (Asia/Riyadh), commit and change, one entry per line. Version rule: v1.0.0 was the initial release; a new publishing day bumps the minor version, each push on the same day bumps the patch version, and the major version bumps only for a big redesign decided by Muaz. A push's own commit hash is unknown before committing, so write `(pending)` for it and fill in the real hash on the next push.
