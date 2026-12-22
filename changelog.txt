@@ -332,4 +332,5 @@ v1.6.22 | 2026-12-22 15:07 | 62c1bbf | Profile card: big ball clip outside 5%
 v1.6.23 | 2026-12-22 15:13 | de8b260 | Report popup: top border like notice popup
 v1.6.24 | 2026-12-22 18:50 | 7e2ad6c | Report result: error red, success home green
 v1.6.25 | 2026-12-22 18:59 | ef4f955 | Add Alt Name box above Contact info in expanded rows
-v1.6.26 | 2026-12-22 19:07 | (pending) | Add changelog.txt with full version, commit and date history
+v1.6.26 | 2026-12-22 19:07 | b0cb48e | Add changelog.txt with full version, commit and date history
+v1.6.27 | 2026-12-22 19:15 | (pending) | Trusted label: shield icon replaces tick badge, TRUSTED text kept
