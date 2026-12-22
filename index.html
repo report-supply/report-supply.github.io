@@ -995,10 +995,13 @@
   .report-popup-card .popup-head{margin-bottom:.55rem}
   .rp-label{display:block;font-weight:700;font-size:.84rem;margin:.8rem 0 .4rem;color:var(--ink)}
   .rp-label .rp-optional{color:var(--muted);font-weight:500;font-size:.78rem}
-  .rp-pills{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
-  .rp-pill{flex:1;border:0;background:transparent;color:var(--muted);padding:.5rem .4rem;font:inherit;font-size:.86rem;border-radius:999px;font-weight:800;cursor:pointer;transition:.25s}
-  .rp-pill.active-good{background:var(--good);color:#fff}
-  .rp-pill.active-bad{background:var(--bad);color:#fff}
+  .rp-pills{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;overflow:hidden}
+  .rp-pills::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--good);transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .35s}
+  .rp-pills.is-bad::before{transform:translateX(100%);background:var(--bad)}
+  html[dir="rtl"] .rp-pills::before{left:auto;right:4px}
+  html[dir="rtl"] .rp-pills.is-bad::before{transform:translateX(-100%)}
+  .rp-pill{flex:1;position:relative;z-index:1;border:0;background:transparent;color:var(--muted);padding:.5rem .4rem;font:inherit;font-size:.86rem;border-radius:999px;font-weight:800;cursor:pointer;transition:color .3s}
+  .rp-pill.active-good,.rp-pill.active-bad{background:transparent;color:#fff}
   .rp-chips{display:flex;flex-wrap:nowrap;gap:.35rem}
   .rp-chip{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .2rem;font:inherit;font-size:clamp(.54rem,2.6vw,.78rem);border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
   .rp-chip.selected-good{background:var(--good-bg);border-color:var(--good);color:var(--good-ink)}
@@ -2085,6 +2088,7 @@ function rpRenderChips(){
   });
   document.getElementById("rp-pill-good").className = "rp-pill" + (rpType === "Good" ? " active-good" : "");
   document.getElementById("rp-pill-bad").className = "rp-pill" + (rpType !== "Good" ? " active-bad" : "");
+  document.querySelector(".rp-pills").classList.toggle("is-bad", rpType !== "Good");
   document.getElementById("rp-submit").classList.toggle("is-bad", rpType !== "Good");
 }
 function rpApplyLabels(){
