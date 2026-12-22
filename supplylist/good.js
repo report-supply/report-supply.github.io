@@ -96,5 +96,6 @@ var GOOD = [
   ["Five Star","Payment on Time"],
   ["HASSCOM Supply",""],
   ["Zak Cont. Co.",""],
-  ["MBC Industrial Support","Lower demand rate"]
+  ["MBC Industrial Support","Lower demand rate"],
+  ["Technical Experience","Alt name: Mujammel Supply"]
 ];
