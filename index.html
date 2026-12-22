@@ -991,7 +991,10 @@
 
   /* ---------- report-mistake popup (home) ---------- */
   .detail-chip.report-mistake{font-family:inherit;cursor:pointer;width:100%}
-  .report-popup-card{max-width:460px}
+  .report-popup-card{max-width:460px;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink);transition:border-top-color .35s ease}
+  .report-popup-card.is-bad{--accent:var(--bad);--accent-bg:var(--bad-bg);--accent-ink:var(--bad-ink)}
+  .report-popup-card .popup-icon{transition:background-color .35s ease,color .35s ease}
+  .report-popup-card .rp-input,.report-popup-card .rp-textarea{transition:border-color .25s ease,box-shadow .25s ease}
   .report-popup-card .popup-head{margin-bottom:.55rem}
   .rp-label{display:block;font-weight:700;font-size:.84rem;margin:.8rem 0 .4rem;color:var(--ink)}
   .rp-label .rp-optional{color:var(--muted);font-weight:500;font-size:.78rem}
@@ -1017,8 +1020,8 @@
   .rp-result{text-align:center;padding:.4rem 0 .2rem}
   .rp-result[hidden],#rp-form-wrap[hidden]{display:none}
   .rp-result .check-result{width:82px;height:82px;margin:.2rem auto .4rem;display:block}
-  .check-result circle{fill:none;stroke:var(--good);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:check-draw .7s .1s ease forwards}
-  .check-result path{fill:none;stroke:var(--good);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:check-draw .45s .65s ease forwards}
+  .check-result circle{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:check-draw .7s .1s ease forwards}
+  .check-result path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:check-draw .45s .65s ease forwards}
   .rp-result.is-error .check-result circle,.rp-result.is-error .check-result path{stroke:var(--critical)}
   .rp-result h3{font-family:inherit;text-transform:none;letter-spacing:0;font-size:1.12rem;color:var(--ink);margin:.35rem 0 .45rem}
   .rp-result p{text-align:center}
@@ -2089,6 +2092,7 @@ function rpRenderChips(){
   document.getElementById("rp-pill-good").className = "rp-pill" + (rpType === "Good" ? " active-good" : "");
   document.getElementById("rp-pill-bad").className = "rp-pill" + (rpType !== "Good" ? " active-bad" : "");
   document.querySelector(".rp-pills").classList.toggle("is-bad", rpType !== "Good");
+  document.querySelector(".report-popup-card").classList.toggle("is-bad", rpType !== "Good");
   document.getElementById("rp-submit").classList.toggle("is-bad", rpType !== "Good");
 }
 function rpApplyLabels(){
