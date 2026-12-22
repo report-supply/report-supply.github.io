@@ -543,7 +543,7 @@
   }
   .row.open .detail-content{opacity:1;transform:none}
   /* expanded layout: chip tabs stacked full width —
-     Contact info first, then Location, then Channel Link,
+     Alt Name (only when present), then Contact info, Location, Channel Link,
      with the Report mistakes button last */
   .detail-chips{
     display:flex;flex-direction:column;gap:.45rem;
@@ -1444,8 +1444,8 @@ try{
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261222-111d"></script>
-<script src="supplylist/bad.js?v=20261221-107b"></script>
+<script src="supplylist/good.js?v=20261222-111e"></script>
+<script src="supplylist/bad.js?v=20261222-107c"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -1460,6 +1460,7 @@ var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 /* shield logo inside the blue TRUSTED label: solid shield with
    a check cut through it in the label's blue */
+var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4"/></svg>';
 var ICON_SHIELD = '<svg viewBox="4.6 2 14.8 20" fill="currentColor" aria-hidden="true"><path d="M12 2.2 4.8 4.9v6.2c0 4.7 3 8.6 7.2 10.7 4.2-2.1 7.2-6 7.2-10.7V4.9Z"/><path d="m8.6 11.8 2.4 2.4 4.5-4.8" fill="none" style="stroke:var(--trusted)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
@@ -1484,7 +1485,7 @@ var I18N = {
     popup2:"Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!",
     privacyText:"Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.",
     understand:"I understand", done:"Done",
-    contact:"Contact info:", location:"Location:", channel:"Channel Link:",
+    altName:"Alt Name:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Open", notAdded:"Not added yet", coming:"Coming soon",
     reportMistakes:"Report mistakes", trusted:"Trusted", fraud:"Fraud",
     trustedAria:"Trusted supplier",
@@ -1519,7 +1520,7 @@ var I18N = {
     popup2:"সাপ্লাই সম্পর্কে আপনার বন্ধু ও সহকর্মীকে অবশ্যই জিজ্ঞেস করুন; শেষে যদি কাজ করেন এবং সাপ্লাই প্রতারক বের হয়, আপনার সব পরিশ্রম বৃথা যেতে পারে। সতর্ক থাকুন। শুভকামনা!",
     privacyText:"কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।",
     understand:"বুঝেছি", done:"সম্পন্ন",
-    contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
+    altName:"বিকল্প নাম:", contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"খুলুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
     reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", fraud:"প্রতারক",
     trustedAria:"বিশ্বস্ত সাপ্লাই",
@@ -1554,7 +1555,7 @@ var I18N = {
     popup2:"सप्लाई के बारे में अपने दोस्त और साथी से ज़रूर पूछें; आख़िर में अगर आप काम करें और सप्लाई धोखेबाज़ निकले, तो आपकी सारी मेहनत बेकार जा सकती है। सावधान रहें। शुभकामनाएँ!",
     privacyText:"कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।",
     understand:"समझ गया", done:"हो गया",
-    contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
+    altName:"वैकल्पिक नाम:", contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"खोलें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
     reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", fraud:"धोखेबाज़",
     trustedAria:"भरोसेमंद सप्लाई",
@@ -1589,7 +1590,7 @@ var I18N = {
     popup2:"سپلائی کے بارے میں اپنے دوست اور ساتھی سے ضرور پوچھیں؛ آخر میں اگر آپ کام کریں اور سپلائی دھوکے باز نکلے، تو آپ کی ساری محنت ضائع ہو سکتی ہے۔ محتاط رہیں۔ نیک خواہشات!",
     privacyText:"کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
-    contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
+    altName:"متبادل نام:", contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"کھولیں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
     reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", fraud:"دھوکے باز",
     trustedAria:"قابلِ اعتماد سپلائی",
@@ -1685,7 +1686,7 @@ function tokenScore(token, words){
 function matchScore(query, item){
   var tokens = wordsOf(query);
   if (!tokens.length) return 1;
-  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || ""));
+  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + (item[8] || ""));
   var joined = words.join("");
   var total = 0;
   for (var i = 0; i < tokens.length; i++){
@@ -1720,6 +1721,12 @@ function rowHTML(item, index, score){
     + '</span>';
   if (score !== null) inner += '<span class="match">' + fmtNum(Math.round(score * 100)) + (currentLang === "ur" ? '٪' : '%') + '</span>';
   inner += '<span class="num">#' + fmtNum(index + 1) + '</span>';
+  var altName = item[8] || "";
+  var altNameChip = altName
+    ? '<span class="detail-chip">' + ICON_TAG
+      + '<span class="chip-text"><b>' + esc(t("altName")) + '</b>'
+      + '<bdi class="chip-value">' + esc(altName) + '</bdi></span></span>'
+    : '';
   var location = item[4] || "", groupLink = item[5] || "";
   /* a location that is a URL (e.g. a Maps link) becomes a tappable
      chip opening it; plain text locations show as-is */
@@ -1757,7 +1764,7 @@ function rowHTML(item, index, score){
     + ' aria-label="' + esc(t("reportAria")(name)) + '">'
     + ICON_FLAG + '<span>' + esc(t("reportMistakes")) + '</span></button>';
   var detail = '<div class="detail-chips">'
-    + contactChip + locationChip + groupChip + reportChip
+    + altNameChip + contactChip + locationChip + groupChip + reportChip
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'

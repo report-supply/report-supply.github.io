@@ -2,10 +2,12 @@
    BAD / FRAUD SUPPLIERS — edit this file to add / change bad suppliers.
    Loaded by index.html via <script src="supplylist/bad.js">.
    Each entry: [name, description, phone, critical, location,
-                channelLink, "", label]
+                channelLink, "", label, altName]
    Only the name is required. description "" shows no line.
    critical "critical" (4th item) makes the icon red;
    label "fraud" (8th item) shows the red FRAUD label.
+   altName (9th item, optional) shows an Alt Name box above
+   Contact info in the expanded row.
    Max 2 contact numbers, separated by " / ".
    ============================================================ */
 var BAD = [
@@ -26,7 +28,7 @@ var BAD = [
   ["Noor United General Con. Est.",""],
   ["Eiwan Al Jubail General Est.","","+966 57 345 0436"],
   ["Brickstone",""],
-  ["Target Future","Previous name was EAC Supply"],
+  ["Target Future","","","","","","","","EAC Supply"],
   ["GPC",""],
   ["Al Sadd Industrial Services",""],
   ["Umar Al Jubail",""],

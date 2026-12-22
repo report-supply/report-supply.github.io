@@ -2,9 +2,11 @@
    GOOD SUPPLIERS — edit this file to add / change good suppliers.
    Loaded by index.html via <script src="supplylist/good.js">.
    Each entry: [name, description, phone, critical, location,
-                channelLink, "", label]
+                channelLink, "", label, altName]
    Only the name is required. description "" shows no line.
    label "trusted" (8th item) shows the blue TRUSTED label.
+   altName (9th item, optional) shows an Alt Name box above
+   Contact info in the expanded row.
    Max 2 contact numbers, separated by " / ".
    ============================================================ */
 var GOOD = [
@@ -18,7 +20,7 @@ var GOOD = [
   ["Amplitude","","+966 55 147 0857 / +966 58 397 7685","","","","","trusted"],
   ["ASMCS",""],
   ["Attiq Rehman Gen. Con.",""],
-  ["BHARCO Gen. Cont. Co.","Alt Name: Zakiya Gen Cont","","","","","","trusted"],
+  ["BHARCO Gen. Cont. Co.","","","","","","","trusted","Zakiya Gen Cont"],
   ["EGC - Eternity Gulf Co.",""],
   ["Blue Glitz",""],
   ["Desert Solutions",""],
@@ -97,13 +99,13 @@ var GOOD = [
   ["HASSCOM Supply",""],
   ["Zak Cont. Co.",""],
   ["MBC Industrial Support","Lower demand rate"],
-  ["Technical Experience","Alt name: Mujammel Supply"],
+  ["Technical Experience","","","","","","","","Mujammel Supply"],
   ["QMC Supply",""],
   ["Zeal Tech Cont.",""],
   ["Atlas Supply",""],
   ["Gulf Golden Vision",""],
   ["Pioneer Supply",""],
-  ["Al Amari Supply","Alt Name: Bokul Supply"],
+  ["Al Amari Supply","","","","","","","","Bokul Supply"],
   ["AACC",""],
   ["Galaxy Exploring Con. Ltd",""],
   ["NCC Supply",""],
