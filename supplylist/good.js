@@ -114,7 +114,7 @@ var GOOD = [
   ["Bahrain Anvil",""],
   ["World Way",""],
   ["Golden Service",""],
-  ["Impex Ara",""],
+  ["Impex Arabia",""],
   ["Rayyan Al Jubail",""],
   ["Techwing Engineering",""],
   ["Seven Door",""],
