@@ -47,7 +47,7 @@
     --good:#0d7a43; --good-bg:#e2f4e9; --good-ink:#0a5c33;
     --bad:#b45309; --bad-bg:#fef3c7; --bad-ink:#92400e; --bad-icon:#eab308;
     --critical:#c22727; --critical-bg:#fbe7e7;
-    --trusted:#1d6fe0;
+    --trusted:#1d6fe0; --trusted-bg:#e1edfd; --trusted-ink:#1d6fe0;
     --shell:760px;
     --dev:#2563eb; --dev-bg-a:#ffffff; --dev-bg-b:#d7e6ff; --dev-bg-c:#eef5ff;
     --dev-sheen:rgba(255,255,255,.45);
@@ -72,6 +72,7 @@
       --good:#2fbf71; --good-bg:#0e2a1c; --good-ink:#5fd598;
       --bad:#d97706; --bad-bg:#33270a; --bad-ink:#fbbf24; --bad-icon:#facc15;
       --critical:#f0564f; --critical-bg:#331514;
+      --trusted-bg:#122c4d; --trusted-ink:#7db4ff;
       --dev:#60a5fa; --dev-bg-a:#141a22; --dev-bg-b:#1a3050; --dev-bg-c:#101b2a;
       --dev-sheen:rgba(147,197,253,.16);
       color-scheme:dark;
@@ -479,7 +480,7 @@
     padding:.18rem .42rem;line-height:1;
   }
   /* trusted rows: shield replaces the tick in the row badge */
-  .badge--trusted{color:var(--trusted)}
+  .badge--trusted{background:var(--trusted-bg);color:var(--trusted-ink)}
   .badge--trusted svg{width:15px;height:15px}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;

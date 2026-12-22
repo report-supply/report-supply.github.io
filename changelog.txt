@@ -335,4 +335,5 @@ v1.6.25 | 2026-12-22 18:59 | ef4f955 | Add Alt Name box above Contact info in ex
 v1.6.26 | 2026-12-22 19:07 | b0cb48e | Add changelog.txt with full version, commit and date history
 v1.6.27 | 2026-12-22 19:15 | 8c3c8d3 | Trusted label: shield icon replaces tick badge, TRUSTED text kept
 v1.6.28 | 2026-12-22 19:15 | 1a6d943 | Trusted shield icon outline style like Bad FRAUD icon
-v1.6.29 | 2026-12-22 19:18 | (pending) | Remove Bin Fahad description from Arabian Falcon
+v1.6.29 | 2026-12-22 19:18 | de13d4c | Remove Bin Fahad description from Arabian Falcon
+v1.6.30 | 2026-12-22 19:23 | (pending) | Trusted shield badge background matches TRUSTED label blue tint
