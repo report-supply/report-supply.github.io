@@ -663,7 +663,7 @@
      pfp. Physics in the script at the end: no gravity, no bounce
      effects, and no collision between the balls — they pass
      through each other. overflow:hidden on .dev clips both to the
-     card, so the part of a ball past an edge (at most 10% of the
+     card, so the part of a ball past an edge (at most 5% of the
      big ball's width, 8% of the small one's) is only ever visible
      inside the profile container and never on the page background.
      Both balls are the same solid accent (--dev, following the
@@ -2498,7 +2498,7 @@ openPopup(false);
    behind it (CSS z-index) and pass behind the pfp.
    The big ball is 150% of the small one's size and moves slower
    (15px/s against 30px/s). Each may travel a little past an edge
-   before reflecting — at most 10% of the big ball's width and 8%
+   before reflecting — at most 5% of the big ball's width and 8%
    of the small one's — and the card's overflow:hidden clips them
    there, so the part past the edge is never visible on the page
    background; they only ever show inside the profile container.
@@ -2511,9 +2511,9 @@ openPopup(false);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var W = 0, H = 0, ready = false, last = 0, raf = 0, onScreen = false;
   /* overflow: fraction of the ball's width allowed past an edge
-     before it reflects (.10 = at most 10% out, .08 = at most 8%) */
+     before it reflects (.05 = at most 5% out, .08 = at most 8%) */
   var balls = [
-    { el: bigEl,   scale: 1.5, speed: 15, overflow: 0.10, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
+    { el: bigEl,   scale: 1.5, speed: 15, overflow: 0.05, r: 33, x: 0, y: 0, vx: 0, vy: 0 },
     { el: smallEl, scale: 1,   speed: 30, overflow: 0.08, r: 22, x: 0, y: 0, vx: 0, vy: 0 }
   ];
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
@@ -2572,7 +2572,7 @@ openPopup(false);
       b.x += b.vx * dt; b.y += b.vy * dt;
       /* reflect off the walls: mirror the overshoot back inside
          the travel bounds and flip that velocity component. Those
-         bounds sit slightly past the card edges (10% of the big
+         bounds sit slightly past the card edges (5% of the big
          ball's width, 8% of the small one's), and the card's
          overflow:hidden hides whatever crosses them. */
       var xLo = lo(b), xHi = hi(b, W), yLo = lo(b), yHi = hi(b, H);
