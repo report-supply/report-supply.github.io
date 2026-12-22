@@ -339,4 +339,5 @@ v1.6.29 | 2026-12-22 19:18 | de13d4c | Remove Bin Fahad description from Arabian
 v1.6.30 | 2026-12-22 19:23 | d30c072 | Trusted shield badge background matches TRUSTED label blue tint
 v1.6.31 | 2026-12-22 19:33 | 94fcf3c | Smaller expand/collapse button, list number below it, TRUSTED label shifted right
 v1.6.32 | 2026-12-22 19:45 | 67b0daf | Footer version next to Privacy Policy from changelog.txt, list numbers aligned with collapse button, TRUSTED/FRAUD labels shifted right with narrower, less-rounded background
-v1.6.33 | 2026-12-22 20:01 | (pending) | Collapse button and list number vertically aligned on same centre line in both Good and Bad lists
+v1.6.33 | 2026-12-22 20:01 | 86af079 | Collapse button and list number vertically aligned on same centre line in both Good and Bad lists
+v1.6.34 | 2026-12-22 20:02 | (pending) | Submit page footer matches home, Privacy Policy with version from changelog.txt
