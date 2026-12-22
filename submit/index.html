@@ -74,7 +74,7 @@ body.bad input:focus,body.bad textarea:focus{border-color:var(--bad);box-shadow:
 body.bad .submit{background:var(--bad)}
 .submit:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .submit:disabled{opacity:.65;cursor:wait;transform:none}
-footer{text-align:center;color:var(--muted);margin-top:20px;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.84rem;font-weight:600;line-height:1.45}footer p,footer span,footer button{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit}html[lang="bn"] footer{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}html[lang="hi"] footer{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}html[lang="ur"] footer{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif}
+footer{text-align:center;color:var(--muted);margin-top:20px;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.84rem;font-weight:600;line-height:1.35}footer p,footer span,footer button{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit}html[lang="bn"] footer{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}html[lang="hi"] footer{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}html[lang="ur"] footer{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif}
 footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .overlay{position:fixed;inset:0;background:rgba(5,10,20,.58);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
 .overlay.show{display:flex;animation:fade .3s ease}
@@ -164,7 +164,7 @@ try{
 <footer>
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p>© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.6.35</span></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.6.36</span></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -313,6 +313,6 @@ document.getElementById('form').addEventListener('submit',async function(e){
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script></body>
 </html>
 
-<style>.privacy-link{background:none;border:0;padding:.35rem .25rem;margin:-.35rem -.25rem;color:var(--trusted);font:inherit;cursor:pointer}.privacy-link:hover{text-decoration:underline;text-underline-offset:3px}.privacy-version{color:var(--trusted);cursor:default}.privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}footer p{margin:2px 0}.footer-made{color:var(--muted)}.heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(1)}}</style>
+<style>.privacy-link{background:none;border:0;padding:.35rem .25rem;margin:-.35rem -.25rem;color:var(--trusted);font:inherit;cursor:pointer}.privacy-link:hover{text-decoration:underline;text-underline-offset:3px}.privacy-version{color:var(--trusted);cursor:default}.privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}footer p{margin:1px 0}.footer-made{color:var(--muted)}.heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(1)}}</style>
 <script>/* footer version directly from changelog.txt, same as home; hardcoded text is fallback */
 (function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}if(latest)document.getElementById("privacy-version").textContent=" \u2022 "+latest;}).catch(function(){});})();</script>
