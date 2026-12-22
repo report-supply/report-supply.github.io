@@ -46,7 +46,7 @@ var GOOD = [
   ["NO-LIMIT Gen. Con.",""],
   ["Noura Eissa Alsalim Contracting",""],
   ["Ocean Blitz",""],
-  ["Arabian Falcon","Bin Fahad"],
+  ["Arabian Falcon"],
   ["Perl Index",""],
   ["PRO INN Professional Innovance",""],
   ["Prospect Gen. Cont",""],
