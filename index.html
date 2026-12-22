@@ -142,7 +142,7 @@
      soften together instead of snapping. */
   .controls,.list,.dev,.meta .meta-card,.lang-btn,.lang-menu,.meta b,.pills,.pill .count,
   .search input,.search>svg,.clear-btn,.popup,.popup-icon,.popup p,
-  .popup p strong,.popup-note,.popup h3,.popup-btn,.badge,.match,
+  .popup p strong,.popup h3,.popup-btn,.badge,.match,
   .row-label,.row-desc,.num,.empty,.empty strong,.empty button,
   .report-btn,.report-btn svg,
   .motto,.views,.views svg,.views-num,.brand h1,
@@ -937,9 +937,10 @@
   .popup{
     width:100%;max-width:440px;max-height:calc(100dvh - 2rem);overflow:auto;
     background:var(--surface);color:var(--ink);
-    border:1px solid var(--line);border-top:4px solid var(--accent);
+    border:1px solid var(--line);
     border-radius:14px;
-    box-shadow:0 18px 50px rgba(0,0,0,.3);padding:1.4rem 1.35rem 1.25rem;
+    /* accent top bar as inset shadow so it follows the rounded corners exactly (a thick border-top mitres badly against the 1px side borders) */
+    box-shadow:inset 0 4px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);transition:box-shadow .35s ease;padding:1.4rem 1.35rem 1.25rem;
     animation:popup-in .35s cubic-bezier(.2,.9,.3,1.15) both;
   }
   @keyframes popup-in{
@@ -956,11 +957,6 @@
   .popup h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .popup p{margin:0 0 .7rem;color:var(--muted);font-size:.93rem;line-height:1.55}
   .popup p strong{color:var(--ink)}
-  .popup-note{
-    background:var(--surface-2);border:1px solid var(--line);
-    border-radius:9px;padding:.8rem .9rem;color:var(--critical) !important;
-    font-weight:700;text-align:center;font-size:1.25rem;line-height:1.4;
-  }
   .popup h3{
     margin:0 0 .4rem;font-family:"IBM Plex Mono",monospace;
     font-size:.72rem;font-weight:600;letter-spacing:.14em;
@@ -973,7 +969,7 @@
      (circle .7s after .1s, tick .45s after .65s). */
   .popup.is-privacy{
     text-align:center;max-width:430px;padding:30px 24px;
-    border:0;border-top:6px solid var(--accent);border-radius:18px;
+    border:0;border-radius:18px;box-shadow:inset 0 6px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);
     animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;
   }
   @keyframes popup-pop{
@@ -1028,7 +1024,7 @@
 
   /* ---------- report-mistake popup (home) ---------- */
   .detail-chip.report-mistake{font-family:inherit;cursor:pointer;width:100%}
-  .report-popup-card{max-width:460px;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink);transition:border-top-color .35s ease}
+  .report-popup-card{max-width:460px;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink)}
   .report-popup-card.is-bad{--accent:var(--bad);--accent-bg:var(--bad-bg);--accent-ink:var(--bad-ink)}
   .report-popup-card .popup-icon{transition:background-color .35s ease,color .35s ease}
   .report-popup-card .rp-input,.report-popup-card .rp-textarea{transition:border-color .25s ease,box-shadow .25s ease}
@@ -1364,7 +1360,6 @@ try{
     <div id="popup-welcome">
       <p id="popup-p1">This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.</p>
       <p id="popup-p2">Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!</p>
-      <p class="popup-note" id="popup-note">Information may not be 100% accurate.</p>
     </div>
     <div class="popup-privacy" id="popup-privacy" hidden>
       <p id="popup-privacy-text">Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.</p>
@@ -1450,7 +1445,6 @@ var I18N = {
     privacy:"Privacy Policy", notice:"Important Notice:",
     popup1:"This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.",
     popup2:"Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!",
-    popupNote:"Information may not be 100% accurate.",
     privacyText:"Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.",
     understand:"I understand", done:"Done",
     contact:"Contact info:", location:"Location:", channel:"Channel Link:",
@@ -1486,7 +1480,6 @@ var I18N = {
     privacy:"গোপনীয়তা নীতি", notice:"গুরুত্বপূর্ণ নোটিশ:",
     popup1:"এই তালিকা শ্রমিকদের বাস্তব অভিজ্ঞতা থেকে তৈরি, যাতে পরের ব্যক্তি খোলা চোখে সিদ্ধান্ত নিতে পারেন। <strong>ভালো</strong> তালিকার নাম আশার লক্ষণ, নিশ্চয়তা নয় — আর <strong>খারাপ</strong> তালিকার নাম গুরুত্ব দিয়ে নেওয়ার মতো সতর্কবার্তা।",
     popup2:"সাপ্লাই সম্পর্কে আপনার বন্ধু ও সহকর্মীকে অবশ্যই জিজ্ঞেস করুন; শেষে যদি কাজ করেন এবং সাপ্লাই প্রতারক বের হয়, আপনার সব পরিশ্রম বৃথা যেতে পারে। সতর্ক থাকুন। শুভকামনা!",
-    popupNote:"তথ্য ১০০% সঠিক নাও হতে পারে।",
     privacyText:"কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।",
     understand:"বুঝেছি", done:"সম্পন্ন",
     contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
@@ -1522,7 +1515,6 @@ var I18N = {
     privacy:"गोपनीयता नीति", notice:"महत्वपूर्ण सूचना:",
     popup1:"यह सूची मज़दूरों के असली अनुभवों से बनी है, ताकि अगला व्यक्ति खुली आँखों से फ़ैसला कर सके। <strong>अच्छी</strong> सूची का नाम उम्मीद की निशानी है, गारंटी नहीं — और <strong>बुरी</strong> सूची का नाम गंभीरता से लेने वाली चेतावनी है।",
     popup2:"सप्लाई के बारे में अपने दोस्त और साथी से ज़रूर पूछें; आख़िर में अगर आप काम करें और सप्लाई धोखेबाज़ निकले, तो आपकी सारी मेहनत बेकार जा सकती है। सावधान रहें। शुभकामनाएँ!",
-    popupNote:"जानकारी 100% सही नहीं हो सकती।",
     privacyText:"कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।",
     understand:"समझ गया", done:"हो गया",
     contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
@@ -1558,7 +1550,6 @@ var I18N = {
     privacy:"رازداری کی پالیسی", notice:"اہم اطلاع:",
     popup1:"یہ فہرست مزدوروں کے حقیقی تجربات سے بنی ہے، تاکہ اگلا شخص کھلی آنکھوں سے فیصلہ کر سکے۔ <strong>اچھی</strong> فہرست کا نام امید کی نشانی ہے، ضمانت نہیں — اور <strong>بری</strong> فہرست کا نام سنجیدگی سے لینے والی تنبیہ ہے۔",
     popup2:"سپلائی کے بارے میں اپنے دوست اور ساتھی سے ضرور پوچھیں؛ آخر میں اگر آپ کام کریں اور سپلائی دھوکے باز نکلے، تو آپ کی ساری محنت ضائع ہو سکتی ہے۔ محتاط رہیں۔ نیک خواہشات!",
-    popupNote:"معلومات ۱۰۰٪ درست نہیں ہو سکتیں۔",
     privacyText:"کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
     contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
@@ -2362,7 +2353,6 @@ function applyLanguage(lang, save){
   setText("privacy-open", t("privacy"));
   setText("join-label", t("join"));
   setText("popup-p2", t("popup2"));
-  setText("popup-note", t("popupNote"));
   renderPrivacyText(document.getElementById("popup-privacy-text"), t("privacyText"));
   var p1 = document.getElementById("popup-p1");
   if (p1) p1.innerHTML = t("popup1");
