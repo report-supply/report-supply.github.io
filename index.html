@@ -2280,7 +2280,10 @@ document.getElementById("rp-form").addEventListener("submit", async function(e){
   }
 });
 
-/* ---------- popup notice: opens on every page load / refresh ---------- */
+/* ---------- popup notice: shows once, then stays hidden for
+   10 minutes after dismissal; a refresh after that shows it again ---------- */
+var NOTICE_KEY = "jubail-notice-dismissed-at";
+var NOTICE_HIDE_MS = 10 * 60 * 1000;
 var popup = document.getElementById("popup");
 var popupClose = document.getElementById("popup-close");
 var popupTimer = null;
@@ -2303,6 +2306,9 @@ function openPopup(showPrivacy){
 }
 function closePopup(){
   if (popup.hidden || popupTimer) return;
+  if (!popupShowsPrivacy){
+    try { localStorage.setItem(NOTICE_KEY, String(Date.now())); } catch(e){}
+  }
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion){
     popup.hidden = true;
@@ -2489,7 +2495,12 @@ function applyLanguage(lang, save){
 })();
 
 applyLanguage(currentLang, false);
-openPopup(false);
+(function(){
+  var dismissedAt = 0;
+  try { dismissedAt = parseInt(localStorage.getItem(NOTICE_KEY), 10) || 0; } catch(e){}
+  if (Date.now() - dismissedAt >= NOTICE_HIDE_MS) openPopup(false);
+  else scheduleJoinBtn();
+})();
 
 /* ---------- developer card: rotating typed title ----------
    WEB DEVELOPER -> GRAPHICS DESIGNER -> PERMIT RECEIVER, looping.
