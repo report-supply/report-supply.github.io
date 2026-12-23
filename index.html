@@ -542,13 +542,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .badge--trusted svg{width:15px;height:15px}
   /* delay suppliers (Good list, salary issue): transparent
      yellow DELAY label with a clock icon, like the TRUSTED
-     label; the clock also replaces the tick in the row badge */
+     label; the row badge stays the normal Good green tick */
   .row-label--delay{
     background:var(--delay-bg);color:var(--delay-ink);
     padding:.18rem .26rem;line-height:1;
   }
-  .badge--delay{background:var(--delay-bg);color:var(--delay-ink)}
-  .badge--delay svg{width:15px;height:15px}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
@@ -1829,9 +1827,10 @@ function rowHTML(item, index, score){
           + ICON_CLOCK + esc(t("delay")) + '</span>'
         : '<span class="row-label">' + esc(label.toLowerCase() === "fraud" ? t("fraud") : label) + '</span>';
   var isTrusted = label.toLowerCase() === "trusted";
-  var isDelay = label.toLowerCase() === "delay";
-  var icon = isTrusted ? ICON_SHIELD : isDelay ? ICON_CLOCK : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
-  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : isDelay ? ' badge--delay' : '') + '">' + icon + '</span>'
+  /* DELAY rows keep the normal Good green tick badge; only the
+     yellow clock DELAY label marks them */
+  var icon = isTrusted ? ICON_SHIELD : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
+  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
