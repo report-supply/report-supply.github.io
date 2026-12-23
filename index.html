@@ -1535,7 +1535,7 @@ try{
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261223-111h"></script>
+<script src="supplylist/good.js?v=20261223-111i"></script>
 <script src="supplylist/bad.js?v=20261222-107c"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
@@ -1801,7 +1801,8 @@ function tokenScore(token, words){
 function matchScore(query, item){
   var tokens = wordsOf(query);
   if (!tokens.length) return 1;
-  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + (item[8] || ""));
+  var altSearch = Array.isArray(item[8]) ? item[8].join(" ") : (item[8] || "");
+  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + altSearch);
   var joined = words.join("");
   var total = 0;
   for (var i = 0; i < tokens.length; i++){
@@ -1841,12 +1842,14 @@ function rowHTML(item, index, score){
     + '</span>';
   if (score !== null) inner += '<span class="match">' + fmtNum(Math.round(score * 100)) + (currentLang === "ur" ? '٪' : '%') + '</span>';
 
-  var altName = item[8] || "";
-  var altNameChip = altName
-    ? '<span class="detail-chip">' + ICON_TAG
+  /* altName may be one name or an array — each name gets its
+     own Alt Name box in the expanded row */
+  var altNames = Array.isArray(item[8]) ? item[8] : (item[8] ? [item[8]] : []);
+  var altNameChip = altNames.filter(Boolean).map(function(altName){
+    return '<span class="detail-chip">' + ICON_TAG
       + '<span class="chip-text"><b>' + esc(t("altName")) + '</b>'
-      + '<bdi class="chip-value">' + esc(altName) + '</bdi></span></span>'
-    : '';
+      + '<bdi class="chip-value">' + esc(altName) + '</bdi></span></span>';
+  }).join("");
   var location = item[4] || "", groupLink = item[5] || "";
   /* a location that is a URL (e.g. a Maps link) becomes a tappable
      chip opening it; plain text locations show as-is */

@@ -6,7 +6,8 @@
    Only the name is required. description "" shows no line.
    label "trusted" (8th item) shows the blue TRUSTED label.
    altName (9th item, optional) shows an Alt Name box above
-   Contact info in the expanded row.
+   Contact info in the expanded row. Use an array of names
+   for multiple Alt Name boxes, one box per name.
    Max 2 contact numbers, separated by " / ".
    ============================================================ */
 var GOOD = [
@@ -76,7 +77,7 @@ var GOOD = [
   ["Falcom United","","","","","","","trusted"],
   ["Accel Service",""],
   ["MIS - Manal Industrial Service","Salary is sometimes a little late","","","","","","delay"],
-  ["Skywalk","Salary late up-to 5 months.","+966 53 936 2275 / +966 53 916 9879","","","","","delay","Sky East United General Cont. LTD / Vision Time Cont. Est."],
+  ["Skywalk","Salary late up-to 5 months.","+966 53 936 2275 / +966 53 916 9879","","","","","delay",["Sky East United General Cont. LTD","Vision Time Cont. Est."]],
   ["Hassan Al Aithan Contracting Ltd","","+966 13 362 7147"],
   ["GCC Supply","","","","","","","trusted"],
   ["JB Global",""],
