@@ -434,7 +434,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* simple toggle: pressed state is just the accent fill, no glow */
   .sort-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
 
-  /* filter chips: Trusted/Delay (Good) / Fraud (Bad) / Has contact.
+  /* filter chips: Trusted/Delay (Good) / Fraud (Bad) / WhatsApp / Has contact.
      Minimal pills matching the search/sort surfaces; the active
      chip takes the current Good/Bad accent. One line, scrolls
      sideways only if a language makes it overflow. */
@@ -1419,6 +1419,7 @@ try{
       <button class="filter-chip" id="chip-trusted" type="button" aria-pressed="false"><span id="chip-trusted-label">Trusted</span><span class="chip-count" id="chip-trusted-count"></span></button>
       <button class="filter-chip" id="chip-delay" type="button" aria-pressed="false"><span id="chip-delay-label">Delay</span><span class="chip-count" id="chip-delay-count"></span></button>
       <button class="filter-chip" id="chip-fraud" type="button" aria-pressed="false" hidden><span id="chip-fraud-label">Fraud</span><span class="chip-count" id="chip-fraud-count"></span></button>
+      <button class="filter-chip" id="chip-whatsapp" type="button" aria-pressed="false"><span id="chip-whatsapp-label">WhatsApp</span><span class="chip-count" id="chip-whatsapp-count"></span></button>
       <button class="filter-chip" id="chip-contact" type="button" aria-pressed="false"><span id="chip-contact-label">Has contact</span><span class="chip-count" id="chip-contact-count"></span></button>
     </div>
   </div>
@@ -1602,7 +1603,7 @@ var I18N = {
     understand:"I understand", done:"Done",
     altName:"Alt Name:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"Not added yet", coming:"Coming soon",
-    reportMistakes:"Report mistakes", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Has contact", filterAria:"Filter suppliers",
+    reportMistakes:"Report mistakes", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Has contact", whatsapp:"WhatsApp", filterAria:"Filter suppliers",
     trustedAria:"Trusted supplier", delayAria:"Supplier with salary delay",
     reportAria:function(n){ return "Report a mistake about " + n; },
     emptyTitle:function(q,tab){ return "“" + q + "” is not in the " + tab + " list"; },
@@ -1637,7 +1638,7 @@ var I18N = {
     understand:"বুঝেছি", done:"সম্পন্ন",
     altName:"বিকল্প নাম:", contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"WhatsApp-এ দেখতে ক্লিক করুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
-    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ আছে", filterAria:"সাপ্লায়ার ফিল্টার করুন",
+    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ আছে", whatsapp:"WhatsApp", filterAria:"সাপ্লায়ার ফিল্টার করুন",
     trustedAria:"বিশ্বস্ত সাপ্লাই", delayAria:"বেতন দেরি হওয়া সাপ্লাই",
     reportAria:function(n){ return n + " সম্পর্কে ভুল রিপোর্ট করুন"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " তালিকায় নেই"; },
@@ -1672,7 +1673,7 @@ var I18N = {
     understand:"समझ गया", done:"हो गया",
     altName:"वैकल्पिक नाम:", contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"WhatsApp पर देखने के लिए क्लिक करें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
-    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क उपलब्ध", filterAria:"सप्लायर फ़िल्टर करें",
+    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क उपलब्ध", whatsapp:"WhatsApp", filterAria:"सप्लायर फ़िल्टर करें",
     trustedAria:"भरोसेमंद सप्लाई", delayAria:"वेतन में देरी वाली सप्लाई",
     reportAria:function(n){ return n + " के बारे में गलती रिपोर्ट करें"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " सूची में नहीं है"; },
@@ -1707,7 +1708,7 @@ var I18N = {
     understand:"سمجھ گیا", done:"ہو گیا",
     altName:"متبادل نام:", contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"WhatsApp پر دیکھنے کے لیے کلک کریں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
-    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ موجود", filterAria:"سپلائر فلٹر کریں",
+    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ موجود", whatsapp:"WhatsApp", filterAria:"سپلائر فلٹر کریں",
     trustedAria:"قابلِ اعتماد سپلائی", delayAria:"تنخواہ میں تاخیر والی سپلائی",
     reportAria:function(n){ return n + " کے بارے میں غلطی رپورٹ کریں"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " فہرست میں نہیں ہے"; },
@@ -1902,6 +1903,7 @@ function rowHTML(item, index, score){
 /* ---------- filter chips ---------- */
 function matchesFilter(item, filter){
   if (filter === "contact") return !!(item[2] && String(item[2]).trim());
+  if (filter === "whatsapp") return !!(item[5] && /whatsapp\.com/i.test(String(item[5])));
   return String(item[7] || "").toLowerCase() === filter; /* trusted | delay | fraud */
 }
 function filterCount(list, filter){
@@ -1915,6 +1917,7 @@ function updateFilterChips(){
   var trustedChip = document.getElementById("chip-trusted");
   var delayChip = document.getElementById("chip-delay");
   var fraudChip = document.getElementById("chip-fraud");
+  var whatsappChip = document.getElementById("chip-whatsapp");
   var contactChip = document.getElementById("chip-contact");
   if (!trustedChip) return;
   trustedChip.hidden = !good;
@@ -1923,17 +1926,19 @@ function updateFilterChips(){
   document.getElementById("chip-trusted-label").textContent = t("trusted");
   document.getElementById("chip-delay-label").textContent = t("delay");
   document.getElementById("chip-fraud-label").textContent = t("fraud");
+  document.getElementById("chip-whatsapp-label").textContent = t("whatsapp");
   document.getElementById("chip-contact-label").textContent = t("hasContact");
   document.getElementById("chip-trusted-count").textContent = fmtNum(filterCount(GOOD, "trusted"));
   document.getElementById("chip-delay-count").textContent = fmtNum(filterCount(GOOD, "delay"));
   document.getElementById("chip-fraud-count").textContent = fmtNum(filterCount(BAD, "fraud"));
+  document.getElementById("chip-whatsapp-count").textContent = fmtNum(filterCount(list, "whatsapp"));
   document.getElementById("chip-contact-count").textContent = fmtNum(filterCount(list, "contact"));
   document.getElementById("filter-chips").setAttribute("aria-label", t("filterAria"));
-  [["trusted", trustedChip], ["delay", delayChip], ["fraud", fraudChip], ["contact", contactChip]].forEach(function(pair){
+  [["trusted", trustedChip], ["delay", delayChip], ["fraud", fraudChip], ["whatsapp", whatsappChip], ["contact", contactChip]].forEach(function(pair){
     pair[1].setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
   });
 }
-["trusted", "delay", "fraud", "contact"].forEach(function(filter){
+["trusted", "delay", "fraud", "whatsapp", "contact"].forEach(function(filter){
   document.getElementById("chip-" + filter).addEventListener("click", function(){
     state.filter = state.filter === filter ? null : filter;
     render();
