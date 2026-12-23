@@ -76,7 +76,7 @@ var GOOD = [
   ["Falcom United","","","","","","","trusted"],
   ["Accel Service",""],
   ["MIS - Manal Industrial Service","Salary is sometimes a little late"],
-  ["Skywalk","Salary late up-to 5 months.","+966 53 936 2275 / +966 53 916 9879"],
+  ["Skywalk","Salary late up-to 5 months.","+966 53 936 2275 / +966 53 916 9879","","","","","","Sky East United General Cont. LTD / Vision Time Cont. Est."],
   ["Hassan Al Aithan Contracting Ltd","","+966 13 362 7147"],
   ["GCC Supply","","","","","","","trusted"],
   ["JB Global",""],
