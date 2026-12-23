@@ -349,4 +349,5 @@ v1.7.2 | 2026-12-23 13:05 | 6c23d2c | Shareable URL (?tab=&q=), lazy Bangla/Hind
 v1.7.3 | 2026-12-23 14:00 | 2a674f5 | Skywalk alt names added: Sky East United General Cont. LTD and Vision Time Cont. Est.
 v1.7.4 | 2026-12-23 14:02 | 130f887 | Add transparent yellow DELAY label with clock icon for Good suppliers with salary issue (MIS - Manal Industrial Service, Skywalk, Gulf Island Supply), Delay filter chip
 v1.7.5 | 2026-12-23 14:10 | e7a4174 | Skywalk alt names shown as two separate Alt Name boxes: Sky East United General Cont. LTD and Vision Time Cont. Est.
-v1.7.6 | 2026-12-23 14:14 | (pending) | DELAY rows keep transparent yellow clock DELAY label, row badge reverted to normal Good green tick
+v1.7.6 | 2026-12-23 14:14 | 351a4d8 | DELAY rows keep transparent yellow clock DELAY label, row badge reverted to normal Good green tick
+v1.7.7 | 2026-12-23 14:24 | (pending) | Add WhatsApp channel link for Highness Development

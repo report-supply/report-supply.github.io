@@ -85,7 +85,7 @@ var GOOD = [
   ["Delta Gulf Contracting Co","","+966 59 737 9260 / +966 53 693 8441"],
   ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7"],
   ["Suhana Global",""],
-  ["Highness Development",""],
+  ["Highness Development","","","","","https://whatsapp.com/channel/0029Vb4JKSNGJP8Np4Tiv40p"],
   ["Gulf Island Supply","Make some troubles sometimes.","","","","","","delay"],
   ["MZZ Supply",""],
   ["SMB Requirements",""],
