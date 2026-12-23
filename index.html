@@ -78,6 +78,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     --bad:#b45309; --bad-bg:#fef3c7; --bad-ink:#92400e; --bad-icon:#eab308;
     --critical:#c22727; --critical-bg:#fbe7e7;
     --trusted:#1d6fe0; --trusted-bg:#e1edfd; --trusted-ink:#1d6fe0;
+    --delay-bg:rgba(234,179,8,.18); --delay-ink:#92400e;
     --shell:760px;
     --dev:#2563eb; --dev-bg-a:#ffffff; --dev-bg-b:#d7e6ff; --dev-bg-c:#eef5ff;
     --dev-sheen:rgba(255,255,255,.45);
@@ -103,6 +104,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
       --bad:#d97706; --bad-bg:#33270a; --bad-ink:#fbbf24; --bad-icon:#facc15;
       --critical:#f0564f; --critical-bg:#331514;
       --trusted-bg:#122c4d; --trusted-ink:#7db4ff;
+      --delay-bg:rgba(250,204,21,.16); --delay-ink:#facc15;
       --dev:#60a5fa; --dev-bg-a:#141a22; --dev-bg-b:#1a3050; --dev-bg-c:#101b2a;
       --dev-sheen:rgba(147,197,253,.16);
       color-scheme:dark;
@@ -432,7 +434,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* simple toggle: pressed state is just the accent fill, no glow */
   .sort-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
 
-  /* filter chips: Trusted (Good) / Fraud (Bad) / Has contact.
+  /* filter chips: Trusted/Delay (Good) / Fraud (Bad) / Has contact.
      Minimal pills matching the search/sort surfaces; the active
      chip takes the current Good/Bad accent. One line, scrolls
      sideways only if a language makes it overflow. */
@@ -538,6 +540,15 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* trusted rows: shield replaces the tick in the row badge */
   .badge--trusted{background:var(--trusted-bg);color:var(--trusted-ink)}
   .badge--trusted svg{width:15px;height:15px}
+  /* delay suppliers (Good list, salary issue): transparent
+     yellow DELAY label with a clock icon, like the TRUSTED
+     label; the clock also replaces the tick in the row badge */
+  .row-label--delay{
+    background:var(--delay-bg);color:var(--delay-ink);
+    padding:.18rem .26rem;line-height:1;
+  }
+  .badge--delay{background:var(--delay-bg);color:var(--delay-ink)}
+  .badge--delay svg{width:15px;height:15px}
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
@@ -1281,7 +1292,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-name{font-size:.92rem}
     .row-desc{font-size:.76rem}
     .row-label{font-size:.62rem;padding:.12rem .22rem}
-    .row-label--trusted{padding:.14rem .24rem}
+    .row-label--trusted,.row-label--delay{padding:.14rem .24rem}
     .num{font-size:.68rem}
     .detail-content{padding:.45rem .65rem .75rem}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
@@ -1406,6 +1417,7 @@ try{
     </div>
     <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter suppliers">
       <button class="filter-chip" id="chip-trusted" type="button" aria-pressed="false"><span id="chip-trusted-label">Trusted</span><span class="chip-count" id="chip-trusted-count"></span></button>
+      <button class="filter-chip" id="chip-delay" type="button" aria-pressed="false"><span id="chip-delay-label">Delay</span><span class="chip-count" id="chip-delay-count"></span></button>
       <button class="filter-chip" id="chip-fraud" type="button" aria-pressed="false" hidden><span id="chip-fraud-label">Fraud</span><span class="chip-count" id="chip-fraud-count"></span></button>
       <button class="filter-chip" id="chip-contact" type="button" aria-pressed="false"><span id="chip-contact-label">Has contact</span><span class="chip-count" id="chip-contact-count"></span></button>
     </div>
@@ -1523,7 +1535,7 @@ try{
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261223-111g"></script>
+<script src="supplylist/good.js?v=20261223-111h"></script>
 <script src="supplylist/bad.js?v=20261222-107c"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
@@ -1541,6 +1553,7 @@ var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
    outline style matching the Bad/FRAUD warning icon */
 var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4"/></svg>';
 var ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.8 5.2v6c0 4.6 3 8.4 7.2 10.3 4.2-1.9 7.2-5.7 7.2-10.3v-6Z"/><path d="m8.7 11.8 2.3 2.3 4.3-4.6"/></svg>';
+var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 var state = { tab: "good", query: "", az: false, filter: null };
@@ -1589,8 +1602,8 @@ var I18N = {
     understand:"I understand", done:"Done",
     altName:"Alt Name:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Open", notAdded:"Not added yet", coming:"Coming soon",
-    reportMistakes:"Report mistakes", trusted:"Trusted", fraud:"Fraud", hasContact:"Has contact", filterAria:"Filter suppliers",
-    trustedAria:"Trusted supplier",
+    reportMistakes:"Report mistakes", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Has contact", filterAria:"Filter suppliers",
+    trustedAria:"Trusted supplier", delayAria:"Supplier with salary delay",
     reportAria:function(n){ return "Report a mistake about " + n; },
     emptyTitle:function(q,tab){ return "“" + q + "” is not in the " + tab + " list"; },
     emptyOther:function(tab){ return "It does appear in the " + tab + " list — check there before you decide."; },
@@ -1624,8 +1637,8 @@ var I18N = {
     understand:"বুঝেছি", done:"সম্পন্ন",
     altName:"বিকল্প নাম:", contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"খুলুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
-    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", fraud:"প্রতারক", hasContact:"যোগাযোগ আছে", filterAria:"সাপ্লায়ার ফিল্টার করুন",
-    trustedAria:"বিশ্বস্ত সাপ্লাই",
+    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ আছে", filterAria:"সাপ্লায়ার ফিল্টার করুন",
+    trustedAria:"বিশ্বস্ত সাপ্লাই", delayAria:"বেতন দেরি হওয়া সাপ্লাই",
     reportAria:function(n){ return n + " সম্পর্কে ভুল রিপোর্ট করুন"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " তালিকায় নেই"; },
     emptyOther:function(tab){ return "এটি " + tab + " তালিকায় আছে — সিদ্ধান্ত নেওয়ার আগে সেখানে দেখুন।"; },
@@ -1659,8 +1672,8 @@ var I18N = {
     understand:"समझ गया", done:"हो गया",
     altName:"वैकल्पिक नाम:", contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"खोलें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
-    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", fraud:"धोखेबाज़", hasContact:"संपर्क उपलब्ध", filterAria:"सप्लायर फ़िल्टर करें",
-    trustedAria:"भरोसेमंद सप्लाई",
+    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क उपलब्ध", filterAria:"सप्लायर फ़िल्टर करें",
+    trustedAria:"भरोसेमंद सप्लाई", delayAria:"वेतन में देरी वाली सप्लाई",
     reportAria:function(n){ return n + " के बारे में गलती रिपोर्ट करें"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " सूची में नहीं है"; },
     emptyOther:function(tab){ return "यह " + tab + " सूची में है — फ़ैसला करने से पहले वहाँ देखें।"; },
@@ -1694,8 +1707,8 @@ var I18N = {
     understand:"سمجھ گیا", done:"ہو گیا",
     altName:"متبادل نام:", contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"کھولیں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
-    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", fraud:"دھوکے باز", hasContact:"رابطہ موجود", filterAria:"سپلائر فلٹر کریں",
-    trustedAria:"قابلِ اعتماد سپلائی",
+    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ موجود", filterAria:"سپلائر فلٹر کریں",
+    trustedAria:"قابلِ اعتماد سپلائی", delayAria:"تنخواہ میں تاخیر والی سپلائی",
     reportAria:function(n){ return n + " کے بارے میں غلطی رپورٹ کریں"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " فہرست میں نہیں ہے"; },
     emptyOther:function(tab){ return "یہ " + tab + " فہرست میں ہے — فیصلہ کرنے سے پہلے وہاں دیکھیں۔"; },
@@ -1810,10 +1823,14 @@ function rowHTML(item, index, score){
     : label.toLowerCase() === "trusted"
       ? '<span class="row-label row-label--trusted" aria-label="' + esc(t("trustedAria")) + '">'
         + esc(t("trusted")) + '</span>'
-      : '<span class="row-label">' + esc(label.toLowerCase() === "fraud" ? t("fraud") : label) + '</span>';
+      : label.toLowerCase() === "delay"
+        ? '<span class="row-label row-label--delay" aria-label="' + esc(t("delayAria")) + '">'
+          + ICON_CLOCK + esc(t("delay")) + '</span>'
+        : '<span class="row-label">' + esc(label.toLowerCase() === "fraud" ? t("fraud") : label) + '</span>';
   var isTrusted = label.toLowerCase() === "trusted";
-  var icon = isTrusted ? ICON_SHIELD : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
-  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
+  var isDelay = label.toLowerCase() === "delay";
+  var icon = isTrusted ? ICON_SHIELD : isDelay ? ICON_CLOCK : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
+  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : isDelay ? ' badge--delay' : '') + '">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
@@ -1881,7 +1898,7 @@ function rowHTML(item, index, score){
 /* ---------- filter chips ---------- */
 function matchesFilter(item, filter){
   if (filter === "contact") return !!(item[2] && String(item[2]).trim());
-  return String(item[7] || "").toLowerCase() === filter; /* trusted | fraud */
+  return String(item[7] || "").toLowerCase() === filter; /* trusted | delay | fraud */
 }
 function filterCount(list, filter){
   var n = 0;
@@ -1892,23 +1909,27 @@ function updateFilterChips(){
   var good = state.tab === "good";
   var list = good ? GOOD : BAD;
   var trustedChip = document.getElementById("chip-trusted");
+  var delayChip = document.getElementById("chip-delay");
   var fraudChip = document.getElementById("chip-fraud");
   var contactChip = document.getElementById("chip-contact");
   if (!trustedChip) return;
   trustedChip.hidden = !good;
+  delayChip.hidden = !good;
   fraudChip.hidden = good;
   document.getElementById("chip-trusted-label").textContent = t("trusted");
+  document.getElementById("chip-delay-label").textContent = t("delay");
   document.getElementById("chip-fraud-label").textContent = t("fraud");
   document.getElementById("chip-contact-label").textContent = t("hasContact");
   document.getElementById("chip-trusted-count").textContent = fmtNum(filterCount(GOOD, "trusted"));
+  document.getElementById("chip-delay-count").textContent = fmtNum(filterCount(GOOD, "delay"));
   document.getElementById("chip-fraud-count").textContent = fmtNum(filterCount(BAD, "fraud"));
   document.getElementById("chip-contact-count").textContent = fmtNum(filterCount(list, "contact"));
   document.getElementById("filter-chips").setAttribute("aria-label", t("filterAria"));
-  [["trusted", trustedChip], ["fraud", fraudChip], ["contact", contactChip]].forEach(function(pair){
+  [["trusted", trustedChip], ["delay", delayChip], ["fraud", fraudChip], ["contact", contactChip]].forEach(function(pair){
     pair[1].setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
   });
 }
-["trusted", "fraud", "contact"].forEach(function(filter){
+["trusted", "delay", "fraud", "contact"].forEach(function(filter){
   document.getElementById("chip-" + filter).addEventListener("click", function(){
     state.filter = state.filter === filter ? null : filter;
     render();
@@ -2021,10 +2042,11 @@ function setTab(tab){
      tapping Good/Bad must never move the page (see the pin above) */
   var keepY = joinScrollTop();
   state.tab = tab;
-  /* Trusted only exists on Good, Fraud only on Bad; Has contact
-     carries across. A stale tab-specific filter would empty the list. */
+  /* Trusted/Delay only exist on Good, Fraud only on Bad; Has
+     contact carries across. A stale tab-specific filter would
+     empty the list. */
   if ((tab === "good" && state.filter === "fraud") ||
-      (tab === "bad" && state.filter === "trusted")) state.filter = null;
+      (tab === "bad" && (state.filter === "trusted" || state.filter === "delay"))) state.filter = null;
   syncUrl();
   document.body.dataset.tab = tab;
   if(window.updateBrowserThemeColor) window.updateBrowserThemeColor(tab);
