@@ -23,16 +23,19 @@
 <meta property="og:title" content="Good Bad Supply Jubail — Jubail Supply Info Supplier List, Al Jubail" />
 <meta property="og:description" content="Good Bad supply Jubail list — supplier list Jubail, Saudi Arabia: good Jubail supply names and bad/fraud supply in Al Jubail, Dammam. Check before you join or pay." />
 <meta property="og:url" content="https://report-supply.github.io/" />
-<meta property="og:image" content="https://report-supply.github.io/og-image.svg" />
+<meta property="og:image" content="https://jubail-supply-views.ahsanhabibmuaz.workers.dev/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Jubail Supply Info — good and bad supplier list for Al Jubail, Saudi Arabia" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="bn_BD" />
 <meta property="og:locale:alternate" content="hi_IN" />
 <meta property="og:locale:alternate" content="ur_PK" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Good Bad Supply Jubail — Jubail Supply Info Supplier List, Al Jubail" />
 <meta name="twitter:description" content="Good Bad supply Jubail list — supplier list Jubail, Saudi Arabia: good Jubail supply names and bad/fraud supply in Al Jubail, Dammam. Check before you join or pay." />
-<meta name="twitter:image" content="https://report-supply.github.io/og-image.svg" />
+<meta name="twitter:image" content="https://jubail-supply-views.ahsanhabibmuaz.workers.dev/og-image.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://report-supply.github.io/#website","url":"https://report-supply.github.io/","name":"Jubail Supply Info","alternateName":["Jubail Supplier List","Good Bad Supply Jubail","Good Jubail Supply Name List","Bad/Fraud Supply Jubail","Supplier List Jubail Saudi Arabia"],"description":"Good Bad supply Jubail list: find good and bad/fraud manpower suppliers in Al Jubail, Dammam, Saudi Arabia. Community-reported supplier list \u2014 check before you join, travel or pay.","inLanguage":["en","bn","hi","ur"],"publisher":{"@id":"https://report-supply.github.io/#org"}},{"@type":"Organization","@id":"https://report-supply.github.io/#org","name":"Jubail Supply Info","url":"https://report-supply.github.io/","logo":"https://report-supply.github.io/icon.svg","email":"ksa.official.report@gmail.com","areaServed":{"@type":"City","name":"Al Jubail","containedInPlace":{"@type":"AdministrativeArea","name":"Dammam, Eastern Province, Saudi Arabia"}}},{"@type":"WebPage","@id":"https://report-supply.github.io/#webpage","url":"https://report-supply.github.io/","name":"Jubail Supply Info \u2014 Good & Bad Supplier List in Al Jubail, Saudi Arabia","description":"Good Bad supply Jubail list: find good and bad/fraud manpower suppliers in Al Jubail, Dammam, Saudi Arabia. Community-reported supplier list \u2014 check before you join, travel or pay.","isPartOf":{"@id":"https://report-supply.github.io/#website"},"inLanguage":"en","about":{"@type":"Thing","name":"Manpower suppliers in Al Jubail, Dammam, Saudi Arabia"},"contentLocation":{"@type":"Place","name":"Al Jubail, Dammam, Saudi Arabia","geo":{"@type":"GeoCoordinates","latitude":27.0046,"longitude":49.646},"address":{"@type":"PostalAddress","addressLocality":"Al Jubail","addressRegion":"Dammam, Eastern Province","addressCountry":"SA"}}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1394,7 +1397,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.6.36</span></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.7.0</span></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1434,6 +1437,7 @@ try{
         <h2 id="rp-title">Report mistakes</h2>
       </div>
       <form id="rp-form">
+        <input type="text" id="rp-honeypot" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <span class="rp-label" id="rp-label-type">Supplier type</span>
         <div class="rp-pills">
           <button type="button" class="rp-pill" id="rp-pill-good" data-type="Good">Good</button>
@@ -1767,7 +1771,7 @@ function rowHTML(item, index, score){
     : '<span class="detail-chip is-placeholder">' + ICON_PHONE
       + '<span class="chip-text"><b>' + esc(t("contact")) + '</b>'
       + '<span class="chip-value">' + esc(t("notAdded")) + '</span></span></span>';
-  var groupChip = groupLink
+  var groupChip = /^https?:\/\//.test(groupLink)
     ? '<a class="detail-chip" tabindex="-1" href="' + esc(groupLink) + '" target="_blank" rel="noopener">'
       + ICON_LINK + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
       + '<span class="chip-value">' + esc(t("open")) + '</span></span></a>'
@@ -2242,9 +2246,11 @@ rpBackdrop.addEventListener("click", function(e){ if (e.target === rpBackdrop) c
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !rpBackdrop.hidden) closeReportPopup(); });
 document.getElementById("rp-form").addEventListener("submit", async function(e){
   e.preventDefault();
+  if (document.getElementById("rp-honeypot").value) return; /* honeypot: bots only */
   var btn = document.getElementById("rp-submit");
-  var name = document.getElementById("rp-name").value;
-  var message = document.getElementById("rp-message").value;
+  var name = document.getElementById("rp-name").value.trim();
+  var message = document.getElementById("rp-message").value.trim();
+  if (!name || !message) { document.getElementById(!name ? "rp-name" : "rp-message").focus(); return; }
   btn.disabled = true; btn.textContent = t("rpSubmitting");
   try {
     /* duplicate / rate guard: fail-open if the worker is unreachable,
@@ -2257,7 +2263,7 @@ document.getElementById("rp-form").addEventListener("submit", async function(e){
       if (chk.status === 409){ rpShowResult(false, t("rpDuplicateTitle"), t("rpDuplicateText")); return; }
       if (chk.status === 429){ rpShowResult(false, t("rpLimitTitle"), t("rpLimitText")); return; }
     } catch (guardErr) { /* fail-open */ }
-    var data = { access_key: "1005f395-35e8-449a-bfdb-fb4f43a3c2ea",
+    var data = { botcheck: false, access_key: "1005f395-35e8-449a-bfdb-fb4f43a3c2ea",
       subject: "Corrections from supply list", from_name: "Sent from supply website",
       supplier_type: rpType, reasons: Array.from(rpSelected).join(", ") || "Not selected",
       name: name, message: message };
