@@ -93,7 +93,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
        in the document eases together on this clock, so the new
        theme is already correct everywhere — on screen, below
        the fold, wherever a fast scroll lands mid-switch */
-    --theme-dur:.38s;
+    --theme-dur:.22s;
     --theme-ease:cubic-bezier(.22,1,.36,1);
   }
   html[data-theme="dark"]{
@@ -170,9 +170,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* Every surface that changes colour between light / dark eases
      on the same timing, so nothing snaps instantly while the rest
      is still fading (that mismatch is what made the switch feel
-     laggy). Card shadows ease on the same clock too, so the
-     list card, report button and developer card deepen and
-     soften together instead of snapping. */
+     laggy). Shadows are deliberately NOT transitioned:
+     animating box-shadow over 100+ cards forces re-rasterising
+     blurred shadows every frame; they snap invisibly instead. */
   .controls,.list,.dev,.meta .meta-card,.lang-btn,.lang-menu,.meta b,.pills,.pill .count,
   .search input,.search>svg,.clear-btn,.popup,.popup-icon,.popup p,
   .popup p strong,.popup h3,.popup-btn,.badge,.match,
@@ -182,26 +182,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .result-line h2,.result-line p,.detail-chip svg,
   .detail-chip b,.detail-chip .chip-value,.dev h2,
   footer,.footer-made,.privacy-link,.dev a{
-    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease);
+    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
   }
-  /* Renewed switch — a soft, even fade, nothing cast from a
-     corner. The old circular spread was a viewport snapshot:
-     its far corner (bottom-left) landed last, and scrolling
-     mid-spread revealed screen the snapshot never covered, so
-     part of the page lagged a second behind the rest. Now the
-     theme flips on the live document at tap time and every
-     surface above eases to it together, on- and off-screen,
-     so any scroll position is already in the new theme.
-     The only overlay is this neutral veil: one fixed,
-     full-viewport sheet in the destination background colour
-     that breathes in and out over the fade — no neon, no
-     splash, no ring. Being fixed, it covers the screen
-     wherever the user scrolls to; rapid taps simply cancel
-     it and start the next breath (see the theme script). */
-  .theme-veil{
-    position:fixed;inset:0;z-index:56;pointer-events:none;
-    opacity:0;background:var(--bg);
-  }
+  /* No overlay veil: the theme flips on the live document and
+     surfaces ease together on the 220ms clock. A full-viewport
+     veil over the blurred sticky bar forced re-compositing and
+     re-blurring every frame, which is what made it feel laggy. */
   .pill:active,.sort-btn:active,.theme-btn:active,
   .popup-btn:active,.empty button:active{transform:scale(.98)}
 
@@ -226,7 +212,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
     box-shadow:var(--shadow);
-    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease),transform .18s ease;
+    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .18s ease;
   }
   .theme-btn:hover{color:var(--ink)}
   .theme-btn:active{transform:scale(.92)}
@@ -237,7 +223,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      the same transition — nothing to restart or get stuck. */
   .theme-btn svg{
     position:absolute;inset:0;margin:auto;width:16px;height:16px;
-    transition:opacity .3s ease,transform .6s cubic-bezier(.34,1.3,.64,1);
+    will-change:transform,opacity;
+    transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.3,.64,1);
   }
   /* full 360-degree spin while swapping moon <-> sun */
   #theme-icon-sun{opacity:0;transform:rotate(-360deg) scale(.4)}
@@ -372,7 +359,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     font-size:.95rem;font-weight:800;letter-spacing:.01em;
     line-height:1.35;text-align:center;text-decoration:none;
     box-shadow:var(--shadow);
-    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),box-shadow var(--theme-dur) var(--theme-ease),transform .15s ease;
+    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),transform .15s ease;
   }
   .report-btn:hover{filter:brightness(.98)}
   .report-btn:active{transform:scale(.99)}
@@ -454,6 +441,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .filter-chip .chip-count{
     font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;
     color:var(--faint);font-variant-numeric:tabular-nums;
+    transition:color var(--theme-dur) var(--theme-ease);
   }
   .filter-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .filter-chip[aria-pressed="true"] .chip-count{color:rgba(255,255,255,.85)}
@@ -491,7 +479,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .list.switch-to-bad .row:nth-child(9),.list.switch-to-good .row:nth-child(9){animation-delay:.24s}
   .list.switch-to-bad .row:nth-child(10),.list.switch-to-good .row:nth-child(10){animation-delay:.27s}
   .list.switch-to-bad .row:nth-child(n+11),.list.switch-to-good .row:nth-child(n+11){animation-delay:.3s}
-  .row{border-top:1px solid var(--line);transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease)}
+  .row{border-top:1px solid var(--line);transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
+    /* off-screen rows skip rendering entirely, so a theme flip
+       only repaints what is visible; auto remembers real height */
+    content-visibility:auto;contain-intrinsic-size:auto 56px}
+  .row.open{content-visibility:visible}
+  /* collapsed detail chips are invisible: never transition them */
+  .row:not(.open) .detail-chip,.row:not(.open) .detail-chip svg,
+  .row:not(.open) .detail-chip b,.row:not(.open) .detail-chip .chip-value{transition:none}
   .row:first-child{border-top:0}
   /* expanded row is one panel: the darker button background
      continues through the detail area and inside every chip */
@@ -887,8 +882,10 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     font:inherit;cursor:pointer;
   }
   .privacy-link:hover{text-decoration:underline;text-underline-offset:3px}
-  /* version next to Privacy Policy: same colour, plain text (not clickable) */
-  .privacy-version{color:var(--trusted);cursor:default}
+  /* version next to Privacy Policy: same colour, links to changelog.txt */
+  .privacy-version{color:var(--trusted);cursor:pointer;text-decoration:none}
+  .privacy-version:hover{text-decoration:underline;text-underline-offset:3px}
+  .privacy-version:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
   .privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
 
   /* ---------- Join us sticky button (WhatsApp channel) ----------
@@ -1325,7 +1322,6 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
-    .theme-veil{display:none}
     /* no draw animation: show the privacy check already drawn */
     .popup.is-privacy .check-privacy circle,.popup.is-privacy .check-privacy path{animation:none;stroke-dashoffset:0}
     .row-name-track{display:block}
@@ -1468,7 +1464,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.7.0</span></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><a class="privacy-version" id="privacy-version" href="changelog.txt"> • v1.7.11</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2185,52 +2181,29 @@ window.addEventListener("resize", updateNameMarquees);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNameMarquees);
 
 /* ---------- light / dark theme (light by default) ----------
-   Renewed switch: a soft, even fade across the whole page.
-   The theme flips on the live document the instant the button
-   is tapped and every surface eases to it together on the
-   --theme-dur clock (see the CSS) — on screen and below the
-   fold alike, so scrolling mid-switch, however fast, only
-   ever reveals the new theme. No viewport snapshot, so no
-   corner lands last and nothing is left uncovered; no neon
-   splash or afterglow ring either. Over the fade, one fixed
-   neutral veil in the destination background colour breathes
-   in and out; it follows the viewport while scrolling, and a
-   rapid tap cancels the current breath and starts the next
-   from the new destination colour. The moon/sun icon follows
-   data-theme in CSS, so a tap needs no icon swap. */
+   Soft, even 220ms fade across the whole page. The theme flips
+   on the live document the instant the button is tapped and
+   every surface eases to it together on the --theme-dur clock.
+   No veil overlay and no getComputedStyle read in the tap
+   handler (both forced full-document style recalc / re-blur).
+   The moon/sun icon follows data-theme in CSS with a 360deg
+   spin, so rapid taps just retarget the same transition.
+   Browser chrome colour updates via the MutationObserver on
+   data-theme in the head script, so applyTheme does not call
+   it a second time. */
 var themeBtn = document.getElementById("theme-btn");
 var themeRoot = document.documentElement;
 var themeMeta = document.querySelector('meta[name="color-scheme"]');
-var themeReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-var themeVeil = null;      /* the fixed fade sheet, built once */
-var themeVeilAnim = null;  /* its in-flight breath, if any */
 
 function applyTheme(dark){
   themeRoot.dataset.theme = dark ? "dark" : "light";
   themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
   themeBtn.setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
   if(themeMeta) themeMeta.setAttribute("content", dark ? "dark" : "light");
-  if(window.updateBrowserThemeColor) window.updateBrowserThemeColor();
+  try{ localStorage.setItem("theme", dark ? "dark" : "light"); }catch(e){}
 }
 themeBtn.addEventListener("click", function(){
-  var dark = themeRoot.dataset.theme !== "dark";
-  applyTheme(dark);
-  if(themeReduceMotion.matches || !document.body.animate) return;
-  if(!themeVeil){
-    themeVeil = document.createElement("div");
-    themeVeil.className = "theme-veil";
-    themeVeil.setAttribute("aria-hidden", "true");
-    document.body.appendChild(themeVeil);
-  }
-  /* destination background, read after the flip so the veil
-     always matches the theme it is settling into */
-  themeVeil.style.background =
-    getComputedStyle(themeRoot).getPropertyValue("--bg").trim();
-  if(themeVeilAnim) themeVeilAnim.cancel();
-  themeVeilAnim = themeVeil.animate(
-    [{ opacity: 0 }, { opacity: 0.16, offset: 0.35 }, { opacity: 0 }],
-    { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" }
-  );
+  applyTheme(themeRoot.dataset.theme !== "dark");
 });
 
 /* ---------- Join us sticky button (WhatsApp channel) ----------
@@ -2842,5 +2815,5 @@ applyLanguage(currentLang, false);
   document.addEventListener("visibilitychange", go);
 })();
 </script>
-<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#theme-btn")){setTimeout(function(){try{localStorage.setItem("theme",document.documentElement.dataset.theme||"light")}catch(_){}},80)}},true);</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script></body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script></body>
 </html>

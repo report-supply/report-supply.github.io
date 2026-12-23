@@ -61,7 +61,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
 *{box-sizing:border-box}
 :root{--bg:#eef1f4;--surface:#fff;--ink:#141a21;--muted:#5b6774;--line:#dde3ea;--good:#0d7a43;--good-bg:#e2f4e9;--bad:#b45309;--bad-bg:#fef3c7;--critical:#c22727;--trusted:#1d6fe0;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05)}
 html[data-theme="dark"]{--bg:#0b0e13;--surface:#141a22;--ink:#e8edf3;--muted:#9aa7b6;--line:#242e3b;--good:#2fbf71;--good-bg:#0e2a1c;--bad:#d97706;--bad-bg:#33270a}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 32px;animation:rise .55s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .brand{position:relative;text-align:center;padding:18px 8px 14px}.brand .logo{width:52px;height:52px;border-radius:12px;animation:float 3.5s ease-in-out infinite}.jubail{color:var(--good)}body.bad .jubail{color:var(--bad)}
@@ -81,16 +81,16 @@ html[dir="rtl"] .pills::before{left:auto;right:4px}
 html[dir="rtl"] body.bad .pills::before{transform:translateX(-100%)}
 #name{direction:ltr;text-align:left}
 #message{direction:auto}
-.theme-btn{position:absolute;top:8px;right:4px;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;padding:0;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow);cursor:pointer}.theme-btn svg{width:16px;height:16px}.theme-btn.spin svg{animation:spin .45s ease}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.theme-btn{position:absolute;top:8px;right:4px;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;padding:0;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow);cursor:pointer}.theme-btn{transition:background-color .22s cubic-bezier(.22,1,.36,1),border-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}.theme-btn svg{width:16px;height:16px}.theme-btn.spin svg{animation:spin .45s ease}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;animation:rise .65s .08s ease both}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;animation:rise .65s .08s ease both;transition:background-color .22s cubic-bezier(.22,1,.36,1),border-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
 .back{color:var(--trusted);text-decoration:none;font-weight:700}
 .lede{color:var(--muted);line-height:1.5;font-size:.86rem;margin:10px 0 4px}
 label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px}
 input,textarea{width:100%;padding:10px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
 input:focus,textarea:focus{outline:none;border-color:var(--good);box-shadow:0 0 0 3px var(--good-bg)}
 body.bad input:focus,body.bad textarea:focus{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-bg)}
-.pills{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;overflow:hidden}.pills::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--good);transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .35s}body.bad .pills::before{transform:translateX(100%);background:var(--bad)}
+.pills{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;overflow:hidden}.pills::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--good);transition:transform .45s cubic-bezier(.3,1.2,.4,1),background-color .22s cubic-bezier(.22,1,.36,1)}body.bad .pills::before{transform:translateX(100%);background:var(--bad)}
 .pill{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;font-size:.9rem;border-radius:999px;font-weight:800;cursor:pointer;transition:.3s;z-index:1}
 .pill.active{color:#fff}
 
@@ -109,7 +109,7 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .overlay{position:fixed;inset:0;background:rgba(5,10,20,.58);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
 .overlay.show{display:flex;animation:fade .3s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.popup{background:var(--surface);border-radius:18px;border-top:6px solid var(--good);max-width:430px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;padding:30px 24px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.popup{transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1);background:var(--surface);border-radius:18px;border-top:6px solid var(--good);max-width:430px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;padding:30px 24px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .popup.privacy #ptext{text-align:start;font-size:.88rem}
 .popup.privacy h2{margin:14px 0 20px}
 .privacy-sec{display:block;margin:0 0 20px}
@@ -195,7 +195,7 @@ try{
 <footer>
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p>© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-version" id="privacy-version"> • v1.7.0</span></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><a class="privacy-version" id="privacy-version" href="../changelog.txt"> • v1.7.11</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -345,7 +345,7 @@ document.getElementById('form').addEventListener('submit',async function(e){
 @media(max-width:359px){.wrap{padding:10px 8px 26px}.card{padding:13px}h1{font-size:1.55rem}.chip{font-size:.74rem;padding:4px 8px}}
 @media(max-height:500px) and (orientation:landscape){.brand{padding:8px}.card{padding:14px}}
 </style>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script><style>.privacy-link{background:none;border:0;padding:.35rem .25rem;margin:-.35rem -.25rem;color:var(--trusted);font:inherit;cursor:pointer}.privacy-link:hover{text-decoration:underline;text-underline-offset:3px}.privacy-version{color:var(--trusted);cursor:default}.privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}footer p{margin:1px 0}.footer-made{color:var(--muted)}.heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(1)}}</style>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').then(function(r){r.update();window.addEventListener('online',function(){r.update()})}).catch(function(){})})}</script><style>.privacy-link{background:none;border:0;padding:.35rem .25rem;margin:-.35rem -.25rem;color:var(--trusted);font:inherit;cursor:pointer}.privacy-link:hover{text-decoration:underline;text-underline-offset:3px}.privacy-version{color:var(--trusted);cursor:pointer;text-decoration:none}.privacy-version:hover{text-decoration:underline;text-underline-offset:3px}.privacy-version:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}.privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}footer p{margin:1px 0}.footer-made{color:var(--muted)}.heart{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(1)}}</style>
 <script>/* footer version directly from changelog.txt, same as home; hardcoded text is fallback */
 (function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}if(latest)document.getElementById("privacy-version").textContent=" \u2022 "+latest;}).catch(function(){});})();</script></body>
 </html>
