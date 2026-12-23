@@ -344,4 +344,5 @@ v1.6.34 | 2026-12-22 20:02 | b057657 | Submit page footer matches home, Privacy 
 v1.6.35 | 2026-12-22 20:06 | 1c1e5ad | Same footer font on every line, home and submit page
 v1.6.36 | 2026-12-22 20:07 | a290583 | Footer line gap reduced a little, home and submit
 v1.7.0 | 2026-12-23 12:41 | 79db240 | Fix submit page markup after </html>, Channel Link https check, trim validation and honeypot on both report forms, PNG Open Graph image 1200x630
-v1.7.1 | 2026-12-23 12:57 | (pending) | Important Notice popup shows once, stays hidden 10 minutes after dismissal, shows again on refresh after that
+v1.7.1 | 2026-12-23 12:57 | 3acd002 | Important Notice popup shows once, stays hidden 10 minutes after dismissal, shows again on refresh after that
+v1.7.2 | 2026-12-23 13:05 | (pending) | Shareable URL (?tab=&q=), lazy Bangla/Hindi/Urdu fonts, Trusted/Fraud/Has contact filter chips, PNG manifest icons 192/512/maskable, theme switch full rotate animation
