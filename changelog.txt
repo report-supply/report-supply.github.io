@@ -391,5 +391,6 @@ v1.8.16 | 24-12-2026 23:05 | 7334761 | ◆ Navbar menu: PDF, copy lists, QR; vie
 v1.8.17 | 24-12-2026 23:06 | fdc385d | ◆ Navbar menu style like language tab
 v1.8.18 | 24-12-2026 23:16 | 960e778 | ◆ Views on author card; modern PDF; nav tap animation
 v1.8.19 | 24-12-2026 23:32 | 9c93c39 | ◆ Simple 2-column PDF; navbar animation
-v1.8.20 | 24-12-2026 23:52 | (pending) | ◆ Nav right; PDF QR + gray lines; no button copy
+v1.8.20 | 24-12-2026 23:52 | 276102d | ◆ Nav right; PDF QR + gray lines; no button copy
+v1.8.21 | 24-12-2026 23:59 | (pending) | ◆ PDF Excel bands soft green/yellow
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

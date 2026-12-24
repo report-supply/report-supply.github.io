@@ -1578,7 +1578,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.20</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.21</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2967,8 +2967,6 @@ function buildPdf(){
   var COLX = [36, 309], COLW = 250, ROWH = 15.5, BOTTOM = 46;
   function entry(e, i, col, y, color){
     var x = COLX[col], lab = entryLabel(e);
-    /* alternating horizontal gray line under every other row */
-    if (i % 2 === 0) rect(x, y - 5.5, COLW, 0.6, "0.82 0.85 0.88");
     text(String(i + 1) + ".", x + 24, y, 9, true, color, "right");
     var chipW = lab ? textW(lab, 7, true) + 10 + (lab === "DELAY" ? 11 : 0) + 6 : 0;
     var name = e[0], maxW = COLW - 30 - chipW;
@@ -2981,16 +2979,31 @@ function buildPdf(){
      returns the y below the last entry on the final page */
   function section(list, title, color, topY){
     text(title + " (" + list.length + ")", 297.5, topY, 14, true, color, "center");
-    var y = topY - 26, col = 0;
-    list.forEach(function(e, i){
-      if (y < BOTTOM){
-        if (col === 0){ col = 1; y = topY - 26; }
-        else { newPage(); col = 0; y = 792; }
+    var startY = topY - 26, idx = 0, first = true, endY = startY;
+    while (idx < list.length){
+      var cap = Math.floor((startY - BOTTOM) / ROWH) + 1;
+      var left = list.slice(idx, idx + cap);
+      var right = list.slice(idx + cap, idx + cap * 2);
+      /* Excel-style banded rows: soft website-accent background
+         (Good soft green, Bad soft yellow) behind every other
+         visual row. When the row has entries in both columns the
+         band runs the full width across both sides; when only one
+         column is filled it stays one column wide (~50% page). */
+      for (var r = 0; r < left.length; r++){
+        if (r % 2 === 1){
+          var by = startY - r * ROWH;
+          rect(COLX[0], by - 5, right[r] ? (COLX[1] + COLW - COLX[0]) : COLW,
+               ROWH, color === GREEN ? "0.90 0.96 0.92" : "0.99 0.95 0.83");
+        }
       }
-      entry(e, i, col, y, color);
-      y -= ROWH;
-    });
-    return y;
+      left.forEach(function(e, r){ entry(e, idx + r, 0, startY - r * ROWH, color); });
+      right.forEach(function(e, r){ entry(e, idx + cap + r, 1, startY - r * ROWH, color); });
+      endY = startY - Math.max(left.length, right.length) * ROWH;
+      idx += cap * 2;
+      if (idx < list.length){ newPage(); startY = 792; }
+      first = false;
+    }
+    return endY;
   }
   newPage();
   text("Jubail Supply Info", 297.5, 798, 23, true, INK, "center");
