@@ -490,8 +490,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row:first-child{border-top:0}
   /* expanded row is one panel: the darker button background
      continues through the detail area and inside every chip */
-  .row.open{background:color-mix(in srgb,var(--accent-bg) 55%,var(--surface));
-    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+  .row.open{background:color-mix(in srgb,var(--accent-bg) 38%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 42%,transparent)}
+  /* first/last expanded row follows the list card's rounded corners */
+  .row.open:first-child{border-radius:9px 9px 0 0}
+  .row.open:last-child{border-radius:0 0 9px 9px}
+  .row.open:first-child:last-child{border-radius:9px}
   .row.open .row-main{background:transparent}
   .row.open .detail-chip{background:var(--surface-2)}
   .row.open a.detail-chip:hover{background:var(--accent-bg)}
@@ -1264,8 +1268,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
       border-radius:10px;box-shadow:var(--shadow);overflow:hidden;
     }
     .row:first-child{border-top:1px solid var(--line)}
-    .row.open{background:color-mix(in srgb,var(--accent-bg) 55%,var(--surface));
-    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+    .row.open{background:color-mix(in srgb,var(--accent-bg) 38%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 42%,transparent)}
     .dev{padding:.9rem 1.1rem .9rem 1.4rem}
     .join-btn{right:1.5rem;
       bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1497,7 +1501,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.13</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.14</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
