@@ -193,14 +193,56 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
 
   /* ---------- brand header ---------- */
   .brand{position:relative;z-index:30;max-width:var(--shell);margin:0 auto;text-align:center;padding:3.6rem 1rem .4rem}
-  .views{
-    position:absolute;top:1rem;left:1rem;
-    display:inline-flex;align-items:center;gap:.35rem;
-    min-height:2.4rem;padding:.3rem .2rem;
-    background:transparent;border:0;color:var(--muted);
-    max-width:calc(100vw - 5.5rem);
+  .views svg{width:14px;height:14px;flex:none;color:var(--muted)}
+  /* left-corner navbar (hamburger) + dropdown */
+  .nav-wrap{position:absolute;top:1rem;left:1rem;z-index:46}
+  .nav-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
+    background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    box-shadow:var(--shadow);cursor:pointer;
+    transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .18s ease;
   }
-  .views svg{width:16px;height:16px;flex:none;color:var(--muted)}
+  .nav-btn:hover{color:var(--ink)}
+  .nav-btn:active{transform:scale(.92)}
+  .nav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav-btn svg{width:18px;height:18px}
+  .nav-menu{
+    position:absolute;top:calc(100% + .4rem);left:0;min-width:216px;
+    padding:.3rem;border-radius:10px;background:var(--surface);
+    border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;
+  }
+  .nav-menu[hidden]{display:none}
+  .nav-menu button{
+    display:flex;align-items:center;gap:.6rem;width:100%;
+    padding:.55rem .6rem;border:0;border-radius:7px;background:transparent;
+    color:var(--ink);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;
+  }
+  .nav-menu button:hover,.nav-menu button:focus-visible{background:var(--surface-2);outline:none}
+  .nav-menu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
+  html[dir="rtl"] .nav-menu{text-align:right}
+  html[dir="rtl"] .nav-menu button{text-align:right}
+  .toast{
+    position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--surface);font-size:.88rem;font-weight:700;
+    padding:.6rem 1rem;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    transition:opacity .25s ease,transform .25s ease;white-space:nowrap;max-width:calc(100vw - 2rem);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* QR popup */
+  .qr-card{text-align:center;max-width:360px;padding:26px 24px 22px;border:0;border-radius:18px;
+    box-shadow:inset 0 6px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);
+    animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;position:relative}
+  .qr-card h2{margin:0 0 .2rem}
+  .qr-card .qr-url{margin:0 0 1rem;font-size:.85rem;color:var(--muted)}
+  .qr-card img{width:min(240px,70vw);height:auto;display:block;margin:0 auto;
+    background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+  .qr-card .qr-credit{margin:1rem 0 0;font-size:.85rem;color:var(--muted)}
+  .qr-card .qr-credit b{color:var(--ink)}
+  .qr-close{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border:0;border-radius:8px;
+    background:var(--surface-2);color:var(--muted);font-size:.95rem;line-height:1;cursor:pointer}
+  .qr-close:hover{color:var(--ink)}
   /* plain number in theme colour, no background (unique-IP worker count) */
   .views-num{
     font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;
@@ -242,15 +284,22 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);
     white-space:nowrap;overflow:hidden;max-width:100%;text-align:center;
   }
-  .meta{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
-  .meta>.lang-wrap{flex:.9 1 0;min-width:0}
-  .meta>.meta-card{flex:1.15 1 0;min-width:0}
-  .meta>.meta-card:nth-child(2){flex:1.28 1 0}
+  .meta{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
+  /* four status cards: 2x2 on phones so Updated date never clips,
+     one row from small tablets up */
+  @media (max-width:599px){
+    .meta>.lang-wrap,.meta>.meta-card{flex:1 1 42%}
+  }
+  @media (min-width:600px){ .meta{flex-wrap:nowrap} }
+  .meta>.lang-wrap{flex:.92 1 0;min-width:0}
+  .meta>.meta-card{flex:1.02 1 0;min-width:0}
+  .meta>.meta-views{flex:.78 1 0}
+  .meta>.meta-updated{flex:1.3 1 0}
   .meta .meta-card,.lang-btn{
     display:flex;align-items:center;justify-content:center;gap:.3rem;
     width:100%;height:100%;min-width:0;white-space:nowrap;overflow:hidden;
-    font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:-.01em;
-    padding:.28rem .35rem;border-radius:7px;
+    font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;letter-spacing:-.01em;
+    padding:.28rem .25rem;border-radius:7px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
   }
   .meta b{color:var(--ink);font-weight:600}
@@ -1235,7 +1284,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .brand{padding-top:4.4rem}
     .brand h1{font-size:3.15rem}
     .motto{font-size:2.2rem}
-    .views{top:1.25rem;left:1.25rem}
+    .nav-wrap{top:1.25rem;left:1.25rem}
+    .nav-btn{width:2.6rem;height:2.6rem}
     .theme-btn{top:1.25rem;right:1.25rem;width:2.6rem;height:2.6rem}
     .row-main{padding:.75rem 1rem;min-height:3.35rem;gap:.8rem}
     .badge{width:28px;height:28px}
@@ -1300,7 +1350,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* small phones */
   @media (max-width:479px){
     .brand{padding-top:3.4rem}
-    .views{left:.75rem}
+    .nav-wrap{left:.75rem}
     .theme-btn{right:.75rem}
   }
 
@@ -1309,7 +1359,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .wrap{padding:0 .65rem}
     .controls-in{padding:.5rem .65rem .55rem}
     .brand{padding:3.2rem .65rem .2rem}
-    .views{top:.65rem;left:.65rem}
+    .nav-wrap{top:.65rem;left:.65rem}
     .theme-btn{top:.65rem;right:.65rem;width:2.25rem;height:2.25rem}
     .brand h1{font-size:1.72rem}
     .motto{font-size:1.38rem}
@@ -1401,10 +1451,17 @@ try{
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website. The supplier list, search and language options will not work without it.</div></noscript>
 
 <header class="brand">
-  <span class="views" aria-label="Total views">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
-    <span class="views-num" id="views-num" aria-label="Total visits">…</span>
-  </span>
+  <div class="nav-wrap">
+    <button class="nav-btn" id="nav-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu" role="menu" aria-label="Menu" hidden>
+      <button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span></button>
+      <button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good Lists</span></button>
+      <button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span></button>
+      <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span></button>
+    </div>
+  </div>
   <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
     <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1425,8 +1482,9 @@ try{
         <button type="button" role="menuitemradio" aria-checked="false" data-lang="ur">Urdu <span class="lang-native">اردو</span></button>
       </div>
     </div>
-    <span class="meta-card"><span id="total-label">Total Supplies:</span> <b id="meta-total"></b></span>
-    <span class="meta-card"><span id="updated-label">Updated</span> <b id="updated-date">24 Dec 2026</b></span>
+    <span class="meta-card"><span id="total-label">Supplies:</span> <b id="meta-total"></b></span>
+    <span class="meta-card meta-views views" aria-label="Total views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg><b class="views-num" id="views-num" aria-label="Total visits">…</b></span>
+    <span class="meta-card meta-updated"><span id="updated-label">Updated:</span> <b id="updated-date">24/12/2026</b></span>
   </div>
 </header>
 
@@ -1501,7 +1559,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.15</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.16</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1532,6 +1590,17 @@ try{
   </div>
 </div>
 
+
+<div class="popup-backdrop" id="qr-popup" hidden>
+  <div class="popup qr-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button>
+    <h2 id="qr-title" dir="ltr">Jubail Supply Info</h2>
+    <p class="qr-url" dir="ltr">report-supply.github.io</p>
+    <img src="supply-web-qr.svg" alt="Jubail Supply Info QR code" width="240" height="240">
+    <p class="qr-credit"><span id="qr-credit-label">Made by</span> <b>Habibullah Muaz</b></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="popup-backdrop" id="report-popup" hidden>
   <div class="popup report-popup-card" role="dialog" aria-modal="true" aria-labelledby="rp-title">
@@ -1638,7 +1707,7 @@ function syncUrl(){
    is remembered in localStorage ("language"). */
 var I18N = {
   en: { name:"English", motto:"Together, we can help you find jobs.",
-    total:"Total Supplies:", updated:"Updated", date:"24 Dec 2026",
+    total:"Supplies:", updated:"Updated:", date:"24/12/2026",
     good:"Good", bad:"Bad", search:"Search supplier…", searchAria:"Search suppliers",
     clearAria:"Clear search", sortAria:"Sort A to Z", listAria:"Supplier list",
     goodList:"Good suppliers:", badList:"Bad / fraud suppliers:",
@@ -1660,7 +1729,7 @@ var I18N = {
     emptyOther:function(tab){ return "It does appear in the " + tab + " list — check there before you decide."; },
     emptyNone:"It is not in either list. That does not prove it is safe — verify it yourself first.",
     checkList:function(tab){ return "Check the " + tab + " list"; },
-    language:"Language", viewsAria:"Total views",
+    language:"Language", viewsAria:"Total views", menu:"Menu", sharePdf:"Share as PDF", copyGood:"Copy Good Lists", copyBad:"Copy Bad List", showQr:"Show QR Code", copiedGood:"Good list copied", copiedBad:"Bad list copied", copyFailed:"Copy failed", madeBy:"Made by", close:"Close",
     rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",
     rpName:"Supplier name", rpMessage:"Information / issue details",
     rpPlaceholder:"Payment status, salary issues, photo link, map location, phone, WhatsApp group…",
@@ -1673,7 +1742,7 @@ var I18N = {
     rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},
     themeDark:"Switch to dark theme", themeLight:"Switch to light theme" },
   bn: { name:"বাংলা", motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",
-    total:"মোট সাপ্লাই:", updated:"আপডেট", date:"২৪ ডিসে ২০২৬",
+    total:"সাপ্লাই:", updated:"আপডেট:", date:"২৪/১২/২০২৬",
     good:"ভালো", bad:"খারাপ", search:"সাপ্লাই খুঁজুন…", searchAria:"সাপ্লাই খুঁজুন",
     clearAria:"খোঁজ মুছুন", sortAria:"A থেকে Z সাজান", listAria:"সাপ্লাই তালিকা",
     goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:",
@@ -1695,7 +1764,7 @@ var I18N = {
     emptyOther:function(tab){ return "এটি " + tab + " তালিকায় আছে — সিদ্ধান্ত নেওয়ার আগে সেখানে দেখুন।"; },
     emptyNone:"এটি কোনো তালিকাতেই নেই। তার মানে এটি নিরাপদ, এমন নয় — নিজে যাচাই করুন।",
     checkList:function(tab){ return tab + " তালিকা দেখুন"; },
-    language:"ভাষা", viewsAria:"মোট ভিউ",
+    language:"ভাষা", viewsAria:"মোট ভিউ", menu:"মেনু", sharePdf:"PDF হিসেবে শেয়ার করুন", copyGood:"ভালো তালিকা কপি করুন", copyBad:"খারাপ তালিকা কপি করুন", showQr:"QR কোড দেখুন", copiedGood:"ভালো তালিকা কপি হয়েছে", copiedBad:"খারাপ তালিকা কপি হয়েছে", copyFailed:"কপি হয়নি", madeBy:"তৈরি করেছেন", close:"বন্ধ করুন",
     rpType:"সাপ্লাইয়ের ধরন", rpBadFraud:"খারাপ / প্রতারক", rpReason:"কারণ", rpOptional:"(ঐচ্ছিক, যেকোনো বেছে নিন)",
     rpName:"সাপ্লাইয়ের নাম", rpMessage:"তথ্য / সমস্যার বিবরণ",
     rpPlaceholder:"পেমেন্টের অবস্থা, বেতনের সমস্যা, ছবির লিঙ্ক, ম্যাপের অবস্থান, ফোন, WhatsApp গ্রুপ…",
@@ -1708,7 +1777,7 @@ var I18N = {
     rpReasons:{"Trusted Supply":"বিশ্বস্ত সাপ্লাই","Payment on-time":"সময়মতো পেমেন্ট","Good Reputation":"ভালো সুনাম","Payment issues":"পেমেন্ট সমস্যা","Salary Delay":"বেতন দেরি","Fake Job Offer":"ভুয়া চাকরির অফার"},
     themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান" },
   hi: { name:"हिन्दी", motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",
-    total:"कुल सप्लाई:", updated:"अपडेट", date:"24 दिस 2026",
+    total:"सप्लाई:", updated:"अपडेट:", date:"24/12/2026",
     good:"अच्छा", bad:"बुरा", search:"सप्लाई खोजें…", searchAria:"सप्लाई खोजें",
     clearAria:"खोज साफ़ करें", sortAria:"A से Z क्रम में लगाएँ", listAria:"सप्लाई सूची",
     goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:",
@@ -1730,7 +1799,7 @@ var I18N = {
     emptyOther:function(tab){ return "यह " + tab + " सूची में है — फ़ैसला करने से पहले वहाँ देखें।"; },
     emptyNone:"यह किसी भी सूची में नहीं है। इसका मतलब यह सुरक्षित है, ऐसा नहीं — पहले खुद जाँचें।",
     checkList:function(tab){ return tab + " सूची देखें"; },
-    language:"भाषा", viewsAria:"कुल व्यू",
+    language:"भाषा", viewsAria:"कुल व्यू", menu:"मेन्यू", sharePdf:"PDF के रूप में शेयर करें", copyGood:"अच्छी सूची कॉपी करें", copyBad:"बुरी सूची कॉपी करें", showQr:"QR कोड दिखाएँ", copiedGood:"अच्छी सूची कॉपी हो गई", copiedBad:"बुरी सूची कॉपी हो गई", copyFailed:"कॉपी नहीं हुआ", madeBy:"बनाया है", close:"बंद करें",
     rpType:"सप्लाई का प्रकार", rpBadFraud:"बुरा / धोखेबाज़", rpReason:"कारण", rpOptional:"(वैकल्पिक, कोई भी चुनें)",
     rpName:"सप्लाई का नाम", rpMessage:"जानकारी / समस्या का विवरण",
     rpPlaceholder:"पेमेंट स्थिति, वेतन समस्या, फोटो लिंक, मैप स्थान, फोन, WhatsApp ग्रुप…",
@@ -1743,7 +1812,7 @@ var I18N = {
     rpReasons:{"Trusted Supply":"भरोसेमंद सप्लाई","Payment on-time":"समय पर पेमेंट","Good Reputation":"अच्छी प्रतिष्ठा","Payment issues":"पेमेंट समस्या","Salary Delay":"वेतन में देरी","Fake Job Offer":"फर्जी नौकरी ऑफर"},
     themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ" },
   ur: { name:"اردو", motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",
-    total:"کل سپلائی:", updated:"اپڈیٹ", date:"۲۴ دسمبر ۲۰۲۶",
+    total:"سپلائی:", updated:"اپڈیٹ:", date:"۲۴/۱۲/۲۰۲۶",
     good:"اچھا", bad:"برا", search:"سپلائی تلاش کریں…", searchAria:"سپلائی تلاش کریں",
     clearAria:"تلاش صاف کریں", sortAria:"A سے Z ترتیب دیں", listAria:"سپلائی فہرست",
     goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:",
@@ -1765,7 +1834,7 @@ var I18N = {
     emptyOther:function(tab){ return "یہ " + tab + " فہرست میں ہے — فیصلہ کرنے سے پہلے وہاں دیکھیں۔"; },
     emptyNone:"یہ کسی فہرست میں نہیں ہے۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — پہلے خود جانچیں۔",
     checkList:function(tab){ return tab + " فہرست دیکھیں"; },
-    language:"زبان", viewsAria:"کل ویوز",
+    language:"زبان", viewsAria:"کل ویوز", menu:"مینیو", sharePdf:"PDF کے طور پر شیئر کریں", copyGood:"اچھی فہرست کاپی کریں", copyBad:"بری فہرست کاپی کریں", showQr:"QR کوڈ دکھائیں", copiedGood:"اچھی فہرست کاپی ہو گئی", copiedBad:"بری فہرست کاپی ہو گئی", copyFailed:"کاپی نہیں ہوئی", madeBy:"بنایا ہے", close:"بند کریں",
     rpType:"سپلائی کی قسم", rpBadFraud:"برا / دھوکے باز", rpReason:"وجہ", rpOptional:"(اختیاری، کوئی بھی منتخب کریں)",
     rpName:"سپلائی کا نام", rpMessage:"معلومات / مسئلے کی تفصیل",
     rpPlaceholder:"ادائیگی کی صورتحال، تنخواہ کے مسائل، تصویر کا لنک، نقشے کا مقام، فون، WhatsApp گروپ…",
@@ -2723,6 +2792,14 @@ function applyLanguage(lang, save){
   document.getElementById("lang-menu").setAttribute("aria-label", t("language"));
   document.getElementById("join-btn").setAttribute("aria-label", t("joinAria"));
   document.querySelector(".views").setAttribute("aria-label", t("viewsAria"));
+  document.getElementById("nav-btn").setAttribute("aria-label", t("menu"));
+  document.getElementById("nav-menu").setAttribute("aria-label", t("menu"));
+  setText("nav-pdf-label", t("sharePdf"));
+  setText("nav-copy-good-label", t("copyGood"));
+  setText("nav-copy-bad-label", t("copyBad"));
+  setText("nav-qr-label", t("showQr"));
+  setText("qr-credit-label", t("madeBy"));
+  document.getElementById("qr-close").setAttribute("aria-label", t("close"));
   var dark = document.documentElement.dataset.theme === "dark";
   document.getElementById("theme-btn").setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
   updateCounts(); updateYear(); updateViews();
@@ -2755,6 +2832,167 @@ function applyLanguage(lang, save){
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !menu.hidden) { closeMenu(); btn.focus(); }
   });
+})();
+
+
+/* ---------- left navbar: PDF / copy lists / QR ---------- */
+var SITE_URL = "https://report-supply.github.io/";
+function entryLabel(e){
+  var l = (e[7] || "").toLowerCase();
+  if (l === "trusted") return "TRUSTED";
+  if (l === "delay") return "DELAY";
+  if (l === "fraud" || e[3] === "critical") return "FRAUD";
+  return "";
+}
+var toastTimer = null;
+function showToast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+}
+function listText(list, title){
+  var lines = ["*" + title + " — Jubail Supply Info*", ""];
+  list.forEach(function(e, i){
+    var lab = entryLabel(e);
+    lines.push("*" + (i + 1) + ". " + e[0] + "*" + (lab ? " — " + lab : ""));
+  });
+  lines.push("", SITE_URL);
+  return lines.join("\n");
+}
+function copyList(list, title, okMsg){
+  var text = listText(list, title);
+  function done(){ showToast(okMsg); }
+  function fail(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { showToast(t("copyFailed")); }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, fail);
+  else fail();
+}
+/* Simple self-made PDF (no library): header name, Good + Bad names
+   with labels only, clickable site link + ©Habibullah Muaz at end. */
+function buildPdf(){
+  var pages = [], lines = [];
+  function esc(x){ return String(x).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+  function push(text, size, bold, color, gap){
+    lines.push({ text: text, size: size, bold: !!bold, color: color || "0 0 0", gap: gap || 0 });
+  }
+  push("Jubail Supply Info", 22, true, "0.05 0.45 0.25", 6);
+  push("Good & Bad Supplier List - Al Jubail, Saudi Arabia", 11, false, "0.35 0.35 0.35", 2);
+  push("Updated: " + I18N.en.date + "   |   Supplies: " + (GOOD.length + BAD.length), 10, false, "0.35 0.35 0.35", 14);
+  function section(list, title, color){
+    push(title + " (" + list.length + ")", 14, true, color, 6);
+    list.forEach(function(e, i){
+      var lab = entryLabel(e);
+      push((i + 1) + ". " + e[0] + (lab ? "  [" + lab + "]" : ""), 10.5, false, "0.08 0.08 0.08", 0);
+    });
+    push("", 10, false, "0 0 0", 10);
+  }
+  section(GOOD, "Good Suppliers", "0.05 0.55 0.3");
+  section(BAD, "Bad / Fraud Suppliers", "0.8 0.25 0.15");
+  push("Jubail Supply Info", 12, true, "0.05 0.45 0.25", 2);
+  var linkLine = lines.length;
+  push(SITE_URL, 11, false, "0.1 0.35 0.85", 4);
+  push("\u00A9Habibullah Muaz", 10, false, "0.35 0.35 0.35", 0);
+
+  var pageH = 842, top = 790, bottom = 52, y = top, cur = [];
+  lines.forEach(function(ln, idx){
+    var lh = ln.size * 1.45 + ln.gap;
+    if (y - lh < bottom && cur.length){ pages.push(cur); cur = []; y = top; }
+    cur.push({ ln: ln, y: y, idx: idx });
+    y -= lh;
+  });
+  if (cur.length) pages.push(cur);
+
+  var objects = [];
+  function obj(body){ objects.push(body); return objects.length; }
+  var fontR = obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  var fontB = obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  var pageIds = [];
+  pages.forEach(function(pageLines, pi){
+    var stream = "", annots = "";
+    pageLines.forEach(function(it){
+      var ln = it.ln;
+      if (ln.text){
+        stream += "BT /" + (ln.bold ? "F2" : "F1") + " " + ln.size + " Tf " + ln.color +
+          " rg 48 " + it.y.toFixed(1) + " Td (" + esc(ln.text) + ") Tj ET\n";
+      }
+      if (it.idx === linkLine)
+        annots = " /Annots [<< /Type /Annot /Subtype /Link /Rect [46 " + (it.y - 3).toFixed(1) +
+          " 320 " + (it.y + 13).toFixed(1) + "] /Border [0 0 0] /A << /S /URI /URI (" + SITE_URL + ") >> >>]";
+    });
+    var contentId = obj("<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
+    pageIds.push(obj("<< /Type /Page /Parent PAGES /MediaBox [0 0 595 " + pageH + "] /Resources << /Font << /F1 " +
+      fontR + " 0 R /F2 " + fontB + " 0 R >> >> /Contents " + contentId + " 0 R" + annots + " >>"));
+  });
+  var pagesId = obj("<< /Type /Pages /Kids [" + pageIds.map(function(id){ return id + " 0 R"; }).join(" ") +
+    "] /Count " + pageIds.length + " >>");
+  var catalogId = obj("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
+  var out = "%PDF-1.4\n", offsets = [0];
+  objects.forEach(function(body, i){
+    offsets.push(out.length);
+    out += (i + 1) + " 0 obj\n" + body.replace("PAGES", pagesId + " 0 R") + "\nendobj\n";
+  });
+  var xref = out.length;
+  out += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+  for (var i = 1; i <= objects.length; i++)
+    out += ("0000000000" + offsets[i]).slice(-10) + " 00000 n \n";
+  out += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId + " 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+  var bytes = new Uint8Array(out.length);
+  for (var j = 0; j < out.length; j++) bytes[j] = out.charCodeAt(j) & 0xff;
+  return new Blob([bytes], { type: "application/pdf" });
+}
+function sharePdf(){
+  var blob = buildPdf();
+  var file = null;
+  try { file = new File([blob], "jubail-supply-info.pdf", { type: "application/pdf" }); } catch (e) {}
+  if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+    navigator.share({ files: [file], title: "Jubail Supply Info" }).catch(function(){});
+    return;
+  }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "jubail-supply-info.pdf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+(function(){
+  var btn = document.getElementById("nav-btn"), menu = document.getElementById("nav-menu");
+  var qr = document.getElementById("qr-popup");
+  function closeMenu(){ menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+  });
+  function closeQr(){ qr.hidden = true; document.body.classList.remove("popup-open"); }
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (!qr.hidden) closeQr();
+    else if (!menu.hidden){ closeMenu(); btn.focus(); }
+  });
+  document.getElementById("nav-pdf").addEventListener("click", function(){ closeMenu(); sharePdf(); });
+  document.getElementById("nav-copy-good").addEventListener("click", function(){
+    closeMenu(); copyList(GOOD, "Good Suppliers", t("copiedGood"));
+  });
+  document.getElementById("nav-copy-bad").addEventListener("click", function(){
+    closeMenu(); copyList(BAD, "Bad / Fraud Suppliers", t("copiedBad"));
+  });
+  document.getElementById("nav-qr").addEventListener("click", function(){
+    closeMenu(); qr.hidden = false; document.body.classList.add("popup-open");
+  });
+  document.getElementById("qr-close").addEventListener("click", closeQr);
+  qr.addEventListener("click", function(e){ if (e.target === qr) closeQr(); });
 })();
 
 /* apply the shared-link tab/search before the first render */
