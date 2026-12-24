@@ -388,5 +388,6 @@ v1.8.13 | 24-12-2026 22:27 | 6c40d07 | ◆ Like/Dislike votes + expanded accent 
 v1.8.14 | 24-12-2026 22:38 | 3a2d7bb | ◆ Expanded border corners + lighter accent
 v1.8.15 | 24-12-2026 22:49 | e89402c | ◆ Unlike / un-dislike vote toggle
 v1.8.16 | 24-12-2026 23:05 | 7334761 | ◆ Navbar menu: PDF, copy lists, QR; views card
-v1.8.17 | 24-12-2026 23:06 | (pending) | ◆ Navbar menu style like language tab
+v1.8.17 | 24-12-2026 23:06 | fdc385d | ◆ Navbar menu style like language tab
+v1.8.18 | 24-12-2026 23:16 | (pending) | ◆ Views on author card; modern PDF; nav tap animation
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
