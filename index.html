@@ -191,11 +191,13 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .pill:active,.sort-btn:active,.theme-btn:active,
   .popup-btn:active,.empty button:active{transform:scale(.98)}
 
+  /* buttons: no press-and-hold text copy / callout */
+  button,button *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   /* ---------- brand header ---------- */
   .brand{position:relative;z-index:30;max-width:var(--shell);margin:0 auto;text-align:center;padding:3.6rem 1rem .4rem}
   .views svg{width:14px;height:14px;flex:none;color:var(--muted)}
-  /* left-corner navbar (hamburger) + dropdown */
-  .nav-wrap{position:absolute;top:1rem;left:1rem;z-index:46}
+  /* right-corner navbar (hamburger) + dropdown */
+  .nav-wrap{position:absolute;top:1rem;right:1rem;z-index:46}
   .nav-btn{
     display:inline-flex;align-items:center;justify-content:center;
     width:2.4rem;height:2.4rem;padding:0;border-radius:7px;
@@ -211,16 +213,16 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-btn[aria-expanded="true"] .nav-l1{transform:translateY(6px) rotate(45deg)}
   .nav-btn[aria-expanded="true"] .nav-l2{opacity:0;transform:scaleX(.2)}
   .nav-btn[aria-expanded="true"] .nav-l3{transform:translateY(-6px) rotate(-45deg)}
-  .nav-menu:not([hidden]){transform-origin:top left;animation:nav-unfold .3s cubic-bezier(.22,1,.36,1) both}
-  html[dir="rtl"] .nav-menu:not([hidden]){transform-origin:top right}
+   .nav-menu:not([hidden]){transform-origin:top right;animation:nav-unfold .3s cubic-bezier(.22,1,.36,1) both}
+  html[dir="rtl"] .nav-menu:not([hidden]){transform-origin:top left}
   @keyframes nav-unfold{from{opacity:0;clip-path:inset(0 0 100% 0 round 10px);transform:translateY(-4px)}to{opacity:1;clip-path:inset(0 0 0 0 round 10px);transform:none}}
   .nav-menu:not([hidden]) button{animation:nav-item .26s ease both}
   .nav-menu:not([hidden]) button:nth-child(2){animation-delay:.04s}
   .nav-menu:not([hidden]) button:nth-child(3){animation-delay:.08s}
   .nav-menu:not([hidden]) button:nth-child(4){animation-delay:.12s}
-  @keyframes nav-item{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  @keyframes nav-item{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
   html[dir="rtl"] .nav-menu:not([hidden]) button{animation-name:nav-item-rtl}
-  @keyframes nav-item-rtl{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+  @keyframes nav-item-rtl{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
   .nav-menu button{transition:background-color .15s ease,transform .12s ease}
   .nav-menu button:active{transform:scale(.96);background:var(--accent-bg);color:var(--accent-ink)}
   #nav-pdf:active{background:rgba(220,38,38,.14);color:#dc2626}
@@ -228,7 +230,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-menu button:active svg{color:var(--accent-ink)}
   @media (prefers-reduced-motion:reduce){.nav-menu:not([hidden]),.nav-menu:not([hidden]) button{animation:none}.nav-btn svg path{transition:none}}
   .nav-menu{
-    position:absolute;top:calc(100% + .35rem);left:0;min-width:216px;
+    position:absolute;top:calc(100% + .35rem);right:0;min-width:216px;
     padding:.3rem;border-radius:10px;background:var(--surface);
     border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;
   }
@@ -240,7 +242,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .nav-menu button:hover,.nav-menu button:focus-visible{background:var(--surface-2);outline:none}
   .nav-menu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
-  html[dir="rtl"] .nav-menu{text-align:right}
+  html[dir="rtl"] .nav-menu{text-align:right;right:auto;left:0}
   html[dir="rtl"] .nav-menu button{text-align:right}
   .toast{
     position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
@@ -269,7 +271,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     color:var(--muted);line-height:1;font-variant-numeric:tabular-nums;
   }
   .theme-btn{
-    position:absolute;top:1rem;right:1rem;
+    position:absolute;top:1rem;left:1rem;
     display:inline-flex;align-items:center;justify-content:center;
     width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
@@ -1301,9 +1303,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .brand{padding-top:4.4rem}
     .brand h1{font-size:3.15rem}
     .motto{font-size:2.2rem}
-    .nav-wrap{top:1.25rem;left:1.25rem}
+    .nav-wrap{top:1.25rem;right:1.25rem}
     .nav-btn{width:2.6rem;height:2.6rem}
-    .theme-btn{top:1.25rem;right:1.25rem;width:2.6rem;height:2.6rem}
+    .theme-btn{top:1.25rem;left:1.25rem;width:2.6rem;height:2.6rem}
     .row-main{padding:.75rem 1rem;min-height:3.35rem;gap:.8rem}
     .badge{width:28px;height:28px}
     .row-name{font-size:1.02rem}
@@ -1367,8 +1369,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* small phones */
   @media (max-width:479px){
     .brand{padding-top:3.4rem}
-    .nav-wrap{left:.75rem}
-    .theme-btn{right:.75rem}
+    .nav-wrap{right:.75rem}
+    .theme-btn{left:.75rem}
   }
 
   /* extra-small phones (narrow / older devices) */
@@ -1376,8 +1378,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .wrap{padding:0 .65rem}
     .controls-in{padding:.5rem .65rem .55rem}
     .brand{padding:3.2rem .65rem .2rem}
-    .nav-wrap{top:.65rem;left:.65rem}
-    .theme-btn{top:.65rem;right:.65rem;width:2.25rem;height:2.25rem}
+    .nav-wrap{top:.65rem;right:.65rem}
+    .theme-btn{top:.65rem;left:.65rem;width:2.25rem;height:2.25rem}
     .brand h1{font-size:1.72rem}
     .motto{font-size:1.38rem}
     .meta{gap:.25rem;margin-top:.65rem}
@@ -1474,7 +1476,7 @@ try{
     </button>
     <div class="nav-menu" id="nav-menu" role="menu" aria-label="Menu" hidden>
       <button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span></button>
-      <button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good Lists</span></button>
+      <button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good List</span></button>
       <button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span></button>
       <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span></button>
     </div>
@@ -1576,7 +1578,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.19</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.20</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1746,7 +1748,7 @@ var I18N = {
     emptyOther:function(tab){ return "It does appear in the " + tab + " list — check there before you decide."; },
     emptyNone:"It is not in either list. That does not prove it is safe — verify it yourself first.",
     checkList:function(tab){ return "Check the " + tab + " list"; },
-    language:"Language", viewsAria:"Total views", menu:"Menu", sharePdf:"Share as PDF", copyGood:"Copy Good Lists", copyBad:"Copy Bad List", showQr:"Show QR Code", copiedGood:"Good list copied", copiedBad:"Bad list copied", copyFailed:"Copy failed", madeBy:"Made by", close:"Close",
+    language:"Language", viewsAria:"Total views", menu:"Menu", sharePdf:"Share as PDF", copyGood:"Copy Good List", copyBad:"Copy Bad List", showQr:"Show QR Code", copiedGood:"Good list copied", copiedBad:"Bad list copied", copyFailed:"Copy failed", madeBy:"Made by", close:"Close",
     rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",
     rpName:"Supplier name", rpMessage:"Information / issue details",
     rpPlaceholder:"Payment status, salary issues, photo link, map location, phone, WhatsApp group…",
@@ -2948,9 +2950,25 @@ function buildPdf(){
     text(lab, x + 5 + clock, y, 7, true, style.fg);
     return w;
   }
+  /* QR modules from supply-web-qr.svg (29x29, hex rows) */
+  var QR_ROWS = "1fd8e77f104d65411748a55d174d895d1756875d1054bd411fd5557f000405000fe55d310320aff11778e8c00a3740ea0a51daaf1c0b5bd90d5988200b8036581474a80c131da7d311463c701404554a1479d9f6001a1b191fdef7501053b319175ec9fe175247af175333f2105ed7da1fc28e1c";
+  function drawQr(cx, topY, size){
+    var n = 29, quiet = 2, cell = size / (n + quiet * 2);
+    var x0 = cx - size / 2, yTop = topY;
+    rect(x0, yTop - size, size, size, "1 1 1");
+    for (var r = 0; r < n; r++){
+      var v = parseInt(QR_ROWS.substr(r * 8, 8), 16);
+      for (var c = 0; c < n; c++){
+        if ((v >> (n - 1 - c)) & 1)
+          rect(x0 + (c + quiet) * cell, yTop - (r + quiet + 1) * cell, cell + 0.15, cell + 0.15, "0 0 0");
+      }
+    }
+  }
   var COLX = [36, 309], COLW = 250, ROWH = 15.5, BOTTOM = 46;
   function entry(e, i, col, y, color){
     var x = COLX[col], lab = entryLabel(e);
+    /* alternating horizontal gray line under every other row */
+    if (i % 2 === 0) rect(x, y - 5.5, COLW, 0.6, "0.82 0.85 0.88");
     text(String(i + 1) + ".", x + 24, y, 9, true, color, "right");
     var chipW = lab ? textW(lab, 7, true) + 10 + (lab === "DELAY" ? 11 : 0) + 6 : 0;
     var name = e[0], maxW = COLW - 30 - chipW;
@@ -2984,8 +3002,13 @@ function buildPdf(){
   section(GOOD, "Good Suppliers", GREEN, 728);
   newPage();
   var endY = section(BAD, "Bad / Fraud Suppliers", RED, 798);
-  if (endY < 120){ newPage(); endY = 760; }
-  var fy = endY - 34;
+  /* footer credit always at the bottom of the last page:
+     small QR just above the footer info, then centred name,
+     clickable link and \u00A9Habibullah Muaz at the very bottom.
+     If the list runs too low, footer goes on a fresh last page. */
+  if (endY < 242) newPage();
+  var fy = 108; /* name baseline; link + credit below, page no. at 26 */
+  drawQr(297.5, fy + 118, 84);
   rect(197.5, fy + 26, 200, 0.8, "0.85 0.88 0.9");
   text("Jubail Supply Info", 297.5, fy, 13, true, INK, "center");
   var lx = text(SITE_URL, 297.5, fy - 19, 11, true, BLUE, "center");
