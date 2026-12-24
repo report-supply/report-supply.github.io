@@ -117,5 +117,6 @@ var BAD = [
   ["Blue Lines",""],
   ["EYC - ESHRAQA Supply",""],
   ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"],
-  ["Moana Al Arabia","Salary delay · Payment issues"]
+  ["Moana Al Arabia","Salary delay · Payment issues"],
+  ["SCC Supply","","","","","","","","Salda Contracting Company"]
 ];
