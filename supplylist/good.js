@@ -122,7 +122,7 @@ var GOOD = [
   ["Techwing Engineering",""],
   ["Seven Door",""],
   ["Gulf Emerald",""],
-  ["Kian Arabia Manpower Services",""],
+  ["Kian Arabia Manpower Services","","","","","https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x"],
   ["Pacific General Contracting Co.",""],
   ["Rowa Al-Jubail","","","","","","","delay"]
 ];
