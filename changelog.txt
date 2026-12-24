@@ -383,5 +383,6 @@ v1.8.9  | 24-12-2026 21:37 | 65ca604 | ◆ Changelog shortened ◆ separators
 
 v1.8.10 | 24-12-2026 21:38 | 04cb069 | ◆ Changelog header trimmed
 v1.8.11 | 24-12-2026 21:46 | 04659d2 | ◆ Changelog version column aligned
-v1.8.12 | 24-12-2026 21:57 | (pending) | ◆ Changelog dates DD-MM-YYYY
+v1.8.12 | 24-12-2026 21:57 | ca15a05 | ◆ Changelog dates DD-MM-YYYY
+v1.8.13 | 24-12-2026 22:27 | (pending) | ◆ Like/Dislike votes + expanded accent border
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

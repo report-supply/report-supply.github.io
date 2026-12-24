@@ -490,7 +490,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row:first-child{border-top:0}
   /* expanded row is one panel: the darker button background
      continues through the detail area and inside every chip */
-  .row.open{background:var(--surface-2)}
+  .row.open{background:color-mix(in srgb,var(--accent-bg) 55%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
   .row.open .row-main{background:transparent}
   .row.open .detail-chip{background:var(--surface-2)}
   .row.open a.detail-chip:hover{background:var(--accent-bg)}
@@ -654,6 +655,34 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));
   }
   .row.open .detail-chip.report-mistake:hover{background:var(--accent-bg)}
+
+  /* Like/Dislike: only inside the expanded row, above Contact info.
+     Two equal halves; the bar fill behind them shows the like ratio. */
+  .vote-box{display:flex;flex-direction:column;gap:.3rem}
+  .vote-bar{--like-pct:50%;display:flex;border-radius:7px;overflow:hidden;
+    border:1px solid var(--line);min-height:2.35rem;
+    background:linear-gradient(90deg,
+      color-mix(in srgb,#22c55e 22%,var(--surface)) 0 var(--like-pct),
+      color-mix(in srgb,#ef4444 22%,var(--surface)) var(--like-pct) 100%);
+    transition:background .3s ease}
+  .vote-btn{flex:1 1 50%;display:flex;align-items:center;justify-content:center;gap:.45rem;
+    background:transparent;border:0;padding:.45rem .5rem;font-weight:800;font-size:.85rem;
+    color:var(--muted);transition:background-color .2s ease,color .2s ease,transform .12s ease}
+  .vote-btn svg{width:16px;height:16px;flex:none}
+  .vote-btn .vote-count{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums}
+  .vote-btn[data-vote="like"]{color:#15803d;border-right:1px solid var(--line)}
+  .vote-btn[data-vote="dislike"]{color:#dc2626}
+  [data-theme="dark"] .vote-btn[data-vote="like"]{color:#4ade80}
+  [data-theme="dark"] .vote-btn[data-vote="dislike"]{color:#f87171}
+  .vote-btn[data-vote="like"]:hover{background:color-mix(in srgb,#22c55e 18%,transparent)}
+  .vote-btn[data-vote="dislike"]:hover{background:color-mix(in srgb,#ef4444 18%,transparent)}
+  .vote-btn:active{transform:scale(.97)}
+  .vote-btn[aria-pressed="true"][data-vote="like"]{background:#22c55e;color:#fff}
+  .vote-btn[aria-pressed="true"][data-vote="dislike"]{background:#ef4444;color:#fff}
+  .vote-btn:disabled{opacity:.65;cursor:wait}
+  .vote-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .vote-msg{display:none;font-size:.75rem;color:#dc2626;text-align:center}
+  .vote-msg.show{display:block}
   @media (max-width:420px){
     .detail-chip{font-size:.78rem;padding:.38rem .55rem}
   }
@@ -1235,7 +1264,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
       border-radius:10px;box-shadow:var(--shadow);overflow:hidden;
     }
     .row:first-child{border-top:1px solid var(--line)}
-    .row.open{background:var(--surface-2)}
+    .row.open{background:color-mix(in srgb,var(--accent-bg) 55%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
     .dev{padding:.9rem 1.1rem .9rem 1.4rem}
     .join-btn{right:1.5rem;
       bottom:calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1467,7 +1497,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.12</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.13</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1489,7 +1519,7 @@ try{
       <p id="popup-p2">Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!</p>
     </div>
     <div class="popup-privacy" id="popup-privacy" hidden>
-      <p id="popup-privacy-text">Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.</p>
+      <p id="popup-privacy-text">Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views, votes and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.</p>
     </div>
     <button class="popup-btn" id="popup-close" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1554,6 +1584,8 @@ var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4"/></svg>';
 var ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.8 5.2v6c0 4.6 3 8.4 7.2 10.3 4.2-1.9 7.2-5.7 7.2-10.3v-6Z"/><path d="m8.7 11.8 2.3 2.3 4.3-4.6"/></svg>';
 var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
+var ICON_THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+var ICON_THUMB_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 var state = { tab: "good", query: "", az: false, filter: null };
@@ -1613,11 +1645,11 @@ var I18N = {
     privacy:"Privacy Policy", notice:"Important Notice:",
     popup1:"This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.",
     popup2:"Make sure to ask your friend and colleague about the supplier; in the end, if you work and it turns out the supplier is a fraud, all of your efforts might get wasted. Be careful. Best of Luck!",
-    privacyText:"Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.",
+    privacyText:"Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views, votes and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.",
     understand:"I understand", done:"Done",
     altName:"Alt Name:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
     viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"Not added yet", coming:"Coming soon",
-    reportMistakes:"Report mistakes", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Contact", whatsapp:"WhatsApp", filterAria:"Filter suppliers",
+    reportMistakes:"Report mistakes", like:"Like", dislike:"Dislike", voteWait:"Too many votes. Wait a bit and try again.", voteError:"Vote failed. Try again.", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Contact", whatsapp:"WhatsApp", filterAria:"Filter suppliers",
     trustedAria:"Trusted supplier", delayAria:"Supplier with salary delay",
     reportAria:function(n){ return "Report a mistake about " + n; },
     emptyTitle:function(q,tab){ return "“" + q + "” is not in the " + tab + " list"; },
@@ -1648,11 +1680,11 @@ var I18N = {
     privacy:"গোপনীয়তা নীতি", notice:"গুরুত্বপূর্ণ নোটিশ:",
     popup1:"এই তালিকা শ্রমিকদের বাস্তব অভিজ্ঞতা থেকে তৈরি, যাতে পরের ব্যক্তি খোলা চোখে সিদ্ধান্ত নিতে পারেন। <strong>ভালো</strong> তালিকার নাম আশার লক্ষণ, নিশ্চয়তা নয় — আর <strong>খারাপ</strong> তালিকার নাম গুরুত্ব দিয়ে নেওয়ার মতো সতর্কবার্তা।",
     popup2:"সাপ্লাই সম্পর্কে আপনার বন্ধু ও সহকর্মীকে অবশ্যই জিজ্ঞেস করুন; শেষে যদি কাজ করেন এবং সাপ্লাই প্রতারক বের হয়, আপনার সব পরিশ্রম বৃথা যেতে পারে। সতর্ক থাকুন। শুভকামনা!",
-    privacyText:"কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।",
+    privacyText:"কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ, ভোট ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।",
     understand:"বুঝেছি", done:"সম্পন্ন",
     altName:"বিকল্প নাম:", contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
     viewMaps:"ম্যাপে দেখুন", open:"WhatsApp-এ দেখতে ক্লিক করুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
-    reportMistakes:"ভুল রিপোর্ট করুন", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ", whatsapp:"WhatsApp", filterAria:"সাপ্লায়ার ফিল্টার করুন",
+    reportMistakes:"ভুল রিপোর্ট করুন", like:"পছন্দ", dislike:"অপছন্দ", voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।", voteError:"ভোট দেওয়া যায়নি। আবার চেষ্টা করুন।", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ", whatsapp:"WhatsApp", filterAria:"সাপ্লায়ার ফিল্টার করুন",
     trustedAria:"বিশ্বস্ত সাপ্লাই", delayAria:"বেতন দেরি হওয়া সাপ্লাই",
     reportAria:function(n){ return n + " সম্পর্কে ভুল রিপোর্ট করুন"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " তালিকায় নেই"; },
@@ -1683,11 +1715,11 @@ var I18N = {
     privacy:"गोपनीयता नीति", notice:"महत्वपूर्ण सूचना:",
     popup1:"यह सूची मज़दूरों के असली अनुभवों से बनी है, ताकि अगला व्यक्ति खुली आँखों से फ़ैसला कर सके। <strong>अच्छी</strong> सूची का नाम उम्मीद की निशानी है, गारंटी नहीं — और <strong>बुरी</strong> सूची का नाम गंभीरता से लेने वाली चेतावनी है।",
     popup2:"सप्लाई के बारे में अपने दोस्त और साथी से ज़रूर पूछें; आख़िर में अगर आप काम करें और सप्लाई धोखेबाज़ निकले, तो आपकी सारी मेहनत बेकार जा सकती है। सावधान रहें। शुभकामनाएँ!",
-    privacyText:"कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।",
+    privacyText:"कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू, वोट और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।",
     understand:"समझ गया", done:"हो गया",
     altName:"वैकल्पिक नाम:", contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
     viewMaps:"मैप पर देखें", open:"WhatsApp पर देखने के लिए क्लिक करें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
-    reportMistakes:"गलती रिपोर्ट करें", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क", whatsapp:"WhatsApp", filterAria:"सप्लायर फ़िल्टर करें",
+    reportMistakes:"गलती रिपोर्ट करें", like:"पसंद", dislike:"नापसंद", voteWait:"बहुत ज़्यादा वोट। थोड़ा इंतज़ार करके फिर कोशिश करें।", voteError:"वोट नहीं हो सका। फिर कोशिश करें।", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क", whatsapp:"WhatsApp", filterAria:"सप्लायर फ़िल्टर करें",
     trustedAria:"भरोसेमंद सप्लाई", delayAria:"वेतन में देरी वाली सप्लाई",
     reportAria:function(n){ return n + " के बारे में गलती रिपोर्ट करें"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " सूची में नहीं है"; },
@@ -1718,11 +1750,11 @@ var I18N = {
     privacy:"رازداری کی پالیسی", notice:"اہم اطلاع:",
     popup1:"یہ فہرست مزدوروں کے حقیقی تجربات سے بنی ہے، تاکہ اگلا شخص کھلی آنکھوں سے فیصلہ کر سکے۔ <strong>اچھی</strong> فہرست کا نام امید کی نشانی ہے، ضمانت نہیں — اور <strong>بری</strong> فہرست کا نام سنجیدگی سے لینے والی تنبیہ ہے۔",
     popup2:"سپلائی کے بارے میں اپنے دوست اور ساتھی سے ضرور پوچھیں؛ آخر میں اگر آپ کام کریں اور سپلائی دھوکے باز نکلے، تو آپ کی ساری محنت ضائع ہو سکتی ہے۔ محتاط رہیں۔ نیک خواہشات!",
-    privacyText:"کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔",
+    privacyText:"کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو، ووٹ اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
     altName:"متبادل نام:", contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
     viewMaps:"نقشے پر دیکھیں", open:"WhatsApp پر دیکھنے کے لیے کلک کریں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
-    reportMistakes:"غلطی رپورٹ کریں", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ", whatsapp:"WhatsApp", filterAria:"سپلائر فلٹر کریں",
+    reportMistakes:"غلطی رپورٹ کریں", like:"پسند", dislike:"ناپسند", voteWait:"بہت زیادہ ووٹ۔ تھوڑا انتظار کر کے دوبارہ کوشش کریں۔", voteError:"ووٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ", whatsapp:"WhatsApp", filterAria:"سپلائر فلٹر کریں",
     trustedAria:"قابلِ اعتماد سپلائی", delayAria:"تنخواہ میں تاخیر والی سپلائی",
     reportAria:function(n){ return n + " کے بارے میں غلطی رپورٹ کریں"; },
     emptyTitle:function(q,tab){ return "“" + q + "” " + tab + " فہرست میں نہیں ہے"; },
@@ -1902,8 +1934,17 @@ function rowHTML(item, index, score){
     + ' data-report-name="' + esc(name) + '" data-report-type="' + reportType + '"'
     + ' aria-label="' + esc(t("reportAria")(name)) + '">'
     + ICON_FLAG + '<span>' + esc(t("reportMistakes")) + '</span></button>';
+  /* Like/Dislike bar: expanded only, below the supplier name and
+     just above Contact info. Counts load from the Worker on expand. */
+  var voteChip = '<div class="vote-box" data-vote-list="' + state.tab + '" data-vote-name="' + esc(name) + '">'
+    + '<div class="vote-bar">'
+    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="like" aria-pressed="false" aria-label="' + esc(t("like")) + '">'
+    + ICON_THUMB + '<span>' + esc(t("like")) + '</span><span class="vote-count" data-count="like">–</span></button>'
+    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="dislike" aria-pressed="false" aria-label="' + esc(t("dislike")) + '">'
+    + ICON_THUMB_DOWN + '<span>' + esc(t("dislike")) + '</span><span class="vote-count" data-count="dislike">–</span></button>'
+    + '</div><span class="vote-msg" role="status"></span></div>';
   var detail = '<div class="detail-chips">'
-    + altNameChip + contactChip + locationChip + groupChip + reportChip
+    + altNameChip + voteChip + contactChip + locationChip + groupChip + reportChip
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
@@ -2155,8 +2196,72 @@ sortBtn.addEventListener("click", function(){
   listEl.classList.add("list-enter");
 });
 
+
+/* ---------- Like / Dislike (expanded row only) ----------
+   One vote per IP per supplier, forever: the Worker stores only a
+   salted hash of the IP, never the raw IP, so the same connection
+   cannot vote twice on one supplier. Tapping the other side moves
+   the single vote; tapping the same side changes nothing.
+   Spam limits (Worker): max 5 votes per 30s, max 50 different
+   suppliers per 5 minutes, per hashed IP. */
+var VOTE_API = "https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
+var voteCache = {};
+function voteKeyOf(box){ return box.getAttribute("data-vote-list") + "|" + box.getAttribute("data-vote-name"); }
+function paintVote(box, data){
+  if (!box || !data) return;
+  var like = data.like || 0, dislike = data.dislike || 0;
+  box.querySelector('[data-count="like"]').textContent = fmtNum(like);
+  box.querySelector('[data-count="dislike"]').textContent = fmtNum(dislike);
+  var total = like + dislike;
+  box.querySelector(".vote-bar").style.setProperty("--like-pct",
+    (total ? Math.round(like * 100 / total) : 50) + "%");
+  var btns = box.querySelectorAll(".vote-btn");
+  for (var i = 0; i < btns.length; i++)
+    btns[i].setAttribute("aria-pressed",
+      data.myVote === btns[i].getAttribute("data-vote") ? "true" : "false");
+}
+function loadVotes(row){
+  var box = row.querySelector(".vote-box");
+  if (!box) return;
+  var key = voteKeyOf(box);
+  if (voteCache[key]) paintVote(box, voteCache[key]);
+  fetch(VOTE_API + "/votes?list=" + encodeURIComponent(box.getAttribute("data-vote-list"))
+      + "&name=" + encodeURIComponent(box.getAttribute("data-vote-name")))
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){ if (data){ voteCache[key] = data; paintVote(box, data); } })
+    .catch(function(){ /* counts stay as-is offline */ });
+}
+function castVote(btn){
+  var box = btn.closest(".vote-box");
+  if (!box || btn.disabled) return;
+  var msg = box.querySelector(".vote-msg");
+  msg.classList.remove("show");
+  var btns = box.querySelectorAll(".vote-btn");
+  btns.forEach(function(b){ b.disabled = true; });
+  fetch(VOTE_API + "/vote", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      list: box.getAttribute("data-vote-list"),
+      name: box.getAttribute("data-vote-name"),
+      vote: btn.getAttribute("data-vote")
+    })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(data){
+      if (r.ok && data){ voteCache[voteKeyOf(box)] = data; paintVote(box, data); }
+      else {
+        msg.textContent = r.status === 429 ? t("voteWait") : t("voteError");
+        msg.classList.add("show");
+      }
+    });
+  }).catch(function(){
+    msg.textContent = t("voteError"); msg.classList.add("show");
+  }).then(function(){ btns.forEach(function(b){ b.disabled = false; }); });
+}
+
 /* tap any row to expand its contact / location / channel chips */
 listEl.addEventListener("click", function(e){
+  var voteBtn = e.target.closest ? e.target.closest("button.vote-btn") : null;
+  if (voteBtn){ castVote(voteBtn); return; }
   var rep = e.target.closest ? e.target.closest("button.report-mistake") : null;
   if (rep){ openReportPopup(rep.getAttribute("data-report-name") || "", rep.getAttribute("data-report-type") || "bad"); return; }
   var main = e.target.closest ? e.target.closest("button.row-main") : null;
@@ -2168,14 +2273,15 @@ listEl.addEventListener("click", function(e){
     open[i].classList.remove("open");
     open[i].querySelector(".row-main").setAttribute("aria-expanded", "false");
     open[i].querySelector(".row-detail").setAttribute("aria-hidden", "true");
-    var closedLinks = open[i].querySelectorAll("a.detail-chip");
+    var closedLinks = open[i].querySelectorAll("a.detail-chip, .vote-btn");
     for (var j = 0; j < closedLinks.length; j++) closedLinks[j].setAttribute("tabindex", "-1");
   }
   if (!wasOpen){
     row.classList.add("open");
     main.setAttribute("aria-expanded", "true");
     row.querySelector(".row-detail").removeAttribute("aria-hidden");
-    var openLinks = row.querySelectorAll(".detail-chip[tabindex]");
+    var openLinks = row.querySelectorAll(".detail-chip[tabindex], .vote-btn[tabindex]");
+    loadVotes(row);
     for (var k = 0; k < openLinks.length; k++) openLinks[k].removeAttribute("tabindex");
   }
 });
