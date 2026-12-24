@@ -121,5 +121,6 @@ var GOOD = [
   ["Rayyan Al Jubail",""],
   ["Techwing Engineering",""],
   ["Seven Door",""],
-  ["Gulf Emerald",""]
+  ["Gulf Emerald",""],
+  ["Kian Arabia Manpower Services",""]
 ];

@@ -354,4 +354,5 @@ v1.7.7 | 2026-12-23 14:24 | 728f086 | Add WhatsApp channel link for Highness Dev
 v1.7.8 | 2026-12-23 17:40 | a913432 | Channel Link text changed from Open to Click to view on WhatsApp in blue link colour, translated in Bangla, Hindi and Urdu
 v1.7.9 | 2026-12-23 19:18 | c4b3db1 | Add WhatsApp filter chip below search on both Good and Bad tabs showing suppliers with a WhatsApp channel link, auto count
 v1.7.10 | 2026-12-23 19:29 | b9a92bd | Rename Has contact filter chip to Contact, translated in Bangla, Hindi and Urdu
-v1.7.11 | 2026-12-23 23:04 | (pending) | Smoother light/dark switch (220ms synced fade, no veil, no box-shadow transitions, off-screen rows skipped, 360 degree icon spin kept), submit page theme timing synced, footer version now links to changelog.txt in same colour on home and submit
+v1.7.11 | 2026-12-23 23:04 | d84d8b5 | Smoother light/dark switch (220ms synced fade, no veil, no box-shadow transitions, off-screen rows skipped, 360 degree icon spin kept), submit page theme timing synced, footer version now links to changelog.txt in same colour on home and submit
+v1.8.0 | 2026-12-24 16:20 | (pending) | Add Kian Arabia Manpower Services as Good #112
