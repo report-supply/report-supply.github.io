@@ -1578,7 +1578,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.5</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.6</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3025,9 +3025,9 @@ function buildPdf(){
   if (endY < 242) newPage();
   var fy = 108; /* visit-text baseline; link + note below, page no. at 26 */
   drawQr(297.5, fy + 118, 84);
-  /* border around the QR with a 10pt (1x) margin from it */
-  cur.stream += "0.25 0.25 0.27 RG 1 w " + (297.5 - 42 - 10) + " " + (fy + 118 - 84 - 10) +
-    " " + (84 + 20) + " " + (84 + 20) + " re S\n";
+  /* border around the QR with a 3pt (0.3x) margin from it */
+  cur.stream += "0.25 0.25 0.27 RG 1 w " + (297.5 - 42 - 3) + " " + (fy + 118 - 84 - 3) +
+    " " + (84 + 6) + " " + (84 + 6) + " re S\n";
   text("Scan for updated list", 297.5, fy + 10, 9.5, true, GREY, "center");
   var lx = text(SITE_URL, 297.5, fy - 6, 11, true, BLUE, "center");
   rect(lx, fy - 8.5, textW(SITE_URL, 11, true), 0.8, BLUE);
@@ -3048,23 +3048,168 @@ function buildPdf(){
     var label = "Page " + (pi + 1) + " / " + pages.length;
     stream += "BT /F1 8 Tf " + GREY + " rg " + (297.5 - textW(label, 8, false) / 2).toFixed(1) +
       " 26 Td (" + label + ") Tj ET\n";
+    /* creator trace on every page */
+    stream += "BT /F1 6.5 Tf " + GREY + " rg 36 26 Td " +
+      "(Created by Habibullah Muaz - report-supply.github.io) Tj ET\n";
     var contentId = obj("<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
     pageIds.push(obj("<< /Type /Page /Parent PAGES /MediaBox [0 0 595 842] /Resources << /Font << /F1 " +
       fontR + " 0 R /F2 " + fontB + " 0 R >> >> /Contents " + contentId + " 0 R" + pg.annots + " >>"));
   });
   var pagesId = obj("<< /Type /Pages /Kids [" + pageIds.map(function(id){ return id + " 0 R"; }).join(" ") +
     "] /Count " + pageIds.length + " >>");
-  var catalogId = obj("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
-  var out = "%PDF-1.4\n", offsets = [0];
+  /* Document info: author / creator trace in metadata */
+  var infoId = obj("<< /Title (Jubail Supply Info - Good & Bad Supplier List)" +
+    " /Author (Habibullah Muaz)" +
+    " /Creator (Habibullah Muaz - https://report-supply.github.io/)" +
+    " /Producer (Jubail Supply Info - https://report-supply.github.io/)" +
+    " /Subject (Good and bad supplier list, Al Jubail, Saudi Arabia. Created by Habibullah Muaz from https://report-supply.github.io/)" +
+    " /Keywords (Jubail Supply Info, Habibullah Muaz, report-supply.github.io, good bad supply jubail) >>");
+  /* XMP metadata stream with the same creator trace */
+  var xmp = '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>' +
+    '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' +
+    '<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"' +
+    ' xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/">' +
+    '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Jubail Supply Info - Good &amp; Bad Supplier List</rdf:li></rdf:Alt></dc:title>' +
+    '<dc:creator><rdf:Seq><rdf:li>Habibullah Muaz</rdf:li></rdf:Seq></dc:creator>' +
+    '<dc:source>https://report-supply.github.io/</dc:source>' +
+    '<xmp:CreatorTool>Habibullah Muaz - https://report-supply.github.io/</xmp:CreatorTool>' +
+    '<pdf:Producer>Jubail Supply Info - https://report-supply.github.io/</pdf:Producer>' +
+    '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>';
+  var xmpId = obj("<< /Type /Metadata /Subtype /XML /Length " + xmp.length + " >>\nstream\n" + xmp + "endstream");
+  var catalogId = obj("<< /Type /Catalog /Pages " + pagesId + " 0 R /Metadata " + xmpId + " 0 R >>");
+
+  /* --- Protection: standard security handler (RC4 128-bit, R3)
+     with an EMPTY user password, so the file opens and shares
+     normally with no password prompt, while compliant readers
+     block editing / copying / assembling. The owner password is
+     random and never stored. --- */
+  function md5(bytes){
+    var S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+             5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+             4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+             6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+    var K = [];
+    for (var i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296);
+    var msg = bytes.slice();
+    var bitLen = msg.length * 8;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    for (var i = 0; i < 8; i++) msg.push(Math.floor(bitLen / Math.pow(2, 8 * i)) % 256);
+    var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    function rol(x, c){ return (x << c) | (x >>> (32 - c)); }
+    for (var off = 0; off < msg.length; off += 64){
+      var M = [];
+      for (var i = 0; i < 16; i++)
+        M[i] = msg[off + i * 4] | (msg[off + i * 4 + 1] << 8) |
+               (msg[off + i * 4 + 2] << 16) | (msg[off + i * 4 + 3] << 24);
+      var A = a0, B = b0, C = c0, D = d0;
+      for (var i = 0; i < 64; i++){
+        var F, g;
+        if (i < 16){ F = (B & C) | (~B & D); g = i; }
+        else if (i < 32){ F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48){ F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        F = (F + A + K[i] + M[g]) | 0;
+        A = D; D = C; C = B;
+        B = (B + rol(F, S[i])) | 0;
+      }
+      a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+    }
+    var out = [];
+    [a0, b0, c0, d0].forEach(function(v){
+      for (var i = 0; i < 4; i++) out.push((v >>> (8 * i)) & 0xff);
+    });
+    return out;
+  }
+  function rc4(key, data){
+    var S = [], i, j = 0, out = [];
+    for (i = 0; i < 256; i++) S[i] = i;
+    for (i = 0; i < 256; i++){
+      j = (j + S[i] + key[i % key.length]) & 255;
+      var t = S[i]; S[i] = S[j]; S[j] = t;
+    }
+    i = 0; j = 0;
+    for (var n = 0; n < data.length; n++){
+      i = (i + 1) & 255; j = (j + S[i]) & 255;
+      var t2 = S[i]; S[i] = S[j]; S[j] = t2;
+      out.push(data[n] ^ S[(S[i] + S[j]) & 255]);
+    }
+    return out;
+  }
+  function strBytes(t){ var b = []; for (var i = 0; i < t.length; i++) b.push(t.charCodeAt(i) & 0xff); return b; }
+  function bytesStr(b){ var t = ""; for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]); return t; }
+  function hex(b){ return b.map(function(x){ return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  var PAD = [0x28,0xbf,0x4e,0x5e,0x4e,0x75,0x8a,0x41,0x64,0x00,0x4e,0x56,0xff,0xfa,0x01,0x08,
+             0x2e,0x2e,0x00,0xb6,0xd0,0x68,0x3e,0x80,0x2f,0x0c,0xa9,0xfe,0x64,0x53,0x69,0x7a];
+  function padPw(pw){ var b = strBytes(pw).slice(0, 32); while (b.length < 32) b.push(PAD[b.length]); return b; }
+  var rand = new Uint8Array(48);
+  (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(rand)
+    : rand.forEach(function(_, i){ rand[i] = Math.floor(Math.random() * 256); });
+  var ownerPw = bytesStr(Array.prototype.slice.call(rand, 0, 32));
+  var fileId = md5(Array.prototype.slice.call(rand, 32, 48).concat(strBytes(SITE_URL)));
+  /* O entry */
+  var oKey = md5(padPw(ownerPw));
+  for (var i = 0; i < 50; i++) oKey = md5(oKey);
+  var oVal = rc4(oKey, padPw(""));
+  for (var i = 1; i <= 19; i++)
+    oVal = rc4(oKey.map(function(x){ return x ^ i; }), oVal);
+  /* permissions: print allowed; modify/copy/annotate/assemble denied */
+  var PERM = (0xffffffc0 | 0x4 | 0x800) | 0;
+  var permBytes = [PERM & 0xff, (PERM >> 8) & 0xff, (PERM >> 16) & 0xff, (PERM >> 24) & 0xff];
+  /* encryption key (empty user password) */
+  var eKey = md5(padPw("").concat(oVal, permBytes, fileId));
+  for (var i = 0; i < 50; i++) eKey = md5(eKey.slice(0, 16));
+  /* U entry */
+  var uVal = rc4(eKey, md5(PAD.concat(fileId)));
+  for (var i = 1; i <= 19; i++)
+    uVal = rc4(eKey.map(function(x){ return x ^ i; }), uVal);
+  uVal = uVal.concat(PAD.slice(0, 16));
+  var encryptId = objects.length + 1;
+  function objKey(num){
+    return md5(eKey.concat([num & 0xff, (num >> 8) & 0xff, (num >> 16) & 0xff, 0, 0])).slice(0, 16);
+  }
+  function encryptBody(body, num){
+    var key = objKey(num), res = "", i = 0;
+    while (i < body.length){
+      var sIdx = body.indexOf("stream\n", i);
+      var pIdx = body.indexOf("(", i);
+      if (sIdx >= 0 && (pIdx < 0 || sIdx < pIdx)){
+        var end = body.indexOf("endstream", sIdx);
+        res += body.slice(i, sIdx + 7);
+        res += bytesStr(rc4(key, strBytes(body.slice(sIdx + 7, end))));
+        i = end;
+      } else if (pIdx >= 0){
+        res += body.slice(i, pIdx);
+        var depth = 1, j = pIdx + 1, raw = "";
+        while (j < body.length && depth > 0){
+          var ch = body[j];
+          if (ch === "\\"){ raw += body[j + 1] || ""; j += 2; continue; }
+          if (ch === "(") depth++;
+          if (ch === ")"){ depth--; if (!depth){ j++; break; } }
+          raw += ch; j++;
+        }
+        res += "<" + hex(rc4(key, strBytes(raw))) + ">";
+        i = j;
+      } else { res += body.slice(i); break; }
+    }
+    return res;
+  }
+  var out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n", offsets = [0];
   objects.forEach(function(body, i){
     offsets.push(out.length);
-    out += (i + 1) + " 0 obj\n" + body.replace("PAGES", pagesId + " 0 R") + "\nendobj\n";
+    out += (i + 1) + " 0 obj\n" +
+      encryptBody(body.replace("PAGES", pagesId + " 0 R"), i + 1) + "\nendobj\n";
   });
-  var xref = out.length;
-  out += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
-  for (var i = 1; i <= objects.length; i++)
+  offsets.push(out.length);
+  out += encryptId + " 0 obj\n<< /Filter /Standard /V 2 /R 3 /Length 128" +
+    " /O <" + hex(oVal) + "> /U <" + hex(uVal) + "> /P " + PERM + " >>\nendobj\n";
+  var xref = out.length, total = objects.length + 1;
+  out += "xref\n0 " + (total + 1) + "\n0000000000 65535 f \n";
+  for (var i = 1; i <= total; i++)
     out += ("0000000000" + offsets[i]).slice(-10) + " 00000 n \n";
-  out += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId + " 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+  out += "trailer\n<< /Size " + (total + 1) + " /Root " + catalogId + " 0 R" +
+    " /Info " + infoId + " 0 R /Encrypt " + encryptId + " 0 R" +
+    " /ID [<" + hex(fileId) + "><" + hex(fileId) + ">] >>\nstartxref\n" + xref + "\n%%EOF";
   var bytes = new Uint8Array(out.length);
   for (var j = 0; j < out.length; j++) bytes[j] = out.charCodeAt(j) & 0xff;
   return new Blob([bytes], { type: "application/pdf" });
