@@ -1578,7 +1578,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.4</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.5</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3028,15 +3028,15 @@ function buildPdf(){
   /* border around the QR with a 10pt (1x) margin from it */
   cur.stream += "0.25 0.25 0.27 RG 1 w " + (297.5 - 42 - 10) + " " + (fy + 118 - 84 - 10) +
     " " + (84 + 20) + " " + (84 + 20) + " re S\n";
-  text("Scan for updated list", 297.5, fy + 2, 9.5, true, GREY, "center");
-  var lx = text(SITE_URL, 297.5, fy - 17, 11, true, BLUE, "center");
-  rect(lx, fy - 19.5, textW(SITE_URL, 11, true), 0.8, BLUE);
+  text("Scan for updated list", 297.5, fy + 10, 9.5, true, GREY, "center");
+  var lx = text(SITE_URL, 297.5, fy - 6, 11, true, BLUE, "center");
+  rect(lx, fy - 8.5, textW(SITE_URL, 11, true), 0.8, BLUE);
   cur.annots = " /Annots [<< /Type /Annot /Subtype /Link /Rect [" +
-    (lx - 2).toFixed(1) + " " + (fy - 21).toFixed(1) + " " +
-    (lx + textW(SITE_URL, 11, true) + 2).toFixed(1) + " " + (fy - 4).toFixed(1) +
+    (lx - 2).toFixed(1) + " " + (fy - 10).toFixed(1) + " " +
+    (lx + textW(SITE_URL, 11, true) + 2).toFixed(1) + " " + (fy + 7).toFixed(1) +
     "] /Border [0 0 0] /A << /S /URI /URI (" + SITE_URL + ") >> >>]";
   text("This list does NOT guarantee supply status - Info collected from community reports",
-       297.5, fy - 36, 8.5, false, GREY, "center");
+       297.5, fy - 23, 8.5, false, GREY, "center");
 
   var objects = [];
   function obj(body){ objects.push(body); return objects.length; }
