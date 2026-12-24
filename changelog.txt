@@ -393,5 +393,6 @@ v1.8.18 | 24-12-2026 23:16 | 960e778 | ◆ Views on author card; modern PDF; nav
 v1.8.19 | 24-12-2026 23:32 | 9c93c39 | ◆ Simple 2-column PDF; navbar animation
 v1.8.20 | 24-12-2026 23:52 | 276102d | ◆ Nav right; PDF QR + gray lines; no button copy
 v1.8.21 | 24-12-2026 23:59 | c6e8414 | ◆ PDF Excel bands soft green/yellow
-v1.9.0  | 25-12-2026 00:03 | (pending) | ◆ PDF name good-bad-supply-info.pdf
+v1.9.0  | 25-12-2026 00:03 | 5b3e4ce | ◆ PDF name good-bad-supply-info.pdf
+v1.9.1  | 25-12-2026 00:07 | (pending) | ◆ PDF lighter bands, gray gap rows, no footer dash
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
