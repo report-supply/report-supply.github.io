@@ -395,5 +395,6 @@ v1.8.20 | 24-12-2026 23:52 | 276102d | ◆ Nav right; PDF QR + gray lines; no bu
 v1.8.21 | 24-12-2026 23:59 | c6e8414 | ◆ PDF Excel bands soft green/yellow
 v1.9.0  | 25-12-2026 00:03 | 5b3e4ce | ◆ PDF name good-bad-supply-info.pdf
 v1.9.1  | 25-12-2026 00:07 | 50b6624 | ◆ PDF lighter bands, gray gap rows, no footer dash
-v1.9.2  | 25-12-2026 00:18 | (pending) | ◆ PDF neutral bands both lists; footer note
+v1.9.2  | 25-12-2026 00:18 | 033449a | ◆ PDF neutral bands both lists; footer note
+v1.9.3  | 25-12-2026 00:27 | (pending) | ◆ PDF grey bands, QR border, footer visit text
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

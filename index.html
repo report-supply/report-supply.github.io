@@ -1578,7 +1578,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.2</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.3</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2896,7 +2896,7 @@ function copyList(list, title, okMsg){
 }
 /* Simple self-made PDF (no library): centred header, two columns
    per page, Good then Bad starting on a fresh page, names with
-   website-style label chips only, centred link + ©Habibullah Muaz. */
+   website-style label chips only, centred footer link. */
 function buildPdf(){
   function esc(x){ return String(x).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
   function textW(t, size, bold){
@@ -2984,16 +2984,16 @@ function buildPdf(){
       var cap = Math.floor((startY - BOTTOM) / ROWH) + 1;
       var left = list.slice(idx, idx + cap);
       var right = list.slice(idx + cap, idx + cap * 2);
-      /* Excel-style banded rows, same neutral design for both
-         lists: soft slate-blue behind every other visual row,
-         pale gray behind the gap rows. When the row has entries
+      /* Excel-style banded rows, same for both lists:
+         dark grey behind every other visual row, light grey
+         behind the gap rows. When the row has entries
          in both columns the band runs the full width across both
          sides; when only one column is filled it stays one
          column wide (~50% page). */
       for (var r = 0; r < left.length; r++){
         var by = startY - r * ROWH;
         rect(COLX[0], by - 5, right[r] ? (COLX[1] + COLW - COLX[0]) : COLW,
-             ROWH, r % 2 === 1 ? "0.92 0.94 0.97" : "0.97 0.97 0.98");
+             ROWH, r % 2 === 1 ? "0.82 0.82 0.83" : "0.95 0.95 0.96");
       }
       left.forEach(function(e, r){ entry(e, idx + r, 0, startY - r * ROWH, color); });
       right.forEach(function(e, r){ entry(e, idx + cap + r, 1, startY - r * ROWH, color); });
@@ -3014,14 +3014,18 @@ function buildPdf(){
   section(GOOD, "Good Suppliers", GREEN, 728);
   newPage();
   var endY = section(BAD, "Bad / Fraud Suppliers", RED, 798);
-  /* footer credit always at the bottom of the last page:
-     small QR just above the footer info, then centred name,
-     clickable link and \u00A9Habibullah Muaz at the very bottom.
-     If the list runs too low, footer goes on a fresh last page. */
+  /* footer always at the bottom of the last page: small QR
+     (bordered, with margin) just above the footer info, then
+     centred visit text, clickable link and note. No supply
+     name and no author name in the footer. If the list runs
+     too low, footer goes on a fresh last page. */
   if (endY < 242) newPage();
-  var fy = 108; /* name baseline; link + credit below, page no. at 26 */
+  var fy = 108; /* visit-text baseline; link + note below, page no. at 26 */
   drawQr(297.5, fy + 118, 84);
-  text("Jubail Supply Info", 297.5, fy, 13, true, INK, "center");
+  /* border around the QR with a 10pt (1x) margin from it */
+  cur.stream += "0.25 0.25 0.27 RG 1 w " + (297.5 - 42 - 10) + " " + (fy + 118 - 84 - 10) +
+    " " + (84 + 20) + " " + (84 + 20) + " re S\n";
+  text('For updated list visit "Supply-Info-Website"', 297.5, fy, 12, true, INK, "center");
   var lx = text(SITE_URL, 297.5, fy - 19, 11, true, BLUE, "center");
   rect(lx, fy - 21.5, textW(SITE_URL, 11, true), 0.8, BLUE);
   cur.annots = " /Annots [<< /Type /Annot /Subtype /Link /Rect [" +
@@ -3030,7 +3034,6 @@ function buildPdf(){
     "] /Border [0 0 0] /A << /S /URI /URI (" + SITE_URL + ") >> >>]";
   text("This list does NOT guarantee supply status - Info collected from community reports",
        297.5, fy - 38, 8.5, false, GREY, "center");
-  text("\u00A9Habibullah Muaz", 297.5, fy - 54, 10, false, GREY, "center");
 
   var objects = [];
   function obj(body){ objects.push(body); return objects.length; }
