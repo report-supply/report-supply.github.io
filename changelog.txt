@@ -385,5 +385,6 @@ v1.8.10 | 24-12-2026 21:38 | 04cb069 | ◆ Changelog header trimmed
 v1.8.11 | 24-12-2026 21:46 | 04659d2 | ◆ Changelog version column aligned
 v1.8.12 | 24-12-2026 21:57 | ca15a05 | ◆ Changelog dates DD-MM-YYYY
 v1.8.13 | 24-12-2026 22:27 | 6c40d07 | ◆ Like/Dislike votes + expanded accent border
-v1.8.14 | 24-12-2026 22:38 | (pending) | ◆ Expanded border corners + lighter accent
+v1.8.14 | 24-12-2026 22:38 | 3a2d7bb | ◆ Expanded border corners + lighter accent
+v1.8.15 | 24-12-2026 22:49 | (pending) | ◆ Unlike / un-dislike vote toggle
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
