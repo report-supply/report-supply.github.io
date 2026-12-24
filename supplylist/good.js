@@ -122,5 +122,6 @@ var GOOD = [
   ["Techwing Engineering",""],
   ["Seven Door",""],
   ["Gulf Emerald",""],
-  ["Kian Arabia Manpower Services",""]
+  ["Kian Arabia Manpower Services",""],
+  ["Pacific General Contracting Co.",""]
 ];
