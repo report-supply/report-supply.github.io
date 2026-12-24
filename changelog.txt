@@ -362,4 +362,5 @@ v1.8.3 | 2026-12-24 16:41 | c4255d3 | Hide the scrollbar in the Privacy Policy p
 v1.8.4 | 2026-12-24 17:45 | 91eb2a5 | Safa Supply: add alt name Naseem Al Safa Manpower Requirements, WhatsApp channel link, mark trusted
 v1.8.5 | 2026-12-24 18:51 | 50c5735 | Add SCC Supply as Bad #108 with alt name Salda Contracting Company
 v1.8.6 | 2026-12-24 21:05 | 025e910 | Add Rowa Al-Jubail as Good #114 with Delay mark
-v1.8.7 | 2026-12-24 21:27 | (pending) | Kian Arabia Manpower Services: add WhatsApp channel link
+v1.8.7 | 2026-12-24 21:27 | e0c5a24 | Kian Arabia Manpower Services: add WhatsApp channel link
+v1.8.8 | 2026-12-24 21:33 | (pending) | Update header Updated date to 24 Dec 2026 (all languages); rule: refresh this date on every supplier list update
