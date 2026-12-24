@@ -110,6 +110,8 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .overlay.show{display:flex;animation:fade .3s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .popup{transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1);background:var(--surface);border-radius:18px;border-top:6px solid var(--good);max-width:430px;width:100%;max-height:calc(100dvh - 40px);overflow:auto;padding:30px 24px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.popup.privacy{scrollbar-width:none;-ms-overflow-style:none}
+.popup.privacy::-webkit-scrollbar{display:none;width:0;height:0}
 .popup.privacy #ptext{text-align:start;font-size:.88rem}
 .popup.privacy h2{margin:14px 0 20px}
 .privacy-sec{display:block;margin:0 0 20px}
@@ -195,7 +197,7 @@ try{
 <footer>
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p>© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v1.8.2</a></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v1.8.3</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">

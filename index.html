@@ -1051,6 +1051,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      translateY 18px) and the green circle-check icon draws itself
      (circle .7s after .1s, tick .45s after .65s). */
   .popup.is-privacy{
+    scrollbar-width:none;-ms-overflow-style:none;
     text-align:center;max-width:430px;padding:30px 24px;
     border:0;border-radius:18px;box-shadow:inset 0 6px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);
     animation:popup-pop .45s cubic-bezier(.2,1.4,.4,1) both;
@@ -1059,6 +1060,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     from{opacity:0;transform:scale(.85) translateY(18px)}
     to{opacity:1;transform:none}
   }
+  .popup.is-privacy::-webkit-scrollbar{display:none;width:0;height:0}
   .popup.is-privacy .popup-head{flex-direction:column;justify-content:center;gap:0;margin-bottom:0}
   .popup.is-privacy h2{margin:14px 0 20px}
   .popup.is-privacy .popup-privacy p{margin:0;text-align:start;font-size:.88rem;line-height:1.6}
@@ -1465,7 +1467,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.2</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.3</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
