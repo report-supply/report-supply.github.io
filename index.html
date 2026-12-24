@@ -884,6 +884,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .privacy-link:hover{text-decoration:underline;text-underline-offset:3px}
   /* version next to Privacy Policy: same colour, links to changelog.txt */
   .privacy-version{color:var(--trusted);cursor:pointer;text-decoration:none}
+  .privacy-dot{color:var(--trusted);cursor:default}
   .privacy-version:hover{text-decoration:underline;text-underline-offset:3px}
   .privacy-version:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
   .privacy-link:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
@@ -1464,7 +1465,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><a class="privacy-version" id="privacy-version" href="changelog.txt"> • v1.8.1</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.2</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1557,9 +1558,24 @@ var state = { tab: "good", query: "", az: false, filter: null };
 
 /* Shareable URL: ?tab=bad&q=name opens that tab already searched,
    and tab/search changes rewrite the URL (replaceState, no history
-   spam) so the address bar link can be shared as-is, e.g. WhatsApp. */
+   spam) so the address bar link can be shared as-is, e.g. WhatsApp.
+   But a refresh starts clean: on reload the params are ignored and
+   stripped from the address bar, so the page loads as plain Good
+   with an empty search box. */
 (function(){
   try {
+    var nav = (window.performance && performance.getEntriesByType)
+      ? performance.getEntriesByType("navigation")[0] : null;
+    var isReload = nav ? nav.type === "reload"
+      : (window.performance && performance.navigation
+         && performance.navigation.type === 1);
+    if (isReload) {
+      if (window.location.search) {
+        window.history.replaceState(null, "",
+          window.location.pathname + window.location.hash);
+      }
+      return;
+    }
     var params = new URLSearchParams(window.location.search);
     var tab = params.get("tab");
     if (tab === "good" || tab === "bad") state.tab = tab;
@@ -2473,7 +2489,7 @@ document.getElementById("privacy-open").addEventListener("click", function(){ op
         var m = lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);
         if (m) latest = m[1];
       }
-      if (latest) document.getElementById("privacy-version").textContent = " \u2022 " + latest;
+      if (latest) document.getElementById("privacy-version").textContent = latest;
     })
     .catch(function(){ /* keep fallback version */ });
 })();
@@ -2634,11 +2650,9 @@ function applyLanguage(lang, save){
   if (window.updateBrowserThemeColor) window.updateBrowserThemeColor(state.tab);
   document.getElementById("pill-good").setAttribute("aria-selected", state.tab === "good" ? "true" : "false");
   document.getElementById("pill-bad").setAttribute("aria-selected", state.tab === "bad" ? "true" : "false");
-  if (state.query){
-    var input = document.getElementById("search");
-    input.value = state.query;
-    document.getElementById("search-wrap").classList.add("has-text");
-  }
+  var input = document.getElementById("search");
+  input.value = state.query;
+  document.getElementById("search-wrap").classList.toggle("has-text", !!state.query);
 })();
 applyLanguage(currentLang, false);
 (function(){
