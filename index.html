@@ -198,24 +198,23 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-wrap{position:absolute;top:1rem;left:1rem;z-index:46}
   .nav-btn{
     display:inline-flex;align-items:center;justify-content:center;
-    width:2.4rem;height:2.4rem;padding:0;border-radius:8px;
+    width:2.4rem;height:2.4rem;padding:0;border-radius:7px;
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
-    box-shadow:var(--shadow);cursor:pointer;
+    cursor:pointer;
     transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .18s ease;
   }
-  .nav-btn:hover{color:var(--ink)}
+  .nav-btn:hover,.nav-btn:focus-visible,.nav-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-ink);outline:none}
   .nav-btn:active{transform:scale(.92)}
-  .nav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .nav-btn svg{width:18px;height:18px}
+  .nav-btn svg{width:16px;height:16px}
   .nav-menu{
-    position:absolute;top:calc(100% + .4rem);left:0;min-width:216px;
+    position:absolute;top:calc(100% + .35rem);left:0;min-width:216px;
     padding:.3rem;border-radius:10px;background:var(--surface);
     border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;
   }
   .nav-menu[hidden]{display:none}
   .nav-menu button{
     display:flex;align-items:center;gap:.6rem;width:100%;
-    padding:.55rem .6rem;border:0;border-radius:7px;background:transparent;
+    padding:.5rem .6rem;border:0;border-radius:7px;background:transparent;
     color:var(--ink);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;
   }
   .nav-menu button:hover,.nav-menu button:focus-visible{background:var(--surface-2);outline:none}
@@ -1559,7 +1558,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.16</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.8.17</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
