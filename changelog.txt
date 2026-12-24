@@ -360,4 +360,5 @@ v1.8.1 | 2026-12-24 16:32 | 986b746 | Add Pacific General Contracting Co. as Goo
 v1.8.2 | 2026-12-24 16:38 | d8db535 | Refresh starts clean (reload clears tab/search from the URL and empties the search box, shared links still open searched), footer dot between Privacy Policy and version is no longer clickable (same colour kept) on home and submit
 v1.8.3 | 2026-12-24 16:41 | c4255d3 | Hide the scrollbar in the Privacy Policy popup on home and submit (popup still scrolls)
 v1.8.4 | 2026-12-24 17:45 | 91eb2a5 | Safa Supply: add alt name Naseem Al Safa Manpower Requirements, WhatsApp channel link, mark trusted
-v1.8.5 | 2026-12-24 18:51 | (pending) | Add SCC Supply as Bad #108 with alt name Salda Contracting Company
+v1.8.5 | 2026-12-24 18:51 | 50c5735 | Add SCC Supply as Bad #108 with alt name Salda Contracting Company
+v1.8.6 | 2026-12-24 21:05 | (pending) | Add Rowa Al-Jubail as Good #114 with Delay mark

@@ -123,5 +123,6 @@ var GOOD = [
   ["Seven Door",""],
   ["Gulf Emerald",""],
   ["Kian Arabia Manpower Services",""],
-  ["Pacific General Contracting Co.",""]
+  ["Pacific General Contracting Co.",""],
+  ["Rowa Al-Jubail","","","","","","","delay"]
 ];
