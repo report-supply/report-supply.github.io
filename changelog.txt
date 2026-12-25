@@ -451,4 +451,5 @@ v1.9.52 | 25-12-2026 21:36 | 4303efa | ◆ Contracting/Company shortened to Cont
 v1.9.53 | 25-12-2026 22:01 | 0a36d1a | ◆ IP/MIS/DHI/Kian names shortened
 v1.9.54 | 25-12-2026 22:05 | 9ba1c7a | ◆ SUMOUO/Adnoc/Utilities/Multi Nova names shortened
 v1.9.55 | 25-12-2026 22:19 | fa92430 | ◆ Al Amana renamed to Al Amana Cont. Co.
+v1.9.56 | 25-12-2026 22:30 | (pending) | ◆ Good names/alt names cleaned, Era Arabia trusted
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
