@@ -115,7 +115,7 @@ var BAD = [
   ["Arab Planet Cont. Co. LLC","Has massive negative reports","","critical","","","","fraud"],
   ["Source Experts Con. Co.",""],
   ["Blue Lines",""],
-  ["EYC - ESHRAQA Supply",""],
+  ["EYC - ESHRAQA Supply","","","critical","","","","fraud"],
   ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"],
   ["Moana Al Arabia","Salary delay · Payment issues"],
   ["SCC Supply","","","","","","","","Salda Contracting Company"],
