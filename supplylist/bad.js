@@ -20,7 +20,6 @@ var BAD = [
   ["Dhabi Al Jubail",""],
   ["Dharat",""],
   ["Al Shaheen",""],
-  ["Skyme",""],
   ["Lumac",""],
   ["Global Key",""],
   ["TSC Supply",""],
