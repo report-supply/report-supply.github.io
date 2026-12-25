@@ -128,5 +128,6 @@ var GOOD = [
   ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company"],
   ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["Eastern Diamond Construction Co. LTD","EDC Supply"]],
   ["Mainuddin Supply","","","","","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O"],
-  ["DHI Altaitir Establishment","","","","","","","delay"]
+  ["DHI Altaitir Establishment","","","","","","","delay"],
+  ["FAB Supply","","","","","","","","Faisal Abdullah Baker General Cont. Est"]
 ];
