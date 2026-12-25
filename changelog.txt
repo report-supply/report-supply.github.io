@@ -418,5 +418,6 @@ v1.9.19 | 25-12-2026 09:46 | 155967c | ◆ Theme circle smaller, outline only
 v1.9.20 | 25-12-2026 09:49 | 30b8d4a | ◆ Theme circle inset, outline 30% transparent
 v1.9.21 | 25-12-2026 10:04 | 5ca9fdf | ◆ Copy lists: plain names, code labels, divider
 v1.9.22 | 25-12-2026 10:15 | 7eef445 | ◆ Private search analytics page (Muaz only)
-v1.9.23 | 25-12-2026 11:10 | (pending) | ◆ EYC - ESHRAQA Supply marked FRAUD
+v1.9.23 | 25-12-2026 11:10 | b9eabe5 | ◆ EYC - ESHRAQA Supply marked FRAUD
+v1.9.24 | 25-12-2026 11:15 | (pending) | ◆ Report popup defaults to same Good/Bad
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

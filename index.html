@@ -1600,7 +1600,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.23</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.24</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2042,8 +2042,8 @@ function rowHTML(item, index, score){
       + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
       + '<span class="chip-value">' + esc(t("coming")) + '</span></span></span>';
   /* Report mistakes opens the home report popup: exact list name
-     prefilled, opposite type preselected (Good row -> Bad, vice versa) */
-  var reportType = state.tab === "good" ? "bad" : "good";
+     prefilled, same type preselected (Good row -> Good, Bad -> Bad) */
+  var reportType = state.tab;
   var reportChip = '<button type="button" class="detail-chip report-mistake" tabindex="-1"'
     + ' data-report-name="' + esc(name) + '" data-report-type="' + reportType + '"'
     + ' aria-label="' + esc(t("reportAria")(name)) + '">'
