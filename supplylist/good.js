@@ -66,7 +66,7 @@ var GOOD = [
   ["Noori Requirements","","+966 54 507 1916","","","","","trusted"],
   ["IP - Industrial Plannet Gen. Co. Est.","","","","https://maps.app.goo.gl/8jJL3crgbuVmFBr76","https://whatsapp.com/channel/0029VbBU9UH0wak1ccrSDA3S","","trusted"],
   ["Asian Innovation","","+966 56 331 9002 / +966 58 013 3908","","","","","trusted"],
-  ["Al Mirza Supply","","+966 54 684 7591"],
+  ["Al Mirza Supply","","+966 54 684 7591","","","https://whatsapp.com/channel/0029VbBnhO6Fi8xaT2U0621F","","","Almirza Contracting Company Jubail"],
   ["SKC","","","","","https://whatsapp.com/channel/0029VbCcChd5K3zXOIX56M0S","","trusted","S.K.C Gen. Cont. Est"],
   ["SRC Gen Con. LTD","","","","","","","trusted"],
   ["Eid Al Arabia", "", "+966 57 488 9297", "", "", "https://whatsapp.com/channel/0029Vb7J9RMFMqrY3KyOmi15", "", "trusted", "Eid Al Arabia Manpower Salutation"],
@@ -124,5 +124,6 @@ var GOOD = [
   ["Rowa Al-Jubail","","","","","","","delay"],
   ["Globex Trading Est.","Supply is affilated Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],
   ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F","","","RAMS"],
-  ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."]
+  ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."],
+  ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company"]
 ];
