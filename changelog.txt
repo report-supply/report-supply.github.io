@@ -400,5 +400,6 @@ v1.9.3  | 25-12-2026 00:27 | ef19a7d | ◆ PDF grey bands, QR border, footer vis
 v1.9.4  | 25-12-2026 00:30 | 2466cc8 | ◆ PDF scan caption, coloured titles, no visit text
 v1.9.5  | 25-12-2026 00:31 | e15be975 | ◆ PDF footer gap adjusted
 v1.9.6 | 25-12-2026 00:40 | 8486570 | ◆ PDF QR border 0.3x, author metadata, protected
-v1.9.7 | 25-12-2026 00:45 | (pending) | ◆ PDF lighter bands, QR border 0.1x, trace link
+v1.9.7 | 25-12-2026 00:45 | a5532ce | ◆ PDF lighter bands, QR border 0.1x, trace link
+v1.9.8 | 25-12-2026 07:20 | (pending) | ◆ PDF footer lower, smaller QR, note updated
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
