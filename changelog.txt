@@ -444,5 +444,5 @@ v1.9.45 | 25-12-2026 19:46 | 8b47fdb | ◆ Al Tamer Good, WhatsApp channel added
 v1.9.46 | 25-12-2026 19:48 | 7cf0a76 | ◆ Changelog header + alignment fixed
 v1.9.47 | 25-12-2026 19:53 | 1fe4a68 | ◆ Changelog date divider for 25-12-2026 added
 v1.9.48 | 25-12-2026 20:48 | 77ea2a7 | ◆ Supplier descriptions shortened
-v1.9.49 | 25-12-2026 21:27 | (pending) | ◆ Long supplier names shortened, originals as Alt Name
+v1.9.49 | 25-12-2026 21:27 | 4b0d657 | ◆ Long supplier names shortened, originals as Alt Name
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
