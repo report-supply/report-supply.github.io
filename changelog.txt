@@ -454,5 +454,5 @@ v1.9.55 | 25-12-2026 22:19 | fa92430 | ◆ Al Amana renamed to Al Amana Cont. Co
 v1.9.56 | 25-12-2026 22:30 | aa7d2b4 | ◆ Good names/alt names cleaned, Era Arabia trusted
 v1.9.57 | 25-12-2026 22:43 | 46e635d | ◆ Search filter chips made more compact
 v1.9.58 | 25-12-2026 22:57 | 90f53c9 | ◆ Urdu navbar fixed, theme icon only, filters centred, status cards resized
-v1.9.59 | 25-12-2026 23:06 | (pending) | ◆ Status cards fitted, date 25 Dec 2026, filters evenly spaced
+v1.9.59 | 25-12-2026 23:06 | bb2f606 | ◆ Status cards fitted, date 25 Dec 2026, filters evenly spaced
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
