@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Private Analytics — Jubail Supply Info</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f6f5;color:#17201b}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}h1{font-size:1.45rem;margin:0 0 6px}.sub{opacity:.7;margin:0 0 20px}
+.card{background:#fff;border:1px solid #dfe6e1;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{font-weight:650;display:block;margin-bottom:8px}input{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:1rem;background:transparent;color:inherit}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center}.stat b{display:block;font-size:1.5rem}.stat span{opacity:.65;font-size:.85rem}
+h2{font-size:1.1rem;margin:0 0 10px}ol{margin:0;padding-left:1.4rem}li{padding:7px 0;border-bottom:1px solid #edf1ee}li:last-child{border:0}.n{float:right;font-weight:700;color:#15803d}
+#msg{min-height:1.3em;color:#b91c1c}.hidden{display:none}@media(prefers-color-scheme:dark){body{background:#101512;color:#eef4f0}.card{background:#18201b;border-color:#2a362e}li{border-color:#263129}input{border-color:#3a4a3f}}
+</style></head><body><main>
+<h1>Private Search Analytics</h1><p class="sub">Jubail Supply Info · only for Muaz</p>
+<section class="card" id="login"><label for="pw">Admin password</label>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Enter password">
+<button id="go" type="button">View analytics</button><p id="msg" role="alert"></p></section>
+<div id="data" class="hidden">
+<section class="card stats"><div class="stat"><b id="views">–</b><span>Views</span></div><div class="stat"><b id="ts">–</b><span>Searches</span></div><div class="stat"><b id="tn">–</b><span>Not found</span></div></section>
+<section class="card"><h2>Top searches</h2><ol id="searches"></ol></section>
+<section class="card"><h2>Not found</h2><ol id="notfound"></ol></section>
+<button id="lock" type="button">Lock</button></div>
+</main><script>
+var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev/admin/analytics";
+function rows(id,list){var el=document.getElementById(id);el.textContent="";if(!list.length){var li=document.createElement("li");li.textContent="No data yet";el.appendChild(li);return}
+list.forEach(function(r){var li=document.createElement("li");li.textContent=r.query;var n=document.createElement("span");n.className="n";n.textContent=r.count;li.appendChild(n);el.appendChild(li)})}
+async function load(pw){var msg=document.getElementById("msg");msg.textContent="";
+try{var res=await fetch(API,{method:"POST",headers:{Authorization:"Bearer "+pw}});
+if(res.status===401){msg.textContent="Wrong password.";return}
+if(res.status===429){msg.textContent="Too many attempts. Try again in 10 minutes.";return}
+if(!res.ok)throw new Error(res.status);
+var d=await res.json();sessionStorage.setItem("jubail-analytics-pw",pw);
+document.getElementById("views").textContent=d.views;document.getElementById("ts").textContent=d.totalSearches;document.getElementById("tn").textContent=d.totalNotFound;
+rows("searches",d.searches);rows("notfound",d.notFound);
+document.getElementById("login").classList.add("hidden");document.getElementById("data").classList.remove("hidden");
+}catch(e){msg.textContent="Could not load analytics. Check connection and try again."}}
+document.getElementById("go").onclick=function(){var pw=document.getElementById("pw").value.trim();if(pw)load(pw)};
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("go").click()});
+document.getElementById("lock").onclick=function(){sessionStorage.removeItem("jubail-analytics-pw");location.reload()};
+var saved=sessionStorage.getItem("jubail-analytics-pw");if(saved)load(saved);
+</script></body></html>
