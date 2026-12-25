@@ -118,5 +118,7 @@ var BAD = [
   ["EYC - ESHRAQA Supply",""],
   ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"],
   ["Moana Al Arabia","Salary delay · Payment issues"],
-  ["SCC Supply","","","","","","","","Salda Contracting Company"]
+  ["SCC Supply","","","","","","","","Salda Contracting Company"],
+  ["Mawaz Al Arabia Gen.Cont","Office closed · 4–5 months' salary pending"],
+  ["Petropan Manpower Requirement",""]
 ];
