@@ -425,5 +425,6 @@ v1.9.26 | 25-12-2026 15:36 | 2fdf308 | ◆ Skyme moved Good to Bad, votes 1/4
 v1.9.27 | 25-12-2026 15:41 | ebb9dfe | ◆ Bad expanded panel background fainter
 v1.9.28 | 25-12-2026 16:30 | 921e8dd | ◆ SKC WhatsApp channel link added
 v1.9.29 | 25-12-2026 16:34 | 752a1a1 | ◆ WhatsApp channels added, Globex/Ramz/Future Tech Good
-v1.9.30 | 25-12-2026 16:36 | (pending) | ◆ Al Amari Supply alt name AACC added
+v1.9.30 | 25-12-2026 16:36 | 88f9c6d | ◆ Al Amari Supply alt name AACC added
+v1.9.31 | 25-12-2026 16:41 | (pending) | ◆ Globex description added, AACC Good entry removed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

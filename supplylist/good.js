@@ -107,7 +107,6 @@ var GOOD = [
   ["Gulf Golden Vision",""],
   ["Pioneer Supply",""],
   ["Al Amari Supply","","","","","https://whatsapp.com/channel/0029Vb5zqY8IHph9D75ix81Q","","",["Bokul Supply","AACC"]],
-  ["AACC",""],
   ["Galaxy Exploring Con. Ltd",""],
   ["NCC Supply",""],
   ["Business Link BLC","","","","","https://whatsapp.com/channel/0029Vb0Rg5o5PO19q2jWOg27"],
@@ -124,7 +123,7 @@ var GOOD = [
   ["Kian Arabia Manpower Services","","","","","https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x"],
   ["Pacific General Contracting Co.",""],
   ["Rowa Al-Jubail","","","","","","","delay"],
-  ["Globex Trading Est.","","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],
+  ["Globex Trading Est.","Supply is affilated Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],
   ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F"],
   ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."]
 ];
