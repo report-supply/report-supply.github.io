@@ -14,7 +14,7 @@ var GOOD = [
   ["AAC","","+966 59 208 4538","","","","","trusted"],
   ["AFCO",""],
   ["Afnan",""],
-  ["AI Amana Con Co",""],
+  ["Al Amana Cont. Co.",""],
   ["Al Bish","","","","","https://whatsapp.com/channel/0029VbB7jNvFXUuXprNMm541","","","Al-Bish Contracting Est."],
   ["Al RWAD",""],
   ["AMCON Work Begins",""],
