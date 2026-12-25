@@ -434,5 +434,6 @@ v1.9.35 | 25-12-2026 17:12 | 7ee2088 | ◆ Asian Innovation/Skywalk/Kalma WhatsA
 v1.9.36 | 25-12-2026 17:18 | 733e6fa | ◆ EGT alt name Eid H. Rashid Contracting Co. Ltd
 v1.9.37 | 25-12-2026 17:27 | 4dddf28 | ◆ Shohag Supply trusted, Mainuddin Supply Good
 v1.9.38 | 25-12-2026 17:32 | a7f2e44 | ◆ Shohag alt name casing fixed
-v1.9.39 | 25-12-2026 17:34 | (pending) | ◆ Dhi Altaitir Establishment Good, DELAY
+v1.9.39 | 25-12-2026 17:34 | 37802f0 | ◆ Dhi Altaitir Establishment Good, DELAY
+v1.9.40 | 25-12-2026 17:36 | (pending) | ◆ DHI Altaitir Establishment name fixed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
