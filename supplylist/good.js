@@ -126,6 +126,6 @@ var GOOD = [
   ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F","","","RAMS"],
   ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."],
   ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company"],
-  ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["EASTERN DIAMOND CONSTRUCTION CO. LTD","EDC Supply"]],
+  ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["Eastern Diamond Construction Co. LTD","EDC Supply"]],
   ["Mainuddin Supply","","","","","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O"]
 ];
