@@ -68,7 +68,7 @@ var GOOD = [
   ["IP - Industrial Plannet Gen. Co. Est.","","","","https://maps.app.goo.gl/8jJL3crgbuVmFBr76","https://whatsapp.com/channel/0029VbBU9UH0wak1ccrSDA3S","","trusted"],
   ["Asian Innovation","","+966 56 331 9002 / +966 58 013 3908","","","","","trusted"],
   ["Al Mirza Supply","","+966 54 684 7591"],
-  ["SKC","","","","","","","trusted"],
+  ["SKC","","","","","https://whatsapp.com/channel/0029VbCcChd5K3zXOIX56M0S","","trusted","S.K.C Gen. Cont. Est"],
   ["SRC Gen Con. LTD","","","","","","","trusted"],
   ["Eid Al Arabia","","+966 57 488 9297","","","","","trusted"],
   ["Era Arabia","Good reputation · Payment status good"],
