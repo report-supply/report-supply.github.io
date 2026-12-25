@@ -409,5 +409,6 @@ v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print 
 v1.9.11 | 25-12-2026 08:25 | 688e574 | ◆ Print footer + QR, tracer, PDF underline fix
 v1.9.12 | 25-12-2026 08:41 | a908543 | ◆ Print: no extra blank page (Letter/A4)
 v1.9.13 | 25-12-2026 08:56 | f37beb7 | ◆ Print header gap, vote buttons faint/solid
-v1.9.14 | 25-12-2026 09:01 | (pending) | ◆ Mawaz + Petropan Bad, EGT untrusted
+v1.9.14 | 25-12-2026 09:01 | 565b637 | ◆ Mawaz + Petropan Bad, EGT untrusted
+v1.9.15 | 25-12-2026 09:05 | (pending) | ◆ Vote above Alt Name, theme accent corner
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

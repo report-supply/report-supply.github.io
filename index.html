@@ -685,7 +685,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .row.open .detail-content{opacity:1;transform:none}
   /* expanded layout: chip tabs stacked full width —
-     Alt Name (only when present), then Contact info, Location, Channel Link,
+     Like/Dislike first, then Alt Name (only when present), Contact info, Location, Channel Link,
      with the Report mistakes button last */
   .detail-chips{
     display:flex;flex-direction:column;gap:.45rem;
@@ -725,7 +725,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .row.open .detail-chip.report-mistake:hover{background:var(--accent-bg)}
 
-  /* Like/Dislike: only inside the expanded row, above Contact info.
+  /* Like/Dislike: only inside the expanded row, above Alt Name.
      Two equal faint halves for a new IP; only your own vote turns solid. */
   .vote-box{display:flex;flex-direction:column;gap:.3rem}
   .vote-bar{display:flex;border-radius:7px;overflow:hidden;
@@ -783,7 +783,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .dev>*{position:relative;z-index:1}
   .views-top{direction:ltr;position:absolute;top:1rem;left:1rem;z-index:46;display:inline-flex;align-items:center;gap:.32rem;color:var(--muted);font-size:.85rem}
-  .dev>.dev-theme{position:absolute;top:.45rem;right:.6rem;z-index:3}
+  .dev>.dev-theme{position:absolute;top:.15rem;right:.2rem;z-index:3;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:8px}
+  .dev>.dev-theme:hover{color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 16%,transparent)}
   /* picture stays still. Around it, three slow, quiet layers:
      a soft glow that drifts behind the photo, a hairline frame
      whose faint highlight glides round once every 16s, and a
@@ -1599,7 +1600,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.14</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.15</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2057,7 +2058,7 @@ function rowHTML(item, index, score){
     + ICON_THUMB_DOWN + '<span>' + esc(t("dislike")) + '</span><span class="vote-count" data-count="dislike">–</span></button>'
     + '</div><span class="vote-msg" role="status"></span></div>';
   var detail = '<div class="detail-chips">'
-    + altNameChip + voteChip + contactChip + locationChip + groupChip + reportChip
+    + voteChip + altNameChip + contactChip + locationChip + groupChip + reportChip
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
