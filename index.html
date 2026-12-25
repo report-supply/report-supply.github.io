@@ -726,28 +726,26 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .detail-chip.report-mistake:hover{background:var(--accent-bg)}
 
   /* Like/Dislike: only inside the expanded row, above Contact info.
-     Two equal halves; the bar fill behind them shows the like ratio. */
+     Two equal faint halves for a new IP; only your own vote turns solid. */
   .vote-box{display:flex;flex-direction:column;gap:.3rem}
-  .vote-bar{--like-pct:50%;display:flex;border-radius:7px;overflow:hidden;
-    border:1px solid var(--line);min-height:2.35rem;
-    background:linear-gradient(90deg,
-      color-mix(in srgb,#22c55e 22%,var(--surface)) 0 var(--like-pct),
-      color-mix(in srgb,#ef4444 22%,var(--surface)) var(--like-pct) 100%);
-    transition:background .3s ease}
+  .vote-bar{display:flex;border-radius:7px;overflow:hidden;
+    border:1px solid var(--line);min-height:2.35rem;background:var(--surface)}
   .vote-btn{flex:1 1 50%;display:flex;align-items:center;justify-content:center;gap:.45rem;
     background:transparent;border:0;padding:.45rem .5rem;font-weight:800;font-size:.85rem;
     color:var(--muted);transition:background-color .2s ease,color .2s ease,transform .12s ease}
   .vote-btn svg{width:16px;height:16px;flex:none}
   .vote-btn .vote-count{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums}
-  .vote-btn[data-vote="like"]{color:#15803d;border-right:1px solid var(--line)}
-  .vote-btn[data-vote="dislike"]{color:#dc2626}
+  .vote-btn[data-vote="like"]{color:#15803d;border-right:1px solid var(--line);
+    background:color-mix(in srgb,#22c55e 14%,var(--surface))}
+  .vote-btn[data-vote="dislike"]{color:#dc2626;
+    background:color-mix(in srgb,#ef4444 14%,var(--surface))}
   [data-theme="dark"] .vote-btn[data-vote="like"]{color:#4ade80}
   [data-theme="dark"] .vote-btn[data-vote="dislike"]{color:#f87171}
-  .vote-btn[data-vote="like"]:hover{background:color-mix(in srgb,#22c55e 18%,transparent)}
-  .vote-btn[data-vote="dislike"]:hover{background:color-mix(in srgb,#ef4444 18%,transparent)}
+  .vote-btn[data-vote="like"]:hover{background:color-mix(in srgb,#22c55e 24%,var(--surface))}
+  .vote-btn[data-vote="dislike"]:hover{background:color-mix(in srgb,#ef4444 24%,var(--surface))}
   .vote-btn:active{transform:scale(.97)}
-  .vote-btn[aria-pressed="true"][data-vote="like"]{background:#22c55e;color:#fff}
-  .vote-btn[aria-pressed="true"][data-vote="dislike"]{background:#ef4444;color:#fff}
+  .vote-btn[aria-pressed="true"][data-vote="like"],.vote-btn[aria-pressed="true"][data-vote="like"]:hover{background:#22c55e;color:#fff}
+  .vote-btn[aria-pressed="true"][data-vote="dislike"],.vote-btn[aria-pressed="true"][data-vote="dislike"]:hover{background:#ef4444;color:#fff}
   .vote-btn:disabled{opacity:.65;cursor:wait}
   .vote-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .vote-msg{display:none;font-size:.75rem;color:#dc2626;text-align:center}
@@ -1444,7 +1442,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .print-page{position:relative;height:240mm;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
     .print-page.first{height:188mm}
     .print-page.last{break-after:auto;page-break-after:auto}
-    .print-only h2{text-align:center;margin:0 0 .6rem;font-size:15pt}
+    .print-only h2{text-align:center;margin:0 0 2rem;font-size:15pt}
     .print-cols{column-count:2;column-gap:2rem}
     .print-cols p{margin:0;padding:1.5pt 0;font-size:10pt;line-height:12pt;height:15pt;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;break-inside:avoid}
     .print-tracer{position:absolute;left:0;bottom:0;font-size:7.5pt;color:rgba(90,95,100,.4)}
@@ -1601,7 +1599,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.12</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.13</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2329,8 +2327,6 @@ function paintVote(box, data){
   box.querySelector('[data-count="like"]').textContent = fmtNum(like);
   box.querySelector('[data-count="dislike"]').textContent = fmtNum(dislike);
   var total = like + dislike;
-  box.querySelector(".vote-bar").style.setProperty("--like-pct",
-    (total ? Math.round(like * 100 / total) : 50) + "%");
   var btns = box.querySelectorAll(".vote-btn");
   for (var i = 0; i < btns.length; i++)
     btns[i].setAttribute("aria-pressed",

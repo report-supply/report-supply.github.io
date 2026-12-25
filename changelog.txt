@@ -407,5 +407,6 @@ v1.9.8 | 25-12-2026 07:20 | 8f24ad5 | ◆ PDF footer lower, smaller QR, note upd
 v1.9.9 | 25-12-2026 07:33 | 6418af1 | ◆ PDF footer even gaps, QR border faded, total in name
 v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print + copy format
 v1.9.11 | 25-12-2026 08:25 | 688e574 | ◆ Print footer + QR, tracer, PDF underline fix
-v1.9.12 | 25-12-2026 08:41 | (pending) | ◆ Print: no extra blank page (Letter/A4)
+v1.9.12 | 25-12-2026 08:41 | a908543 | ◆ Print: no extra blank page (Letter/A4)
+v1.9.13 | 25-12-2026 08:56 | (pending) | ◆ Print header gap, vote buttons faint/solid
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
