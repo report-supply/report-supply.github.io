@@ -119,6 +119,6 @@ var BAD = [
   ["SUMOUO - Al-Tanfeethe Con. Co. Ltd","Has massive negative reports","","critical","","","","fraud"],
   ["Moana Al Arabia","Salary delay · Payment issues"],
   ["SCC Supply","","","","","","","","Salda Contracting Company"],
-  ["Mawaz Al Arabia Gen.Cont","Office closed · 4–5 months' salary pending"],
+  ["Mawaz Al Arabia Gen.Cont","Office closed · 4–5 months' salary pending","","critical","","","","fraud"],
   ["Petropan Manpower Requirement",""]
 ];
