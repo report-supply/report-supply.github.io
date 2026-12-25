@@ -1436,13 +1436,24 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
 
   .print-only{display:none}
   @media print{
+    @page{size:A4;margin:12mm}
     .views-top,.nav-wrap,.controls,.report-btn,.dev,footer,.join-btn,.popup-backdrop,.empty,.result-line,#list{display:none!important}
     .brand{padding-top:.5rem}
     .print-only{display:block;color:#000}
+    .print-page{position:relative;height:272mm;break-after:page;page-break-after:always;overflow:hidden}
+    .print-page.first{height:222mm}
+    .print-page.last{break-after:auto;page-break-after:auto}
     .print-only h2{text-align:center;margin:0 0 .6rem;font-size:15pt}
     .print-cols{column-count:2;column-gap:2rem}
-    .print-cols p{margin:0;padding:2px 0;font-size:10pt;break-inside:avoid}
-    .print-bad{break-before:page}
+    .print-cols p{margin:0;padding:1.5pt 0;font-size:10pt;line-height:12pt;height:15pt;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;break-inside:avoid}
+    .print-tracer{position:absolute;left:0;bottom:0;font-size:7.5pt;color:rgba(90,95,100,.4)}
+    .print-tracer a{color:inherit;text-decoration:none}
+    .print-footer{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#5c666f}
+    .print-footer img{width:64pt;height:64pt;border:1pt solid rgba(64,64,69,.3);padding:1pt;box-sizing:content-box}
+    .print-footer p{margin:4pt 0 0;font-size:9.5pt}
+    .print-footer .scan{font-weight:700}
+    .print-footer a{color:#1452d1;font-weight:700;font-size:11pt}
+    .print-footer .note{font-size:8.5pt}
   }
 </style>
 <script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(["en","bn","hi","ur"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ur"?"rtl":"ltr");}}catch(e){}})();</script><link rel="manifest" href="manifest.webmanifest">
@@ -1589,7 +1600,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.10</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.11</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2869,13 +2880,38 @@ function applyLanguage(lang, save){
 var SITE_URL = "https://report-supply.github.io/";
 function buildPrintList(){
   var el = document.getElementById("print-list"); if (!el) return;
-  function sec(list, title, cls){
-    var h = '<div class="' + cls + '"><h2>' + title + ' (' + list.length + ')</h2><div class="print-cols">';
-    list.forEach(function(e, i){ var lab = entryLabel(e);
-      h += "<p>" + (i + 1) + ". " + esc(e[0]) + (lab ? " — " + lab : "") + "</p>"; });
-    return h + "</div></div>";
+  /* Manual A4 pagination so every printed page except the last
+     carries the tracer link, and the last page carries the
+     PDF-style footer (QR, scan caption, link, note) instead. */
+  var pages = [];
+  function addSection(list, title, firstCap){
+    var idx = 0, cap = firstCap;
+    while (idx < list.length){
+      var chunk = list.slice(idx, idx + cap * 2);
+      pages.push({ title: idx === 0 ? title + " (" + list.length + ")" : "",
+                   items: chunk, start: idx });
+      idx += chunk.length; cap = 49;
+    }
   }
-  el.innerHTML = sec(GOOD, "Good Suppliers", "print-good") + sec(BAD, "Bad / Fraud Suppliers", "print-bad");
+  addSection(GOOD, "Good Suppliers", 36);
+  addSection(BAD, "Bad / Fraud Suppliers", 45);
+  el.innerHTML = pages.map(function(pg, pi){
+    var h = '<div class="print-page' + (pi === 0 ? " first" : "") +
+            (pi === pages.length - 1 ? " last" : "") + '">';
+    if (pg.title) h += "<h2>" + pg.title + "</h2>";
+    h += '<div class="print-cols">';
+    pg.items.forEach(function(e, i){ var lab = entryLabel(e);
+      h += "<p>" + (pg.start + i + 1) + ". " + esc(e[0]) + (lab ? " — " + lab : "") + "</p>"; });
+    h += "</div>";
+    if (pi < pages.length - 1)
+      h += '<div class="print-tracer"><a href="' + SITE_URL + '">Generated from report-supply.github.io</a></div>';
+    else
+      h += '<div class="print-footer"><img src="supply-web-qr.svg" alt="QR code">' +
+           '<p class="scan">Scan for updated list</p>' +
+           '<p><a href="' + SITE_URL + '">' + SITE_URL + '</a></p>' +
+           '<p class="note">This list does not 100% guarantee supply status.</p></div>';
+    return h + "</div>";
+  }).join("");
 }
 window.addEventListener("beforeprint", buildPrintList);
 function entryLabel(e){
@@ -2922,19 +2958,17 @@ function copyList(list, title, okMsg){
    website-style label chips only, centred footer link. */
 function buildPdf(){
   function esc(x){ return String(x).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+  /* exact Helvetica widths, so centred text and underlines
+     (section titles, footer link) match the text length */
+  var W_REG = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var W_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
   function textW(t, size, bold){
-    var w = 0;
+    var table = bold ? W_BOLD : W_REG, w = 0;
     for (var i = 0; i < t.length; i++){
-      var c = t[i];
-      w += " iljI.,:;/|'".indexOf(c) >= 0 ? 0.26
-        : "ftr-()".indexOf(c) >= 0 ? 0.34
-        : c === "m" || c === "M" ? 0.85
-        : c === "w" || c === "W" ? 0.94
-        : c >= "0" && c <= "9" ? 0.556
-        : c >= "A" && c <= "Z" ? 0.68
-        : c === "&" ? 0.67 : 0.5;
+      var code = t.charCodeAt(i);
+      w += (code >= 32 && code <= 126) ? table[code - 32] : 556;
     }
-    return w * size * (bold ? 1.03 : 1);
+    return w * size / 1000;
   }
   var INK = "0.08 0.1 0.13", GREY = "0.36 0.4 0.45", BLUE = "0.08 0.32 0.82",
       GREEN = "0.05 0.48 0.26", RED = "0.76 0.15 0.15", AMBER = "0.71 0.33 0.04";

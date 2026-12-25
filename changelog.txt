@@ -1,8 +1,8 @@
-v1.9.10 | 25-12-2026 07:59 | (pending) | ◆ Views top-left, theme on card, print + copy format
+v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print + copy format
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
   https://report-supply.github.io/
-v1.9.10 | 25-12-2026 07:59 | (pending) | ◆ Views top-left, theme on card, print + copy format
+v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print + copy format
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
@@ -405,5 +405,6 @@ v1.9.6 | 25-12-2026 00:40 | 8486570 | ◆ PDF QR border 0.3x, author metadata, p
 v1.9.7 | 25-12-2026 00:45 | a5532ce | ◆ PDF lighter bands, QR border 0.1x, trace link
 v1.9.8 | 25-12-2026 07:20 | 8f24ad5 | ◆ PDF footer lower, smaller QR, note updated
 v1.9.9 | 25-12-2026 07:33 | 6418af1 | ◆ PDF footer even gaps, QR border faded, total in name
-v1.9.10 | 25-12-2026 07:59 | (pending) | ◆ Views top-left, theme on card, print + copy format
+v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print + copy format
+v1.9.11 | 25-12-2026 08:25 | (pending) | ◆ Print footer + QR, tracer, PDF underline fix
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
