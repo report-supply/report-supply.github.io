@@ -421,5 +421,6 @@ v1.9.22 | 25-12-2026 10:15 | 7eef445 | ◆ Private search analytics page (Muaz o
 v1.9.23 | 25-12-2026 11:10 | b9eabe5 | ◆ EYC - ESHRAQA Supply marked FRAUD
 v1.9.24 | 25-12-2026 11:15 | ebefb15 | ◆ Report popup defaults to same Good/Bad
 v1.9.25 | 25-12-2026 14:45 | cf29fbb | ◆ Skyme moved Bad to Good
-v1.9.26 | 25-12-2026 15:36 | (pending) | ◆ Skyme moved Good to Bad, votes 1/4
+v1.9.26 | 25-12-2026 15:36 | 2fdf308 | ◆ Skyme moved Good to Bad, votes 1/4
+v1.9.27 | 25-12-2026 15:41 | (pending) | ◆ Bad expanded panel background fainter
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
