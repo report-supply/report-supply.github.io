@@ -26,7 +26,7 @@ var GOOD = [
   ["Blue Glitz",""],
   ["Desert Solutions",""],
   ["Al-EMAAR General Contracting Company",""],
-  ["EGT","","+966 56 838 6044"],
+  ["EGT","","+966 56 838 6044","","","","","","Eid H. Rashid Contracting Co. Ltd"],
   ["EWGC",""],
   ["Golden Zone","","","","","","","trusted"],
   ["Grabi Al Jubail","Usually their demand rate is kinda low","+966 59 064 2864","","","","","trusted"],
