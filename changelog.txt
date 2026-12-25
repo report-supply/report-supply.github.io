@@ -449,4 +449,5 @@ v1.9.50 | 25-12-2026 21:29 | f803ec5 | ◆ Contracting shortened to Cont., not C
 v1.9.51 | 25-12-2026 21:30 | bbb8033 | ◆ Services kept full in supplier names
 v1.9.52 | 25-12-2026 21:36 | 4303efa | ◆ Contracting/Company shortened to Cont./Co.
 v1.9.53 | 25-12-2026 22:01 | 0a36d1a | ◆ IP/MIS/DHI/Kian names shortened
+v1.9.54 | 25-12-2026 22:05 | (pending) | ◆ SUMOUO/Adnoc/Utilities/Multi Nova names shortened
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
