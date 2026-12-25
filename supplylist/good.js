@@ -119,7 +119,7 @@ var GOOD = [
   ["Techwing Engineering",""],
   ["Seven Door",""],
   ["Gulf Emerald",""],
-  ["Kian Arabia Manpower Service", "", "", "", "", "https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x", "", "", "Kian Arabia Manpower Services"],
+  ["Kian Arabia Manpower Services", "", "", "", "", "https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x"],
   ["Pacific Gen. Cont. Co.", "", "", "", "", "", "", "", "Pacific General Contracting Co."],
   ["Rowa Al-Jubail","","","","","","","delay"],
   ["Globex Trading Est.","Affiliated with Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],

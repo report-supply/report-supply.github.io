@@ -59,7 +59,7 @@ var BAD = [
   ["Multi Nova Engineering Services",""],
   ["Sit Arabian Cont. Co. Ltd.",""],
   ["A Silver Contracting Est",""],
-  ["Utilities & Industrial Power Service", "", "", "", "", "", "", "", "Utilities & Industrial Power Services"],
+  ["Utilities & Industrial Power Services", ""],
   ["Bright Plus Contracting Est.",""],
   ["Middle East Star Gen. Cont. Co.", "", "", "", "", "", "", "", "Middle East Star General Contracting Co."],
   ["FASTEC",""],
