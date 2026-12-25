@@ -51,7 +51,6 @@ var GOOD = [
   ["Perl Index",""],
   ["PRO INN Professional Innovance",""],
   ["Prospect Gen. Cont",""],
-  ["RAMS",""],
   ["Rawdha",""],
   ["Saham Al Jubail",""],
   ["SAMCO Group Of Companies",""],
@@ -124,6 +123,6 @@ var GOOD = [
   ["Pacific General Contracting Co.",""],
   ["Rowa Al-Jubail","","","","","","","delay"],
   ["Globex Trading Est.","Supply is affilated Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],
-  ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F"],
+  ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F","","","RAMS"],
   ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."]
 ];
