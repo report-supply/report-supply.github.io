@@ -105,7 +105,7 @@ var GOOD = [
   ["Atlas Supply",""],
   ["Gulf Golden Vision",""],
   ["Pioneer Supply",""],
-  ["Al Amari Supply","","","","","https://whatsapp.com/channel/0029Vb5zqY8IHph9D75ix81Q","","",["Bokul Supply","AACC"]],
+  ["Al Amari Supply","","","","","https://whatsapp.com/channel/0029Vb5zqY8IHph9D75ix81Q","","trusted",["Bokul Supply","AACC"]],
   ["Galaxy Exploring Con. Ltd",""],
   ["NCC Supply",""],
   ["Business Link BLC","","","","","https://whatsapp.com/channel/0029Vb0Rg5o5PO19q2jWOg27"],
