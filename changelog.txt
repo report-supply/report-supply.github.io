@@ -447,4 +447,5 @@ v1.9.48 | 25-12-2026 20:48 | 77ea2a7 | ◆ Supplier descriptions shortened
 v1.9.49 | 25-12-2026 21:27 | 4b0d657 | ◆ Long supplier names shortened, originals as Alt Name
 v1.9.50 | 25-12-2026 21:29 | f803ec5 | ◆ Contracting shortened to Cont., not Const.
 v1.9.51 | 25-12-2026 21:30 | bbb8033 | ◆ Services kept full in supplier names
+v1.9.52 | 25-12-2026 21:36 | (pending) | ◆ Contracting/Company shortened to Cont./Co.
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
