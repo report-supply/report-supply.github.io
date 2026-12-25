@@ -1603,7 +1603,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.41</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.42</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3023,7 +3023,12 @@ function buildPdf(){
       }
     }
   }
-  var COLX = [36, 309], COLW = 250, ROWH = 15.5, BOTTOM = 46;
+  var COLX = [36, 309], COLW = 250, ROWH = 15.5, ALTH = 10.5, BOTTOM = 46;
+  function altsOf(e){
+    var a = Array.isArray(e[8]) ? e[8] : (e[8] ? [e[8]] : []);
+    return a.filter(Boolean);
+  }
+  function entryH(e){ return ROWH + altsOf(e).length * ALTH; }
   function entry(e, i, col, y, color){
     var x = COLX[col], lab = entryLabel(e);
     text(String(i + 1) + ".", x + 24, y, 9, true, color, "right");
@@ -3033,36 +3038,73 @@ function buildPdf(){
     if (name !== e[0]) name = name.replace(/\s+$/, "") + "...";
     text(name, x + 30, y, 9, false, INK);
     if (lab) chip(lab, x + COLW, y);
+    /* Alt Name(s) under the name, one per line, no number:
+       smaller grey text, indented to the name */
+    altsOf(e).forEach(function(alt, k){
+      var t = "Alt Name: " + alt;
+      while (t.length > 12 && textW(t, 7.5, false) > COLW - 30) t = t.slice(0, -1);
+      if (t !== "Alt Name: " + alt) t = t.replace(/\s+$/, "") + "...";
+      text(t, x + 30, y - ALTH * (k + 1), 7.5, false, GREY);
+    });
   }
-  /* one section, flowing down the left column then the right;
-     returns the y below the last entry on the final page */
+  /* one section, flowing down the left column then the right.
+     Entries with Alt Name lines are taller, so each page takes
+     as many entries as fit both columns by height, then splits
+     them between the columns as evenly as possible.
+     Returns the y below the last entry on the final page */
   function section(list, title, color, topY){
     var heading = title + " (" + list.length + ")";
     text(heading, 297.5, topY, 14, true, color, "center");
     var hw = textW(heading, 14, true);
     rect(297.5 - hw / 2, topY - 9, hw, 2.5, color);
-    var startY = topY - 26, idx = 0, first = true, endY = startY;
+    var startY = topY - 26, idx = 0, endY = startY;
     while (idx < list.length){
-      var cap = Math.floor((startY - BOTTOM) / ROWH) + 1;
-      var left = list.slice(idx, idx + cap);
-      var right = list.slice(idx + cap, idx + cap * 2);
-      /* Excel-style banded rows, same for both lists:
-         dark grey behind every other visual row, light grey
-         behind the gap rows. When the row has entries
-         in both columns the band runs the full width across both
-         sides; when only one column is filled it stays one
-         column wide (~50% page). */
-      for (var r = 0; r < left.length; r++){
-        var by = startY - r * ROWH;
-        rect(COLX[0], by - 5, right[r] ? (COLX[1] + COLW - COLX[0]) : COLW,
-             ROWH, r % 2 === 1 ? "0.90 0.90 0.91" : "0.975 0.975 0.98");
+      /* usable column height: lowest Alt Name baseline stays
+         at or above BOTTOM */
+      var avail = startY - BOTTOM + ROWH - 5;
+      var chunk = [], hsum = 0;
+      while (idx + chunk.length < list.length &&
+             hsum + entryH(list[idx + chunk.length]) <= avail * 2){
+        hsum += entryH(list[idx + chunk.length]);
+        chunk.push(list[idx + chunk.length]);
       }
-      left.forEach(function(e, r){ entry(e, idx + r, 0, startY - r * ROWH, color); });
-      right.forEach(function(e, r){ entry(e, idx + cap + r, 1, startY - r * ROWH, color); });
-      endY = startY - Math.max(left.length, right.length) * ROWH;
-      idx += cap * 2;
+      /* split point: both columns fit, heights closest */
+      var split = -1, leftH = 0, best = Infinity, cum = 0;
+      for (var si = 1; si <= chunk.length; si++){
+        cum += entryH(chunk[si - 1]);
+        if (cum <= avail && hsum - cum <= avail &&
+            Math.abs(cum - (hsum - cum)) < best){
+          best = Math.abs(cum - (hsum - cum)); split = si; leftH = cum;
+        }
+      }
+      if (split < 0){ /* cannot split evenly: drop last, retry */
+        chunk.pop(); hsum = chunk.reduce(function(a, e){ return a + entryH(e); }, 0);
+        cum = 0;
+        for (var sj = 1; sj <= chunk.length; sj++){
+          cum += entryH(chunk[sj - 1]);
+          if (cum <= avail && hsum - cum <= avail &&
+              Math.abs(cum - (hsum - cum)) < best){
+            best = Math.abs(cum - (hsum - cum)); split = sj; leftH = cum;
+          }
+        }
+      }
+      var cols = [chunk.slice(0, split), chunk.slice(split)];
+      var colH = [leftH, hsum - leftH];
+      cols.forEach(function(colEntries, col){
+        var y = startY, base = idx + (col ? split : 0);
+        colEntries.forEach(function(e, r){
+          var h = entryH(e);
+          /* Excel-style banded block, same for both lists,
+             covering the name and its Alt Name lines */
+          rect(COLX[col], y - h + ROWH - 5, COLW, h,
+               r % 2 === 1 ? "0.90 0.90 0.91" : "0.975 0.975 0.98");
+          entry(e, base + r, col, y, color);
+          y -= h;
+        });
+      });
+      endY = startY - Math.max(colH[0], colH[1]);
+      idx += chunk.length;
       if (idx < list.length){ newPage(); startY = 792; }
-      first = false;
     }
     return endY;
   }
