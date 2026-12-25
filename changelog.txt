@@ -413,5 +413,6 @@ v1.9.14 | 25-12-2026 09:01 | 565b637 | ◆ Mawaz + Petropan Bad, EGT untrusted
 v1.9.15 | 25-12-2026 09:05 | 34c9b9e | ◆ Vote above Alt Name, theme accent corner
 v1.9.16 | 25-12-2026 09:06 | de779f6 | ◆ Theme button circle accent bg
 v1.9.17 | 25-12-2026 09:39 | 2659f7e | ◆ Mawaz Al Arabia marked FRAUD
-v1.9.18 | 25-12-2026 09:43 | (pending) | ◆ Theme button circle smaller
+v1.9.18 | 25-12-2026 09:43 | 5a3209a | ◆ Theme button circle smaller
+v1.9.19 | 25-12-2026 09:46 | (pending) | ◆ Theme circle smaller, outline only
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
