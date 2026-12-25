@@ -214,7 +214,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-btn[aria-expanded="true"] .nav-l2{opacity:0;transform:scaleX(.2)}
   .nav-btn[aria-expanded="true"] .nav-l3{transform:translateY(-6px) rotate(-45deg)}
    .nav-menu:not([hidden]){transform-origin:top right;animation:nav-unfold .3s cubic-bezier(.22,1,.36,1) both}
-  html[dir="rtl"] .nav-menu:not([hidden]){transform-origin:top left}
+  html[dir="rtl"] .nav-menu:not([hidden]){transform-origin:top right}
   @keyframes nav-unfold{from{opacity:0;clip-path:inset(0 0 100% 0 round 10px);transform:translateY(-4px)}to{opacity:1;clip-path:inset(0 0 0 0 round 10px);transform:none}}
   .nav-menu:not([hidden]) button{animation:nav-item .26s ease both}
   .nav-menu:not([hidden]) button:nth-child(2){animation-delay:.04s}
@@ -242,7 +242,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .nav-menu button:hover,.nav-menu button:focus-visible{background:var(--surface-2);outline:none}
   .nav-menu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
-  html[dir="rtl"] .nav-menu{text-align:right;right:auto;left:0}
+  html[dir="rtl"] .nav-menu{text-align:right;right:0;left:auto}
   html[dir="rtl"] .nav-menu button{text-align:right}
   .toast{
     position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
@@ -308,9 +308,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .meta{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.8rem auto 0;width:100%;max-width:640px}
   /* three status cards in one row */
   .meta{flex-wrap:nowrap}
-  .meta>.lang-wrap{flex:.92 1 0;min-width:0}
-  .meta>.meta-card{flex:1.15 1 0;min-width:0}
-  .meta>.meta-updated{flex:1.3 1 0}
+  .meta>.lang-wrap{flex:.9 1 0;min-width:0}
+  .meta>.meta-card{flex:1.38 1 0;min-width:0}
+  .meta>.meta-updated{flex:1.02 1 0}
   .meta .meta-card,.lang-btn{
     display:flex;align-items:center;justify-content:center;gap:.3rem;
     width:100%;height:100%;min-width:0;white-space:nowrap;overflow:hidden;
@@ -491,7 +491,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      chip takes the current Good/Bad accent. One line, scrolls
      sideways only if a language makes it overflow. */
   .filter-chips{
-    display:flex;gap:.35rem;margin-top:.4rem;overflow-x:auto;
+    display:flex;gap:.35rem;margin-top:.4rem;overflow-x:auto;justify-content:center;justify-content:safe center;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
   .filter-chips::-webkit-scrollbar{display:none}
@@ -786,8 +786,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .dev>*{position:relative;z-index:1}
   .views-top{direction:ltr;position:absolute;top:1rem;left:1rem;z-index:46;display:inline-flex;align-items:center;gap:.32rem;color:var(--muted);font-size:.85rem}
-  .dev>.dev-theme{position:absolute;top:.55rem;right:.6rem;z-index:3;width:1.5rem;height:1.5rem;color:var(--accent);background:transparent;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);border-radius:50%}
-  .dev>.dev-theme:hover{color:var(--accent-ink);background:transparent;border-color:color-mix(in srgb,var(--accent-ink) 70%,transparent)}
+  .dev>.dev-theme{position:absolute;top:.35rem;right:.4rem;z-index:3;width:1.5rem;height:1.5rem;color:var(--accent);background:transparent;border:0;border-radius:0}
+  .dev>.dev-theme:hover{color:var(--accent-ink);background:transparent}
   /* picture stays still. Around it, three slow, quiet layers:
      a soft glow that drifts behind the photo, a hairline frame
      whose faint highlight glides round once every 16s, and a
@@ -1603,7 +1603,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.57</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.9.58</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
