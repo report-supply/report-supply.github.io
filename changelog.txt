@@ -1,6 +1,8 @@
+v1.10.45 | 26-12-2026 16:44 | (pending) | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
   https://report-supply.github.io/
+v1.10.45 | 26-12-2026 16:44 | (pending) | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
@@ -503,4 +505,5 @@ v1.10.41 | 26-12-2026 15:51 | 1b8bb31 | ◆ Good #33 renamed Nataaj Engineering
 v1.10.42 | 26-12-2026 15:55 | 0465516 | ◆ Grammar fixes (Titan, Mawaz, Era Arabia, Acho) + MIS Supply description removed
 v1.10.43 | 26-12-2026 16:11 | 842887d | ◆ Ink doodle arrow: ink texture, sparkles, settle
 v1.10.44 | 26-12-2026 16:21 | f4aec4e | ◆ Doodle arrow polished: no sparkles, smoother draw, tail-to-head fade
+v1.10.45 | 26-12-2026 16:44 | (pending) | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

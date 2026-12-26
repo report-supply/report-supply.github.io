@@ -266,6 +266,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint path{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
   .nav-hint .nav-hint-glow-line{stroke-width:8;opacity:.14;filter:blur(4px)}
   .nav-hint .nav-hint-ink{stroke-width:5.2;opacity:.19;stroke-dasharray:1 7 15 5;stroke-dashoffset:2}
+  .nav-hint .nav-hint-rough{opacity:.5}
+  .nav-hint .nav-hint-rough path{stroke-width:2.1}
   .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
   .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .5s cubic-bezier(.22,1,.36,1) both}
   @keyframes nav-hint-settle{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
@@ -1633,7 +1635,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.44</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.45</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2773,6 +2775,32 @@ document.getElementById("privacy-open").addEventListener("click", function(){ op
 var navHintTimers = [], navHintEl = null, navHintRaf = null;
 var navHintPollTimer = null, navHintResizeHandler = null;
 var navHintTopSince = null, navHintPlayed = false;
+var navHintTl = null, navHintLibsLoading = false;
+/* External libraries, lazy-loaded only while the hint is counting
+   down (English + light mode + idle at the top), so visitors who
+   never trigger it download nothing extra: GSAP + DrawSVGPlugin
+   drive the draw / hold / tail-to-head erase timeline, Rough.js
+   adds the sketchy hand-drawn double stroke. Pinned versions via
+   jsDelivr; the service worker caches jsDelivr, so repeat visits
+   work offline. If a CDN is unreachable the original hand-rolled
+   animation below runs unchanged as fallback. */
+function loadNavHintLibs(){
+  if (navHintLibsLoading || (window.gsap && window.DrawSVGPlugin && window.rough)) return;
+  navHintLibsLoading = true;
+  function add(src, done){
+    var el = document.createElement("script");
+    el.src = src; el.async = true;
+    el.onload = function(){ if (done) done(); };
+    el.onerror = function(){ /* fallback animation covers it */ };
+    document.head.appendChild(el);
+  }
+  add("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js", function(){
+    add("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js", function(){
+      if (window.gsap && window.DrawSVGPlugin) gsap.registerPlugin(DrawSVGPlugin);
+    });
+  });
+  add("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js");
+}
 function navHintScrollTop(){
   return Math.max(window.scrollY || 0,
     document.documentElement ? document.documentElement.scrollTop || 0 : 0,
@@ -2801,6 +2829,7 @@ function unlockNavHintScroll(){
   document.removeEventListener("wheel", navHintBlockScroll, {passive:false});
 }
 function removeNavHint(){
+  if (navHintTl) { navHintTl.kill(); navHintTl = null; }
   clearNavHintTimers();
   unlockNavHintScroll();
   if (navHintResizeHandler){
@@ -2844,6 +2873,7 @@ function checkNavHint(){
     navHintPollTimer = setTimeout(checkNavHint, 250);
     return;
   }
+  loadNavHintLibs(); /* fetch GSAP/Rough.js during the 6s wait */
   var now = Date.now();
   if (!navHintTopSince) navHintTopSince = now;
   else if (now - navHintTopSince >= 6000){
@@ -2921,13 +2951,32 @@ function showNavHint(){
   wrap.innerHTML = '<svg viewBox="0 0 ' + vw + " " + vh +
     '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
     '<defs><mask id="nav-hint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + vw + '" height="' + vh + '">' +
-    '<path class="nav-hint-mask-line" d="' + d + '" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></mask></defs>' +
+    '<path class="nav-hint-mask-line" d="' + d + '" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>' +
     '<path class="nav-hint-glow-line" d="' + d + '"/>' +
     '<path class="nav-hint-ink" d="' + d + '" mask="url(#nav-hint-mask)"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
     '<g class="nav-hint-head-position"><path class="nav-hint-head" d="' + head + '"/></g></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
+  /* Rough.js sketch layer: a jittered double stroke through the
+     same points, under the main line, for a real pen-doodle feel.
+     Fixed seed so it looks the same every refresh. */
+  var roughPaths = [];
+  if (window.rough){
+    try {
+      var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#16a34a";
+      var svgEl = wrap.querySelector("svg");
+      var sketch = rough.svg(svgEl).curve(pts, {
+        stroke: accent, strokeWidth: 2.1, roughness: 1.7,
+        bowing: 1.4, seed: 42
+      });
+      sketch.setAttribute("class", "nav-hint-rough");
+      sketch.setAttribute("mask", "url(#nav-hint-mask)"); /* revealed/erased with the line */
+      var headGroup = wrap.querySelector(".nav-hint-head-position");
+      svgEl.insertBefore(sketch, headGroup);
+      roughPaths = Array.prototype.slice.call(sketch.querySelectorAll("path"));
+    } catch(e){ roughPaths = []; }
+  }
   lockNavHintScroll(); /* scroll locked until the animation finishes */
   /* viewport changed mid-play: clean up, do not re-arm this load */
   navHintResizeHandler = function(){ removeNavHint(); };
@@ -2952,6 +3001,31 @@ function showNavHint(){
     btn.classList.add("nav-hint-glow");
     navHintLater(function(){ wrap.classList.add("leaving"); }, 2000);
     navHintLater(removeNavHint, 2600);
+    return;
+  }
+  /* GSAP + DrawSVG timeline when the libraries arrived in time:
+     draw 0%->100%, pointer riding the line end, navbar glow,
+     2s hold, then erase 100%->100% so it dissolves tail-to-head.
+     Same timing/easing family as the fallback below. */
+  if (window.gsap && window.DrawSVGPlugin){
+    var strokes = [line, glow, maskLine]; /* rough layer follows via the mask */
+    var proxy = { p: 0 };
+    placeHead(0);
+    navHintTl = gsap.timeline({ onComplete: function(){ navHintTl = null; removeNavHint(); } });
+    navHintTl
+      .set(strokes, { drawSVG: "0% 0%" })
+      .to(strokes, { drawSVG: "0% 100%", duration: 2.6, ease: "power3.inOut" }, 0)
+      .to(proxy, { p: 1, duration: 2.6, ease: "power3.inOut",
+          onUpdate: function(){ placeHead(len * proxy.p); } }, 0)
+      .call(function(){
+        placeHead(len);
+        headEl.classList.add("settle");
+        btn.classList.add("nav-hint-glow");
+      })
+      .to({}, { duration: 2 }) /* hold pointing */
+      .to(strokes, { drawSVG: "100% 100%", duration: 1.5, ease: "power2.inOut" }, "erase")
+      .to(headPos, { opacity: 0, duration: 0.42, ease: "power2.in" }, "erase+=1.08");
+    navHintLater(removeNavHint, 6800); /* safety cleanup */
     return;
   }
   [line, glow, maskLine].forEach(function(el){
