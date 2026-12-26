@@ -25,7 +25,7 @@ var BAD = [
   ["TSC Supply",""],
   ["Gulf Prix",""],
   ["Noor United General Con. Est.",""],
-  ["Ayaan Al Jubail General Est.","Name changed from Eiwan","+966 57 345 0436","","Office with Meco (Tofayel) Supply"],
+  ["Ayaan Al Jubail General Est.","Name changed from Eiwan","+966 57 345 0436","","Office with Meco (Tofayel) Supply","","","","Eiwan"],
   ["Brickstone",""],
   ["Target Future","","","","","","","","EAC Supply"],
   ["GPC",""],
