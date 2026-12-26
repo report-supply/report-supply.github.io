@@ -249,21 +249,22 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-scan{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.30);color:#b91c1c}
   html[dir="rtl"] .nav-menu{text-align:right;right:0;left:auto}
   html[dir="rtl"] .nav-menu button{text-align:right}
-  /* doodle-arrow hint: after the notice popup is dismissed (or
-     skipped on refresh), if the visitor stays at the top for 6s, a
-     hand-drawn arrow
-     zigzags in from the left edge and points at the navbar button,
-     which glows once. Pointer-transparent, removed after playing. */
+  /* doodle-arrow hint: once per page load (refresh, or after the
+     notice popup is dismissed), English + light mode only. If the
+     visitor stays at the top for 6s, a glowing doodle arrow draws
+     itself in from the middle-left of the viewport, the filled
+     pointer riding attached to the line, and points at the navbar
+     button's bottom-left corner, which glows once. It never plays
+     again until the next refresh. Pointer-transparent. */
   .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none;animation:nav-hint-fade .45s ease}
   @keyframes nav-hint-fade{from{opacity:0}to{opacity:1}}
-  .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
-  /* no dark shadow, no halo/border; line and filled head share one
-     design: same accent, same 4px stroke. Arrow emerges from a hole. */
-  .nav-hint .nav-hint-hole{fill:var(--accent-bg);stroke:var(--accent);stroke-width:2.5}
+  .nav-hint svg{display:block;width:100%;height:100%;overflow:visible;
+    filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent))
+           drop-shadow(0 8px 10px rgba(15,23,42,.25))}
   html[data-theme="dark"] .nav-hint{display:none}
-  .nav-hint .nav-hint-hole-inner{fill:var(--surface);stroke:none}
   .nav-hint path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:4;opacity:0}
+  .nav-hint .nav-hint-glow-line{stroke-width:11;opacity:.30;filter:blur(5px)}
+  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:4;stroke-linejoin:round;opacity:0}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
   .nav-hint.leaving{opacity:0;transition:opacity .6s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
@@ -1531,7 +1532,7 @@ try{
       <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
     </div>
   </div>
-  <h1 dir="ltr"><span class="jubail">Jub<span class="jubail-a">a</span>il</span> Supply Info</h1>
+  <h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
   <p class="motto" id="motto">Together, we can help you find jobs.</p>
   <div class="meta">
     <div class="lang-wrap">
@@ -1628,7 +1629,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.38</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.39</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2751,18 +2752,19 @@ document.addEventListener("keydown", function(e){
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
 
 /* ---------- doodle-arrow navbar hint ----------
-   After the notice popup is dismissed — or skipped on a refresh
-   inside its 10-minute window, so the idle count restarts on
-   every refresh — if the visitor stays at
-   the top of the page (header side) for a continuous 6 seconds,
-   a doodle arrow draws itself in from the left edge, zigzagging
-   left/right a little, then points at the navbar button and the
-   button glows once. Scrolling away restarts the 6s count (it
-   resumes when they are back at the top); opening the navbar,
-   or the arrow having played, ends it for this page load. The
-   privacy popup only pauses it. Reduced motion: no zigzag
-   wobble or draw-on, the arrow simply appears, points, fades. */
-var navHintTimers = [], navHintEl = null;
+   Once per page load only: on a refresh (notice popup skipped) or
+   after the notice popup is dismissed, if the visitor stays at the
+   top of the page (header side) for a continuous 6 seconds, a
+   glowing doodle arrow draws itself in from the middle-left of the
+   viewport, the filled pointer riding attached to the end of the
+   line the whole way, and points at the navbar button's
+   bottom-left corner; the button glows once, it holds 2s, fades.
+   It never appears again in the same load — scrolling away and
+   back does not re-arm it; only a refresh (or dismissing the
+   notice popup on that refresh) can show it again. English and
+   light mode only; opening the navbar ends it for this load.
+   Reduced motion: the arrow simply appears, points, fades. */
+var navHintTimers = [], navHintEl = null, navHintRaf = null;
 var navHintTopSince = null, navHintPlayed = false;
 function navHintScrollTop(){
   return Math.max(window.scrollY || 0,
@@ -2771,9 +2773,14 @@ function navHintScrollTop(){
     joinScrollTop());
 }
 function navHintAtTop(){ return navHintScrollTop() <= 48; }
+function navHintAllowed(){
+  return document.documentElement.dataset.theme !== "dark" &&
+         currentLang === "en";
+}
 function navHintLater(fn, ms){ navHintTimers.push(setTimeout(fn, ms)); }
 function clearNavHintTimers(){
   navHintTimers.forEach(clearTimeout); navHintTimers = [];
+  if (navHintRaf) { cancelAnimationFrame(navHintRaf); navHintRaf = null; }
 }
 function navHintBlockScroll(e){ e.preventDefault(); }
 function lockNavHintScroll(){
@@ -2802,24 +2809,22 @@ function scheduleNavHint(arm){ /* kept for popup/init callers: count from now */
 /* Poll instead of trusting scroll events: some phone browsers and
    webviews fire scroll on a different element, restore scroll late,
    or skip the popup, and any of those silently killed the old
-   event-armed timer. Every 250ms: at the header top with no popup
-   open, count up; 6 continuous seconds there plays the arrow.
-   Scrolling away re-arms it, so scrolling back to the top and
-   waiting 6s shows it again; every refresh starts fresh. */
+   event-armed timer. Every 250ms: English + light mode, at the
+   header top with no popup open, count up; 6 continuous seconds
+   there plays the arrow exactly once for this page load. */
 setInterval(function(){
-  if (document.documentElement.dataset.theme === "dark"){
+  if (!navHintAllowed()){
     navHintTopSince = null;
     if (navHintEl) removeNavHint();
     return;
   }
-  if (navHintEl) return;
+  if (navHintEl || navHintPlayed) return;
   var btn = document.getElementById("nav-btn");
   if (document.hidden || !popup.hidden ||
       (btn && btn.getAttribute("aria-expanded") === "true")){
     navHintTopSince = null; return;
   }
-  if (!navHintAtTop()){ navHintTopSince = null; navHintPlayed = false; return; }
-  if (navHintPlayed) return;
+  if (!navHintAtTop()){ navHintTopSince = null; return; }
   var now = Date.now();
   if (!navHintTopSince) navHintTopSince = now;
   else if (now - navHintTopSince >= 6000){
@@ -2830,37 +2835,32 @@ document.getElementById("nav-btn").addEventListener("click", function(){
   navHintPlayed = true; navHintTopSince = null; removeNavHint();
 });
 function showNavHint(){
-  if (document.documentElement.dataset.theme === "dark") return;
+  if (!navHintAllowed()) return;
   var btn = document.getElementById("nav-btn");
   if (!btn || navHintEl) return;
   if (btn.getAttribute("aria-expanded") === "true") return;
+  var vw = window.innerWidth, vh = window.innerHeight;
   var r = btn.getBoundingClientRect();
-  /* tip points at the navbar button's left edge, mid-height */
-  var tipX = r.left - 8, tipY = r.top + r.height / 2;
-  /* the arrow emerges from a hole inside the "a" of Jubail:
-     anchor the start (and the hole) on that letter itself */
-  var aEl = document.querySelector(".jubail-a");
-  var aRect = aEl ? aEl.getBoundingClientRect() : null;
-  var startX, startY, holeRx = 17, holeRy = 10;
-  if (aRect && aRect.width > 0){
-    startX = aRect.left + aRect.width / 2;
-    startY = aRect.top + aRect.height * 0.58;
-    holeRx = Math.max(9, aRect.width * 0.46);
-    holeRy = holeRx * 0.64;
-  } else {
-    startX = Math.max(10, tipX - 205);
-    startY = Math.min(window.innerHeight - 40, tipY + 118);
-  }
-  /* final approach comes from below-left, so the head aims up-right
-     into the button; shaft ends at the head's base centre, keeping
-     pointer aligned with the shaft's length and direction */
-  var fromX = tipX - 58, fromY = tipY + 44;
+  /* tip points exactly at the navbar button's bottom-left corner */
+  var tipX = r.left, tipY = r.bottom;
+  /* start from the middle-left side of the viewport, sized for
+     mobile / tablet / PC alike; no hole, no tail dot */
+  var startX = Math.max(18, Math.min(90, vw * 0.07));
+  var startY = vh * 0.52;
+  var headLen = vw < 600 ? 24 : (vw < 1024 ? 28 : 32);
+  var headHalf = headLen * 0.42;
+  /* final approach comes from below-left, so the pointer aims
+     up-right into the corner; the shaft ends at the pointer's
+     base centre, keeping pointer attached to the line */
+  var fromX = tipX - Math.max(70, Math.min(130, vw * 0.16));
+  var fromY = tipY + Math.max(56, Math.min(96, vh * 0.11));
   var dx = tipX - fromX, dy = tipY - fromY;
   var dist = Math.sqrt(dx * dx + dy * dy), ux = dx / dist, uy = dy / dist;
-  var headLen = 24, headHalf = 10;
   var baseX = tipX - ux * headLen, baseY = tipY - uy * headLen;
   var pts = [[startX, startY]];
-  var wiggle = [18, -14, 16];
+  var span = Math.sqrt(Math.pow(fromX - startX, 2) + Math.pow(fromY - startY, 2));
+  var amp = Math.max(14, Math.min(34, span * 0.07));
+  var wiggle = [amp, -amp * 0.8, amp * 0.9];
   for (var i = 0; i < wiggle.length; i++){
     var f = (i + 1) / (wiggle.length + 1);
     pts.push([startX + (fromX - startX) * f,
@@ -2877,56 +2877,63 @@ function showNavHint(){
          ", " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
          ", " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
   }
-  /* filled triangular pointer: tip on the button, base corners
-     perpendicular to the shaft direction, slightly concave back */
-  var px = -uy, py = ux;
-  var c1x = baseX + px * headHalf, c1y = baseY + py * headHalf;
-  var c2x = baseX - px * headHalf, c2y = baseY - py * headHalf;
-  var notchX = baseX + ux * 5, notchY = baseY + uy * 5;
-  var head = "M " + tipX.toFixed(1) + " " + tipY.toFixed(1) +
-             " L " + c1x.toFixed(1) + " " + c1y.toFixed(1) +
-             " L " + notchX.toFixed(1) + " " + notchY.toFixed(1) +
-             " L " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " Z";
+  /* filled pointer in local coords: base centre at (0,0), tip at
+     (headLen,0) — it is translated/rotated onto the line's moving
+     end, so it stays attached and animated with the line */
+  var head = "M " + headLen + " 0 L 0 " + (-headHalf).toFixed(1) +
+             " L " + (headLen * 0.22).toFixed(1) + " 0 L 0 " + headHalf.toFixed(1) + " Z";
   var wrap = document.createElement("div");
   wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
-  wrap.innerHTML = '<svg viewBox="0 0 ' + window.innerWidth + " " + window.innerHeight +
-    '" preserveAspectRatio="none"><g class="nav-hint-wobble">' +
+  wrap.innerHTML = '<svg viewBox="0 0 ' + vw + " " + vh +
+    '" preserveAspectRatio="none">' +
+    '<path class="nav-hint-glow-line" d="' + d + '"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
-    '<ellipse class="nav-hint-hole" cx="' + startX + '" cy="' + startY + '" rx="' + holeRx.toFixed(1) + '" ry="' + holeRy.toFixed(1) + '" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
-    '<ellipse class="nav-hint-hole-inner" cx="' + startX + '" cy="' + startY + '" rx="' + (holeRx * 0.58).toFixed(1) + '" ry="' + (holeRy * 0.58).toFixed(1) + '" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
-    '<path class="nav-hint-head" d="' + head + '"/></g></svg>';
+    '<path class="nav-hint-head" d="' + head + '"/></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
   lockNavHintScroll(); /* scroll locked until the animation finishes */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var line = wrap.querySelector(".nav-hint-line");
+  var glow = wrap.querySelector(".nav-hint-glow-line");
   var headEl = wrap.querySelector(".nav-hint-head");
-  headEl.style.transformBox = "view-box";
-  headEl.style.transformOrigin = tipX + "px " + tipY + "px";
+  var len = line.getTotalLength();
+  function placeHead(at){
+    var pt = line.getPointAtLength(at);
+    var ahead = line.getPointAtLength(Math.min(len, at + 2));
+    var behind = line.getPointAtLength(Math.max(0, at - 2));
+    var ang = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+    headEl.setAttribute("transform",
+      "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ")");
+  }
   if (reduce){
+    placeHead(len);
     headEl.style.opacity = "1";
     btn.classList.add("nav-hint-glow");
     navHintLater(function(){ wrap.classList.add("leaving"); }, 2000);
     navHintLater(removeNavHint, 2500);
     return;
   }
-  wrap.querySelectorAll(".nav-hint-hole,.nav-hint-hole-inner").forEach(function(el){
-    el.style.transformBox = "view-box";
-    el.style.transformOrigin = startX + "px " + startY + "px";
-    el.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1)",opacity:1}],
-      {duration:450,easing:"ease-out",fill:"forwards"});
-  });
-  var len = line.getTotalLength();
-  [line].forEach(function(el){
+  [line, glow].forEach(function(el){
     el.style.strokeDasharray = len;
     el.style.strokeDashoffset = len;
-    el.animate(
-      [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-      { duration: 2400, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" });
   });
-  headEl.animate(
-    [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
-    { duration: 350, delay: 2250, easing: "ease-out", fill: "forwards" });
+  headEl.style.opacity = "1";
+  placeHead(0);
+  /* line, its glow and the attached pointer all draw together */
+  var DUR = 2400, t0 = null;
+  function frame(ts){
+    if (!navHintEl) { navHintRaf = null; return; }
+    if (t0 === null) t0 = ts;
+    var p = Math.min(1, (ts - t0) / DUR);
+    var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    var at = len * e;
+    line.style.strokeDashoffset = len - at;
+    glow.style.strokeDashoffset = len - at;
+    placeHead(at);
+    if (p < 1) navHintRaf = requestAnimationFrame(frame);
+    else navHintRaf = null;
+  }
+  navHintRaf = requestAnimationFrame(frame);
   /* point reached at ~2.4s, glow once, then hold pointing for 2s */
   navHintLater(function(){ btn.classList.add("nav-hint-glow"); }, 2400);
   navHintLater(function(){ wrap.classList.add("leaving"); }, 4400);
