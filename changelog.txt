@@ -468,5 +468,5 @@ v1.10.4 | 26-12-2026 07:25 | 647d350 | ◆ Navbar PDF/Copy options get latest la
 v1.10.5 | 26-12-2026 07:30 | 79a1711 | ◆ Navbar menu text stays one line
 v1.10.6 | 26-12-2026 07:31 | b91c82a | ◆ Navbar QR option gets red scan label
 v1.10.7 | 26-12-2026 07:31 | bc35f86 | ◆ Navbar scan label fixed red
-v1.10.8 | 26-12-2026 07:32 | (pending) | ◆ Navbar scan label soft readable red
+v1.10.8 | 26-12-2026 07:32 | fc10740 | ◆ Navbar scan label soft readable red
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
