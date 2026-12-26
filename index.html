@@ -272,7 +272,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .5s cubic-bezier(.22,1,.36,1) both}
   @keyframes nav-hint-settle{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
-  html.nav-hint-lock .nav-wrap{z-index:56;pointer-events:none}
+  html.nav-hint-lock .nav-wrap{pointer-events:none}
+  .nav-wrap.nav-hint-spotlight{position:fixed;top:1rem;right:1rem;z-index:57;pointer-events:none}
+  .nav-wrap.nav-hint-spotlight .nav-btn{background:var(--surface)}
   .nav-hint.leaving{opacity:0;transition:opacity .6s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
   @keyframes nav-hint-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent),0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 15px transparent}}
@@ -611,7 +613,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-main:active{background:var(--surface-2)}
   .row-main.static{cursor:default}
   .row-main.static:active{background:transparent}
-  .badge-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:.16rem;margin-top:-.4rem}
+  .badge-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:.22rem}
   .badge{
     flex:none;width:26px;height:26px;border-radius:7px;
     display:flex;align-items:center;justify-content:center;
@@ -693,7 +695,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     flex:none;display:flex;align-items:center;justify-content:center;
     width:1.8rem;margin-inline-end:-.45rem;
   }
-  .num{font-family:"IBM Plex Mono",monospace;font-size:.68rem;line-height:1;color:var(--faint);text-align:center;letter-spacing:0;white-space:nowrap}
+  .num{font-family:"IBM Plex Mono",monospace;font-size:.56rem;line-height:1;color:var(--faint);text-align:center;letter-spacing:0;white-space:nowrap}
   .chev{
     display:block;width:23px;height:23px;padding:4.5px;box-sizing:border-box;margin:0;
     border-radius:50%;background:var(--surface-2);
@@ -1441,7 +1443,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-desc{font-size:.76rem}
     .row-label{font-size:.62rem;padding:.12rem .22rem}
     .row-label--trusted,.row-label--delay{padding:.14rem .24rem}
-    .num{font-size:.68rem}
+    .num{font-size:.56rem}
     .detail-content{padding:.45rem .65rem .75rem}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
     .report-btn{font-size:.86rem;padding:.6rem .7rem;min-height:3rem}
@@ -1650,7 +1652,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.59</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.60</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2911,8 +2913,19 @@ function navHintBlockKeys(e){
   if (["Tab","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","PageUp","PageDown","Home","End","+","-","=","0"].indexOf(e.key) > -1)
     e.preventDefault();
 }
+var navHintWrapHome = null;
 function lockNavHintScroll(){
   document.documentElement.classList.add("nav-hint-lock");
+  /* lift navbar out of .brand stacking context so dim/blur
+     overlay cannot cover it: spotlight above the dim */
+  var wrap = document.querySelector(".nav-wrap");
+  if (wrap && !navHintWrapHome){
+    navHintWrapHome = {parent: wrap.parentNode, next: wrap.nextSibling};
+    var r = wrap.getBoundingClientRect();
+    wrap.classList.add("nav-hint-spotlight");
+    wrap.style.left = r.left + "px"; wrap.style.top = r.top + "px"; wrap.style.right = "auto";
+    document.body.appendChild(wrap);
+  }
   document.addEventListener("touchmove", navHintBlockScroll, {passive:false});
   document.addEventListener("wheel", navHintBlockScroll, {passive:false});
   document.addEventListener("gesturestart", navHintBlockScroll, {passive:false});
@@ -2923,6 +2936,13 @@ function lockNavHintScroll(){
 }
 function unlockNavHintScroll(){
   document.documentElement.classList.remove("nav-hint-lock");
+  var wrap = document.querySelector(".nav-wrap.nav-hint-spotlight");
+  if (wrap && navHintWrapHome){
+    wrap.classList.remove("nav-hint-spotlight");
+    wrap.style.left = ""; wrap.style.top = ""; wrap.style.right = "";
+    navHintWrapHome.parent.insertBefore(wrap, navHintWrapHome.next);
+    navHintWrapHome = null;
+  }
   document.removeEventListener("touchmove", navHintBlockScroll, {passive:false});
   document.removeEventListener("wheel", navHintBlockScroll, {passive:false});
   document.removeEventListener("gesturestart", navHintBlockScroll, {passive:false});
