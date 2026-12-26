@@ -254,10 +254,10 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      the visitor stays at the top for 6s, a hand-drawn ink arrow
      draws itself in from the middle-left of the viewport, filled
      pointer riding attached to the line, points toward the navbar
-     button's bottom-left corner from a short distance, tiny stars
-     pop at the tip, navbar glows once, holds 2s, fades. Never
+     button's bottom-left corner from a short distance, navbar
+     glows once, holds 2s, then fades out tail-first. Never
      again until the next refresh. Pointer-transparent. */
-  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;animation:nav-hint-enter .35s ease-out forwards}
+  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;animation:nav-hint-enter .45s ease-out forwards}
   @keyframes nav-hint-enter{to{opacity:1}}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible;
     filter:drop-shadow(0 3px 3px rgba(15,23,42,.16))
@@ -267,16 +267,13 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint .nav-hint-glow-line{stroke-width:8;opacity:.14;filter:blur(4px)}
   .nav-hint .nav-hint-ink{stroke-width:5.2;opacity:.19;stroke-dasharray:1 7 15 5;stroke-dashoffset:2}
   .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
-  .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .38s cubic-bezier(.2,1.5,.4,1) both}
-  @keyframes nav-hint-settle{0%{transform:scale(.85)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
-  .nav-hint .nav-hint-sparkles{fill:var(--accent);stroke:var(--accent);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
-  .nav-hint .nav-hint-sparkles.show{animation:nav-hint-sparkle .65s cubic-bezier(.16,1,.3,1) both}
-  @keyframes nav-hint-sparkle{0%{opacity:0;transform:scale(.15) rotate(-25deg)}65%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:.9;transform:scale(1) rotate(0)}}
+  .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .5s cubic-bezier(.22,1,.36,1) both}
+  @keyframes nav-hint-settle{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
   .nav-hint.leaving{opacity:0;transition:opacity .6s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
   @keyframes nav-hint-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent),0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 15px transparent}}
-  @media (prefers-reduced-motion:reduce){.nav-hint{animation:none;opacity:1}.nav-hint .nav-hint-sparkles.show,.nav-hint .nav-hint-head.settle,.nav-btn.nav-hint-glow{animation:none}.nav-hint.leaving{transition:none;opacity:0}}
+  @media (prefers-reduced-motion:reduce){.nav-hint{animation:none;opacity:1}.nav-hint .nav-hint-head.settle,.nav-btn.nav-hint-glow{animation:none}.nav-hint.leaving{transition:none;opacity:0}}
   .toast{
     position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
     transform:translate(-50%,16px);opacity:0;pointer-events:none;
@@ -1636,7 +1633,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.43</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.44</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2765,8 +2762,9 @@ document.getElementById("privacy-open").addEventListener("click", function(){ op
    hand-drawn ink arrow draws itself in from the middle-left of
    the viewport, the filled pointer riding attached to the end of
    the line the whole way, and points at the navbar button's
-   bottom-left corner from a short distance; tiny stars pop at the
-   tip, the button glows once, it holds 2s, fades, cleans up.
+   bottom-left corner from a short distance; the button glows
+   once, it holds 2s, then fades out gradually from tail to head
+   (the tail erases first, the pointer fades last), cleans up.
    It never appears again in the same load — scrolling away and
    back does not re-arm it; only a refresh (or dismissing the
    notice popup on that refresh) can show it again. English and
@@ -2916,7 +2914,6 @@ function showNavHint(){
   var head = "M " + headLen + " 0 L 1 " + (-headHalf).toFixed(1) +
              " L " + (headLen * 0.24).toFixed(1) + " 1 L -1 " +
              headHalf.toFixed(1) + " Z";
-  var star = "M0 -12 L2 -3 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -3 Z";
   var wrap = document.createElement("div");
   wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
   /* the broken-ink texture path keeps its own dash pattern, so it
@@ -2928,13 +2925,7 @@ function showNavHint(){
     '<path class="nav-hint-glow-line" d="' + d + '"/>' +
     '<path class="nav-hint-ink" d="' + d + '" mask="url(#nav-hint-mask)"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
-    '<g class="nav-hint-head-position"><path class="nav-hint-head" d="' + head + '"/></g>' +
-    '<g transform="translate(' + tipX.toFixed(1) + " " + tipY.toFixed(1) + ')">' +
-    '<g class="nav-hint-sparkles">' +
-    '<path d="' + star + '"/>' +
-    '<path transform="translate(18 -13) scale(.52)" d="' + star + '"/>' +
-    '<path transform="translate(-15 10) scale(.38)" d="' + star + '"/>' +
-    '</g></g></svg>';
+    '<g class="nav-hint-head-position"><path class="nav-hint-head" d="' + head + '"/></g></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
   lockNavHintScroll(); /* scroll locked until the animation finishes */
@@ -2947,7 +2938,6 @@ function showNavHint(){
   var maskLine = wrap.querySelector(".nav-hint-mask-line");
   var headPos = wrap.querySelector(".nav-hint-head-position");
   var headEl = wrap.querySelector(".nav-hint-head");
-  var sparkles = wrap.querySelector(".nav-hint-sparkles");
   var len = line.getTotalLength();
   function placeHead(at){
     var pt = line.getPointAtLength(at);
@@ -2959,7 +2949,6 @@ function showNavHint(){
   }
   if (reduce){
     placeHead(len);
-    sparkles.classList.add("show");
     btn.classList.add("nav-hint-glow");
     navHintLater(function(){ wrap.classList.add("leaving"); }, 2000);
     navHintLater(removeNavHint, 2600);
@@ -2971,13 +2960,14 @@ function showNavHint(){
   });
   placeHead(0);
   /* ink line, its glow/texture and the attached pointer draw
-     together: gentle start, faster middle, soft arrival */
-  var DUR = 2300, t0 = null;
+     together with a smooth ease-in-out: slow start, flowing
+     middle, gentle arrival — no sudden speed change */
+  var DUR = 2600, t0 = null;
   function frame(ts){
     if (!navHintEl) { navHintRaf = null; return; }
     if (t0 === null) t0 = ts;
     var p = Math.min(1, (ts - t0) / DUR);
-    var e = 1 - Math.pow(1 - p, 3.2);
+    var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     var at = len * e;
     [line, glow, maskLine].forEach(function(el){
       el.style.strokeDashoffset = len - at;
@@ -2988,14 +2978,38 @@ function showNavHint(){
       navHintRaf = null;
       placeHead(len);
       headEl.classList.add("settle");
-      sparkles.classList.add("show");
-      btn.classList.add("nav-hint-glow");
+        btn.classList.add("nav-hint-glow");
     }
   }
   navHintRaf = requestAnimationFrame(frame);
-  /* point reached at ~2.3s, glow once, then hold pointing for 2s */
-  navHintLater(function(){ wrap.classList.add("leaving"); }, 4300);
-  navHintLater(removeNavHint, 4900);
+  /* point reached at ~2.6s, glow once, hold pointing for 2s, then
+     fade out gradually from tail to head: a dash window erases
+     the line starting at the tail and sweeps toward the pointer,
+     which itself only fades in the last stretch — so the arrow
+     dissolves away in the direction it was drawn */
+  function tailFade(){
+    if (!navHintEl) return;
+    var FADE = 1500, f0 = null;
+    function fadeFrame(ts){
+      if (!navHintEl) { navHintRaf = null; return; }
+      if (f0 === null) f0 = ts;
+      var q = Math.min(1, (ts - f0) / FADE);
+      var fe = q * q * (3 - 2 * q); /* smoothstep */
+      var tail = len * fe;
+      var visible = Math.max(0, len - tail);
+      [line, glow, maskLine].forEach(function(el){
+        el.style.strokeDasharray = visible + " " + (len + 2);
+        el.style.strokeDashoffset = -tail;
+      });
+      var headQ = Math.max(0, (q - .72) / .28);
+      headPos.style.opacity = String(1 - headQ * headQ * (3 - 2 * headQ));
+      if (q < 1) navHintRaf = requestAnimationFrame(fadeFrame);
+      else { navHintRaf = null; removeNavHint(); }
+    }
+    navHintRaf = requestAnimationFrame(fadeFrame);
+  }
+  navHintLater(tailFade, 4600);
+  navHintLater(removeNavHint, 6400); /* safety cleanup */
 }
 /* footer version comes directly from changelog.txt: parse its
    latest version line; the hardcoded text is only a fallback */
