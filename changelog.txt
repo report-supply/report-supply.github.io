@@ -514,5 +514,5 @@ v1.10.49 | 26-12-2026 18:23 | a03ab0d | ◆ Bad #15 Alt, restricted text
 v1.10.50 | 26-12-2026 18:24 | 9b69579 | ◆ Slash icon Bad restricted
 v1.10.51 | 26-12-2026 18:32 | 51ea10f | ◆ Bad restricted warning below Location
 v1.10.52 | 26-12-2026 18:50 | 5c4c2f1 | ◆ Bad #15 Alt capitalised
-v1.10.53 | 26-12-2026 18:52 | pending | ◆ Changelog desc compacted
+v1.10.53 | 26-12-2026 18:52 | 5e27a6d | ◆ Changelog desc compacted
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
