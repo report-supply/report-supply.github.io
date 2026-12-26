@@ -545,4 +545,5 @@ v2.0.4  | 26-12-2026 22:10 | a0171a8 | ◆ Unique Innovations Bad FRAUD
 v2.0.5  | 26-12-2026 22:42 | e7654ad | ◆ Terms of Use footer
 v2.0.6  | 26-12-2026 22:50 | 00f6622 | ◆ Copyright under Privacy mobile
 v2.0.7  | 26-12-2026 22:55 | 3e3901c | ◆ Terms breaks, Agree button
+v2.0.8  | 26-12-2026 23:01 | (pending) | ◆ Submit desc Share experience
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
