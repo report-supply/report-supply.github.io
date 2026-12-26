@@ -249,6 +249,20 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-scan{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.30);color:#b91c1c}
   html[dir="rtl"] .nav-menu{text-align:right;right:0;left:auto}
   html[dir="rtl"] .nav-menu button{text-align:right}
+  /* doodle-arrow hint: after the notice popup is dismissed, if the
+     visitor stays at the top of the page for 6s, a hand-drawn arrow
+     zigzags in from the left edge and points at the navbar button,
+     which glows once. Pointer-transparent, removed after playing. */
+  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none}
+  .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
+  .nav-hint path{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+  .nav-hint .nav-hint-head{opacity:0}
+  .nav-hint .nav-hint-wobble{transform-origin:0 50%;animation:nav-hint-wobble 1.7s ease-in-out 1}
+  @keyframes nav-hint-wobble{0%{transform:none}25%{transform:translate(4px,-3px) rotate(.35deg)}50%{transform:translate(-3px,3px) rotate(-.35deg)}75%{transform:translate(3px,-2px) rotate(.2deg)}100%{transform:none}}
+  .nav-hint.leaving{opacity:0;transition:opacity .45s ease}
+  .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
+  @keyframes nav-hint-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent),0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 15px transparent}}
+  @media (prefers-reduced-motion:reduce){.nav-hint .nav-hint-wobble{animation:none}.nav-btn.nav-hint-glow{animation:none}}
   .toast{
     position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
     transform:translate(-50%,16px);opacity:0;pointer-events:none;
@@ -1445,7 +1459,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   @media print{
     @page{size:auto;margin:10mm}
     html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
-    .views-top,.nav-wrap,.controls,.report-btn,.dev,footer,.join-btn,.popup-backdrop,.empty,.result-line,#list{display:none!important}
+    .views-top,.nav-wrap,.nav-hint,.controls,.report-btn,.dev,footer,.join-btn,.popup-backdrop,.empty,.result-line,#list{display:none!important}
     .brand{padding-top:.5rem}
     .print-only{display:block;color:#000}
     .print-page{position:relative;height:240mm;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
@@ -1608,7 +1622,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.30</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.31</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2685,6 +2699,7 @@ var popupShowsPrivacy = false;
 function openPopup(showPrivacy){
   popupShowsPrivacy = !!showPrivacy;
   if (popupTimer) { clearTimeout(popupTimer); popupTimer = null; }
+  pauseNavHint();
   hideJoinBtn();
   popup.classList.remove("closing");
   document.getElementById("popup-welcome").hidden = !!showPrivacy;
@@ -2700,7 +2715,8 @@ function openPopup(showPrivacy){
 }
 function closePopup(){
   if (popup.hidden || popupTimer) return;
-  if (!popupShowsPrivacy){
+  var wasNotice = !popupShowsPrivacy;
+  if (wasNotice){
     try { localStorage.setItem(NOTICE_KEY, String(Date.now())); } catch(e){}
   }
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2708,6 +2724,7 @@ function closePopup(){
     popup.hidden = true;
     document.body.classList.remove("popup-open");
     scheduleJoinBtn();
+    scheduleNavHint(wasNotice);
     return;
   }
   popup.classList.add("closing");
@@ -2717,6 +2734,7 @@ function closePopup(){
     popup.classList.remove("closing");
     document.body.classList.remove("popup-open");
     scheduleJoinBtn();
+    scheduleNavHint(wasNotice);
   }, 200);
 }
 popupClose.addEventListener("click", closePopup);
@@ -2725,6 +2743,112 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !popup.hidden) closePopup();
 });
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
+
+/* ---------- doodle-arrow navbar hint ----------
+   After the notice popup is dismissed, if the visitor stays at
+   the top of the page (header side) for a continuous 6 seconds,
+   a doodle arrow draws itself in from the left edge, zigzagging
+   left/right a little, then points at the navbar button and the
+   button glows once. Scrolling away restarts the 6s count (it
+   resumes when they are back at the top); opening the navbar,
+   or the arrow having played, ends it for this page load. The
+   privacy popup only pauses it. Reduced motion: no zigzag
+   wobble or draw-on, the arrow simply appears, points, fades. */
+var navHintTimer = null, navHintTimers = [], navHintEl = null;
+var navHintArmed = false, navHintDone = false, navHintOpened = false;
+function navHintAtTop(){ return joinScrollTop() <= 48; }
+function navHintLater(fn, ms){ navHintTimers.push(setTimeout(fn, ms)); }
+function clearNavHintTimers(){
+  navHintTimers.forEach(clearTimeout); navHintTimers = [];
+  if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
+}
+function removeNavHint(){
+  clearNavHintTimers();
+  if (navHintEl) { navHintEl.remove(); navHintEl = null; }
+  document.getElementById("nav-btn").classList.remove("nav-hint-glow");
+}
+function pauseNavHint(){ /* popup reopened: hold the count, drop any arrow */
+  if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
+  if (navHintEl) removeNavHint();
+}
+function scheduleNavHint(arm){
+  if (arm) navHintArmed = true;
+  if (!navHintArmed || navHintDone || navHintOpened || navHintEl) return;
+  if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
+  if (!navHintAtTop() || !popup.hidden) return; /* scroll handler re-arms at top */
+  navHintTimer = setTimeout(function(){
+    navHintTimer = null;
+    if (document.hidden || !popup.hidden) { scheduleNavHint(false); return; }
+    if (!navHintAtTop()) return;
+    showNavHint();
+  }, 6000);
+}
+document.addEventListener("scroll", function(){
+  if (!navHintArmed || navHintDone || navHintOpened) return;
+  if (navHintEl) { if (!navHintAtTop()) { navHintDone = true; removeNavHint(); } return; }
+  if (navHintAtTop()) { if (!navHintTimer && popup.hidden) scheduleNavHint(false); }
+  else if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
+}, { passive: true, capture: true });
+document.getElementById("nav-btn").addEventListener("click", function(){
+  navHintOpened = true; removeNavHint();
+});
+function showNavHint(){
+  var btn = document.getElementById("nav-btn");
+  if (navHintDone || navHintOpened || !btn) return;
+  if (btn.getAttribute("aria-expanded") === "true") return;
+  navHintDone = true;
+  var r = btn.getBoundingClientRect();
+  var endX = r.left - 12, endY = r.bottom + 8; /* tip just below-left of the button */
+  var startY = Math.max(170, Math.min(320, endY + 150));
+  var pts = [[-40, startY]];
+  var wiggle = [34, -22, 28, -14];
+  for (var i = 0; i < wiggle.length; i++){
+    var f = (i + 1) / (wiggle.length + 1);
+    pts.push([endX * f, startY + (endY - startY) * f + wiggle[i]]);
+  }
+  pts.push([endX, endY]);
+  /* smooth doodle curve through the zigzag points (Catmull-Rom -> cubic) */
+  var d = "M " + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+  for (var j = 0; j < pts.length - 1; j++){
+    var p0 = pts[Math.max(0, j - 1)], p1 = pts[j], p2 = pts[j + 1],
+        p3 = pts[Math.min(pts.length - 1, j + 2)];
+    d += " C " + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) +
+         ", " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
+         ", " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+  }
+  var head = "M " + (endX - 17) + " " + (endY + 1) + " L " + endX + " " + endY +
+             " L " + (endX - 3) + " " + (endY + 17);
+  var wrap = document.createElement("div");
+  wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
+  wrap.innerHTML = '<svg viewBox="0 0 ' + window.innerWidth + " " + window.innerHeight +
+    '" preserveAspectRatio="none"><g class="nav-hint-wobble">' +
+    '<path class="nav-hint-line" d="' + d + '"/>' +
+    '<path class="nav-hint-head" d="' + head + '"/></g></svg>';
+  document.body.appendChild(wrap);
+  navHintEl = wrap;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var line = wrap.querySelector(".nav-hint-line");
+  var headEl = wrap.querySelector(".nav-hint-head");
+  if (reduce){
+    headEl.style.opacity = "1";
+    btn.classList.add("nav-hint-glow");
+    navHintLater(function(){ wrap.classList.add("leaving"); }, 1500);
+    navHintLater(removeNavHint, 2000);
+    return;
+  }
+  var len = line.getTotalLength();
+  line.style.strokeDasharray = len;
+  line.style.strokeDashoffset = len;
+  line.animate(
+    [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+    { duration: 1700, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" });
+  headEl.animate(
+    [{ opacity: 0, transform: "translate(-6px,6px)" }, { opacity: 1, transform: "none" }],
+    { duration: 280, delay: 1520, easing: "ease-out", fill: "forwards" });
+  navHintLater(function(){ btn.classList.add("nav-hint-glow"); }, 1650);
+  navHintLater(function(){ wrap.classList.add("leaving"); }, 2750);
+  navHintLater(removeNavHint, 3250);
+}
 /* footer version comes directly from changelog.txt: parse its
    latest version line; the hardcoded text is only a fallback */
 (function(){
