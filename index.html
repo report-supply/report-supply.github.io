@@ -600,10 +600,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .row-main{background:transparent}
   .row.open .detail-chip{background:var(--surface-2)}
   .row.open a.detail-chip:hover{background:var(--accent-bg)}
-  .row{--row-pad-x:.85rem;--lead-w:2.15rem}
   .row-main{
-    width:100%;display:flex;align-items:center;gap:.65rem;
-    padding:.55rem var(--row-pad-x);min-height:3.45rem;
+    width:100%;display:flex;align-items:center;gap:.4rem;
+    padding:.6rem .85rem;min-height:3rem;
     background:transparent;border:0;text-align:left;color:var(--ink);
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
   }
@@ -611,23 +610,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-main:active{background:var(--surface-2)}
   .row-main.static{cursor:default}
   .row-main.static:active{background:transparent}
-  /* left index rail: status icon and #number in one tab,
-     so the right side carries only the expand control */
-  .row-lead{
-    flex:none;width:var(--lead-w);display:flex;flex-direction:column;
-    align-items:center;gap:.18rem;padding:.28rem .12rem;
-    border:1px solid var(--line);border-radius:11px;
-    background:color-mix(in srgb,var(--surface-2) 72%,var(--surface));
-    transition:border-color var(--theme-dur) var(--theme-ease),background-color var(--theme-dur) var(--theme-ease);
-  }
-  .row.open .row-lead{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
-    background:color-mix(in srgb,var(--accent-bg) 55%,var(--surface))}
   .badge{
-    flex:none;width:28px;height:28px;border-radius:8px;
+    flex:none;width:26px;height:26px;border-radius:7px;
     display:flex;align-items:center;justify-content:center;
     background:var(--accent-bg);color:var(--accent-ink);
   }
-  .badge svg{width:15px;height:15px}
+  .badge svg{width:14px;height:14px}
   body[data-tab="bad"] .badge{color:var(--bad-icon)}
   .row.critical .badge{background:var(--critical-bg);color:var(--critical)}
   .row-text{flex:1;min-width:0}
@@ -694,26 +682,28 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     padding:.12rem .45rem;border-radius:7px;
     background:var(--accent-bg);color:var(--accent-ink);
   }
-  /* #number lives under the status icon in the left rail */
-  .num{font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:600;
-    line-height:1;color:var(--faint);text-align:center;letter-spacing:0;
-    font-variant-numeric:tabular-nums}
-  .row.open .num{color:var(--accent-ink)}
-  /* right side: one clear circular expand control */
-  .row-side{flex:none;display:flex;align-items:center}
-  .expand-icon{
-    width:2rem;height:2rem;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--surface-2);border:1px solid var(--line);color:var(--muted);
-    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),transform .15s ease;
+  /* right column: smaller expand/collapse chevron on top,
+     list number below it — each in its own divided space,
+     freeing horizontal room so the TRUSTED label sits further right */
+  /* single centred column: chevron and #number share the exact
+     same vertical centre line in both Good and Bad lists */
+  .row-side{
+    flex:none;display:grid;grid-template-columns:2rem;justify-items:center;
+    align-content:center;gap:.22rem;width:2rem;
   }
-  .chev{width:16px;height:16px;display:block;
-    transition:transform .28s var(--theme-ease)}
-  .row-main:hover .expand-icon{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
-  .row-main:active .expand-icon{transform:scale(.92)}
-  .row.open .expand-icon{background:var(--accent);color:#fff;border-color:transparent}
-  .row.open .chev{transform:rotate(180deg)}
-  body[data-tab="bad"] .row.open .expand-icon{background:#f2b705;color:#33270a}
+  .num{justify-self:center;width:2rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1;color:var(--faint);text-align:center;letter-spacing:0}
+  .chev{
+    display:block;justify-self:center;width:18px;height:18px;padding:3px;box-sizing:border-box;margin:0;
+    border-radius:6px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);
+    transition:transform .25s var(--theme-ease),background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
+  }
+  .row-main:hover .chev{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
+  .row.open .chev{
+    transform:rotate(180deg);
+    background:var(--accent);color:#fff;border-color:transparent;
+  }
+  body[data-tab="bad"] .row.open .chev{background:#f2b705;color:#33270a}
 
   .row-detail{
     display:grid;grid-template-rows:0fr;visibility:hidden;
@@ -725,18 +715,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .row-detail-inner{overflow:hidden;min-height:0}
   .detail-content{
-    position:relative;
-    padding:.4rem var(--row-pad-x) .9rem;
-    padding-inline-start:calc(var(--row-pad-x) + var(--lead-w) + .65rem);
+    padding:.5rem .85rem .9rem;
     opacity:0;transform:translateY(-4px);
     transition:opacity .25s ease,transform .25s ease;
-  }
-  /* guide line dropping from the index rail through the details */
-  .detail-content::before{
-    content:"";position:absolute;top:0;bottom:.9rem;
-    inset-inline-start:calc(var(--row-pad-x) + var(--lead-w)/2);
-    width:2px;border-radius:2px;
-    background:color-mix(in srgb,var(--accent) 32%,transparent);
   }
   .row.open .detail-content{opacity:1;transform:none}
   /* expanded layout: chip tabs stacked full width —
@@ -746,35 +727,32 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     display:flex;flex-direction:column;gap:.45rem;
   }
   .detail-chip{
-    display:flex;align-items:center;gap:.6rem;
-    min-height:2.5rem;padding:.42rem .6rem;border-radius:10px;
+    display:flex;align-items:center;gap:.5rem;
+    min-height:2.15rem;padding:.42rem .65rem;border-radius:7px;
     background:var(--surface-2);border:1px solid var(--line);
     color:var(--muted);font-size:.82rem;line-height:1.35;text-decoration:none;
     transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .15s ease;
   }
-  .detail-chip>svg{width:28px;height:28px;flex:none;box-sizing:border-box;
-    padding:6px;border-radius:8px;background:var(--accent-bg);color:var(--accent-ink)}
+  .detail-chip svg{width:15px;height:15px;flex:none;color:var(--accent-ink)}
   .detail-chip .chip-text{
-    display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;min-width:0;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .4rem;min-width:0;
   }
-  .detail-chip b{color:var(--faint);font-size:.64rem;font-weight:800;
-    letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;line-height:1.2}
-  .detail-chip .chip-value{color:var(--ink);font-weight:600;line-height:1.3}
+  .detail-chip b{color:var(--ink);font-weight:700;white-space:nowrap}
   .detail-chip .chip-value{overflow-wrap:anywhere}
   .detail-chip .chip-value.chip-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
   [data-theme="dark"] .detail-chip .chip-value.chip-link{color:#60a5fa}
   .detail-chip .chip-value.mono{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
   .detail-chip.is-placeholder .chip-value{color:var(--faint);font-style:italic}
-  .detail-chip.is-placeholder>svg{color:var(--faint);background:var(--surface-2)}
+  .detail-chip.is-placeholder svg{color:var(--faint)}
   /* Bad rows: single restricted warning, reddish text */
   .detail-chip.is-restricted{
     background:color-mix(in srgb,#dc2626 6%,var(--surface-2));
     border-color:color-mix(in srgb,#dc2626 30%,var(--line));
   }
   .detail-chip.is-restricted .chip-value{color:#b91c1c;font-weight:700}
-  .detail-chip.is-restricted>svg{color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--surface))}
+  .detail-chip.is-restricted svg{color:#dc2626}
   [data-theme="dark"] .detail-chip.is-restricted .chip-value{color:#f87171}
-  [data-theme="dark"] .detail-chip.is-restricted>svg{color:#f87171}
+  [data-theme="dark"] .detail-chip.is-restricted svg{color:#f87171}
   a.detail-chip:hover{background:var(--accent-bg);border-color:transparent;color:var(--ink)}
   a.detail-chip:active{transform:scale(.99)}
   a.detail-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -795,7 +773,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* Like/Dislike: only inside the expanded row, above Alt Name.
      Two equal faint halves for a new IP; only your own vote turns solid. */
   .vote-box{display:flex;flex-direction:column;gap:.3rem}
-  .vote-bar{display:flex;border-radius:10px;overflow:hidden;
+  .vote-bar{display:flex;border-radius:7px;overflow:hidden;
     border:1px solid var(--line);min-height:2.35rem;background:var(--surface)}
   .vote-btn{flex:1 1 50%;display:flex;align-items:center;justify-content:center;gap:.45rem;
     background:transparent;border:0;padding:.45rem .5rem;font-weight:800;font-size:.85rem;
@@ -1371,12 +1349,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .nav-wrap{top:1.25rem;right:1.25rem}
     .nav-btn{width:2.6rem;height:2.6rem}
     .views-top{top:1.25rem;left:1.25rem}
-    .row{--row-pad-x:1rem;--lead-w:2.3rem}
-    .row-main{padding:.65rem var(--row-pad-x);min-height:3.6rem;gap:.8rem}
-    .badge{width:30px;height:30px}
+    .row-main{padding:.75rem 1rem;min-height:3.35rem;gap:.8rem}
+    .badge{width:28px;height:28px}
     .row-name{font-size:1.02rem}
     .row-desc{font-size:.84rem}
-    .detail-content{padding-top:.5rem;padding-bottom:1rem}
+    .detail-content{padding:.6rem 1rem 1rem}
     .detail-chip{min-height:2.35rem;font-size:.86rem}
     .report-btn{min-height:3.3rem;font-size:1rem}
     .popup{max-width:500px;padding:1.6rem 1.55rem 1.4rem}
@@ -1456,16 +1433,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .pill svg{width:15px;height:15px}
     .pill .count{font-size:.68rem;padding:.03rem .35rem}
     .search input{height:2.45rem;font-size:.9rem;padding-left:2.1rem;padding-right:5.9rem}
-    .row{--row-pad-x:.65rem;--lead-w:1.95rem}
-    .row-main{gap:.5rem;padding:.5rem var(--row-pad-x);min-height:3.25rem}
-    .badge{width:25px;height:25px;border-radius:7px}
-    .expand-icon{width:1.8rem;height:1.8rem}
+    .row-main{gap:.5rem;padding:.55rem .65rem;min-height:2.85rem}
+    .badge{width:24px;height:24px;border-radius:6px}
     .row-name{font-size:.92rem}
     .row-desc{font-size:.76rem}
     .row-label{font-size:.62rem;padding:.12rem .22rem}
     .row-label--trusted,.row-label--delay{padding:.14rem .24rem}
-    .num{font-size:.6rem}
-    .detail-content{padding-top:.35rem;padding-bottom:.75rem}
+    .num{font-size:.68rem}
+    .detail-content{padding:.45rem .65rem .75rem}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
     .report-btn{font-size:.86rem;padding:.6rem .7rem;min-height:3rem}
     .popup{padding:1.1rem 1rem 1rem}
@@ -1673,7 +1648,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.56</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.57</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2085,8 +2060,7 @@ function rowHTML(item, index, score){
   /* DELAY rows keep the normal Good green tick badge; only the
      yellow clock DELAY label marks them */
   var icon = isTrusted ? ICON_SHIELD : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
-  var inner = '<span class="row-lead"><span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
-    + '<span class="num">#' + fmtNum(index + 1) + '</span></span>'
+  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
@@ -2163,8 +2137,8 @@ function rowHTML(item, index, score){
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
-    + inner + '<span class="row-side"><span class="expand-icon">' + ICON_CHEV
-    + '</span></span></button>'
+    + inner + '<span class="row-side">' + ICON_CHEV
+    + '<span class="num">#' + fmtNum(index + 1) + '</span></span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
     + '<div class="detail-content">' + detail + '</div>'
     + '</div></div></div>';
