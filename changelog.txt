@@ -471,6 +471,7 @@ v1.10.6 | 26-12-2026 07:31 | b91c82a | ◆ Navbar QR option gets red scan label
 v1.10.7 | 26-12-2026 07:31 | bc35f86 | ◆ Navbar scan label fixed red
 v1.10.8 | 26-12-2026 07:32 | fc10740 | ◆ Navbar scan label soft readable red
 v1.10.9 | 26-12-2026 07:36 | 08e1d8b | ◆ Navbar scan label same width as latest
+
 v1.10.10 | 26-12-2026 08:54 | 19c246c | ◆ Ideal Support Cont. Good #121
 v1.10.11 | 26-12-2026 08:58 | 90a55bb | ◆ Ideal Support full name, no Alt
 v1.10.12 | 26-12-2026 09:08 | c4046d1 | ◆ NATAJ trusted, channel + location
