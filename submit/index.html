@@ -117,6 +117,7 @@ footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .popup.privacy h2{margin:14px 0 20px}
 .privacy-sec{display:block;margin:0 0 20px}
 .privacy-sec:last-child{margin-bottom:2px}
+.privacy-bullet{display:block;margin-top:.9em}
 .privacy-head{display:block;font-weight:800;color:var(--ink);margin-bottom:4px;font-size:.95rem}
 .popup.privacy #ok{position:sticky;bottom:0;box-shadow:0 -8px 18px rgba(0,0,0,.12)}
 body.bad .popup{border-top-color:var(--bad)}
@@ -198,7 +199,7 @@ try{
 <footer>
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.0.6</a></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.0.7</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -311,7 +312,7 @@ document.querySelectorAll('.pill').forEach(function(p){p.onclick=function(){
 };});
 (function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
 var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
-function renderPrivacyText(el,text){el.textContent='';String(text).split(/\n\s*\n/).forEach(function(sec){var lines=sec.split('\n'),head=lines.shift(),body=lines.join(' ');var wrap=document.createElement('span');wrap.className='privacy-sec';var h=document.createElement('strong');h.className='privacy-head';h.textContent=head;wrap.appendChild(h);wrap.appendChild(document.createTextNode(body));el.appendChild(wrap);});}
+function renderPrivacyText(el,text){el.textContent='';String(text).split(/\n\s*\n/).forEach(function(sec){var lines=sec.split('\n'),head=lines.shift(),body=lines.join(' ');var wrap=document.createElement('span');wrap.className='privacy-sec';var h=document.createElement('strong');h.className='privacy-head';h.textContent=head;wrap.appendChild(h);body.split('•').forEach(function(part,i){part=part.trim();if(!part)return;if(i===0){wrap.appendChild(document.createTextNode(part));}else{var b=document.createElement('span');b.className='privacy-bullet';b.textContent='• '+part;wrap.appendChild(b);}});el.appendChild(wrap);});}
 function show(ok,title,text,isPrivacy){
  popup.classList.toggle('error',!ok);popup.classList.toggle('privacy',!!isPrivacy);
  document.getElementById('checkPath').setAttribute('d',ok?'M28 46 L40 58 L64 32':'M32 32 L58 58 M58 32 L32 58');
