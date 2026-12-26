@@ -1585,7 +1585,7 @@ try{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers" />
       <button class="clear-btn" id="clear" type="button" aria-label="Clear search">✕</button>
-      <button class="sort-btn" id="sort" type="button" aria-pressed="true" aria-label="Sort A to Z">A–Z</button>
+      <button class="sort-btn" id="sort" type="button" aria-pressed="false" aria-label="Sort A to Z">A–Z</button>
     </div>
     <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter suppliers">
       <button class="filter-chip" id="chip-trusted" type="button" aria-pressed="false"><span id="chip-trusted-label">Trusted</span><span class="chip-count" id="chip-trusted-count"></span></button>
@@ -1648,7 +1648,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.57</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.58</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1751,7 +1751,7 @@ var ICON_THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 var ICON_THUMB_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 var ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
-var state = { tab: "good", query: "", az: true, filter: null };
+var state = { tab: "good", query: "", az: false, filter: null };
 
 /* Shareable URL: ?tab=bad&q=name opens that tab already searched,
    and tab/search changes rewrite the URL (replaceState, no history
