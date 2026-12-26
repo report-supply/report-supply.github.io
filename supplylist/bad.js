@@ -9,6 +9,8 @@
    altName (9th item, optional) shows an Alt Name box above
    Contact info in the expanded row.
    Max 2 contact numbers, separated by " / ".
+   Bad contacts/channel links are intentionally removed:
+   expanded rows show struck-through placeholders instead.
    ============================================================ */
 var BAD = [
   ["ARD",""],
@@ -81,7 +83,7 @@ var BAD = [
   ["Jamal Jaafar Jamal For Cont. Est",""],
   ["Spire",""],
   ["INDEX Supply","Alibaba Supply · Causes trouble","","critical","","","","fraud"],
-  ["MBCE - Middle Bahrain Cont. EST", "", "+966 53 001 8713", "", "", "", "", "", "MBCE - Middle Bahrain Contracting EST"],
+  ["MBCE - Middle Bahrain Cont. EST", "", "", "", "", "", "", "", "MBCE - Middle Bahrain Contracting EST"],
   ["Adnoc Arabia Supply", "", "", "", "", "", "", "", "Adnoc Arabia for Operation and Maintenance"],
   ["Ajasco",""],
   ["Whitepaper","Salary delayed 3 months"],
@@ -102,11 +104,11 @@ var BAD = [
   ["ASB Shamukh Al Barzco","Salary delayed 6 months"],
   ["Saqco Arabia","","","critical","","","","fraud"],
   ["Makhavi Arabia","","","critical","","","","fraud"],
-  ["ISD","","+966 53 764 0882"],
-  ["Primera","","+966 53 071 8580","critical","","","","fraud"],
-  ["Green Asia","Bad supplier","+966 58 040 4430"],
+  ["ISD","",""],
+  ["Primera","","","critical","","","","fraud"],
+  ["Green Asia","Bad supplier",""],
   ["Zuwa Group","Late payment"],
-  ["The Choice Supplier","Does not pay","+92 300 4762875","critical","","","","fraud"],
+  ["The Choice Supplier","Does not pay","","critical","","","","fraud"],
   ["Expert Unity Supplier",""],
   ["ASGC",""],
   ["RAMA Gulf Cont. Co.", "", "", "", "", "", "", "", "RAMA Gulf Contracting Company"],
