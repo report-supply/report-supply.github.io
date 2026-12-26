@@ -512,5 +512,5 @@ v1.10.47 | 26-12-2026 16:48 | 9c36d06 | ◆ Asia Allied renamed to full name Asi
 v1.10.48 | 26-12-2026 17:08 | dc545c9 | ◆ Bad contacts removed, contact/channel struck through with placeholders
 v1.10.49 | 26-12-2026 18:23 | a03ab0d | ◆ Bad #15 Alt Name AYAAN GOLDEN INTERNATIONAL COMPANY; Bad contact/channel restricted text
 v1.10.50 | 26-12-2026 18:24 | 9b69579 | ◆ Slash icon on Bad restricted contact/channel
-v1.10.51 | 26-12-2026 18:32 | (pending) | ◆ Bad: single restricted warning below Location, contact/channel status removed
+v1.10.51 | 26-12-2026 18:32 | 51ea10f | ◆ Bad: single restricted warning below Location, contact/channel status removed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
