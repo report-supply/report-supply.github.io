@@ -518,5 +518,5 @@ v1.10.52 | 26-12-2026 18:50 | 5c4c2f1 | ◆ Bad #15 Alt capitalised
 v1.10.53 | 26-12-2026 18:52 | 5e27a6d | ◆ Changelog desc compacted
 v1.10.54 | 26-12-2026 19:21 | 5687780 | ◆ Changelog gap alignment
 v1.10.55 | 26-12-2026 19:32 | e9dc3c7 | ◆ Bad Desc/Dislike/Location, A-Z default
-v1.10.56 | 26-12-2026 19:37 | (pending) | ◆ Row expand/number redesign
+v1.10.56 | 26-12-2026 19:37 | b424b54 | ◆ Row expand/number redesign
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
