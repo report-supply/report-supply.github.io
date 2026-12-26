@@ -466,5 +466,5 @@ v1.10.2 | 26-12-2026 06:58 | 1dbd614 | ◆ Copy lists: divider top and bottom
 v1.10.3 | 26-12-2026 07:02 | 4a8946c | ◆ Copy Bad header: Bad Suppliers
 v1.10.4 | 26-12-2026 07:25 | 647d350 | ◆ Navbar PDF/Copy options get latest label
 v1.10.5 | 26-12-2026 07:30 | 79a1711 | ◆ Navbar menu text stays one line
-v1.10.6 | 26-12-2026 07:31 | (pending) | ◆ Navbar QR option gets red scan label
+v1.10.6 | 26-12-2026 07:31 | b91c82a | ◆ Navbar QR option gets red scan label
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
