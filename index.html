@@ -259,7 +259,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
   /* no dark shadow, no halo/border; line and filled head share one
      design: same accent, same 4px stroke. Arrow emerges from a hole. */
-  .nav-hint .nav-hint-hole{fill:var(--accent-bg);stroke:var(--accent);stroke-width:3}
+  .nav-hint .nav-hint-hole{fill:var(--accent-bg);stroke:var(--accent);stroke-width:2.5}
+  html[data-theme="dark"] .nav-hint{display:none}
   .nav-hint .nav-hint-hole-inner{fill:var(--surface);stroke:none}
   .nav-hint path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
   .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:4;opacity:0}
@@ -1530,7 +1531,7 @@ try{
       <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
     </div>
   </div>
-  <h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
+  <h1 dir="ltr"><span class="jubail">Jub<span class="jubail-a">a</span>il</span> Supply Info</h1>
   <p class="motto" id="motto">Together, we can help you find jobs.</p>
   <div class="meta">
     <div class="lang-wrap">
@@ -1627,7 +1628,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.37</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.38</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2806,6 +2807,11 @@ function scheduleNavHint(arm){ /* kept for popup/init callers: count from now */
    Scrolling away re-arms it, so scrolling back to the top and
    waiting 6s shows it again; every refresh starts fresh. */
 setInterval(function(){
+  if (document.documentElement.dataset.theme === "dark"){
+    navHintTopSince = null;
+    if (navHintEl) removeNavHint();
+    return;
+  }
   if (navHintEl) return;
   var btn = document.getElementById("nav-btn");
   if (document.hidden || !popup.hidden ||
@@ -2824,15 +2830,27 @@ document.getElementById("nav-btn").addEventListener("click", function(){
   navHintPlayed = true; navHintTopSince = null; removeNavHint();
 });
 function showNavHint(){
+  if (document.documentElement.dataset.theme === "dark") return;
   var btn = document.getElementById("nav-btn");
   if (!btn || navHintEl) return;
   if (btn.getAttribute("aria-expanded") === "true") return;
   var r = btn.getBoundingClientRect();
   /* tip points at the navbar button's left edge, mid-height */
   var tipX = r.left - 8, tipY = r.top + r.height / 2;
-  /* short doodle: starts ~205px left of the tip, not across the screen */
-  var startX = Math.max(10, tipX - 205);
-  var startY = Math.min(window.innerHeight - 40, tipY + 118);
+  /* the arrow emerges from a hole inside the "a" of Jubail:
+     anchor the start (and the hole) on that letter itself */
+  var aEl = document.querySelector(".jubail-a");
+  var aRect = aEl ? aEl.getBoundingClientRect() : null;
+  var startX, startY, holeRx = 17, holeRy = 10;
+  if (aRect && aRect.width > 0){
+    startX = aRect.left + aRect.width / 2;
+    startY = aRect.top + aRect.height * 0.58;
+    holeRx = Math.max(9, aRect.width * 0.46);
+    holeRy = holeRx * 0.64;
+  } else {
+    startX = Math.max(10, tipX - 205);
+    startY = Math.min(window.innerHeight - 40, tipY + 118);
+  }
   /* final approach comes from below-left, so the head aims up-right
      into the button; shaft ends at the head's base centre, keeping
      pointer aligned with the shaft's length and direction */
@@ -2842,7 +2860,7 @@ function showNavHint(){
   var headLen = 24, headHalf = 10;
   var baseX = tipX - ux * headLen, baseY = tipY - uy * headLen;
   var pts = [[startX, startY]];
-  var wiggle = [26, -18, 20];
+  var wiggle = [18, -14, 16];
   for (var i = 0; i < wiggle.length; i++){
     var f = (i + 1) / (wiggle.length + 1);
     pts.push([startX + (fromX - startX) * f,
@@ -2873,9 +2891,9 @@ function showNavHint(){
   wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
   wrap.innerHTML = '<svg viewBox="0 0 ' + window.innerWidth + " " + window.innerHeight +
     '" preserveAspectRatio="none"><g class="nav-hint-wobble">' +
-    '<ellipse class="nav-hint-hole" cx="' + startX + '" cy="' + startY + '" rx="17" ry="10" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
-    '<ellipse class="nav-hint-hole-inner" cx="' + startX + '" cy="' + startY + '" rx="10" ry="5.5" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
+    '<ellipse class="nav-hint-hole" cx="' + startX + '" cy="' + startY + '" rx="' + holeRx.toFixed(1) + '" ry="' + holeRy.toFixed(1) + '" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
+    '<ellipse class="nav-hint-hole-inner" cx="' + startX + '" cy="' + startY + '" rx="' + (holeRx * 0.58).toFixed(1) + '" ry="' + (holeRy * 0.58).toFixed(1) + '" transform="rotate(-18 ' + startX + ' ' + startY + ')"/>' +
     '<path class="nav-hint-head" d="' + head + '"/></g></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
