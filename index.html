@@ -596,6 +596,13 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* Bad expanded panel: much fainter amber, less colourful */
   body[data-tab="bad"] .row.open{background:color-mix(in srgb,var(--accent-bg) 16%,var(--surface));
     box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 20%,transparent)}
+  /* TRUSTED / FRAUD rows: expanded menu follows the label accent
+     (blue / red) instead of the Good green / Bad amber accent.
+     Overriding the accent vars on the row recolours the expanded
+     panel, its outline, chip icons, hover tints and the Report
+     mistakes button together. */
+  .row--trusted{--accent:var(--trusted);--accent-bg:var(--trusted-bg);--accent-ink:var(--trusted-ink)}
+  .row--fraud{--accent:var(--critical);--accent-bg:var(--critical-bg);--accent-ink:var(--critical)}
   /* first/last expanded row follows the list card's rounded corners */
   .row.open:first-child{border-radius:9px 9px 0 0}
   .row.open:last-child{border-radius:0 0 9px 9px}
@@ -1672,7 +1679,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.0.1</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.0.2</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2160,7 +2167,7 @@ function rowHTML(item, index, score){
   var detail = '<div class="detail-chips">'
     + voteChip + altNameChip + contactChip + locationChip + groupChip + reportChip
     + '</div>';
-  return '<div class="row' + (critical ? ' critical' : '') + '">'
+  return '<div class="row' + (critical ? ' critical' : '') + (isTrusted ? ' row--trusted' : (isFraud ? ' row--fraud' : '')) + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
     + inner + '<span class="row-side"><span class="num">#' + fmtNum(index < 9 ? '0' + (index + 1) : index + 1) + '</span></span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
