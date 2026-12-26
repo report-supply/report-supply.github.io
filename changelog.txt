@@ -474,5 +474,5 @@ v1.10.12 | 26-12-2026 09:08 | c4046d1 | ◆ NATAJ trusted, channel + location ad
 v1.10.13 | 26-12-2026 09:08 | e24f468 | ◆ Nataaj Engineering & Contracting Co. exact name, no Alt Name
 v1.10.14 | 26-12-2026 09:10 | c2e2a35 | ◆ Changelog header stray lines cleaned
 v1.10.15 | 26-12-2026 09:10 | 50815c0 | ◆ Fana Al Jubail added Bad FRAUD
-v1.10.16 | 26-12-2026 09:15 | (pending) | ◆ Era Arabia moved Good to Bad
+v1.10.16 | 26-12-2026 09:15 | 7cef811 | ◆ Era Arabia moved Good to Bad
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
