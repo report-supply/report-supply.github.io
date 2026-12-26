@@ -73,7 +73,7 @@ var BAD = [
   ["MAAS Industrial Service","Salary delayed 7 months","","","Ishara Mashhoor Road"],
   ["NABATAT Cont. Co.", "", "", "", "", "", "", "", "NABATAT Contracting Company"],
   ["Telekom Co. Mk", "", "", "", "", "", "", "", "Telekom Company Mk"],
-  ["Eastern Link General Cont.", "", "", "", "", "", "", "", "Eastern Link General Contracting"],
+  ["Eastern Link General Cont."],
   ["MMGC","Salary delayed 4 months"],
   ["Ex Elitex",""],
   ["AMF GEN Cont Co",""],
