@@ -644,7 +644,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   /* trusted rows: shield replaces the tick in the row badge */
   .badge--trusted{background:var(--trusted-bg);color:var(--trusted-ink)}
-  .badge--trusted svg{width:15px;height:15px}
+  .badge--trusted svg{width:20px;height:20px}
   /* delay suppliers (Good list, salary issue): transparent
      yellow DELAY label with a clock icon, like the TRUSTED
      label; the row badge stays the normal Good green tick */
@@ -676,11 +676,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     0%,25%{transform:translateX(0)}
     100%{transform:translateX(-50%)}
   }
-  /* description highlighted as a soft accent pill under the name */
+  /* description highlight under the name: square corners,
+     accent background only 10% transparent */
   .row-desc{
     display:inline-block;max-width:100%;vertical-align:top;
-    margin-top:.18rem;padding:.08rem .45rem;border-radius:999px;
-    background:var(--accent-bg);color:var(--accent-ink);
+    margin-top:.18rem;padding:.08rem .45rem;border-radius:0;
+    background:color-mix(in srgb,var(--accent) 90%,transparent);color:#fff;
     font-size:.8rem;font-weight:600;line-height:1.35;font-style:italic;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
@@ -698,7 +699,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .num{
     display:flex;align-items:center;justify-content:center;
     min-width:2.2rem;height:1.65rem;padding:0 .32rem;box-sizing:border-box;
-    background:transparent;border:0;color:var(--muted);
+    background:transparent;border:0;color:var(--muted);opacity:.6;
     font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;
     line-height:1;text-align:center;letter-spacing:0;white-space:nowrap;
   }
@@ -1657,7 +1658,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.65</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.66</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2146,7 +2147,7 @@ function rowHTML(item, index, score){
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
-    + inner + '<span class="row-side"><span class="num">#' + fmtNum(index + 1) + '</span></span></button>'
+    + inner + '<span class="row-side"><span class="num">#' + fmtNum(index < 9 ? '0' + (index + 1) : index + 1) + '</span></span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
     + '<div class="detail-content">' + detail + '</div>'
     + '</div></div></div>';
