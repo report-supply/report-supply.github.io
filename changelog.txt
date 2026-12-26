@@ -14,18 +14,18 @@ v1.0.0  | 08-09-2026 09:42 | 7aff883 | ◆ initial release
 v1.0.1  | 08-09-2026 09:42 | 833d3b6 | ◆ Delete README.md
 v1.0.2  | 08-09-2026 09:42 | 8188027 | ◆ made by muaz
 v1.0.3  | 08-09-2026 09:46 | 8f2f893 | ◆ Update README.md
-v1.0.4  | 08-09-2026 09:47 | 8c10f50 | ◆ Add files via upload
+v1.0.4  | 08-09-2026 09:47 | 8c10f50 | ◆ Upload files
 v1.0.5  | 08-09-2026 09:47 | 9ad7aba | ◆ Create hi.txt
 v1.0.6  | 08-09-2026 09:48 | 7e1f5b6 | ◆ Create hi2
 v1.0.7  | 08-09-2026 09:48 | 862c9e1 | ◆ Create hia
-v1.0.8  | 08-09-2026 09:48 | c24b89e | ◆ Add files via upload
-v1.0.9  | 08-09-2026 09:49 | 8047ee0 | ◆ Add files via upload
-v1.0.10 | 08-09-2026 09:49 | d792da0 | ◆ Add files via upload
+v1.0.8  | 08-09-2026 09:48 | c24b89e | ◆ Upload files
+v1.0.9  | 08-09-2026 09:49 | 8047ee0 | ◆ Upload files
+v1.0.10 | 08-09-2026 09:49 | d792da0 | ◆ Upload files
 v1.0.11 | 08-09-2026 09:49 | 0e14709 | ◆ Delete fraud/hia
 v1.0.12 | 08-09-2026 09:49 | 078a695 | ◆ Delete good/hi.txt
 v1.0.13 | 08-09-2026 09:50 | 935e9b1 | ◆ Delete submit/hi2
 v1.0.14 | 08-09-2026 10:16 | d34f87a | ◆ Delete README.md
-v1.0.15 | 08-09-2026 10:16 | 3cf243a | ◆ Add files via upload
+v1.0.15 | 08-09-2026 10:16 | 3cf243a | ◆ Upload files
 v1.0.16 | 08-09-2026 11:13 | 287146f | ◆ privacy
 v1.0.17 | 08-09-2026 12:33 | f6452f1 | ◆ Delete theme.js
 v1.0.18 | 08-09-2026 12:33 | 28b4823 | ◆ Delete suppliers-info.txt
@@ -43,11 +43,11 @@ v1.0.29 | 08-09-2026 12:51 | 8560a9c | ◆ Create hi
 v1.0.30 | 08-09-2026 12:51 | e475d8e | ◆ Create hu
 v1.0.31 | 08-09-2026 12:52 | eaa1094 | ◆ Create yu
 v1.0.32 | 08-09-2026 12:52 | 554e36d | ◆ Create h
-v1.0.33 | 08-09-2026 12:53 | a056ea7 | ◆ Add files via upload
-v1.0.34 | 08-09-2026 12:53 | ed7a2c1 | ◆ Add files via upload
-v1.0.35 | 08-09-2026 12:54 | e444200 | ◆ Add files via upload
+v1.0.33 | 08-09-2026 12:53 | a056ea7 | ◆ Upload files
+v1.0.34 | 08-09-2026 12:53 | ed7a2c1 | ◆ Upload files
+v1.0.35 | 08-09-2026 12:54 | e444200 | ◆ Upload files
 v1.0.36 | 08-09-2026 12:55 | 8333e83 | ◆ Create hh
-v1.0.37 | 08-09-2026 12:55 | 6e63854 | ◆ Add files via upload
+v1.0.37 | 08-09-2026 12:55 | 6e63854 | ◆ Upload files
 v1.0.38 | 08-09-2026 13:06 | 22c5c1f | ◆ Delete fraud/yu
 v1.0.39 | 08-09-2026 13:06 | bb317a1 | ◆ Delete functions/h
 v1.0.40 | 08-09-2026 13:06 | 05ba823 | ◆ Delete functions/api/hh
@@ -78,17 +78,17 @@ v1.1.14 | 11-09-2026 11:59 | 226cb2e | ◆ Delete fraud directory
 v1.1.15 | 11-09-2026 11:59 | 2f4b8f4 | ◆ Delete functions/api/vote.js
 v1.1.16 | 11-09-2026 12:00 | 5dcb190 | ◆ Create hold.txx
 v1.1.17 | 11-09-2026 12:00 | c23bd3a | ◆ Delete functions/api/votes.js
-v1.1.18 | 11-09-2026 12:03 | c0c007d | ◆ Add files via upload
-v1.1.19 | 11-09-2026 12:04 | e54e281 | ◆ Add files via upload
-v1.1.20 | 11-09-2026 12:04 | 1a2ad00 | ◆ Add files via upload
+v1.1.18 | 11-09-2026 12:03 | c0c007d | ◆ Upload files
+v1.1.19 | 11-09-2026 12:04 | e54e281 | ◆ Upload files
+v1.1.20 | 11-09-2026 12:04 | 1a2ad00 | ◆ Upload files
 v1.1.21 | 11-09-2026 12:04 | 2e3b643 | ◆ Delete functions/api/hold.txx
 v1.1.22 | 11-09-2026 12:05 | b3c8684 | ◆ Delete submit/hold.txt
 v1.1.23 | 11-09-2026 12:05 | e89f577 | ◆ Create hold
-v1.1.24 | 11-09-2026 12:06 | b93c8f2 | ◆ Add files via upload
+v1.1.24 | 11-09-2026 12:06 | b93c8f2 | ◆ Upload files
 v1.1.25 | 11-09-2026 12:06 | d82532c | ◆ Create hi
-v1.1.26 | 11-09-2026 12:07 | fc7b09d | ◆ Add files via upload
+v1.1.26 | 11-09-2026 12:07 | fc7b09d | ◆ Upload files
 v1.1.27 | 11-09-2026 12:07 | 65c3c9d | ◆ Create ho
-v1.1.28 | 11-09-2026 12:08 | a793f55 | ◆ Add files via upload
+v1.1.28 | 11-09-2026 12:08 | a793f55 | ◆ Upload files
 v1.1.29 | 11-09-2026 12:08 | 5623b97 | ◆ Delete good/hi
 v1.1.30 | 11-09-2026 12:08 | bf74f9b | ◆ Delete supplier-extra-info/hold
 v1.1.31 | 11-09-2026 12:08 | 82f00b8 | ◆ Delete fraud/ho
@@ -116,90 +116,90 @@ v1.1.52 | 11-09-2026 13:09 | e857605 | ◆ Delete supplier-extra-info/README.md
 v1.1.53 | 11-09-2026 13:09 | 04575d5 | ◆ Delete supplier-extra-info/data.json
 v1.1.54 | 11-09-2026 13:10 | 326b74f | ◆ Delete submit/index.html
 v1.1.55 | 11-09-2026 13:10 | e3d945c | ◆ Delete good/index.html
-v1.1.56 | 11-09-2026 13:12 | 8ac2b43 | ◆ Add files via upload
-v1.1.57 | 11-09-2026 13:13 | ef984ef | ◆ Add files via upload
+v1.1.56 | 11-09-2026 13:12 | 8ac2b43 | ◆ Upload files
+v1.1.57 | 11-09-2026 13:13 | ef984ef | ◆ Upload files
 v1.1.58 | 11-09-2026 13:13 | 6d6e5bd | ◆ Delete fraud/nnn
-v1.1.59 | 11-09-2026 13:13 | 2d7689b | ◆ Add files via upload
+v1.1.59 | 11-09-2026 13:13 | 2d7689b | ◆ Upload files
 v1.1.60 | 11-09-2026 13:14 | 5a2fcf7 | ◆ Delete functions/api/mmm
-v1.1.61 | 11-09-2026 13:15 | 9b71b5d | ◆ Add files via upload
+v1.1.61 | 11-09-2026 13:15 | 9b71b5d | ◆ Upload files
 v1.1.62 | 11-09-2026 13:15 | e2007a5 | ◆ Delete good/666
-v1.1.63 | 11-09-2026 13:15 | ac0410f | ◆ Add files via upload
+v1.1.63 | 11-09-2026 13:15 | ac0410f | ◆ Upload files
 v1.1.64 | 11-09-2026 13:15 | 7f569af | ◆ Delete submit/999
-v1.1.65 | 11-09-2026 13:16 | 9adac43 | ◆ Add files via upload
+v1.1.65 | 11-09-2026 13:16 | 9adac43 | ◆ Upload files
 v1.1.66 | 11-09-2026 13:16 | 8d8b9e1 | ◆ Delete supplier-extra-info/800
 v1.1.67 | 11-09-2026 13:41 | be01d33 | ◆ pop
 v1.1.68 | 11-09-2026 13:44 | e1ab7d4 | ◆ Update suppliers-info.txt
 v1.1.69 | 11-09-2026 13:56 | 4f4f554 | ◆ Update suppliers-info.txt
 
 ── ◆ 18-12-2026 ◆ ──────────────────────────
-v1.2.0  | 18-12-2026 12:24 | fcb4502 | ◆ Good/Bad pill filter, updated supplier lists
-v1.2.1  | 18-12-2026 12:41 | 1939c82 | ◆ compact lists, fuzzy search, developer card
-v1.2.2  | 18-12-2026 12:54 | f63c0cc | ◆ popup, privacy, visits, light/dark, yellow bad icons
-v1.2.3  | 18-12-2026 13:08 | 9069050 | ◆ expand all, WhatsApp contact, views top-left, Skywalk to bad
-v1.2.4  | 18-12-2026 13:28 | 48be516 | ◆ visits icon+number, report pill to WhatsApp
+v1.2.0  | 18-12-2026 12:24 | fcb4502 | ◆ Good/Bad pill filter, lists updated
+v1.2.1  | 18-12-2026 12:41 | 1939c82 | ◆ Compact lists, fuzzy search, dev card
+v1.2.2  | 18-12-2026 12:54 | f63c0cc | ◆ Popup, privacy, views, theme, Bad icons
+v1.2.3  | 18-12-2026 13:08 | 9069050 | ◆ Expand all, WA contact, views, Skywalk Bad
+v1.2.4  | 18-12-2026 13:28 | 48be516 | ◆ Views icon+no., report pill to WA
 v1.2.5  | 18-12-2026 13:39 | 0072796 | ◆ smooth UI, popup design, footer, views fix
-v1.2.6  | 18-12-2026 13:49 | 9f21372 | ◆ theme fix, new counter, blue report pill, italic descriptions
-v1.2.7  | 18-12-2026 13:59 | 1d01417 | ◆ single-line names, animated card, tab switch animation
-v1.2.8  | 18-12-2026 14:10 | 0d088c4 | ◆ compact report button, calm profile card
-v1.2.9  | 18-12-2026 14:21 | 8347deb | ◆ pfp ring removed, simple report chip, privacy popup
-v1.2.10 | 18-12-2026 14:29 | 6b8c05a | ◆ expanded placeholders, A-Z glow, full-width report button
+v1.2.6  | 18-12-2026 13:49 | 9f21372 | ◆ Theme, counter, report pill, italic desc
+v1.2.7  | 18-12-2026 13:59 | 1d01417 | ◆ One-line names, card/tab anim
+v1.2.8  | 18-12-2026 14:10 | 0d088c4 | ◆ compact report btn, calm profile
+v1.2.9  | 18-12-2026 14:21 | 8347deb | ◆ Pfp ring off, report chip, privacy popup
+v1.2.10 | 18-12-2026 14:29 | 6b8c05a | ◆ Placeholders, A-Z glow, report btn
 v1.2.11 | 18-12-2026 14:42 | 2a33bf2 | ◆ rename, margins, expanded panel colour
-v1.2.12 | 18-12-2026 15:06 | 976a1df | ◆ Join us sticky button, calm card, report border only
-v1.2.13 | 18-12-2026 15:27 | 09d0f9f | ◆ INDEX fraud, new WhatsApp number, Join us right
-v1.2.14 | 18-12-2026 15:38 | 32b4270 | ◆ responsive screens, trusted labels, INDEX at 72
-v1.2.15 | 18-12-2026 15:49 | 6b76161 | ◆ shield trusted label, compact developer card
-v1.2.16 | 18-12-2026 16:34 | 1e6c1c2 | ◆ Al Mirza good, Amplitude rename, Skywalk contact
+v1.2.12 | 18-12-2026 15:06 | 976a1df | ◆ Join us btn, calm card, report border
+v1.2.13 | 18-12-2026 15:27 | 09d0f9f | ◆ INDEX fraud, new WA no., Join us right
+v1.2.14 | 18-12-2026 15:38 | 32b4270 | ◆ Responsive, trusted labels, INDEX #72
+v1.2.15 | 18-12-2026 15:49 | 6b76161 | ◆ Shield trusted label, compact dev card
+v1.2.16 | 18-12-2026 16:34 | 1e6c1c2 | ◆ Al Mirza Good, Amplitude, Skywalk contact
 v1.2.17 | 18-12-2026 16:35 | 1f36229 | ◆ remove Mirza from bad list
 v1.2.18 | 18-12-2026 16:53 | 0d8f10f | ◆ Asian Innovation contact number
 v1.2.19 | 18-12-2026 17:05 | 724f677 | ◆ AAC and Moosa contact numbers
-v1.2.20 | 18-12-2026 17:31 | c2ca606 | ◆ add SKC trusted good supplier
+v1.2.20 | 18-12-2026 17:31 | c2ca606 | ◆ add SKC trusted good
 v1.2.21 | 18-12-2026 17:36 | 7d3fc05 | ◆ tighten trusted label padding
-v1.2.22 | 18-12-2026 17:41 | 1890075 | ◆ SRC Gen Con added, trusted icon spacing
+v1.2.22 | 18-12-2026 17:41 | 1890075 | ◆ SRC Gen Con, trusted icon spacing
 v1.2.23 | 18-12-2026 17:54 | 35dded0 | ◆ remove In group from good list
 v1.2.24 | 18-12-2026 18:09 | d0de1ab | ◆ Update README for Jubail Supply Info
-v1.2.25 | 18-12-2026 18:18 | 868ba10 | ◆ Join Us channel link and scroll shrink
+v1.2.25 | 18-12-2026 18:18 | 868ba10 | ◆ Join Us channel and scroll shrink
 v1.2.26 | 18-12-2026 18:40 | f8ab7c3 | ◆ fix Join Us jump and scroll shrink
-v1.2.27 | 18-12-2026 18:49 | 2042f39 | ◆ add S logo favicon and fix README channel line
+v1.2.27 | 18-12-2026 18:49 | 2042f39 | ◆ S logo favicon, README channel fix
 v1.2.28 | 18-12-2026 18:50 | 3d537d6 | ◆ inline S logo favicon
 v1.2.29 | 18-12-2026 18:58 | 4d775ed | ◆ Remove unnecessary file .cloudflareignore
 v1.2.30 | 18-12-2026 18:59 | ee01919 | ◆ Remove unnecessary file .gitignore
-v1.2.31 | 18-12-2026 18:59 | c48dde4 | ◆ Remove unnecessary file CLOUDFLARE_KV_SETUP.md
-v1.2.32 | 18-12-2026 18:59 | 2f7027c | ◆ Remove unnecessary file KSA_SUPPLIER_WATCH_AI_HANDOFF.md
+v1.2.31 | 18-12-2026 18:59 | c48dde4 | ◆ Remove CLOUDFLARE_KV_SETUP.md
+v1.2.32 | 18-12-2026 18:59 | 2f7027c | ◆ Remove KSA_SUPPLIER_WATCH handoff
 v1.2.33 | 18-12-2026 18:59 | 987db24 | ◆ Remove unnecessary file PROJECT_CONTEXT.md
 v1.2.34 | 18-12-2026 18:59 | 37f5352 | ◆ Remove unnecessary file fraud/index.html
-v1.2.35 | 18-12-2026 18:59 | f8c4b37 | ◆ Remove unnecessary file functions/api/vote.js
-v1.2.36 | 18-12-2026 19:00 | 6cc30e3 | ◆ Remove unnecessary file functions/api/votes.js
+v1.2.35 | 18-12-2026 18:59 | f8c4b37 | ◆ Remove functions/api/vote.js
+v1.2.36 | 18-12-2026 19:00 | 6cc30e3 | ◆ Remove functions/api/votes.js
 v1.2.37 | 18-12-2026 19:00 | 764169a | ◆ Remove unnecessary file good/index.html
 v1.2.38 | 18-12-2026 19:00 | 82c92c1 | ◆ Remove unnecessary file shared.js
 v1.2.39 | 18-12-2026 19:00 | 29fef93 | ◆ Remove unnecessary file style.css
-v1.2.40 | 18-12-2026 19:01 | 5d2184b | ◆ Remove unnecessary file supplier-extra-info/README.md
-v1.2.41 | 18-12-2026 19:01 | c4ae253 | ◆ Remove unnecessary file supplier-extra-info/data.json
+v1.2.40 | 18-12-2026 19:01 | 5d2184b | ◆ Remove supplier-extra-info/README
+v1.2.41 | 18-12-2026 19:01 | c4ae253 | ◆ Remove supplier-extra-info/data.json
 v1.2.42 | 18-12-2026 19:01 | acc28e0 | ◆ Remove unnecessary file suppliers-info.txt
 v1.2.43 | 18-12-2026 19:01 | db15609 | ◆ Remove unnecessary file wrangler.jsonc
-v1.2.44 | 18-12-2026 19:03 | ae98a4b | ◆ restyle submit page with in-page success popup
-v1.2.45 | 18-12-2026 19:05 | c740613 | ◆ report button links to submit page
-v1.2.46 | 18-12-2026 19:12 | aace27c | ◆ full submit page redesign matching home, reason choices…
+v1.2.44 | 18-12-2026 19:03 | ae98a4b | ◆ Submit restyle, in-page success popup
+v1.2.45 | 18-12-2026 19:05 | c740613 | ◆ report btn links to submit page
+v1.2.46 | 18-12-2026 19:12 | aace27c | ◆ Submit redesign, reason choices
 v1.2.47 | 18-12-2026 19:14 | 5129ecb | ◆ submit page redesign re-push
 v1.2.48 | 18-12-2026 19:20 | eb0976c | ◆ compact submit page matching home scale
-v1.2.49 | 18-12-2026 19:24 | e592487 | ◆ shared external style.css for home and submit
+v1.2.49 | 18-12-2026 19:24 | e592487 | ◆ Shared style.css home+submit
 v1.2.50 | 18-12-2026 19:27 | 555ddbf | ◆ revert external CSS, restore inline styles
 v1.2.51 | 18-12-2026 19:27 | 60a851c | ◆ Remove shared style.css after revert
-v1.2.52 | 18-12-2026 19:30 | 04d833a | ◆ submit header matches home, more reason options, minimal text
-v1.2.53 | 18-12-2026 19:35 | 4312083 | ◆ glowing report button, protect developer photo
-v1.2.54 | 18-12-2026 19:52 | 9bc5f29 | ◆ submit page no email/logo, compact options, home footer
-v1.2.55 | 18-12-2026 19:58 | 53890b3 | ◆ submit options trimmed, theme follows home, title links home
-v1.2.56 | 18-12-2026 20:04 | e75e7dc | ◆ Report Supply Info title, privacy popup style
+v1.2.52 | 18-12-2026 19:30 | 04d833a | ◆ Submit header=home, reasons, minimal
+v1.2.53 | 18-12-2026 19:35 | 4312083 | ◆ Glowing report btn, pfp protected
+v1.2.54 | 18-12-2026 19:52 | 9bc5f29 | ◆ Submit: no email/logo, compact, footer
+v1.2.55 | 18-12-2026 19:58 | 53890b3 | ◆ Submit options, theme, title home link
+v1.2.56 | 18-12-2026 20:04 | e75e7dc | ◆ Report Supply Info title, privacy style
 v1.2.57 | 18-12-2026 20:14 | cb2bc44 | ◆ save theme so dark mode syncs to submit
-v1.2.58 | 18-12-2026 20:28 | feb8c49 | ◆ submit switch animation, privacy popup animation, softer glow
-v1.2.59 | 18-12-2026 20:57 | fd3d385 | ◆ report button thin darker border, soft background animation
-v1.2.60 | 18-12-2026 21:05 | ec9ab58 | ◆ remove leftover back button from submit popup
+v1.2.58 | 18-12-2026 20:28 | feb8c49 | ◆ Submit/privacy popup anim, softer glow
+v1.2.59 | 18-12-2026 20:57 | fd3d385 | ◆ Report btn border, soft bg anim
+v1.2.60 | 18-12-2026 21:05 | ec9ab58 | ◆ Remove submit popup back btn
 v1.2.61 | 18-12-2026 21:12 | 002f692 | ◆ Eid Al Arabia trusted, MGC Tamimi fraud
-v1.2.62 | 18-12-2026 21:20 | 8d8305a | ◆ Bad list descriptions removed, fraud marks added
-v1.2.63 | 18-12-2026 21:25 | 1ffb90f | ◆ submit page responsive for tablet laptop PC
+v1.2.62 | 18-12-2026 21:20 | 8d8305a | ◆ Bad desc removed, fraud marks
+v1.2.63 | 18-12-2026 21:25 | 1ffb90f | ◆ Submit responsive tab/laptop/PC
 v1.2.64 | 18-12-2026 21:44 | 5f9f5c6 | ◆ email title Supply Report [Web]
-v1.2.65 | 18-12-2026 21:51 | 2106bb1 | ◆ remove extra description, sender name Jubail Supply Web
+v1.2.65 | 18-12-2026 21:51 | 2106bb1 | ◆ Extra desc off, sender name set
 v1.2.66 | 18-12-2026 21:53 | d498740 | ◆ sender name Sent from supply website
-v1.2.67 | 18-12-2026 21:56 | ab97ceb | ◆ simple report button, Click here text
+v1.2.67 | 18-12-2026 21:56 | ab97ceb | ◆ simple report btn, Click here text
 
 ── ◆ 19-12-2026 ◆ ──────────────────────────
 v1.3.0  | 19-12-2026 07:01 | e9a5943 | ◆ remove Good 32, rename Moosa Abdul Kareem
@@ -207,262 +207,262 @@ v1.3.1  | 19-12-2026 12:12 | 38c5902 | ◆ smoother dark light switch
 v1.3.2  | 19-12-2026 12:26 | e753679 | ◆ magical spreading theme switch
 v1.3.3  | 19-12-2026 13:55 | a9b7cbe | ◆ add Era Arabia Good 61, updated 19 Dec
 v1.3.4  | 19-12-2026 14:55 | 38e5edb | ◆ add JAK Supply Good 62
-v1.3.5  | 19-12-2026 16:45 | 0955ee8 | ◆ Mark trusted suppliers, add Deematech and Falcom United
-v1.3.6  | 19-12-2026 19:22 | 233dbf0 | ◆ Add Accel Service to good suppliers
-v1.3.7  | 19-12-2026 19:55 | 9776741 | ◆ Add MIS - Manal Industrial Service to good suppliers
-v1.3.8  | 19-12-2026 20:03 | b82305c | ◆ Restyle add suppliers button
-v1.3.9  | 19-12-2026 20:06 | c4a818b | ◆ Simplify add suppliers button
-v1.3.10 | 19-12-2026 20:15 | 81ee34f | ◆ Mute report button colours
-v1.3.11 | 19-12-2026 20:23 | 20fceff | ◆ Renew theme animation, report button shadow
+v1.3.5  | 19-12-2026 16:45 | 0955ee8 | ◆ Trusted marks, Deematech/Falcom Good
+v1.3.6  | 19-12-2026 19:22 | 233dbf0 | ◆ Accel Service to good
+v1.3.7  | 19-12-2026 19:55 | 9776741 | ◆ MIS - Manal Industrial Service Good
+v1.3.8  | 19-12-2026 20:03 | b82305c | ◆ Restyle add btn
+v1.3.9  | 19-12-2026 20:06 | c4a818b | ◆ Simplify add btn
+v1.3.10 | 19-12-2026 20:15 | 81ee34f | ◆ Mute report btn colours
+v1.3.11 | 19-12-2026 20:23 | 20fceff | ◆ Theme anim renewed, report shadow
 v1.3.12 | 19-12-2026 20:29 | 2eb0a1f | ◆ Keep scroll position on Good/Bad switch
-v1.3.13 | 19-12-2026 20:38 | f8ca7f7 | ◆ Capitalise Good supplier names 5 32 38
+v1.3.13 | 19-12-2026 20:38 | f8ca7f7 | ◆ Capitalise Good names 5 32 38
 v1.3.14 | 19-12-2026 20:46 | 2ff7900 | ◆ Move Skywalk to good, capitalise names
-v1.3.15 | 19-12-2026 20:58 | b430f9b | ◆ Add Hassan Al Aithan Contracting Ltd to good
+v1.3.15 | 19-12-2026 20:58 | b430f9b | ◆ Hassan Al Aithan Contracting Good
 v1.3.16 | 19-12-2026 21:06 | 6e84667 | ◆ Capitalise Bad names, add GCC Supply
-v1.3.17 | 19-12-2026 21:37 | f9733e0 | ◆ Update INDEX Supply description
-v1.3.18 | 19-12-2026 21:42 | 055b540 | ◆ Add JB Global to good suppliers
-v1.3.19 | 19-12-2026 22:13 | 8a7cfea | ◆ Mark GCC Supply trusted
-v1.3.20 | 19-12-2026 22:17 | 0f78afe | ◆ Mark Golden Zone Green Dot Falcom United SHAMLAL trusted
-v1.3.21 | 19-12-2026 22:33 | 4525f4c | ◆ Remove duplicate search clear button
-v1.3.22 | 19-12-2026 22:35 | 90e13a7 | ◆ Mark Amplitude trusted
-v1.3.23 | 19-12-2026 22:39 | 77d40cb | ◆ Add Safa Supply to good suppliers
-v1.3.24 | 19-12-2026 22:43 | 48cc363 | ◆ Add matched supplier phone numbers
-v1.3.25 | 19-12-2026 22:46 | 118ef65 | ◆ Add second supplier phone numbers
-v1.3.26 | 19-12-2026 22:51 | 60aee06 | ◆ Rearrange expanded supplier details
+v1.3.17 | 19-12-2026 21:37 | f9733e0 | ◆ Update INDEX Supply desc
+v1.3.18 | 19-12-2026 21:42 | 055b540 | ◆ JB Global to good
+v1.3.19 | 19-12-2026 22:13 | 8a7cfea | ◆ GCC Supply trusted
+v1.3.20 | 19-12-2026 22:17 | 0f78afe | ◆ Golden/Green/Falcom/SHAMLAL trusted
+v1.3.21 | 19-12-2026 22:33 | 4525f4c | ◆ Remove duplicate search clear btn
+v1.3.22 | 19-12-2026 22:35 | 90e13a7 | ◆ Amplitude trusted
+v1.3.23 | 19-12-2026 22:39 | 77d40cb | ◆ Safa Supply to good
+v1.3.24 | 19-12-2026 22:43 | 48cc363 | ◆ Matched phone numbers
+v1.3.25 | 19-12-2026 22:46 | 118ef65 | ◆ Second phone numbers
+v1.3.26 | 19-12-2026 22:51 | 60aee06 | ◆ Rearrange expanded details
 v1.3.27 | 19-12-2026 22:57 | e1292fd | ◆ Prefill report mistakes on submit page
 v1.3.28 | 19-12-2026 23:03 | 9dd7afc | ◆ Fix BHARCO name
-v1.3.29 | 19-12-2026 23:04 | b60d76f | ◆ Mark BHARCO trusted
+v1.3.29 | 19-12-2026 23:04 | b60d76f | ◆ BHARCO trusted
 
 ── ◆ 20-12-2026 ◆ ──────────────────────────
-v1.4.0  | 20-12-2026 05:16 | b99f60f | ◆ Remove Sinopec from bad suppliers
-v1.4.1  | 20-12-2026 05:17 | 6106f89 | ◆ Remove MEG Mubadala from bad suppliers
-v1.4.2  | 20-12-2026 05:20 | 3109c6e | ◆ Add Red Allied International to bad suppliers
-v1.4.3  | 20-12-2026 05:25 | bcc2cd5 | ◆ Add Delta Gulf Contracting Co to good suppliers
-v1.4.4  | 20-12-2026 05:26 | 1cbd50f | ◆ Add Delta Gulf phone numbers
+v1.4.0  | 20-12-2026 05:16 | b99f60f | ◆ Remove Sinopec from bad
+v1.4.1  | 20-12-2026 05:17 | 6106f89 | ◆ Remove MEG Mubadala from bad
+v1.4.2  | 20-12-2026 05:20 | 3109c6e | ◆ Red Allied International Bad
+v1.4.3  | 20-12-2026 05:25 | bcc2cd5 | ◆ Delta Gulf Contracting Co Good
+v1.4.4  | 20-12-2026 05:26 | 1cbd50f | ◆ Delta Gulf phone numbers
 v1.4.5  | 20-12-2026 05:31 | 8c99de0 | ◆ Rename IP Supply
-v1.4.6  | 20-12-2026 05:32 | 6eadb5b | ◆ Add IP channel and maps links
-v1.4.7  | 20-12-2026 05:35 | 483ad66 | ◆ Remove SINOHYDRO from bad suppliers
-v1.4.8  | 20-12-2026 05:44 | ddbee27 | ◆ Update bad supplier names and descriptions
+v1.4.6  | 20-12-2026 05:32 | 6eadb5b | ◆ IP channel and maps links
+v1.4.7  | 20-12-2026 05:35 | 483ad66 | ◆ Remove SINOHYDRO from bad
+v1.4.8  | 20-12-2026 05:44 | ddbee27 | ◆ Update bad names and desc
 v1.4.9  | 20-12-2026 05:46 | 473615e | ◆ Rename EAC to Target Future
 v1.4.10 | 20-12-2026 05:56 | 06532f3 | ◆ Remove SHAMLAL trusted label
-v1.4.11 | 20-12-2026 14:26 | caa651b | ◆ Mark Grabi Al Jubail as trusted
-v1.4.12 | 20-12-2026 14:29 | ae01457 | ◆ Add Grabi Al Jubail description
+v1.4.11 | 20-12-2026 14:26 | caa651b | ◆ Grabi Al Jubail as trusted
+v1.4.12 | 20-12-2026 14:29 | ae01457 | ◆ Grabi Al Jubail desc
 v1.4.13 | 20-12-2026 14:35 | 00cb0b9 | ◆ Rename Good #12 to EGC - Eternity Gulf Co.
-v1.4.14 | 20-12-2026 16:41 | e03f7ab | ◆ Add Aqua Tech Con. Est to Good suppliers
-v1.4.15 | 20-12-2026 19:54 | df63005 | ◆ Add salary-delayed note to MAAS Industrial Service
+v1.4.14 | 20-12-2026 16:41 | e03f7ab | ◆ Aqua Tech Con. Est to Good
+v1.4.15 | 20-12-2026 19:54 | df63005 | ◆ MAAS salary-delay note
 v1.4.16 | 20-12-2026 20:01 | 0a466a2 | ◆ Developer pfp 5:4 rounded, MAAS location
 v1.4.17 | 20-12-2026 20:06 | 8ace18d | ◆ Make developer pfp vertical 5:4 portrait
-v1.4.18 | 20-12-2026 20:08 | 6eda292 | ◆ Replace pfp rotating border with blue light sweep animation
-v1.4.19 | 20-12-2026 20:14 | 99b1a44 | ◆ Thinner pfp border, Good/Bad theme accent, compact developer…
-v1.4.20 | 20-12-2026 20:22 | 598b015 | ◆ Continuous pulse pfp glow, roomier developer card shifted…
-v1.4.21 | 20-12-2026 21:01 | 8496928 | ◆ Profile card: smaller tighter contact lines, data shifted…
-v1.4.22 | 20-12-2026 21:31 | 261f1ea | ◆ Update developer card animation and style
-v1.4.23 | 20-12-2026 21:44 | 85ab2ea | ◆ Update developer card animation and scroll spacer
-v1.4.24 | 20-12-2026 21:49 | 1466f49 | ◆ Fix scroll-spacer blank space on Good/Bad switch
-v1.4.25 | 20-12-2026 21:56 | 3972030 | ◆ Developer card icons aligned, zero-gravity bouncing ball…
-v1.4.26 | 20-12-2026 22:02 | 822caac | ◆ Slow profile card bouncing ball
-v1.4.27 | 20-12-2026 22:07 | c40db43 | ◆ Slow profile card ball, remove bounce effects
-v1.4.28 | 20-12-2026 22:20 | f2c9ce6 | ◆ Profile card: name-only alignment, second slower ball with…
-v1.4.29 | 20-12-2026 22:25 | 379eda1 | ◆ Profile card balls: slower, 30%/5% clip, solid 10% no rim
-v1.4.30 | 20-12-2026 22:34 | 96aaeb4 | ◆ Remove gap before developer name in profile card
-v1.4.31 | 20-12-2026 22:36 | 7756dc5 | ◆ Slow profile card balls, adjust clip
+v1.4.18 | 20-12-2026 20:08 | 6eda292 | ◆ Pfp border: blue light sweep
+v1.4.19 | 20-12-2026 20:14 | 99b1a44 | ◆ Thin pfp border, accent, compact card
+v1.4.20 | 20-12-2026 20:22 | 598b015 | ◆ Pulse pfp glow, roomier dev card
+v1.4.21 | 20-12-2026 21:01 | 8496928 | ◆ Profile: tight contact lines
+v1.4.22 | 20-12-2026 21:31 | 261f1ea | ◆ Update dev card anim and style
+v1.4.23 | 20-12-2026 21:44 | 85ab2ea | ◆ Dev card anim + scroll spacer
+v1.4.24 | 20-12-2026 21:49 | 1466f49 | ◆ Fix scroll-spacer blank on switch
+v1.4.25 | 20-12-2026 21:56 | 3972030 | ◆ Dev icons aligned, bouncing ball
+v1.4.26 | 20-12-2026 22:02 | 822caac | ◆ Slow profile bouncing ball
+v1.4.27 | 20-12-2026 22:07 | c40db43 | ◆ Slow profile ball, bounce off
+v1.4.28 | 20-12-2026 22:20 | f2c9ce6 | ◆ Profile: name align, 2nd ball
+v1.4.29 | 20-12-2026 22:25 | 379eda1 | ◆ Profile balls: slow, clip, solid
+v1.4.30 | 20-12-2026 22:34 | 96aaeb4 | ◆ Dev name top gap removed
+v1.4.31 | 20-12-2026 22:36 | 7756dc5 | ◆ Slow profile balls, adjust clip
 v1.4.32 | 20-12-2026 22:38 | 3bf6279 | ◆ Fix formatting in README footer
 v1.4.33 | 20-12-2026 22:39 | a26f1ea | ◆ Fix formatting in README.md
-v1.4.34 | 20-12-2026 22:49 | 01a6656 | ◆ Clip big profile ball to 10%, space and align footer
-v1.4.35 | 20-12-2026 22:55 | ca7581a | ◆ Lift developer card text, add rotating title typing animation
+v1.4.34 | 20-12-2026 22:49 | 01a6656 | ◆ Big ball clip 10%, footer align
+v1.4.35 | 20-12-2026 22:55 | ca7581a | ◆ Dev text lifted, typing titles
 v1.4.36 | 20-12-2026 23:01 | e95ce89 | ◆ Fix footer layout, remove privacy dot
-v1.4.37 | 20-12-2026 23:11 | 5c09fb8 | ◆ Popup button margin, footer gap and text
-v1.4.38 | 20-12-2026 23:24 | 678b489 | ◆ Move supplier lists to supplylist/good.js and…
-v1.4.39 | 20-12-2026 23:39 | 2c0c11b | ◆ Add Suhana Global to Good suppliers (#74)
-v1.4.40 | 20-12-2026 23:43 | 1a38b58 | ◆ Add Highness Development (Good #75) and Arab Planet Cont.…
-v1.4.41 | 20-12-2026 23:49 | 2599e5a | ◆ Cache-bust supplier list scripts so new entries load
-v1.4.42 | 20-12-2026 23:56 | 4ab65ea | ◆ Popup: information accuracy warning in red bold
+v1.4.37 | 20-12-2026 23:11 | 5c09fb8 | ◆ Popup btn margin, footer gap and text
+v1.4.38 | 20-12-2026 23:24 | 678b489 | ◆ Lists to supplylist/good.js+bad.js
+v1.4.39 | 20-12-2026 23:39 | 2c0c11b | ◆ Suhana Global to Good (#74)
+v1.4.40 | 20-12-2026 23:43 | 1a38b58 | ◆ Highness Good, Arab Planet Bad
+v1.4.41 | 20-12-2026 23:49 | 2599e5a | ◆ Cache-bust list scripts
+v1.4.42 | 20-12-2026 23:56 | 4ab65ea | ◆ Popup accuracy warning red bold
 
 ── ◆ 21-12-2026 ◆ ──────────────────────────
-v1.5.0  | 21-12-2026 00:04 | 7ee487d | ◆ Popup: centre accuracy note, update warning text
-v1.5.1  | 21-12-2026 00:15 | 41e952c | ◆ Motto, popup header and larger accuracy note
+v1.5.0  | 21-12-2026 00:04 | 7ee487d | ◆ Popup accuracy note centred
+v1.5.1  | 21-12-2026 00:15 | 41e952c | ◆ Motto, popup header, accuracy note
 v1.5.2  | 21-12-2026 00:20 | 8f5c541 | ◆ Popup header: Important Notice
-v1.5.3  | 21-12-2026 00:33 | e91d96d | ◆ Add Gulf Island Supply (Good #76) and Source Experts Con.…
-v1.5.4  | 21-12-2026 00:35 | 0502007 | ◆ Add MZZ Supply (Good #77)
-v1.5.5  | 21-12-2026 00:37 | a3c6261 | ◆ Add Blue Lines (Good #78)
-v1.5.6  | 21-12-2026 00:38 | 4231051 | ◆ Add SMB Requirements (Good #79)
-v1.5.7  | 21-12-2026 00:40 | 3c49eaf | ◆ Mark Arab Planet Cont. Co. LLC (Bad #103) as fraud
+v1.5.3  | 21-12-2026 00:33 | e91d96d | ◆ Gulf Island/Source Experts Good
+v1.5.4  | 21-12-2026 00:35 | 0502007 | ◆ MZZ Supply (Good #77)
+v1.5.5  | 21-12-2026 00:37 | a3c6261 | ◆ Blue Lines (Good #78)
+v1.5.6  | 21-12-2026 00:38 | 4231051 | ◆ SMB Requirements (Good #79)
+v1.5.7  | 21-12-2026 00:40 | 3c49eaf | ◆ Arab Planet Bad FRAUD
 v1.5.8  | 21-12-2026 00:43 | 797fdf1 | ◆ Move Blue Lines to Bad list (#105)
-v1.5.9  | 21-12-2026 00:47 | 2c401e3 | ◆ Add Mechsolvix Gen Con. Est. and BLUETECH Pro Con. Co. (Good…
-v1.5.10 | 21-12-2026 00:51 | 189b751 | ◆ Move Allied Star to Good #81, add EYC - ESHRAQA Supply Bad…
-v1.5.11 | 21-12-2026 00:56 | b8f623c | ◆ Add GREEN BD Supply (Good #82)
-v1.5.12 | 21-12-2026 01:02 | 2f34821 | ◆ Add SUMOUO - Al-Tanfeethe Con. Co. Ltd Bad #106 fraud
-v1.5.13 | 21-12-2026 01:14 | a9f55d5 | ◆ Add (Don't Call) beside profile card number in accent colour
-v1.5.14 | 21-12-2026 07:07 | 5d1312d | ◆ Make profile title dot a live pulsing indicator aligned with…
-v1.5.15 | 21-12-2026 07:17 | 816b73b | ◆ Mark Taj Engineering trusted, add Actron Global Good #83…
-v1.5.16 | 21-12-2026 07:19 | 4b18517 | ◆ Add description to Arab Planet Cont. Co. LLC Bad #102
-v1.5.17 | 21-12-2026 08:32 | e53052b | ◆ Add Safwan Supply Good #84 trusted
-v1.5.18 | 21-12-2026 08:42 | 2347090 | ◆ Rename Al AMANA Contracting CO to AI Amana Con Co
-v1.5.19 | 21-12-2026 09:05 | 6c2a84d | ◆ Add Moana Al Arabia ◆ Bad #107
-v1.5.20 | 21-12-2026 10:08 | 043216f | ◆ Show Location, Total Supplies and Updated info cards
-v1.5.21 | 21-12-2026 10:17 | cabbc9d | ◆ Add language selector with Bangla, Hindi and Urdu translations
-v1.5.22 | 21-12-2026 10:30 | dd40fdd | ◆ One-line motto, better Urdu font, translated submit page…
-v1.5.23 | 21-12-2026 10:46 | 3a4b840 | ◆ Language fonts, motto gap, noscript card, Urdu card order
-v1.5.24 | 21-12-2026 10:51 | 07846f0 | ◆ Urdu info cards RTL order, Urdu and Bangla native numerals…
-v1.5.25 | 21-12-2026 11:41 | 80e95fd | ◆ English-only red noscript warning card, offline service…
-v1.5.26 | 21-12-2026 11:44 | c7058a1 | ◆ Fix Join Us button in Urdu RTL: mirror position, padding…
-v1.5.27 | 21-12-2026 11:50 | f3d646e | ◆ Adaptive browser theme-color for Good/Bad and light/dark
-v1.5.28 | 21-12-2026 18:26 | 6df9f19 | ◆ Add Sunrise Supply to Good list
-v1.5.29 | 21-12-2026 18:30 | 7e7b60e | ◆ Add Sunrise Supply to Good list
-v1.5.30 | 21-12-2026 22:15 | abb675c | ◆ Unique-IP view counter via Cloudflare Worker
-v1.5.31 | 21-12-2026 22:23 | be98858 | ◆ Add search analytics logging and New badge for recently…
-v1.5.32 | 21-12-2026 22:28 | 06a5782 | ◆ Remove recently added badge
-v1.5.33 | 21-12-2026 22:39 | 5facf6e | ◆ Add Zakiya alt name to BHARCO
-v1.5.34 | 21-12-2026 23:21 | 37a9f74 | ◆ Report popup on home + duplicate report guard
-v1.5.35 | 21-12-2026 23:37 | 290e74a | ◆ Fix report button font, no popup autofocus, 2/hour popup…
+v1.5.9  | 21-12-2026 00:47 | 2c401e3 | ◆ Mechsolvix/BLUETECH Good
+v1.5.10 | 21-12-2026 00:51 | 189b751 | ◆ Allied Star Good, EYC Bad
+v1.5.11 | 21-12-2026 00:56 | b8f623c | ◆ GREEN BD Supply (Good #82)
+v1.5.12 | 21-12-2026 01:02 | 2f34821 | ◆ SUMOUO Bad FRAUD
+v1.5.13 | 21-12-2026 01:14 | a9f55d5 | ◆ (Don't Call) by profile no.
+v1.5.14 | 21-12-2026 07:07 | 5d1312d | ◆ Profile dot live pulse
+v1.5.15 | 21-12-2026 07:17 | 816b73b | ◆ Taj trusted, Actron Global Good
+v1.5.16 | 21-12-2026 07:19 | 4b18517 | ◆ Arab Planet desc added
+v1.5.17 | 21-12-2026 08:32 | e53052b | ◆ Safwan Supply Good #84 trusted
+v1.5.18 | 21-12-2026 08:42 | 2347090 | ◆ Al Amana rename
+v1.5.19 | 21-12-2026 09:05 | 6c2a84d | ◆ Moana Al Arabia ◆ Bad #107
+v1.5.20 | 21-12-2026 10:08 | 043216f | ◆ Location/Total/Updated cards
+v1.5.21 | 21-12-2026 10:17 | cabbc9d | ◆ Languages: Bangla/Hindi/Urdu
+v1.5.22 | 21-12-2026 10:30 | dd40fdd | ◆ One-line motto, Urdu font, submit i18n
+v1.5.23 | 21-12-2026 10:46 | 3a4b840 | ◆ Fonts, motto gap, noscript, Urdu order
+v1.5.24 | 21-12-2026 10:51 | 07846f0 | ◆ Urdu RTL cards, native numerals
+v1.5.25 | 21-12-2026 11:41 | 80e95fd | ◆ Noscript card, offline worker
+v1.5.26 | 21-12-2026 11:44 | c7058a1 | ◆ Join Us Urdu RTL fix
+v1.5.27 | 21-12-2026 11:50 | f3d646e | ◆ Theme-color Good/Bad, light/dark
+v1.5.28 | 21-12-2026 18:26 | 6df9f19 | ◆ Sunrise Supply to Good list
+v1.5.29 | 21-12-2026 18:30 | 7e7b60e | ◆ Sunrise Supply to Good list
+v1.5.30 | 21-12-2026 22:15 | abb675c | ◆ Unique-IP counter (Cloudflare)
+v1.5.31 | 21-12-2026 22:23 | be98858 | ◆ Search analytics, New badge
+v1.5.32 | 21-12-2026 22:28 | 06a5782 | ◆ Remove recently badge
+v1.5.33 | 21-12-2026 22:39 | 5facf6e | ◆ Zakiya Alt to BHARCO
+v1.5.34 | 21-12-2026 23:21 | 37a9f74 | ◆ Home report popup, dup guard
+v1.5.35 | 21-12-2026 23:37 | 290e74a | ◆ Report btn font, no autofocus, limit
 v1.5.36 | 21-12-2026 23:47 | 2b6cb3c | ◆ Keep report popup reason chips on one line
-v1.5.37 | 21-12-2026 23:49 | d6cfe03 | ◆ Report limits: 2 popup / 5 submit per 10 minutes
-v1.5.38 | 21-12-2026 23:55 | 9a3362f | ◆ Report limit 1 per 2 minutes both popup and submit
+v1.5.37 | 21-12-2026 23:49 | d6cfe03 | ◆ Report limits 2/5 per 10min
+v1.5.38 | 21-12-2026 23:55 | 9a3362f | ◆ Report limit 1/2min both forms
 
 ── ◆ 22-12-2026 ◆ ──────────────────────────
-v1.6.0  | 22-12-2026 10:43 | 3c375a6 | ◆ Add Five Star Good #86, updated 22 Dec 2026
-v1.6.1  | 22-12-2026 10:44 | 8a98f2f | ◆ Home report popup Good/Bad sliding thumb like submit page
-v1.6.2  | 22-12-2026 10:45 | b348492 | ◆ Report popup accent follows Good/Bad switch
-v1.6.3  | 22-12-2026 10:56 | 810a5b2 | ◆ Add HASSCOM Supply and Zak Cont. Co. to Good list
-v1.6.4  | 22-12-2026 11:00 | 1fe11da | ◆ Match home privacy popup to submit and expand privacy rules
-v1.6.5  | 22-12-2026 11:13 | ad87c7c | ◆ Simplify privacy rules with bold spaced sections
-v1.6.6  | 22-12-2026 11:18 | aee84ef | ◆ Add space below privacy popup title
-v1.6.7  | 22-12-2026 11:29 | 1fef8c0 | ◆ Add MBC Industrial; profile/privacy fixes
-v1.6.8  | 22-12-2026 11:31 | 0141d2b | ◆ Add Technical Experience to Good list
-v1.6.9  | 22-12-2026 11:34 | dd83c69 | ◆ SEO: meta, Open Graph, JSON-LD, robots.txt and sitemap for…
+v1.6.0  | 22-12-2026 10:43 | 3c375a6 | ◆ Five Star Good, updated 22 Dec
+v1.6.1  | 22-12-2026 10:44 | 8a98f2f | ◆ Report popup sliding thumb
+v1.6.2  | 22-12-2026 10:45 | b348492 | ◆ Report popup accent follows tab
+v1.6.3  | 22-12-2026 10:56 | 810a5b2 | ◆ HASSCOM/Zak Cont. Good
+v1.6.4  | 22-12-2026 11:00 | 1fe11da | ◆ Privacy popup matched, rules expanded
+v1.6.5  | 22-12-2026 11:13 | ad87c7c | ◆ Privacy rules simplified
+v1.6.6  | 22-12-2026 11:18 | aee84ef | ◆ Space below privacy popup title
+v1.6.7  | 22-12-2026 11:29 | 1fef8c0 | ◆ MBC Industrial; profile/privacy fixes
+v1.6.8  | 22-12-2026 11:31 | 0141d2b | ◆ Technical Experience to Good list
+v1.6.9  | 22-12-2026 11:34 | dd83c69 | ◆ SEO meta/OG/JSON-LD/robots/sitemap
 v1.6.10 | 22-12-2026 11:34 | 4723da0 | ◆ SEO: target Good Bad supply jubail phrase
-v1.6.11 | 22-12-2026 11:36 | ad3db17 | ◆ SEO: related Jubail supplier search phrases
-v1.6.12 | 22-12-2026 11:41 | 9c4866f | ◆ Add Google site verification meta tag
-v1.6.13 | 22-12-2026 12:09 | 035fd9d | ◆ Add QMC, Zeal, Atlas, Gulf Golden, Pioneer (Good)
-v1.6.14 | 22-12-2026 12:13 | e8b0a7b | ◆ Add Al Amari to Good list
+v1.6.11 | 22-12-2026 11:36 | ad3db17 | ◆ SEO Jubail search phrases
+v1.6.12 | 22-12-2026 11:41 | 9c4866f | ◆ Google site verification meta tag
+v1.6.13 | 22-12-2026 12:09 | 035fd9d | ◆ QMC/Zeal/Atlas/Gulf Golden/Pioneer Good
+v1.6.14 | 22-12-2026 12:13 | e8b0a7b | ◆ Al Amari to Good list
 v1.6.15 | 22-12-2026 12:13 | 7c9373e | ◆ Rename Al Amari to Al Amari Supply
-v1.6.16 | 22-12-2026 12:21 | 1c315a1 | ◆ Remove accuracy warning from welcome popup, fix popup top…
+v1.6.16 | 22-12-2026 12:21 | 1c315a1 | ◆ Accuracy warning off, popup fix
 v1.6.17 | 22-12-2026 12:27 | e8ceea5 | ◆ Welcome popup uses Privacy popup style
-v1.6.18 | 22-12-2026 13:07 | 173d638 | ◆ Add 15 good suppliers (111 Good)
-v1.6.19 | 22-12-2026 13:09 | 6b44a8b | ◆ Rename Ihtimal Company to Ihtimal Cont. Company
+v1.6.18 | 22-12-2026 13:07 | 173d638 | ◆ 15 good (111 Good)
+v1.6.19 | 22-12-2026 13:09 | 6b44a8b | ◆ Ihtimal rename
 v1.6.20 | 22-12-2026 13:12 | 82a75ae | ◆ Rename Impex Ara to Impex Arabia
-v1.6.21 | 22-12-2026 13:26 | 74a646b | ◆ Add Noori Requirements contact number
+v1.6.21 | 22-12-2026 13:26 | 74a646b | ◆ Noori Requirements contact number
 v1.6.22 | 22-12-2026 15:07 | 62c1bbf | ◆ Profile card: big ball clip outside 5%
 v1.6.23 | 22-12-2026 15:13 | de8b260 | ◆ Report popup: top border like notice popup
-v1.6.24 | 22-12-2026 18:50 | 7e2ad6c | ◆ Report result: error red, success home green
-v1.6.25 | 22-12-2026 18:59 | ef4f955 | ◆ Add Alt Name box above Contact info in expanded rows
-v1.6.26 | 22-12-2026 19:07 | b0cb48e | ◆ Add changelog.txt with full version, commit and date history
-v1.6.27 | 22-12-2026 19:15 | 8c3c8d3 | ◆ Trusted label: shield icon replaces tick badge, TRUSTED text…
-v1.6.28 | 22-12-2026 19:15 | 1a6d943 | ◆ Trusted shield icon outline style like Bad FRAUD icon
-v1.6.29 | 22-12-2026 19:18 | de13d4c | ◆ Remove Bin Fahad description from Arabian Falcon
-v1.6.30 | 22-12-2026 19:23 | d30c072 | ◆ Trusted shield badge background matches TRUSTED label blue…
-v1.6.31 | 22-12-2026 19:33 | 94fcf3c | ◆ Smaller expand/collapse button, list number below it…
-v1.6.32 | 22-12-2026 19:45 | 67b0daf | ◆ Footer version, list numbers, label alignment
-v1.6.33 | 22-12-2026 20:01 | 86af079 | ◆ Collapse button + list number aligned
-v1.6.34 | 22-12-2026 20:02 | b057657 | ◆ Submit page footer matches home, Privacy Policy with version…
-v1.6.35 | 22-12-2026 20:06 | 1c1e5ad | ◆ Same footer font on every line, home and submit page
-v1.6.36 | 22-12-2026 20:07 | a290583 | ◆ Footer line gap reduced a little, home and submit
+v1.6.24 | 22-12-2026 18:50 | 7e2ad6c | ◆ Report result colours
+v1.6.25 | 22-12-2026 18:59 | ef4f955 | ◆ Alt Name box in expanded rows
+v1.6.26 | 22-12-2026 19:07 | b0cb48e | ◆ changelog.txt full history
+v1.6.27 | 22-12-2026 19:15 | 8c3c8d3 | ◆ Trusted shield badge + label
+v1.6.28 | 22-12-2026 19:15 | 1a6d943 | ◆ Trusted shield outline style
+v1.6.29 | 22-12-2026 19:18 | de13d4c | ◆ Arabian Falcon desc removed
+v1.6.30 | 22-12-2026 19:23 | d30c072 | ◆ Trusted shield bg = label blue
+v1.6.31 | 22-12-2026 19:33 | 94fcf3c | ◆ Expand btn smaller, number below
+v1.6.32 | 22-12-2026 19:45 | 67b0daf | ◆ Footer version, numbers, labels
+v1.6.33 | 22-12-2026 20:01 | 86af079 | ◆ Collapse btn + list number aligned
+v1.6.34 | 22-12-2026 20:02 | b057657 | ◆ Submit footer=home, Privacy+version
+v1.6.35 | 22-12-2026 20:06 | 1c1e5ad | ◆ Footer font same home+submit
+v1.6.36 | 22-12-2026 20:07 | a290583 | ◆ Footer gap reduced home+submit
 
 ── ◆ 23-12-2026 ◆ ──────────────────────────
-v1.7.0  | 23-12-2026 12:41 | 79db240 | ◆ Submit fix, link check, form honeypot, OG PNG
+v1.7.0  | 23-12-2026 12:41 | 79db240 | ◆ Submit fix, honeypot, OG PNG
 v1.7.1  | 23-12-2026 12:57 | 3acd002 | ◆ Notice popup: 10-min dismissal
-v1.7.2  | 23-12-2026 13:05 | 6c23d2c | ◆ Shareable URL, lazy fonts, filters, PNG icons
-v1.7.3  | 23-12-2026 14:00 | 2a674f5 | ◆ Skywalk alt names added
+v1.7.2  | 23-12-2026 13:05 | 6c23d2c | ◆ Share URL, lazy fonts, filters, icons
+v1.7.3  | 23-12-2026 14:00 | 2a674f5 | ◆ Skywalk alt names
 v1.7.4  | 23-12-2026 14:02 | 130f887 | ◆ DELAY label + filter (3 Good)
-v1.7.5  | 23-12-2026 14:10 | e7a4174 | ◆ Skywalk: two Alt Name boxes
+v1.7.5  | 23-12-2026 14:10 | e7a4174 | ◆ Skywalk: two Alt boxes
 v1.7.6  | 23-12-2026 14:14 | 351a4d8 | ◆ DELAY rows: green tick restored
-v1.7.7  | 23-12-2026 14:24 | 728f086 | ◆ Add WhatsApp channel link for Highness Development
-v1.7.8  | 23-12-2026 17:40 | a913432 | ◆ Channel link text: Click to view on WhatsApp
-v1.7.9  | 23-12-2026 19:18 | c4b3db1 | ◆ WhatsApp filter chip, both tabs
+v1.7.7  | 23-12-2026 14:24 | 728f086 | ◆ Highness WA channel
+v1.7.8  | 23-12-2026 17:40 | a913432 | ◆ Channel text: Click to view on WA
+v1.7.9  | 23-12-2026 19:18 | c4b3db1 | ◆ WA filter chip, both tabs
 v1.7.10 | 23-12-2026 19:29 | b9a92bd | ◆ Filter renamed: Contact
-v1.7.11 | 23-12-2026 23:04 | d84d8b5 | ◆ Smoother theme switch; version links changelog
+v1.7.11 | 23-12-2026 23:04 | d84d8b5 | ◆ Theme switch smoother, version link
 
 ── ◆ 24-12-2026 ◆ ──────────────────────────
-v1.8.0  | 24-12-2026 16:20 | 7c2f7f6 | ◆ Add Kian Arabia Manpower Services ◆ Good #112
-v1.8.1  | 24-12-2026 16:32 | 986b746 | ◆ Add Pacific General Contracting Co. ◆ Good #113
-v1.8.2  | 24-12-2026 16:38 | d8db535 | ◆ Refresh clears search; footer dot not clickable
+v1.8.0  | 24-12-2026 16:20 | 7c2f7f6 | ◆ Kian Arabia Manpower Good
+v1.8.1  | 24-12-2026 16:32 | 986b746 | ◆ Pacific General Contracting Good
+v1.8.2  | 24-12-2026 16:38 | d8db535 | ◆ Refresh clears search, footer dot
 v1.8.3  | 24-12-2026 16:41 | c4255d3 | ◆ Privacy popup scrollbar hidden
-v1.8.4  | 24-12-2026 17:45 | 91eb2a5 | ◆ Safa: alt name, channel, trusted
-v1.8.5  | 24-12-2026 18:51 | 50c5735 | ◆ Add SCC Supply ◆ Bad #108 with alt name Salda Contracting…
-v1.8.6  | 24-12-2026 21:05 | 025e910 | ◆ Add Rowa Al-Jubail ◆ Good #114 with Delay mark
-v1.8.7  | 24-12-2026 21:27 | e0c5a24 | ◆ Kian Arabia Manpower Services: add WhatsApp channel link
+v1.8.4  | 24-12-2026 17:45 | 91eb2a5 | ◆ Safa: Alt, channel, trusted
+v1.8.5  | 24-12-2026 18:51 | 50c5735 | ◆ SCC Supply Bad, alt Salda
+v1.8.6  | 24-12-2026 21:05 | 025e910 | ◆ Rowa Al-Jubail Good DELAY
+v1.8.7  | 24-12-2026 21:27 | e0c5a24 | ◆ Kian Arabia WA channel
 v1.8.8  | 24-12-2026 21:33 | e274870 | ◆ Updated date: 24 Dec 2026
 v1.8.9  | 24-12-2026 21:37 | 65ca604 | ◆ Changelog shortened ◆ separators
 
 v1.8.10 | 24-12-2026 21:38 | 04cb069 | ◆ Changelog header trimmed
 v1.8.11 | 24-12-2026 21:46 | 04659d2 | ◆ Changelog version column aligned
 v1.8.12 | 24-12-2026 21:57 | ca15a05 | ◆ Changelog dates DD-MM-YYYY
-v1.8.13 | 24-12-2026 22:27 | 6c40d07 | ◆ Like/Dislike votes + expanded accent border
+v1.8.13 | 24-12-2026 22:27 | 6c40d07 | ◆ Like/Dislike, expanded border
 v1.8.14 | 24-12-2026 22:38 | 3a2d7bb | ◆ Expanded border corners + lighter accent
 v1.8.15 | 24-12-2026 22:49 | e89402c | ◆ Unlike / un-dislike vote toggle
-v1.8.16 | 24-12-2026 23:05 | 7334761 | ◆ Navbar menu: PDF, copy lists, QR; views card
+v1.8.16 | 24-12-2026 23:05 | 7334761 | ◆ Navbar PDF/copy/QR, views card
 v1.8.17 | 24-12-2026 23:06 | fdc385d | ◆ Navbar menu style like language tab
-v1.8.18 | 24-12-2026 23:16 | 960e778 | ◆ Views on author card; modern PDF; nav tap animation
-v1.8.19 | 24-12-2026 23:32 | 9c93c39 | ◆ Simple 2-column PDF; navbar animation
-v1.8.20 | 24-12-2026 23:52 | 276102d | ◆ Nav right; PDF QR + gray lines; no button copy
+v1.8.18 | 24-12-2026 23:16 | 960e778 | ◆ Views on card, PDF, nav anim
+v1.8.19 | 24-12-2026 23:32 | 9c93c39 | ◆ Simple 2-column PDF; navbar anim
+v1.8.20 | 24-12-2026 23:52 | 276102d | ◆ Nav right, PDF QR, no btn copy
 v1.8.21 | 24-12-2026 23:59 | c6e8414 | ◆ PDF Excel bands soft green/yellow
 
 ── ◆ 25-12-2026 ◆ ──────────────────────────
 v1.9.0  | 25-12-2026 00:03 | 5b3e4ce | ◆ PDF name good-bad-supply-info.pdf
-v1.9.1  | 25-12-2026 00:07 | 50b6624 | ◆ PDF lighter bands, gray gap rows, no footer dash
+v1.9.1  | 25-12-2026 00:07 | 50b6624 | ◆ PDF bands lighter, no footer dash
 v1.9.2  | 25-12-2026 00:18 | 033449a | ◆ PDF neutral bands both lists; footer note
-v1.9.3  | 25-12-2026 00:27 | ef19a7d | ◆ PDF grey bands, QR border, footer visit text
-v1.9.4  | 25-12-2026 00:30 | 2466cc8 | ◆ PDF scan caption, coloured titles, no visit text
+v1.9.3  | 25-12-2026 00:27 | ef19a7d | ◆ PDF bands/QR/footer text
+v1.9.4  | 25-12-2026 00:30 | 2466cc8 | ◆ PDF caption/titles, no visit text
 v1.9.5  | 25-12-2026 00:31 | e15be97 | ◆ PDF footer gap adjusted
-v1.9.6  | 25-12-2026 00:40 | 8486570 | ◆ PDF QR border 0.3x, author metadata, protected
-v1.9.7  | 25-12-2026 00:45 | a5532ce | ◆ PDF lighter bands, QR border 0.1x, trace link
+v1.9.6  | 25-12-2026 00:40 | 8486570 | ◆ PDF QR 0.3x, metadata, protected
+v1.9.7  | 25-12-2026 00:45 | a5532ce | ◆ PDF bands, QR 0.1x, trace link
 v1.9.8  | 25-12-2026 07:20 | 8f24ad5 | ◆ PDF footer lower, smaller QR, note updated
-v1.9.9  | 25-12-2026 07:33 | 6418af1 | ◆ PDF footer even gaps, QR border faded, total in name
-v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme on card, print + copy format
-v1.9.11 | 25-12-2026 08:25 | 688e574 | ◆ Print footer + QR, tracer, PDF underline fix
+v1.9.9  | 25-12-2026 07:33 | 6418af1 | ◆ PDF footer gaps, QR faded, total name
+v1.9.10 | 25-12-2026 07:59 | 5df5ae4 | ◆ Views top-left, theme card, print/copy
+v1.9.11 | 25-12-2026 08:25 | 688e574 | ◆ Print footer/QR/tracer, PDF fix
 v1.9.12 | 25-12-2026 08:41 | a908543 | ◆ Print: no extra blank page (Letter/A4)
-v1.9.13 | 25-12-2026 08:56 | f37beb7 | ◆ Print header gap, vote buttons faint/solid
+v1.9.13 | 25-12-2026 08:56 | f37beb7 | ◆ Print header gap, vote btns faint/solid
 v1.9.14 | 25-12-2026 09:01 | 565b637 | ◆ Mawaz + Petropan Bad, EGT untrusted
-v1.9.15 | 25-12-2026 09:05 | 34c9b9e | ◆ Vote above Alt Name, theme accent corner
-v1.9.16 | 25-12-2026 09:06 | de779f6 | ◆ Theme button circle accent bg
-v1.9.17 | 25-12-2026 09:39 | 2659f7e | ◆ Mawaz Al Arabia marked FRAUD
-v1.9.18 | 25-12-2026 09:43 | 5a3209a | ◆ Theme button circle smaller
+v1.9.15 | 25-12-2026 09:05 | 34c9b9e | ◆ Vote above Alt, theme accent corner
+v1.9.16 | 25-12-2026 09:06 | de779f6 | ◆ Theme btn circle accent bg
+v1.9.17 | 25-12-2026 09:39 | 2659f7e | ◆ Mawaz Al Arabia FRAUD
+v1.9.18 | 25-12-2026 09:43 | 5a3209a | ◆ Theme btn circle smaller
 v1.9.19 | 25-12-2026 09:46 | 155967c | ◆ Theme circle smaller, outline only
-v1.9.20 | 25-12-2026 09:49 | 30b8d4a | ◆ Theme circle inset, outline 30% transparent
-v1.9.21 | 25-12-2026 10:04 | 5ca9fdf | ◆ Copy lists: plain names, code labels, divider
+v1.9.20 | 25-12-2026 09:49 | 30b8d4a | ◆ Theme circle inset, outline 30%
+v1.9.21 | 25-12-2026 10:04 | 5ca9fdf | ◆ Copy: plain names, labels, divider
 v1.9.22 | 25-12-2026 10:15 | 7eef445 | ◆ Private search analytics page (Muaz only)
-v1.9.23 | 25-12-2026 11:10 | b9eabe5 | ◆ EYC - ESHRAQA Supply marked FRAUD
+v1.9.23 | 25-12-2026 11:10 | b9eabe5 | ◆ EYC - ESHRAQA Supply FRAUD
 v1.9.24 | 25-12-2026 11:15 | ebefb15 | ◆ Report popup defaults to same Good/Bad
 v1.9.25 | 25-12-2026 14:45 | cf29fbb | ◆ Skyme moved Bad to Good
 v1.9.26 | 25-12-2026 15:36 | 2fdf308 | ◆ Skyme moved Good to Bad, votes 1/4
 v1.9.27 | 25-12-2026 15:41 | ebb9dfe | ◆ Bad expanded panel background fainter
-v1.9.28 | 25-12-2026 16:30 | 921e8dd | ◆ SKC WhatsApp channel link added
-v1.9.29 | 25-12-2026 16:34 | 752a1a1 | ◆ WhatsApp channels added, Globex/Ramz/Future Tech Good
-v1.9.30 | 25-12-2026 16:36 | 88f9c6d | ◆ Al Amari Supply alt name AACC added
-v1.9.31 | 25-12-2026 16:41 | 086ec34 | ◆ Globex description added, AACC Good entry removed
-v1.9.32 | 25-12-2026 16:44 | ca4167d | ◆ RAMS removed, Ramz United alt name RAMS
-v1.9.33 | 25-12-2026 17:01 | b05a9ec | ◆ Hassan/Aqua Tech WhatsApp channels added
-v1.9.34 | 25-12-2026 17:07 | cebe28f | ◆ Al Mirza channel added, Fusion Supply Good
-v1.9.35 | 25-12-2026 17:12 | 7ee2088 | ◆ Asian Innovation/Skywalk/Kalma WhatsApp channels added
-v1.9.36 | 25-12-2026 17:18 | 733e6fa | ◆ EGT alt name Eid H. Rashid Contracting Co. Ltd
-v1.9.37 | 25-12-2026 17:27 | 4dddf28 | ◆ Shohag Supply trusted, Mainuddin Supply Good
-v1.9.38 | 25-12-2026 17:32 | a7f2e44 | ◆ Shohag alt name casing fixed
+v1.9.28 | 25-12-2026 16:30 | 921e8dd | ◆ SKC WA channel
+v1.9.29 | 25-12-2026 16:34 | 752a1a1 | ◆ WA channels, Globex/Ramz/Future Good
+v1.9.30 | 25-12-2026 16:36 | 88f9c6d | ◆ Al Amari Supply Alt AACC
+v1.9.31 | 25-12-2026 16:41 | 086ec34 | ◆ Globex desc, AACC entry removed
+v1.9.32 | 25-12-2026 16:44 | ca4167d | ◆ RAMS removed, Ramz United Alt RAMS
+v1.9.33 | 25-12-2026 17:01 | b05a9ec | ◆ Hassan/Aqua Tech WA channels
+v1.9.34 | 25-12-2026 17:07 | cebe28f | ◆ Al Mirza channel, Fusion Supply Good
+v1.9.35 | 25-12-2026 17:12 | 7ee2088 | ◆ Asian/Skywalk/Kalma WA channels
+v1.9.36 | 25-12-2026 17:18 | 733e6fa | ◆ EGT alt Eid H. Rashid Cont. Ltd
+v1.9.37 | 25-12-2026 17:27 | 4dddf28 | ◆ Shohag trusted, Mainuddin Good
+v1.9.38 | 25-12-2026 17:32 | a7f2e44 | ◆ Shohag Alt casing fixed
 v1.9.39 | 25-12-2026 17:34 | 37802f0 | ◆ Dhi Altaitir Establishment Good, DELAY
 v1.9.40 | 25-12-2026 17:36 | f312055 | ◆ DHI Altaitir Establishment name fixed
-v1.9.41 | 25-12-2026 17:38 | dbab80b | ◆ Al Amari Supply marked TRUSTED
-v1.9.42 | 25-12-2026 17:40 | a281a81 | ◆ PDF Alt Name lines added
-v1.9.43 | 25-12-2026 18:14 | 3dfab09 | ◆ FAB Supply Good, alt name added
-v1.9.44 | 25-12-2026 18:16 | 9d609e8 | ◆ FAB Supply marked DELAY
-v1.9.45 | 25-12-2026 19:46 | 8b47fdb | ◆ Al Tamer Good, WhatsApp channel added
+v1.9.41 | 25-12-2026 17:38 | dbab80b | ◆ Al Amari Supply TRUSTED
+v1.9.42 | 25-12-2026 17:40 | a281a81 | ◆ PDF Alt lines
+v1.9.43 | 25-12-2026 18:14 | 3dfab09 | ◆ FAB Supply Good, Alt
+v1.9.44 | 25-12-2026 18:16 | 9d609e8 | ◆ FAB Supply DELAY
+v1.9.45 | 25-12-2026 19:46 | 8b47fdb | ◆ Al Tamer Good, WA channel
 v1.9.46 | 25-12-2026 19:48 | 7cf0a76 | ◆ Changelog header + alignment fixed
-v1.9.47 | 25-12-2026 19:53 | 1fe4a68 | ◆ Changelog date divider for 25-12-2026 added
-v1.9.48 | 25-12-2026 20:48 | 77ea2a7 | ◆ Supplier descriptions shortened
-v1.9.49 | 25-12-2026 21:27 | 4b0d657 | ◆ Long supplier names shortened, originals as Alt Name
+v1.9.47 | 25-12-2026 19:53 | 1fe4a68 | ◆ Changelog 25-12-2026 divider
+v1.9.48 | 25-12-2026 20:48 | 77ea2a7 | ◆ Supplier desc shortened
+v1.9.49 | 25-12-2026 21:27 | 4b0d657 | ◆ Long names short, originals Alt
 v1.9.50 | 25-12-2026 21:29 | f803ec5 | ◆ Contracting shortened to Cont., not Const.
-v1.9.51 | 25-12-2026 21:30 | bbb8033 | ◆ Services kept full in supplier names
+v1.9.51 | 25-12-2026 21:30 | bbb8033 | ◆ Services kept full in names
 v1.9.52 | 25-12-2026 21:36 | 4303efa | ◆ Contracting/Company shortened to Cont./Co.
 v1.9.53 | 25-12-2026 22:01 | 0a36d1a | ◆ IP/MIS/DHI/Kian names shortened
-v1.9.54 | 25-12-2026 22:05 | 9ba1c7a | ◆ SUMOUO/Adnoc/Utilities/Multi Nova names shortened
+v1.9.54 | 25-12-2026 22:05 | 9ba1c7a | ◆ SUMOUO/Adnoc/Utilities/Multi Nova short
 v1.9.55 | 25-12-2026 22:19 | fa92430 | ◆ Al Amana renamed to Al Amana Cont. Co.
-v1.9.56 | 25-12-2026 22:30 | aa7d2b4 | ◆ Good names/alt names cleaned, Era Arabia trusted
+v1.9.56 | 25-12-2026 22:30 | aa7d2b4 | ◆ Good names/alts clean, Era trusted
 v1.9.57 | 25-12-2026 22:43 | 46e635d | ◆ Search filter chips made more compact
-v1.9.58 | 25-12-2026 22:57 | 90f53c9 | ◆ Urdu navbar fixed, theme icon only, filters centred, status cards resized
-v1.9.59 | 25-12-2026 23:06 | bb2f606 | ◆ Status cards fitted, date 25 Dec 2026, filters evenly spaced
-v1.9.60 | 25-12-2026 23:14 | d8d71b0 | ◆ Copy lists include Alt Names in quote style
+v1.9.58 | 25-12-2026 22:57 | 90f53c9 | ◆ Urdu nav, theme icon, filters, cards
+v1.9.59 | 25-12-2026 23:06 | bb2f606 | ◆ Cards fitted, date, filters spaced
+v1.9.60 | 25-12-2026 23:14 | d8d71b0 | ◆ Copy Alt Names quote style
 
 ── ◆ 26-12-2026 ◆ ──────────────────────────
 v1.10.0 | 26-12-2026 05:09 | ec22172 | ◆ Copy lists: main name only, no Alt Names
-v1.10.1 | 26-12-2026 06:51 | 39ae067 | ◆ Eastern Link Alt Name removed
+v1.10.1 | 26-12-2026 06:51 | 39ae067 | ◆ Eastern Link Alt removed
 v1.10.2 | 26-12-2026 06:58 | 1dbd614 | ◆ Copy lists: divider top and bottom
 v1.10.3 | 26-12-2026 07:02 | 4a8946c | ◆ Copy Bad header: Bad Suppliers
 v1.10.4 | 26-12-2026 07:25 | 647d350 | ◆ Navbar PDF/Copy options get latest label
@@ -471,47 +471,48 @@ v1.10.6 | 26-12-2026 07:31 | b91c82a | ◆ Navbar QR option gets red scan label
 v1.10.7 | 26-12-2026 07:31 | bc35f86 | ◆ Navbar scan label fixed red
 v1.10.8 | 26-12-2026 07:32 | fc10740 | ◆ Navbar scan label soft readable red
 v1.10.9 | 26-12-2026 07:36 | 08e1d8b | ◆ Navbar scan label same width as latest
-v1.10.10 | 26-12-2026 08:54 | 19c246c | ◆ Add Ideal Support Cont. Good #121
-v1.10.11 | 26-12-2026 08:58 | 90a55bb | ◆ Ideal Support Contracting full name, Alt Name removed
-v1.10.12 | 26-12-2026 09:08 | c4046d1 | ◆ NATAJ trusted, channel + location added
-v1.10.13 | 26-12-2026 09:08 | e24f468 | ◆ Nataaj Engineering & Contracting Co. exact name, no Alt Name
+v1.10.10 | 26-12-2026 08:54 | 19c246c | ◆ Ideal Support Cont. Good #121
+v1.10.11 | 26-12-2026 08:58 | 90a55bb | ◆ Ideal Support full name, no Alt
+v1.10.12 | 26-12-2026 09:08 | c4046d1 | ◆ NATAJ trusted, channel + location
+v1.10.13 | 26-12-2026 09:08 | e24f468 | ◆ Nataaj exact name, no Alt
 v1.10.14 | 26-12-2026 09:10 | c2e2a35 | ◆ Changelog header stray lines cleaned
-v1.10.15 | 26-12-2026 09:10 | 50815c0 | ◆ Fana Al Jubail added Bad FRAUD
+v1.10.15 | 26-12-2026 09:10 | 50815c0 | ◆ Fana Al Jubail Bad FRAUD
 v1.10.16 | 26-12-2026 09:15 | 7cef811 | ◆ Era Arabia moved Good to Bad
-v1.10.17 | 26-12-2026 09:17 | f48d9bd | ◆ Era location wording, Safa Supply trusted removed
+v1.10.17 | 26-12-2026 09:17 | f48d9bd | ◆ Era location, Safa trusted off
 v1.10.18 | 26-12-2026 09:19 | efc27b5 | ◆ Tekwing Engineering name fixed Good
-v1.10.19 | 26-12-2026 09:29 | bf983aa | ◆ KD Contracting Est. added Bad FRAUD
-v1.10.20 | 26-12-2026 09:39 | 36ec4fa | ◆ Faris Atallah Khalaf Contracting added Bad FRAUD
-v1.10.21 | 26-12-2026 09:43 | 521ad5d | ◆ Project Team added Good TRUSTED
-v1.10.22 | 26-12-2026 10:32 | f1989cd | ◆ Green Dot trusted removed
-v1.10.23 | 26-12-2026 10:36 | 81acac2 | ◆ Navbar menu buttons background
-v1.10.24 | 26-12-2026 12:01 | 21e4aa3 | ◆ Hassan Al Aithan + Impex Arabia marked DELAY
-v1.10.25 | 26-12-2026 12:07 | 4d92c3e | ◆ Eiwan renamed Ayaan (Bad) + ABN Arabia added Good DELAY
-v1.10.26 | 26-12-2026 12:09 | e3812c5 | ◆ Ayaan Alt Name Eiwan added (Bad)
-v1.10.27 | 26-12-2026 12:09 | f57f16f | ◆ Ayaan marked FRAUD (Bad)
-v1.10.28 | 26-12-2026 12:12 | cfa9a22 | ◆ Ayaan contact removed, Alt Name + description updated (Bad)
-v1.10.29 | 26-12-2026 12:18 | 8574d9c | ◆ Fuzzy search: swapped letters match (anb finds ABN)
-v1.10.30 | 26-12-2026 14:06 | 0537612 | ◆ Acho Supply + Al Quraish Supply added Bad (Al Quraish FRAUD)
-v1.10.31 | 26-12-2026 14:16 | b47ba40 | ◆ Doodle arrow points to navbar after 6s at top
-v1.10.32 | 26-12-2026 14:22 | 8d593c8 | ◆ Doodle arrow fix: arms on every refresh
-v1.10.33 | 26-12-2026 14:25 | dbfc014 | ◆ Doodle arrow fix: 6s idle poll, re-arms at top
-v1.10.34 | 26-12-2026 14:35 | 0981c0b | ◆ Doodle arrow polish: filled pointer, slower, 2s hold, shadow
-v1.10.35 | 26-12-2026 14:41 | 41bf692 | ◆ Doodle arrow: scroll locked, no white border, line/head match
-v1.10.36 | 26-12-2026 14:42 | f7bc046 | ◆ Doodle arrow: no shake, smooth fade
-v1.10.37 | 26-12-2026 14:44 | 97325a1 | ◆ Doodle arrow emerges from a hole, no dark shadow
-v1.10.38 | 26-12-2026 14:45 | 0bf5f47 | ◆ Doodle arrow from Jubail "a" hole, light mode only
-v1.10.39 | 26-12-2026 14:57 | 2803a63 | ◆ Doodle arrow once per refresh, English only, glow from mid-left
-v1.10.40 | 26-12-2026 15:43 | ba08f71 | ◆ Doodle arrow stops short of navbar, softer line glow
+v1.10.19 | 26-12-2026 09:29 | bf983aa | ◆ KD Contracting Est. Bad FRAUD
+v1.10.20 | 26-12-2026 09:39 | 36ec4fa | ◆ Faris Atallah Khalaf Bad FRAUD
+v1.10.21 | 26-12-2026 09:43 | 521ad5d | ◆ Project Team Good TRUSTED
+v1.10.22 | 26-12-2026 10:32 | f1989cd | ◆ Green Dot trusted off
+v1.10.23 | 26-12-2026 10:36 | 81acac2 | ◆ Navbar menu btns background
+v1.10.24 | 26-12-2026 12:01 | 21e4aa3 | ◆ Hassan/Impex DELAY
+v1.10.25 | 26-12-2026 12:07 | 4d92c3e | ◆ Eiwan>Ayaan Bad, ABN Good DELAY
+v1.10.26 | 26-12-2026 12:09 | e3812c5 | ◆ Ayaan Alt Eiwan (Bad)
+v1.10.27 | 26-12-2026 12:09 | f57f16f | ◆ Ayaan FRAUD (Bad)
+v1.10.28 | 26-12-2026 12:12 | cfa9a22 | ◆ Ayaan contact/Alt/desc updated
+v1.10.29 | 26-12-2026 12:18 | 8574d9c | ◆ Fuzzy: swapped letters match
+v1.10.30 | 26-12-2026 14:06 | 0537612 | ◆ Acho/Al Quraish Bad, Quraish FRAUD
+v1.10.31 | 26-12-2026 14:16 | b47ba40 | ◆ Arrow to navbar after 6s top
+v1.10.32 | 26-12-2026 14:22 | 8d593c8 | ◆ Arrow fix: arms on every refresh
+v1.10.33 | 26-12-2026 14:25 | dbfc014 | ◆ Arrow fix: 6s idle poll
+v1.10.34 | 26-12-2026 14:35 | 0981c0b | ◆ Arrow polish: filled, slow, hold
+v1.10.35 | 26-12-2026 14:41 | 41bf692 | ◆ Arrow: scroll lock, no border
+v1.10.36 | 26-12-2026 14:42 | f7bc046 | ◆ Arrow: no shake, smooth fade
+v1.10.37 | 26-12-2026 14:44 | 97325a1 | ◆ Arrow from hole, no dark shadow
+v1.10.38 | 26-12-2026 14:45 | 0bf5f47 | ◆ Arrow from Jubail a, light only
+v1.10.39 | 26-12-2026 14:57 | 2803a63 | ◆ Arrow once, English, mid-left glow
+v1.10.40 | 26-12-2026 15:43 | ba08f71 | ◆ Arrow stops short, softer glow
 v1.10.41 | 26-12-2026 15:51 | 1b8bb31 | ◆ Good #33 renamed Nataaj Engineering
-v1.10.42 | 26-12-2026 15:55 | 0465516 | ◆ Grammar fixes (Titan, Mawaz, Era Arabia, Acho) + MIS Supply description removed
-v1.10.43 | 26-12-2026 16:11 | 842887d | ◆ Ink doodle arrow: ink texture, sparkles, settle
-v1.10.44 | 26-12-2026 16:21 | f4aec4e | ◆ Doodle arrow polished: no sparkles, smoother draw, tail-to-head fade
-v1.10.45 | 26-12-2026 16:44 | d85d40e | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
-v1.10.46 | 26-12-2026 16:45 | 2956d5e | ◆ Asia Allied added Bad, marked FRAUD
-v1.10.47 | 26-12-2026 16:48 | 9c36d06 | ◆ Asia Allied renamed to full name Asia Allied Industrial Services
-v1.10.48 | 26-12-2026 17:08 | dc545c9 | ◆ Bad contacts removed, contact/channel struck through with placeholders
-v1.10.49 | 26-12-2026 18:23 | a03ab0d | ◆ Bad #15 Alt Name AYAAN GOLDEN INTERNATIONAL COMPANY; Bad contact/channel restricted text
-v1.10.50 | 26-12-2026 18:24 | 9b69579 | ◆ Slash icon on Bad restricted contact/channel
-v1.10.51 | 26-12-2026 18:32 | 51ea10f | ◆ Bad: single restricted warning below Location, contact/channel status removed
-v1.10.52 | 26-12-2026 18:50 | 5c4c2f1 | ◆ Bad #15 Alt Name capitalised
+v1.10.42 | 26-12-2026 15:55 | 0465516 | ◆ Grammar fixes, MIS desc removed
+v1.10.43 | 26-12-2026 16:11 | 842887d | ◆ Ink arrow: texture, sparkles, settle
+v1.10.44 | 26-12-2026 16:21 | f4aec4e | ◆ Arrow: no spark, smooth, tail fade
+v1.10.45 | 26-12-2026 16:44 | d85d40e | ◆ Arrow: GSAP+Rough.js sketch
+v1.10.46 | 26-12-2026 16:45 | 2956d5e | ◆ Asia Allied Bad, FRAUD
+v1.10.47 | 26-12-2026 16:48 | 9c36d06 | ◆ Asia Allied full name
+v1.10.48 | 26-12-2026 17:08 | dc545c9 | ◆ Bad contacts off, struck placeholders
+v1.10.49 | 26-12-2026 18:23 | a03ab0d | ◆ Bad #15 Alt, restricted text
+v1.10.50 | 26-12-2026 18:24 | 9b69579 | ◆ Slash icon Bad restricted
+v1.10.51 | 26-12-2026 18:32 | 51ea10f | ◆ Bad restricted warning below Location
+v1.10.52 | 26-12-2026 18:50 | 5c4c2f1 | ◆ Bad #15 Alt capitalised
+v1.10.53 | 26-12-2026 18:52 | pending | ◆ Changelog desc compacted
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
