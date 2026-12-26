@@ -495,5 +495,5 @@ v1.10.33 | 26-12-2026 14:25 | dbfc014 | ◆ Doodle arrow fix: 6s idle poll, re-a
 v1.10.34 | 26-12-2026 14:35 | 0981c0b | ◆ Doodle arrow polish: filled pointer, slower, 2s hold, shadow
 v1.10.35 | 26-12-2026 14:41 | 41bf692 | ◆ Doodle arrow: scroll locked, no white border, line/head match
 v1.10.36 | 26-12-2026 14:42 | f7bc046 | ◆ Doodle arrow: no shake, smooth fade
-v1.10.37 | 26-12-2026 14:44 | (pending) | ◆ Doodle arrow emerges from a hole, no dark shadow
+v1.10.37 | 26-12-2026 14:44 | 97325a1 | ◆ Doodle arrow emerges from a hole, no dark shadow
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
