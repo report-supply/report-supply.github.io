@@ -127,5 +127,5 @@ var BAD = [
   ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply"],
   ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)"],
   ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud"],
-  ["Asia Allied","","","critical","","","","fraud"]
+  ["Asia Allied Industrial Services","","","critical","","","","fraud"]
 ];
