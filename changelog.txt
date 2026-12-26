@@ -1,10 +1,9 @@
-v1.10.45 | 26-12-2026 16:44 | d85d40e | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
-v1.10.46 | 26-12-2026 16:45 | 2956d5e | ◆ Asia Allied added Bad, marked FRAUD
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
+
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
+
   https://report-supply.github.io/
-v1.10.45 | 26-12-2026 16:44 | d85d40e | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
-v1.10.46 | 26-12-2026 16:45 | 2956d5e | ◆ Asia Allied added Bad, marked FRAUD
+
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
