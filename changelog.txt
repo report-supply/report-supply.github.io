@@ -524,5 +524,5 @@ v1.10.58 | 26-12-2026 19:45 | c2535c0 | ◆ A-Z not default
 v1.10.59 | 26-12-2026 19:57 | 72c58d0 | ◆ Dim freeze, circle expand, # under icon
 v1.10.60 | 26-12-2026 20:04 | a4e8901 | ◆ Navbar above dim, # smaller
 v1.10.61 | 26-12-2026 20:08 | 6f38cf7 | ◆ Arrow lighter green/yellow
-v1.10.62 | 26-12-2026 20:20 | (pending) | ◆ # in square box, arrow bright, no freeze
+v1.10.62 | 26-12-2026 20:20 | 92e811f | ◆ # in square box, arrow bright, no freeze
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
