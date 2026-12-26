@@ -249,8 +249,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-scan{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.30);color:#b91c1c}
   html[dir="rtl"] .nav-menu{text-align:right;right:0;left:auto}
   html[dir="rtl"] .nav-menu button{text-align:right}
-  /* doodle-arrow hint: after the notice popup is dismissed, if the
-     visitor stays at the top of the page for 6s, a hand-drawn arrow
+  /* doodle-arrow hint: after the notice popup is dismissed (or
+     skipped on refresh), if the visitor stays at the top for 6s, a
+     hand-drawn arrow
      zigzags in from the left edge and points at the navbar button,
      which glows once. Pointer-transparent, removed after playing. */
   .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none}
@@ -1622,7 +1623,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.31</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.32</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2745,7 +2746,9 @@ document.addEventListener("keydown", function(e){
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
 
 /* ---------- doodle-arrow navbar hint ----------
-   After the notice popup is dismissed, if the visitor stays at
+   After the notice popup is dismissed — or skipped on a refresh
+   inside its 10-minute window, so the idle count restarts on
+   every refresh — if the visitor stays at
    the top of the page (header side) for a continuous 6 seconds,
    a doodle arrow draws itself in from the left edge, zigzagging
    left/right a little, then points at the navbar button and the
@@ -3545,7 +3548,7 @@ applyLanguage(currentLang, false);
   var dismissedAt = 0;
   try { dismissedAt = parseInt(localStorage.getItem(NOTICE_KEY), 10) || 0; } catch(e){}
   if (Date.now() - dismissedAt >= NOTICE_HIDE_MS) openPopup(false);
-  else scheduleJoinBtn();
+  else { scheduleJoinBtn(); scheduleNavHint(true); } /* popup skipped: still arm the arrow, every refresh */
 })();
 
 /* ---------- developer card: rotating typed title ----------
