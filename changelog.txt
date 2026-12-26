@@ -528,5 +528,5 @@ v1.10.62 | 26-12-2026 20:20 | 92e811f | ◆ # in square box, arrow bright, no fr
 v1.10.63 | 26-12-2026 20:22 | e568fe2 | ◆ Popup disclaimer, button-only
 v1.10.64 | 26-12-2026 20:31 | 4891307 | ◆ Centre align, # no bg/border
 v1.10.65 | 26-12-2026 20:32 | 2e65f6f | ◆ Description highlight
-v1.10.66 | 26-12-2026 20:42 | (pending) | ◆ Desc square strong, shield big, #01
+v1.10.66 | 26-12-2026 20:42 | fd4c999 | ◆ Desc square strong, shield big, #01
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
