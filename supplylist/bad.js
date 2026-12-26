@@ -120,5 +120,6 @@ var BAD = [
   ["SCC Supply","","","","","","","","Salda Contracting Company"],
   ["Mawaz Al Arabia Gen.Cont","Office closed · Salary pending","","critical","","","","fraud"],
   ["Petropan Manpower Requirement",""],
-  ["Skyme",""]
+  ["Skyme",""],
+  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"]
 ];
