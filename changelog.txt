@@ -476,4 +476,5 @@ v1.10.14 | 26-12-2026 09:10 | c2e2a35 | ◆ Changelog header stray lines cleaned
 v1.10.15 | 26-12-2026 09:10 | 50815c0 | ◆ Fana Al Jubail added Bad FRAUD
 v1.10.16 | 26-12-2026 09:15 | 7cef811 | ◆ Era Arabia moved Good to Bad
 v1.10.17 | 26-12-2026 09:17 | f48d9bd | ◆ Era location wording, Safa Supply trusted removed
+v1.10.18 | 26-12-2026 09:19 | (pending) | ◆ Tekwing Engineering name fixed Good
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

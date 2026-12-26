@@ -115,7 +115,7 @@ var GOOD = [
   ["Golden Service",""],
   ["Impex Arabia",""],
   ["Rayyan Al Jubail",""],
-  ["Techwing Engineering",""],
+  ["Tekwing Engineering",""],
   ["Seven Door",""],
   ["Gulf Emerald",""],
   ["Kian Arabia Manp. Serv.", "", "", "", "", "https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x"],
