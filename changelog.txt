@@ -508,5 +508,5 @@ v1.10.43 | 26-12-2026 16:11 | 842887d | ◆ Ink doodle arrow: ink texture, spark
 v1.10.44 | 26-12-2026 16:21 | f4aec4e | ◆ Doodle arrow polished: no sparkles, smoother draw, tail-to-head fade
 v1.10.45 | 26-12-2026 16:44 | d85d40e | ◆ Doodle arrow: GSAP DrawSVG + Rough.js sketch stroke (lazy-loaded)
 v1.10.46 | 26-12-2026 16:45 | 2956d5e | ◆ Asia Allied added Bad, marked FRAUD
-v1.10.47 | 26-12-2026 16:48 | (pending) | ◆ Asia Allied renamed to full name Asia Allied Industrial Services
+v1.10.47 | 26-12-2026 16:48 | 9c36d06 | ◆ Asia Allied renamed to full name Asia Allied Industrial Services
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
