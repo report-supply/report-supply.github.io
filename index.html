@@ -84,6 +84,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     --dev-sheen:rgba(255,255,255,.45);
     color-scheme:light;
     --accent:var(--good); --accent-bg:var(--good-bg); --accent-ink:var(--good-ink);
+    --nav-hint:#86efac; /* doodle arrow: much lighter green (Good) */
     --bar-bg:rgba(238,241,244,.9);
     /* one card shadow shared by the supplier list card, the
        report button and the developer card, so they all sit on
@@ -111,7 +112,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     --bar-bg:rgba(11,14,19,.9);
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);
   }
-  body[data-tab="bad"]{ --accent:var(--bad); --accent-bg:var(--bad-bg); --accent-ink:var(--bad-ink); }
+  body[data-tab="bad"]{ --accent:var(--bad); --accent-bg:var(--bad-bg); --accent-ink:var(--bad-ink); --nav-hint:#fde047; /* doodle arrow: much lighter yellow (Bad) */ }
   /* developer card accents follow the Good/Bad tab and the
      light/dark theme together: green on Good, amber/yellow on
      Bad, deeper in light theme and brighter in dark theme.
@@ -261,14 +262,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   @keyframes nav-hint-enter{to{opacity:1}}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible;
     filter:drop-shadow(0 3px 3px rgba(15,23,42,.16))
-           drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 24%,transparent))}
+           drop-shadow(0 0 4px color-mix(in srgb,var(--nav-hint) 24%,transparent))}
   html[data-theme="dark"] .nav-hint{display:none}
-  .nav-hint path{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+  .nav-hint path{fill:none;stroke:var(--nav-hint);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
   .nav-hint .nav-hint-glow-line{stroke-width:8;opacity:.14;filter:blur(4px)}
   .nav-hint .nav-hint-ink{stroke-width:5.2;opacity:.19;stroke-dasharray:1 7 15 5;stroke-dashoffset:2}
   .nav-hint .nav-hint-rough{opacity:.5}
   .nav-hint .nav-hint-rough path{stroke-width:2.1}
-  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+  .nav-hint .nav-hint-head{fill:var(--nav-hint);stroke:var(--nav-hint);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
   .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .5s cubic-bezier(.22,1,.36,1) both}
   @keyframes nav-hint-settle{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
@@ -1652,7 +1653,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.60</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.61</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3086,7 +3087,7 @@ function showNavHint(){
   var roughPaths = [];
   if (window.rough){
     try {
-      var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#16a34a";
+      var accent = getComputedStyle(document.body).getPropertyValue("--nav-hint").trim() || "#86efac";
       var svgEl = wrap.querySelector("svg");
       var sketch = rough.svg(svgEl).curve(pts, {
         stroke: accent, strokeWidth: 2.1, roughness: 1.7,
