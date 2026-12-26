@@ -257,7 +257,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      button's bottom-left corner from a short distance, navbar
      glows once, holds 2s, then fades out tail-first. Never
      again until the next refresh. Pointer-transparent. */
-  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;animation:nav-hint-enter .45s ease-out forwards}
+  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:auto;touch-action:none;cursor:default;background:rgba(2,6,23,.38);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);opacity:0;animation:nav-hint-enter .45s ease-out forwards}
   @keyframes nav-hint-enter{to{opacity:1}}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible;
     filter:drop-shadow(0 3px 3px rgba(15,23,42,.16))
@@ -272,6 +272,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint .nav-hint-head.settle{animation:nav-hint-settle .5s cubic-bezier(.22,1,.36,1) both}
   @keyframes nav-hint-settle{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
+  html.nav-hint-lock .nav-wrap{z-index:56;pointer-events:none}
   .nav-hint.leaving{opacity:0;transition:opacity .6s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
   @keyframes nav-hint-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent),0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 15px transparent}}
@@ -610,6 +611,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-main:active{background:var(--surface-2)}
   .row-main.static{cursor:default}
   .row-main.static:active{background:transparent}
+  .badge-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:.16rem;margin-top:-.4rem}
   .badge{
     flex:none;width:26px;height:26px;border-radius:7px;
     display:flex;align-items:center;justify-content:center;
@@ -688,13 +690,13 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* single centred column: chevron and #number share the exact
      same vertical centre line in both Good and Bad lists */
   .row-side{
-    flex:none;display:grid;grid-template-columns:2rem;justify-items:center;
-    align-content:center;gap:.22rem;width:2rem;
+    flex:none;display:flex;align-items:center;justify-content:center;
+    width:1.8rem;margin-inline-end:-.45rem;
   }
-  .num{justify-self:center;width:2rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1;color:var(--faint);text-align:center;letter-spacing:0}
+  .num{font-family:"IBM Plex Mono",monospace;font-size:.68rem;line-height:1;color:var(--faint);text-align:center;letter-spacing:0;white-space:nowrap}
   .chev{
-    display:block;justify-self:center;width:18px;height:18px;padding:3px;box-sizing:border-box;margin:0;
-    border-radius:6px;background:var(--surface-2);
+    display:block;width:23px;height:23px;padding:4.5px;box-sizing:border-box;margin:0;
+    border-radius:50%;background:var(--surface-2);
     border:1px solid var(--line);color:var(--muted);
     transition:transform .25s var(--theme-ease),background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
   }
@@ -1648,7 +1650,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.58</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.59</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2060,7 +2062,8 @@ function rowHTML(item, index, score){
   /* DELAY rows keep the normal Good green tick badge; only the
      yellow clock DELAY label marks them */
   var icon = isTrusted ? ICON_SHIELD : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
-  var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
+  var inner = '<span class="badge-col"><span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
+    + '<span class="num">#' + fmtNum(index + 1) + '</span></span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'
     + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
@@ -2137,8 +2140,7 @@ function rowHTML(item, index, score){
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + '">'
     + '<button class="row-main" type="button" aria-expanded="false">'
-    + inner + '<span class="row-side">' + ICON_CHEV
-    + '<span class="num">#' + fmtNum(index + 1) + '</span></span></button>'
+    + inner + '<span class="row-side">' + ICON_CHEV + '</span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
     + '<div class="detail-content">' + detail + '</div>'
     + '</div></div></div>';
@@ -2904,15 +2906,29 @@ function clearNavHintTimers(){
   if (navHintRaf) { cancelAnimationFrame(navHintRaf); navHintRaf = null; }
 }
 function navHintBlockScroll(e){ e.preventDefault(); }
+function navHintBlockKeys(e){
+  /* freeze keyboard too: Tab/arrows/space scroll+focus, +/-/0 zoom */
+  if (["Tab","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","PageUp","PageDown","Home","End","+","-","=","0"].indexOf(e.key) > -1)
+    e.preventDefault();
+}
 function lockNavHintScroll(){
   document.documentElement.classList.add("nav-hint-lock");
   document.addEventListener("touchmove", navHintBlockScroll, {passive:false});
   document.addEventListener("wheel", navHintBlockScroll, {passive:false});
+  document.addEventListener("gesturestart", navHintBlockScroll, {passive:false});
+  document.addEventListener("dblclick", navHintBlockScroll, {passive:false});
+  document.addEventListener("contextmenu", navHintBlockScroll, {passive:false});
+  document.addEventListener("keydown", navHintBlockKeys, {passive:false});
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function unlockNavHintScroll(){
   document.documentElement.classList.remove("nav-hint-lock");
   document.removeEventListener("touchmove", navHintBlockScroll, {passive:false});
   document.removeEventListener("wheel", navHintBlockScroll, {passive:false});
+  document.removeEventListener("gesturestart", navHintBlockScroll, {passive:false});
+  document.removeEventListener("dblclick", navHintBlockScroll, {passive:false});
+  document.removeEventListener("contextmenu", navHintBlockScroll, {passive:false});
+  document.removeEventListener("keydown", navHintBlockKeys, {passive:false});
 }
 function removeNavHint(){
   if (navHintTl) { navHintTl.kill(); navHintTl = null; }
