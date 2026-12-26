@@ -256,9 +256,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      which glows once. Pointer-transparent, removed after playing. */
   .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
-  .nav-hint path{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
-  .nav-hint .nav-hint-head{opacity:0}
-  .nav-hint .nav-hint-wobble{transform-origin:0 50%;animation:nav-hint-wobble 1.7s ease-in-out 1}
+  /* backdrop shadow + surface halo lift the doodle above the page */
+  .nav-hint .nav-hint-wobble{filter:drop-shadow(0 5px 7px rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.30))}
+  .nav-hint path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  .nav-hint .nav-hint-halo{stroke:var(--surface);stroke-width:10;opacity:.9}
+  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:3;opacity:0}
+  .nav-hint .nav-hint-wobble{transform-origin:0 50%;animation:nav-hint-wobble 2.4s ease-in-out 1}
   @keyframes nav-hint-wobble{0%{transform:none}25%{transform:translate(4px,-3px) rotate(.35deg)}50%{transform:translate(-3px,3px) rotate(-.35deg)}75%{transform:translate(3px,-2px) rotate(.2deg)}100%{transform:none}}
   .nav-hint.leaving{opacity:0;transition:opacity .45s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
@@ -1623,7 +1626,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.33</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.34</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2812,15 +2815,28 @@ function showNavHint(){
   if (!btn || navHintEl) return;
   if (btn.getAttribute("aria-expanded") === "true") return;
   var r = btn.getBoundingClientRect();
-  var endX = r.left - 12, endY = r.bottom + 8; /* tip just below-left of the button */
-  var startY = Math.max(170, Math.min(320, endY + 150));
-  var pts = [[-40, startY]];
-  var wiggle = [34, -22, 28, -14];
+  /* tip points at the navbar button's left edge, mid-height */
+  var tipX = r.left - 8, tipY = r.top + r.height / 2;
+  /* short doodle: starts ~205px left of the tip, not across the screen */
+  var startX = Math.max(10, tipX - 205);
+  var startY = Math.min(window.innerHeight - 40, tipY + 118);
+  /* final approach comes from below-left, so the head aims up-right
+     into the button; shaft ends at the head's base centre, keeping
+     pointer aligned with the shaft's length and direction */
+  var fromX = tipX - 58, fromY = tipY + 44;
+  var dx = tipX - fromX, dy = tipY - fromY;
+  var dist = Math.sqrt(dx * dx + dy * dy), ux = dx / dist, uy = dy / dist;
+  var headLen = 24, headHalf = 10;
+  var baseX = tipX - ux * headLen, baseY = tipY - uy * headLen;
+  var pts = [[startX, startY]];
+  var wiggle = [26, -18, 20];
   for (var i = 0; i < wiggle.length; i++){
     var f = (i + 1) / (wiggle.length + 1);
-    pts.push([endX * f, startY + (endY - startY) * f + wiggle[i]]);
+    pts.push([startX + (fromX - startX) * f,
+              startY + (fromY - startY) * f + wiggle[i]]);
   }
-  pts.push([endX, endY]);
+  pts.push([fromX, fromY]);
+  pts.push([baseX, baseY]);
   /* smooth doodle curve through the zigzag points (Catmull-Rom -> cubic) */
   var d = "M " + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
   for (var j = 0; j < pts.length - 1; j++){
@@ -2830,38 +2846,53 @@ function showNavHint(){
          ", " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
          ", " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
   }
-  var head = "M " + (endX - 17) + " " + (endY + 1) + " L " + endX + " " + endY +
-             " L " + (endX - 3) + " " + (endY + 17);
+  /* filled triangular pointer: tip on the button, base corners
+     perpendicular to the shaft direction, slightly concave back */
+  var px = -uy, py = ux;
+  var c1x = baseX + px * headHalf, c1y = baseY + py * headHalf;
+  var c2x = baseX - px * headHalf, c2y = baseY - py * headHalf;
+  var notchX = baseX + ux * 5, notchY = baseY + uy * 5;
+  var head = "M " + tipX.toFixed(1) + " " + tipY.toFixed(1) +
+             " L " + c1x.toFixed(1) + " " + c1y.toFixed(1) +
+             " L " + notchX.toFixed(1) + " " + notchY.toFixed(1) +
+             " L " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " Z";
   var wrap = document.createElement("div");
   wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
   wrap.innerHTML = '<svg viewBox="0 0 ' + window.innerWidth + " " + window.innerHeight +
     '" preserveAspectRatio="none"><g class="nav-hint-wobble">' +
+    '<path class="nav-hint-halo" d="' + d + '"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
     '<path class="nav-hint-head" d="' + head + '"/></g></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var line = wrap.querySelector(".nav-hint-line");
+  var halo = wrap.querySelector(".nav-hint-halo");
   var headEl = wrap.querySelector(".nav-hint-head");
+  headEl.style.transformBox = "view-box";
+  headEl.style.transformOrigin = tipX + "px " + tipY + "px";
   if (reduce){
     headEl.style.opacity = "1";
     btn.classList.add("nav-hint-glow");
-    navHintLater(function(){ wrap.classList.add("leaving"); }, 1500);
-    navHintLater(removeNavHint, 2000);
+    navHintLater(function(){ wrap.classList.add("leaving"); }, 2000);
+    navHintLater(removeNavHint, 2500);
     return;
   }
   var len = line.getTotalLength();
-  line.style.strokeDasharray = len;
-  line.style.strokeDashoffset = len;
-  line.animate(
-    [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-    { duration: 1700, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" });
+  [line, halo].forEach(function(el){
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+    el.animate(
+      [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+      { duration: 2400, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" });
+  });
   headEl.animate(
-    [{ opacity: 0, transform: "translate(-6px,6px)" }, { opacity: 1, transform: "none" }],
-    { duration: 280, delay: 1520, easing: "ease-out", fill: "forwards" });
-  navHintLater(function(){ btn.classList.add("nav-hint-glow"); }, 1650);
-  navHintLater(function(){ wrap.classList.add("leaving"); }, 2750);
-  navHintLater(removeNavHint, 3250);
+    [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
+    { duration: 350, delay: 2250, easing: "ease-out", fill: "forwards" });
+  /* point reached at ~2.4s, glow once, then hold pointing for 2s */
+  navHintLater(function(){ btn.classList.add("nav-hint-glow"); }, 2400);
+  navHintLater(function(){ wrap.classList.add("leaving"); }, 4400);
+  navHintLater(removeNavHint, 4900);
 }
 /* footer version comes directly from changelog.txt: parse its
    latest version line; the hardcoded text is only a fallback */
