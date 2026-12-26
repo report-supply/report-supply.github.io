@@ -70,7 +70,6 @@ var GOOD = [
   ["S.K.C Gen. Cont. Est","","","","","https://whatsapp.com/channel/0029VbCcChd5K3zXOIX56M0S","","trusted"],
   ["SRC Gen Con. LTD","","","","","","","trusted"],
   ["Eid Al Arabia", "", "+966 57 488 9297", "", "", "https://whatsapp.com/channel/0029Vb7J9RMFMqrY3KyOmi15", "", "trusted", "Eid Al Arabia Manpower Salutation"],
-  ["Era Arabia","","","","","","","trusted"],
   ["JAK Supply",""],
   ["Deematech",""],
   ["Falcom United","","","","","","","trusted"],

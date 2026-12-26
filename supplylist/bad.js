@@ -121,5 +121,6 @@ var BAD = [
   ["Mawaz Al Arabia Gen.Cont","Office closed · Salary pending","","critical","","","","fraud"],
   ["Petropan Manpower Requirement",""],
   ["Skyme",""],
-  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"]
+  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"],
+  ["Era Arabia","Has report, Payment pending for 2 years.","","","Near by Jubail Mall 3rd Building"]
 ];
