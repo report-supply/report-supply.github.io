@@ -496,5 +496,5 @@ v1.10.34 | 26-12-2026 14:35 | 0981c0b | ◆ Doodle arrow polish: filled pointer,
 v1.10.35 | 26-12-2026 14:41 | 41bf692 | ◆ Doodle arrow: scroll locked, no white border, line/head match
 v1.10.36 | 26-12-2026 14:42 | f7bc046 | ◆ Doodle arrow: no shake, smooth fade
 v1.10.37 | 26-12-2026 14:44 | 97325a1 | ◆ Doodle arrow emerges from a hole, no dark shadow
-v1.10.38 | 26-12-2026 14:45 | (pending) | ◆ Doodle arrow from Jubail "a" hole, light mode only
+v1.10.38 | 26-12-2026 14:45 | 0bf5f47 | ◆ Doodle arrow from Jubail "a" hole, light mode only
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
