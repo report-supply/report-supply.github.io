@@ -1608,7 +1608,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.28</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.29</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1924,22 +1924,33 @@ function esc(s){
 /* ---------- fuzzy search (70% match) ----------
    Every word typed must match a word of the supplier at 70%+
    similarity, so "Fah te" finds "Fahim Tech": partial words,
-   missing letters and small typos all count.               */
+   missing letters and small typos all count. Swapped letters
+   count too, so "anb" finds "ABN Arabia" (same letters, wrong
+   order), and one typo in a short word still matches.        */
 function wordsOf(s){
   return String(s).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 }
+/* Damerau-Levenshtein (optimal string alignment): like lev, but
+   swapping two neighbouring letters costs 1 edit, not 2. */
 function lev(a, b){
-  var m = a.length, n = b.length, prev = [], cur = [], i, j;
-  for (j = 0; j <= n; j++) prev[j] = j;
+  var m = a.length, n = b.length, d = [], i, j;
+  for (i = 0; i <= m; i++){ d[i] = [i]; }
+  for (j = 0; j <= n; j++) d[0][j] = j;
   for (i = 1; i <= m; i++){
-    cur[0] = i;
     for (j = 1; j <= n; j++){
-      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1,
-        prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+      var cost = a.charAt(i-1) === b.charAt(j-1) ? 0 : 1;
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + cost);
+      if (i > 1 && j > 1 && a.charAt(i-1) === b.charAt(j-2) && a.charAt(i-2) === b.charAt(j-1)){
+        d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+      }
     }
-    var t = prev; prev = cur; cur = t;
   }
-  return prev[n];
+  return d[m][n];
+}
+/* same letters in any order: "anb" ~ "abn" */
+function isAnagram(a, b){
+  if (a.length !== b.length || a.length < 3) return false;
+  return a.split("").sort().join("") === b.split("").sort().join("");
 }
 function isSubseq(needle, hay){
   var i = 0;
@@ -1956,9 +1967,16 @@ function tokenScore(token, words){
     else if (w.indexOf(token) === 0) s = 0.85 + 0.15 * (token.length / w.length);
     else if (token.indexOf(w) === 0 && w.length >= 2) s = 0.8;
     else if (w.indexOf(token) !== -1) s = 0.8;
+    else if (isAnagram(token, w)) s = 0.82;
     else {
-      var sim = 1 - lev(token, w) / Math.max(token.length, w.length);
+      var dist = lev(token, w);
+      var sim = 1 - dist / Math.max(token.length, w.length);
       if (sim >= 0.7) s = sim;
+      /* one typo / swapped letters in a short word ("anb"->"abn"
+         is caught above; "abx"->"abn" lands here) */
+      else if (dist === 1 && Math.min(token.length, w.length) >= 3) s = 0.75;
+      /* two typos in a longer word still count, at low accuracy */
+      else if (dist === 2 && Math.min(token.length, w.length) >= 6) s = 0.72;
       else if (token.length >= 3 && isSubseq(token, w)) s = 0.72;
     }
     if (s > best) best = s;

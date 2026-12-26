@@ -487,4 +487,5 @@ v1.10.25 | 26-12-2026 12:07 | 4d92c3e | ◆ Eiwan renamed Ayaan (Bad) + ABN Arab
 v1.10.26 | 26-12-2026 12:09 | e3812c5 | ◆ Ayaan Alt Name Eiwan added (Bad)
 v1.10.27 | 26-12-2026 12:09 | f57f16f | ◆ Ayaan marked FRAUD (Bad)
 v1.10.28 | 26-12-2026 12:12 | cfa9a22 | ◆ Ayaan contact removed, Alt Name + description updated (Bad)
+v1.10.29 | 26-12-2026 12:18 | (pending) | ◆ Fuzzy search: swapped letters match (anb finds ABN)
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
