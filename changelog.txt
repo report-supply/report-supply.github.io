@@ -520,5 +520,5 @@ v1.10.54 | 26-12-2026 19:21 | 5687780 | ◆ Changelog gap alignment
 v1.10.55 | 26-12-2026 19:32 | e9dc3c7 | ◆ Bad Desc/Dislike/Location, A-Z default
 v1.10.56 | 26-12-2026 19:37 | b424b54 | ◆ Row expand/number redesign
 v1.10.57 | 26-12-2026 19:41 | 0df04b0 | ◆ Revert row expand redesign
-v1.10.58 | 26-12-2026 19:45 | (pending) | ◆ A-Z not default
+v1.10.58 | 26-12-2026 19:45 | c2535c0 | ◆ A-Z not default
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
