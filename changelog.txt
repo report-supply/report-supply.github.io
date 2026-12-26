@@ -475,4 +475,5 @@ v1.10.13 | 26-12-2026 09:08 | e24f468 | ◆ Nataaj Engineering & Contracting Co.
 v1.10.14 | 26-12-2026 09:10 | c2e2a35 | ◆ Changelog header stray lines cleaned
 v1.10.15 | 26-12-2026 09:10 | 50815c0 | ◆ Fana Al Jubail added Bad FRAUD
 v1.10.16 | 26-12-2026 09:15 | 7cef811 | ◆ Era Arabia moved Good to Bad
+v1.10.17 | 26-12-2026 09:17 | (pending) | ◆ Era location wording, Safa Supply trusted removed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

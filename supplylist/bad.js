@@ -122,5 +122,5 @@ var BAD = [
   ["Petropan Manpower Requirement",""],
   ["Skyme",""],
   ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"],
-  ["Era Arabia","Has report, Payment pending for 2 years.","","","Near by Jubail Mall 3rd Building"]
+  ["Era Arabia","Has report, Payment pending for 2 years.","","","Near Jubail Mall 3rd Building"]
 ];

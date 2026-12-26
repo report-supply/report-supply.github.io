@@ -79,7 +79,7 @@ var GOOD = [
   ["Hassan Al Aithan Cont. Ltd","","+966 13 362 7147","","","https://whatsapp.com/channel/0029Vaojwsa7j6g7no2yqK3n"],
   ["GCC Supply","","","","","","","trusted"],
   ["JB Global",""],
-  ["Safa Supply","","+966 53 603 4066","","Kala Building","https://whatsapp.com/channel/0029Vb8ahGFLY6d32jqp6I0s","","trusted","Naseem Al Safa Manpower Requirements"],
+  ["Safa Supply","","+966 53 603 4066","","Kala Building","https://whatsapp.com/channel/0029Vb8ahGFLY6d32jqp6I0s","","","Naseem Al Safa Manpower Requirements"],
   ["Delta Gulf Cont. Co","","+966 59 737 9260 / +966 53 693 8441"],
   ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7","https://whatsapp.com/channel/0029VbDIO5X4Spk8DMsx1u09"],
   ["Suhana Global",""],
