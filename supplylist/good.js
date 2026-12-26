@@ -43,7 +43,7 @@ var GOOD = [
   ["Moosa Abdul Kareem", "", "+966 54 618 5575 / +966 59 141 2634", "", "", "https://whatsapp.com/channel/0029Vb6Cw0QFy72JqXFAOA1L", "", "trusted", "Moosa Abdul Kareem Hussain Contracting Est."],
   ["MSA MOHMD AL",""],
   ["Najee Cont",""],
-  ["NATAJ","","","","https://maps.app.goo.gl/ykWuEdTUbb2YyXK1A","https://whatsapp.com/channel/0029Vb6vlVH9WtCCT5lRC81o","","trusted"],
+  ["Nataaj Engineering & Contracting Co.","","","","https://maps.app.goo.gl/ykWuEdTUbb2YyXK1A","https://whatsapp.com/channel/0029Vb6vlVH9WtCCT5lRC81o","","trusted"],
   ["NO-LIMIT Gen. Con.",""],
   ["Noura Eissa Alsalim Cont."],
   ["Ocean Blitz",""],
