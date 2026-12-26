@@ -131,5 +131,5 @@ var GOOD = [
   ["DHI Altaitir Est","","","","","","","delay"],
   ["FAB Supply","","","","","","","delay","Faisal Abdullah Baker General Cont. Est"],
   ["Al Tamer","","","","","https://whatsapp.com/channel/0029VbCATfy6xCSXhVkgG83w"],
-  ["Ideal Support Cont.","","","","","","","","Ideal Support Contracting"]
+  ["Ideal Support Contracting"]
 ];
