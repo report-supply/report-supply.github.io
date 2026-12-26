@@ -27,7 +27,7 @@ var BAD = [
   ["TSC Supply",""],
   ["Gulf Prix",""],
   ["Noor United General Con. Est.",""],
-  ["Ayaan Al Jubail General Est.","Too many negative reports","","critical","Office with Meco (Tofayel) Supply","","","fraud",["Eiwan Supply","AYAAN GOLDEN INTERNATIONAL COMPANY"]],
+  ["Ayaan Al Jubail General Est.","Too many negative reports","","critical","Office with Meco (Tofayel) Supply","","","fraud",["Eiwan Supply","Ayaan Golden International Company"]],
   ["Brickstone",""],
   ["Target Future","","","","","","","","EAC Supply"],
   ["GPC",""],
