@@ -250,14 +250,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-scan{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.30);color:#b91c1c}
   html[dir="rtl"] .nav-menu{text-align:right;right:0;left:auto}
   html[dir="rtl"] .nav-menu button{text-align:right}
-  /* ink doodle-arrow hint: once per page load (refresh, or after
-     the notice popup is dismissed), English + light mode only. If
+  /* ink doodle-arrow hint: first visit only (remembered in the
+     browser), English, light + dark mode. If
      the visitor stays at the top for 6s, a hand-drawn ink arrow
      draws itself in from the middle-left of the viewport, filled
      pointer riding attached to the line, points toward the navbar
      button's bottom-left corner from a short distance, navbar
      glows once, holds 2s, then fades out tail-first. Never
-     again until the next refresh. Page frozen (no tap/scroll/zoom) behind a 40% black dim, never
+     again for that browser. Page frozen (no tap/scroll/zoom) behind a 40% black dim, never
      over the arrow or the navbar (spotlighted above it). */
   .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:auto;touch-action:none;background:rgba(0,0,0,.40);opacity:0;animation:nav-hint-enter .45s ease-out forwards}
   html.nav-hint-frozen,html.nav-hint-frozen body{overflow:hidden!important;touch-action:none;overscroll-behavior:none}
@@ -265,7 +265,6 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible;
     filter:drop-shadow(0 3px 3px rgba(15,23,42,.16))
            drop-shadow(0 0 4px color-mix(in srgb,var(--nav-hint) 24%,transparent))}
-  html[data-theme="dark"] .nav-hint{display:none}
   .nav-hint path{fill:none;stroke:var(--nav-hint);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
   .nav-hint .nav-hint-glow-line{stroke-width:8;opacity:.14;filter:blur(4px)}
   .nav-hint .nav-hint-ink{stroke-width:5.2;opacity:.19;stroke-dasharray:1 7 15 5;stroke-dashoffset:2}
@@ -1658,7 +1657,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.67</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.68</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2856,8 +2855,10 @@ document.addEventListener("keydown", function(e){
 document.getElementById("privacy-open").addEventListener("click", function(){ openPopup(true); });
 
 /* ---------- ink doodle-arrow navbar hint ----------
-   Once per page load only: on a refresh (notice popup skipped) or
-   after the notice popup is dismissed, if the visitor stays at the
+   First visit only: remembered in localStorage once shown (or
+   once the navbar is opened), so returning visitors never see
+   it again. After the notice popup is dismissed, if the visitor
+   stays at the
    top of the page (header side) for a continuous 6 seconds, a
    hand-drawn ink arrow draws itself in from the middle-left of
    the viewport, the filled pointer riding attached to the end of
@@ -2865,17 +2866,23 @@ document.getElementById("privacy-open").addEventListener("click", function(){ op
    bottom-left corner from a short distance; the button glows
    once, it holds 2s, then fades out gradually from tail to head
    (the tail erases first, the pointer fades last), cleans up.
-   It never appears again in the same load — scrolling away and
-   back does not re-arm it; only a refresh (or dismissing the
-   notice popup on that refresh) can show it again. English and
-   light mode only; opening the navbar ends it for this load.
+   It never appears again for that browser — scrolling away and
+   back does not re-arm it, and neither does a refresh. English
+   only, light and dark mode; opening the navbar also marks it
+   seen, since the visitor has found the menu.
    Reduced motion: the arrow simply appears, points, fades. */
 var navHintTimers = [], navHintEl = null, navHintRaf = null;
 var navHintPollTimer = null, navHintResizeHandler = null;
-var navHintTopSince = null, navHintPlayed = false;
+var navHintTopSince = null;
+var navHintPlayed = false;
+try{ navHintPlayed = localStorage.getItem("jubail-nav-hint-seen") === "1"; }catch(e){}
+function markNavHintSeen(){
+  navHintPlayed = true;
+  try{ localStorage.setItem("jubail-nav-hint-seen", "1"); }catch(e){}
+}
 var navHintTl = null, navHintLibsLoading = false;
 /* External libraries, lazy-loaded only while the hint is counting
-   down (English + light mode + idle at the top), so visitors who
+   down (English + idle at the top, first visit), so visitors who
    never trigger it download nothing extra: GSAP + DrawSVGPlugin
    drive the draw / hold / tail-to-head erase timeline, Rough.js
    adds the sketchy hand-drawn double stroke. Pinned versions via
@@ -2907,8 +2914,7 @@ function navHintScrollTop(){
 }
 function navHintAtTop(){ return navHintScrollTop() <= 48; }
 function navHintAllowed(){
-  return document.documentElement.dataset.theme !== "dark" &&
-         currentLang === "en";
+  return currentLang === "en"; /* light + dark both allowed */
 }
 function navHintLater(fn, ms){ navHintTimers.push(setTimeout(fn, ms)); }
 function clearNavHintTimers(){
@@ -2984,7 +2990,7 @@ function scheduleNavHint(arm){ /* kept for popup/init callers: count from now */
    different element or restore scroll late, which silently killed
    event-armed timers), and stop for good once the arrow has
    played and finished. While it plays, keep watching so a switch
-   to dark mode / another language removes it at once. */
+   to another language removes it at once. */
 function checkNavHint(){
   navHintPollTimer = null;
   if (!navHintAllowed()){
@@ -3009,12 +3015,12 @@ function checkNavHint(){
   var now = Date.now();
   if (!navHintTopSince) navHintTopSince = now;
   else if (now - navHintTopSince >= 6000){
-    navHintPlayed = true; navHintTopSince = null; showNavHint();
+    navHintTopSince = null; markNavHintSeen(); showNavHint();
   }
   navHintPollTimer = setTimeout(checkNavHint, 250);
 }
 document.getElementById("nav-btn").addEventListener("click", function(){
-  navHintPlayed = true; navHintTopSince = null; removeNavHint();
+  markNavHintSeen(); navHintTopSince = null; removeNavHint();
 });
 document.addEventListener("visibilitychange", function(){
   if (document.hidden) navHintTopSince = null;
