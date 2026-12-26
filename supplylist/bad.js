@@ -124,5 +124,7 @@ var BAD = [
   ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"],
   ["Era Arabia","Has report, Payment pending for 2 years.","","","Near Jubail Mall 3rd Building"],
   ["KD Contracting Est.","","","critical","","","","fraud"],
-  ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply"]
+  ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply"],
+  ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB BANK (Riyad Parking)"],
+  ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud"]
 ];
