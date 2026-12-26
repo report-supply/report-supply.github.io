@@ -743,11 +743,15 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .detail-chip .chip-value.mono{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
   .detail-chip.is-placeholder .chip-value{color:var(--faint);font-style:italic}
   .detail-chip.is-placeholder svg{color:var(--faint)}
-  /* Bad rows: contact/channel struck through with placeholders */
-  .detail-chip.is-struck .chip-text{text-decoration:line-through;text-decoration-thickness:1.5px}
-  .detail-chip.is-struck b{color:var(--muted)}
-  .detail-chip.is-struck .chip-value{color:var(--faint)}
-  .detail-chip.is-struck svg{color:var(--faint)}
+  /* Bad rows: contact/channel restricted, warning reddish text */
+  .detail-chip.is-restricted{
+    background:color-mix(in srgb,#dc2626 6%,var(--surface-2));
+    border-color:color-mix(in srgb,#dc2626 30%,var(--line));
+  }
+  .detail-chip.is-restricted .chip-value{color:#b91c1c;font-weight:700}
+  .detail-chip.is-restricted svg{color:#dc2626}
+  [data-theme="dark"] .detail-chip.is-restricted .chip-value{color:#f87171}
+  [data-theme="dark"] .detail-chip.is-restricted svg{color:#f87171}
   a.detail-chip:hover{background:var(--accent-bg);border-color:transparent;color:var(--ink)}
   a.detail-chip:active{transform:scale(.99)}
   a.detail-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1640,7 +1644,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.48</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.49</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1720,7 +1724,7 @@ try{
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
 <script src="supplylist/good.js?v=20261226-grammar1"></script>
-<script src="supplylist/bad.js?v=20261226-bad-contact1"></script>
+<script src="supplylist/bad.js?v=20261226-bad-restricted1"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -1802,7 +1806,7 @@ var I18N = {
     privacyText:"Community reports\nLists are based on workers' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views, votes and report limits store only a hashed IP, never your raw IP. Search counts store no IP. External links are third-party; use them at your own risk. Rules and lists may change anytime.",
     understand:"I understand", done:"Done",
     altName:"Alt Name:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
-    viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"Not added yet", coming:"Coming soon",
+    viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"Not added yet", coming:"Coming soon", contactRestricted:"Contact info is restricted", channelRestricted:"Channel Link is restricted.",
     reportMistakes:"Report mistakes", like:"Like", dislike:"Dislike", voteWait:"Too many votes. Wait a bit and try again.", voteError:"Vote failed. Try again.", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Contact", whatsapp:"WhatsApp", filterAria:"Filter suppliers",
     trustedAria:"Trusted supplier", delayAria:"Supplier with salary delay",
     reportAria:function(n){ return "Report a mistake about " + n; },
@@ -1837,7 +1841,7 @@ var I18N = {
     privacyText:"কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ, ভোট ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।",
     understand:"বুঝেছি", done:"সম্পন্ন",
     altName:"বিকল্প নাম:", contact:"যোগাযোগ:", location:"অবস্থান:", channel:"চ্যানেল লিঙ্ক:",
-    viewMaps:"ম্যাপে দেখুন", open:"WhatsApp-এ দেখতে ক্লিক করুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে",
+    viewMaps:"ম্যাপে দেখুন", open:"WhatsApp-এ দেখতে ক্লিক করুন", notAdded:"এখনো যোগ হয়নি", coming:"শীঘ্রই আসছে", contactRestricted:"যোগাযোগের তথ্য সীমাবদ্ধ", channelRestricted:"চ্যানেল লিঙ্ক সীমাবদ্ধ।",
     reportMistakes:"ভুল রিপোর্ট করুন", like:"পছন্দ", dislike:"অপছন্দ", voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।", voteError:"ভোট দেওয়া যায়নি। আবার চেষ্টা করুন।", trusted:"বিশ্বস্ত", delay:"দেরি", fraud:"প্রতারক", hasContact:"যোগাযোগ", whatsapp:"WhatsApp", filterAria:"সাপ্লায়ার ফিল্টার করুন",
     trustedAria:"বিশ্বস্ত সাপ্লাই", delayAria:"বেতন দেরি হওয়া সাপ্লাই",
     reportAria:function(n){ return n + " সম্পর্কে ভুল রিপোর্ট করুন"; },
@@ -1872,7 +1876,7 @@ var I18N = {
     privacyText:"कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू, वोट और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।",
     understand:"समझ गया", done:"हो गया",
     altName:"वैकल्पिक नाम:", contact:"संपर्क जानकारी:", location:"स्थान:", channel:"चैनल लिंक:",
-    viewMaps:"मैप पर देखें", open:"WhatsApp पर देखने के लिए क्लिक करें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है",
+    viewMaps:"मैप पर देखें", open:"WhatsApp पर देखने के लिए क्लिक करें", notAdded:"अभी नहीं जोड़ा गया", coming:"जल्द आ रहा है", contactRestricted:"संपर्क जानकारी प्रतिबंधित है", channelRestricted:"चैनल लिंक प्रतिबंधित है।",
     reportMistakes:"गलती रिपोर्ट करें", like:"पसंद", dislike:"नापसंद", voteWait:"बहुत ज़्यादा वोट। थोड़ा इंतज़ार करके फिर कोशिश करें।", voteError:"वोट नहीं हो सका। फिर कोशिश करें।", trusted:"भरोसेमंद", delay:"देरी", fraud:"धोखेबाज़", hasContact:"संपर्क", whatsapp:"WhatsApp", filterAria:"सप्लायर फ़िल्टर करें",
     trustedAria:"भरोसेमंद सप्लाई", delayAria:"वेतन में देरी वाली सप्लाई",
     reportAria:function(n){ return n + " के बारे में गलती रिपोर्ट करें"; },
@@ -1907,7 +1911,7 @@ var I18N = {
     privacyText:"کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو، ووٹ اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔",
     understand:"سمجھ گیا", done:"ہو گیا",
     altName:"متبادل نام:", contact:"رابطہ معلومات:", location:"مقام:", channel:"چینل لنک:",
-    viewMaps:"نقشے پر دیکھیں", open:"WhatsApp پر دیکھنے کے لیے کلک کریں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے",
+    viewMaps:"نقشے پر دیکھیں", open:"WhatsApp پر دیکھنے کے لیے کلک کریں", notAdded:"ابھی شامل نہیں", coming:"جلد آ رہا ہے", contactRestricted:"رابطہ معلومات محدود ہے", channelRestricted:"چینل لنک محدود ہے۔",
     reportMistakes:"غلطی رپورٹ کریں", like:"پسند", dislike:"ناپسند", voteWait:"بہت زیادہ ووٹ۔ تھوڑا انتظار کر کے دوبارہ کوشش کریں۔", voteError:"ووٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔", trusted:"قابلِ اعتماد", delay:"تاخیر", fraud:"دھوکے باز", hasContact:"رابطہ", whatsapp:"WhatsApp", filterAria:"سپلائر فلٹر کریں",
     trustedAria:"قابلِ اعتماد سپلائی", delayAria:"تنخواہ میں تاخیر والی سپلائی",
     reportAria:function(n){ return n + " کے بارے میں غلطی رپورٹ کریں"; },
@@ -2100,14 +2104,14 @@ function rowHTML(item, index, score){
       + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
       + '<span class="chip-value">' + esc(t("coming")) + '</span></span></span>';
   /* Bad list: real contacts/channel links are removed — show
-     struck-through placeholders so nobody contacts a bad supplier */
+     restricted placeholders so nobody contacts a bad supplier */
   if (state.tab === "bad") {
-    contactChip = '<span class="detail-chip is-struck">' + ICON_PHONE
-      + '<span class="chip-text"><b>' + esc(t("contact")) + '</b>'
-      + '<span class="chip-value mono">+000000000000</span></span></span>';
-    groupChip = '<span class="detail-chip is-struck">' + ICON_LINK
-      + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
-      + '<span class="chip-value">https://whatsapp.com/error</span></span></span>';
+    contactChip = '<span class="detail-chip is-restricted">' + ICON_PHONE
+      + '<span class="chip-text">'
+      + '<span class="chip-value">' + esc(t("contactRestricted")) + '</span></span></span>';
+    groupChip = '<span class="detail-chip is-restricted">' + ICON_LINK
+      + '<span class="chip-text">'
+      + '<span class="chip-value">' + esc(t("channelRestricted")) + '</span></span></span>';
   }
   /* Report mistakes opens the home report popup: exact list name
      prefilled, same type preselected (Good row -> Good, Bad -> Bad) */

@@ -10,7 +10,7 @@
    Contact info in the expanded row.
    Max 2 contact numbers, separated by " / ".
    Bad contacts/channel links are intentionally removed:
-   expanded rows show struck-through placeholders instead.
+   expanded rows show restricted placeholders instead.
    ============================================================ */
 var BAD = [
   ["ARD",""],
@@ -27,7 +27,7 @@ var BAD = [
   ["TSC Supply",""],
   ["Gulf Prix",""],
   ["Noor United General Con. Est.",""],
-  ["Ayaan Al Jubail General Est.","Too many negative reports","","critical","Office with Meco (Tofayel) Supply","","","fraud","Eiwan Supply"],
+  ["Ayaan Al Jubail General Est.","Too many negative reports","","critical","Office with Meco (Tofayel) Supply","","","fraud",["Eiwan Supply","AYAAN GOLDEN INTERNATIONAL COMPANY"]],
   ["Brickstone",""],
   ["Target Future","","","","","","","","EAC Supply"],
   ["GPC",""],
