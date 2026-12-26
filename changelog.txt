@@ -460,4 +460,5 @@ v1.9.60 | 25-12-2026 23:14 | d8d71b0 | ◆ Copy lists include Alt Names in quote
 ── ◆ 26-12-2026 ◆ ──────────────────────────
 v1.10.0 | 26-12-2026 05:09 | ec22172 | ◆ Copy lists: main name only, no Alt Names
 v1.10.1 | 26-12-2026 06:51 | 39ae067 | ◆ Eastern Link Alt Name removed
+v1.10.2 | 26-12-2026 06:58 | (pending) | ◆ Copy lists: divider top and bottom
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
