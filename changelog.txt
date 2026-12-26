@@ -542,4 +542,5 @@ v2.0.1  | 26-12-2026 21:52 | 1c03193 | ◆ Fraud ban icon
 v2.0.2  | 26-12-2026 21:55 | 49e6916 | ◆ Trusted/fraud expanded accent
 v2.0.3  | 26-12-2026 22:03 | 2922e7f | ◆ Channel Not yet added
 v2.0.4  | 26-12-2026 22:10 | a0171a8 | ◆ Unique Innovations Bad FRAUD
+v2.0.5  | 26-12-2026 22:42 | (pending) | ◆ Terms of Use footer
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
