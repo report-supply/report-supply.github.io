@@ -1603,7 +1603,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.2</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.3</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3373,7 +3373,7 @@ function sharePdf(){
     closeMenu(); copyList(GOOD, "Good Suppliers", t("copiedGood"));
   });
   document.getElementById("nav-copy-bad").addEventListener("click", function(){
-    closeMenu(); copyList(BAD, "Bad / Fraud Suppliers", t("copiedBad"));
+    closeMenu(); copyList(BAD, "Bad Suppliers", t("copiedBad"));
   });
   document.getElementById("nav-qr").addEventListener("click", function(){
     closeMenu(); qr.hidden = false; document.body.classList.add("popup-open");
