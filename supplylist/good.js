@@ -29,7 +29,7 @@ var GOOD = [
   ["EGT","","+966 56 838 6044","","","","","","Eid H. Rashid Contracting Co. Ltd"],
   ["EWGC",""],
   ["Golden Zone","","","","","","","trusted"],
-  ["Grabi Al Jubail","Low demand rate","+966 59 064 2864","","","","","trusted"],
+  ["Grabi Al Jubail","","+966 59 064 2864","","","","","trusted"],
   ["Green Dot"],
   ["Green Network",""],
   ["Gulfams",""],
