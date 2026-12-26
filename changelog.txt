@@ -483,4 +483,5 @@ v1.10.21 | 26-12-2026 09:43 | 521ad5d | ◆ Project Team added Good TRUSTED
 v1.10.22 | 26-12-2026 10:32 | f1989cd | ◆ Green Dot trusted removed
 v1.10.23 | 26-12-2026 10:36 | 81acac2 | ◆ Navbar menu buttons background
 v1.10.24 | 26-12-2026 12:01 | 21e4aa3 | ◆ Hassan Al Aithan + Impex Arabia marked DELAY
+v1.10.25 | 26-12-2026 12:07 | (pending) | ◆ Eiwan renamed Ayaan (Bad) + ABN Arabia added Good DELAY
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
