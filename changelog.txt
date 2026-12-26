@@ -538,4 +538,5 @@ v1.10.72 | 26-12-2026 21:29 | deefdf4 | ◆ Circle icons, verified seal
 v1.10.73 | 26-12-2026 21:34 | fd1eff7 | ◆ Good #19 desc off, seal full size
 v1.10.74 | 26-12-2026 21:47 | 3757315 | ◆ Seal trusted blue, skull fraud
 v2.0.0  | 26-12-2026 21:49 | 9a4a1b2 | ◆ Major v2 update
+v2.0.1  | 26-12-2026 21:52 | (pending) | ◆ Fraud ban icon
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
