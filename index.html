@@ -256,11 +256,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      which glows once. Pointer-transparent, removed after playing. */
   .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
-  /* backdrop shadow + surface halo lift the doodle above the page */
-  .nav-hint .nav-hint-wobble{filter:drop-shadow(0 5px 7px rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.30))}
+  /* soft shadow only (no halo/border) lifts the doodle above the page;
+     line and filled head share one design: same accent, same 4px stroke */
+  .nav-hint .nav-hint-wobble{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
   .nav-hint path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-  .nav-hint .nav-hint-halo{stroke:var(--surface);stroke-width:10;opacity:.9}
-  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:3;opacity:0}
+  .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:4;opacity:0}
+  html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
   .nav-hint .nav-hint-wobble{transform-origin:0 50%;animation:nav-hint-wobble 2.4s ease-in-out 1}
   @keyframes nav-hint-wobble{0%{transform:none}25%{transform:translate(4px,-3px) rotate(.35deg)}50%{transform:translate(-3px,3px) rotate(-.35deg)}75%{transform:translate(3px,-2px) rotate(.2deg)}100%{transform:none}}
   .nav-hint.leaving{opacity:0;transition:opacity .45s ease}
@@ -1626,7 +1627,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.34</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.35</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2773,8 +2774,20 @@ function navHintLater(fn, ms){ navHintTimers.push(setTimeout(fn, ms)); }
 function clearNavHintTimers(){
   navHintTimers.forEach(clearTimeout); navHintTimers = [];
 }
+function navHintBlockScroll(e){ e.preventDefault(); }
+function lockNavHintScroll(){
+  document.documentElement.classList.add("nav-hint-lock");
+  document.addEventListener("touchmove", navHintBlockScroll, {passive:false});
+  document.addEventListener("wheel", navHintBlockScroll, {passive:false});
+}
+function unlockNavHintScroll(){
+  document.documentElement.classList.remove("nav-hint-lock");
+  document.removeEventListener("touchmove", navHintBlockScroll, {passive:false});
+  document.removeEventListener("wheel", navHintBlockScroll, {passive:false});
+}
 function removeNavHint(){
   clearNavHintTimers();
+  unlockNavHintScroll();
   if (navHintEl) { navHintEl.remove(); navHintEl = null; }
   document.getElementById("nav-btn").classList.remove("nav-hint-glow");
 }
@@ -2860,14 +2873,13 @@ function showNavHint(){
   wrap.className = "nav-hint"; wrap.setAttribute("aria-hidden", "true");
   wrap.innerHTML = '<svg viewBox="0 0 ' + window.innerWidth + " " + window.innerHeight +
     '" preserveAspectRatio="none"><g class="nav-hint-wobble">' +
-    '<path class="nav-hint-halo" d="' + d + '"/>' +
     '<path class="nav-hint-line" d="' + d + '"/>' +
     '<path class="nav-hint-head" d="' + head + '"/></g></svg>';
   document.body.appendChild(wrap);
   navHintEl = wrap;
+  lockNavHintScroll(); /* scroll locked until the animation finishes */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var line = wrap.querySelector(".nav-hint-line");
-  var halo = wrap.querySelector(".nav-hint-halo");
   var headEl = wrap.querySelector(".nav-hint-head");
   headEl.style.transformBox = "view-box";
   headEl.style.transformOrigin = tipX + "px " + tipY + "px";
@@ -2879,7 +2891,7 @@ function showNavHint(){
     return;
   }
   var len = line.getTotalLength();
-  [line, halo].forEach(function(el){
+  [line].forEach(function(el){
     el.style.strokeDasharray = len;
     el.style.strokeDashoffset = len;
     el.animate(
