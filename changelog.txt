@@ -499,5 +499,5 @@ v1.10.37 | 26-12-2026 14:44 | 97325a1 | ◆ Doodle arrow emerges from a hole, no
 v1.10.38 | 26-12-2026 14:45 | 0bf5f47 | ◆ Doodle arrow from Jubail "a" hole, light mode only
 v1.10.39 | 26-12-2026 14:57 | 2803a63 | ◆ Doodle arrow once per refresh, English only, glow from mid-left
 v1.10.40 | 26-12-2026 15:43 | ba08f71 | ◆ Doodle arrow stops short of navbar, softer line glow
-v1.10.41 | 26-12-2026 15:51 | (pending) | ◆ Good #33 renamed Nataaj Engineering
+v1.10.41 | 26-12-2026 15:51 | 1b8bb31 | ◆ Good #33 renamed Nataaj Engineering
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
