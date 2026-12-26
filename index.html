@@ -605,7 +605,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .detail-chip{background:var(--surface-2)}
   .row.open a.detail-chip:hover{background:var(--accent-bg)}
   .row-main{
-    width:100%;display:flex;align-items:flex-start;gap:.4rem;
+    width:100%;display:flex;align-items:center;gap:.4rem;
     padding:.6rem .85rem;min-height:3rem;
     background:transparent;border:0;text-align:left;color:var(--ink);
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
@@ -686,9 +686,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     padding:.12rem .45rem;border-radius:7px;
     background:var(--accent-bg);color:var(--accent-ink);
   }
-  /* right side: the list #number sits inside the expand box
-     (no chevron icon) — a square-ish box with minimal rounded
-     corners, wide enough for #122 to fit inside */
+  /* right side: plain list #number, centre-aligned with the
+     name/icon, no background and no border around it */
   .row-side{
     flex:none;display:flex;align-items:center;justify-content:center;
     margin-inline-end:-.35rem;
@@ -696,14 +695,13 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .num{
     display:flex;align-items:center;justify-content:center;
     min-width:2.2rem;height:1.65rem;padding:0 .32rem;box-sizing:border-box;
-    border-radius:6px;background:var(--surface-2);
-    border:1px solid var(--line);color:var(--muted);
+    background:transparent;border:0;color:var(--muted);
     font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;
     line-height:1;text-align:center;letter-spacing:0;white-space:nowrap;
   }
-  .row-main:hover .num{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
-  .row.open .num{background:var(--accent);color:#fff;border-color:transparent}
-  body[data-tab="bad"] .row.open .num{background:#f2b705;color:#33270a}
+  .row-main:hover .num{color:var(--accent-ink)}
+  .row.open .num{color:var(--accent-ink)}
+  body[data-tab="bad"] .row.open .num{color:var(--accent-ink)}
 
   .row-detail{
     display:grid;grid-template-rows:0fr;visibility:hidden;
@@ -1656,7 +1654,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.63</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.64</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
