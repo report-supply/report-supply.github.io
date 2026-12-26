@@ -254,7 +254,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      hand-drawn arrow
      zigzags in from the left edge and points at the navbar button,
      which glows once. Pointer-transparent, removed after playing. */
-  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none}
+  .nav-hint{position:fixed;inset:0;z-index:55;pointer-events:none;animation:nav-hint-fade .45s ease}
+  @keyframes nav-hint-fade{from{opacity:0}to{opacity:1}}
   .nav-hint svg{display:block;width:100%;height:100%;overflow:visible}
   /* soft shadow only (no halo/border) lifts the doodle above the page;
      line and filled head share one design: same accent, same 4px stroke */
@@ -262,12 +263,10 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .nav-hint path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
   .nav-hint .nav-hint-head{fill:var(--accent);stroke:var(--accent);stroke-width:4;opacity:0}
   html.nav-hint-lock,html.nav-hint-lock body{overflow:hidden;overscroll-behavior:none}
-  .nav-hint .nav-hint-wobble{transform-origin:0 50%;animation:nav-hint-wobble 2.4s ease-in-out 1}
-  @keyframes nav-hint-wobble{0%{transform:none}25%{transform:translate(4px,-3px) rotate(.35deg)}50%{transform:translate(-3px,3px) rotate(-.35deg)}75%{transform:translate(3px,-2px) rotate(.2deg)}100%{transform:none}}
-  .nav-hint.leaving{opacity:0;transition:opacity .45s ease}
+  .nav-hint.leaving{opacity:0;transition:opacity .6s ease}
   .nav-btn.nav-hint-glow{border-color:var(--accent);color:var(--accent-ink);animation:nav-hint-glow 1s ease 1}
   @keyframes nav-hint-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 28%,transparent),0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 15px transparent}}
-  @media (prefers-reduced-motion:reduce){.nav-hint .nav-hint-wobble{animation:none}.nav-btn.nav-hint-glow{animation:none}}
+  @media (prefers-reduced-motion:reduce){.nav-hint{animation:none}.nav-btn.nav-hint-glow{animation:none}}
   .toast{
     position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:80;
     transform:translate(-50%,16px);opacity:0;pointer-events:none;
@@ -1627,7 +1626,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.35</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.36</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
