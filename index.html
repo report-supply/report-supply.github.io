@@ -617,7 +617,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-main.static{cursor:default}
   .row-main.static:active{background:transparent}
   .badge{
-    flex:none;width:26px;height:26px;border-radius:3px;
+    flex:none;width:26px;height:26px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     background:var(--accent-bg);color:var(--accent-ink);
   }
@@ -636,15 +636,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     background:var(--critical);color:#fff;line-height:1.2;
   }
   .row-label svg{width:12px;height:12px;flex:none}
-  /* trusted suppliers: blue label with a shield logo.
-     The shield SVG viewBox is cropped to the shield itself, so
-     there is no dead space inside the icon box — the label's
-     own padding is the only inset, kept even on both sides. */
+  /* trusted suppliers: blue label; the row badge shows a
+     verification seal (Instagram/Twitter style) instead of
+     the tick, inside the same circular badge as every row. */
   .row-label--trusted{
     background:var(--trusted);color:#fff;
     padding:.18rem .26rem;line-height:1;
   }
-  /* trusted rows: shield replaces the tick in the row badge */
+  /* trusted rows: verification seal replaces the tick */
   .badge--trusted{background:var(--trusted-bg);color:var(--trusted-ink)}
   .badge--trusted svg{width:20px;height:20px}
   /* delay suppliers (Good list, salary issue): transparent
@@ -1451,7 +1450,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .pill .count{font-size:.68rem;padding:.03rem .35rem}
     .search input{height:2.45rem;font-size:.9rem;padding-left:2.1rem;padding-right:5.9rem}
     .row-main{gap:.5rem;padding:.55rem .65rem;min-height:2.85rem}
-    .badge{width:24px;height:24px;border-radius:3px}
+    .badge{width:24px;height:24px;border-radius:50%}
     .row-name-line,.row-side{min-height:24px}
     .row-name{font-size:.92rem}
     .row-desc{font-size:.71rem}
@@ -1666,7 +1665,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p>© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.71</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v1.10.72</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1761,10 +1760,10 @@ var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
 var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 var ICON_BAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3l13.4 13.4"/></svg>';
-/* shield logo for trusted rows, replacing the tick badge:
-   outline style matching the Bad/FRAUD warning icon */
+/* verification seal for trusted rows (Instagram/Twitter style):
+   filled scalloped badge with a white check, replacing the tick */
 var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4"/></svg>';
-var ICON_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.8 5.2v6c0 4.6 3 8.4 7.2 10.3 4.2-1.9 7.2-5.7 7.2-10.3v-6Z"/><path d="m8.7 11.8 2.3 2.3 4.3-4.6"/></svg>';
+var ICON_VERIFIED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 0.8 14.4 2.9 17.6 2.3 18.6 5.4 21.7 6.4 21.1 9.6 23.2 12 21.1 14.4 21.7 17.6 18.6 18.6 17.6 21.7 14.4 21.1 12 23.2 9.6 21.1 6.4 21.7 5.4 18.6 2.3 17.6 2.9 14.4 0.8 12 2.9 9.6 2.3 6.4 5.4 5.4 6.4 2.3 9.6 2.9Z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.4 12.3 2.4 2.4 4.8-5.1"/></svg>';
 var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
 var ICON_THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 var ICON_THUMB_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
@@ -2077,7 +2076,7 @@ function rowHTML(item, index, score){
   var isTrusted = label.toLowerCase() === "trusted";
   /* DELAY rows keep the normal Good green tick badge; only the
      yellow clock DELAY label marks them */
-  var icon = isTrusted ? ICON_SHIELD : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
+  var icon = isTrusted ? ICON_VERIFIED : (state.tab === "good" ? ICON_GOOD : ICON_BAD);
   var inner = '<span class="badge' + (isTrusted ? ' badge--trusted' : '') + '">' + icon + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
     + '<span class="row-name-text">' + esc(name) + '</span>'

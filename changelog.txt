@@ -534,4 +534,5 @@ v1.10.68 | 26-12-2026 21:01 | e35597f | ◆ Arrow first visit + dark mode
 v1.10.69 | 26-12-2026 21:08 | a0cb912 | ◆ Desc no bg, name/icon aligned
 v1.10.70 | 26-12-2026 21:21 | df0274f | ◆ Desc tight, small, highlight box
 v1.10.71 | 26-12-2026 21:25 | a6ecf9d | ◆ List icon less rounded
+v1.10.72 | 26-12-2026 21:29 | (pending) | ◆ Circle icons, verified seal
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
