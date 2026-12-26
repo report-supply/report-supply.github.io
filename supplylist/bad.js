@@ -123,5 +123,6 @@ var BAD = [
   ["Skyme",""],
   ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"],
   ["Era Arabia","Has report, Payment pending for 2 years.","","","Near Jubail Mall 3rd Building"],
-  ["KD Contracting Est.","","","critical","","","","fraud"]
+  ["KD Contracting Est.","","","critical","","","","fraud"],
+  ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply"]
 ];
