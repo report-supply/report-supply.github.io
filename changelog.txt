@@ -531,5 +531,5 @@ v1.10.65 | 26-12-2026 20:32 | 2e65f6f | ◆ Description highlight
 v1.10.66 | 26-12-2026 20:42 | fd4c999 | ◆ Desc square strong, shield big, #01
 v1.10.67 | 26-12-2026 20:50 | fc0c391 | ◆ Desc faint, shield slim, white arrow freeze
 v1.10.68 | 26-12-2026 21:01 | e35597f | ◆ Arrow first visit + dark mode
-v1.10.69 | 26-12-2026 21:08 | (pending) | ◆ Desc no bg, name/icon aligned
+v1.10.69 | 26-12-2026 21:08 | a0cb912 | ◆ Desc no bg, name/icon aligned
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
