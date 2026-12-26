@@ -480,5 +480,5 @@ v1.10.18 | 26-12-2026 09:19 | efc27b5 | ◆ Tekwing Engineering name fixed Good
 v1.10.19 | 26-12-2026 09:29 | bf983aa | ◆ KD Contracting Est. added Bad FRAUD
 v1.10.20 | 26-12-2026 09:39 | 36ec4fa | ◆ Faris Atallah Khalaf Contracting added Bad FRAUD
 v1.10.21 | 26-12-2026 09:43 | 521ad5d | ◆ Project Team added Good TRUSTED
-v1.10.22 | 26-12-2026 10:32 | (pending) | ◆ Green Dot trusted removed
+v1.10.22 | 26-12-2026 10:32 | f1989cd | ◆ Green Dot trusted removed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
