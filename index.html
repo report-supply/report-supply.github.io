@@ -1547,11 +1547,38 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-name-track .row-name-text:last-child{display:none !important}
   }
 
+
+  /* Bottom navigation (mobile only) + animated counters */
+  .bottom-nav{display:none}
+  @media(max-width:767px){
+    body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))}
+    .bottom-nav{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      position:fixed;left:0;right:0;bottom:0;z-index:45;
+      background:var(--surface);border-top:1px solid var(--border);
+      box-shadow:0 -6px 22px rgba(0,0,0,.10);
+      padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom,0px));
+    }
+    .bottom-nav a,.bottom-nav button{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;
+      min-height:3.1rem;border:0;border-radius:.8rem;background:transparent;
+      color:var(--muted);font:inherit;font-size:.72rem;font-weight:800;
+      text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    }
+    .bottom-nav svg{width:21px;height:21px}
+    .bottom-nav .bn-good{color:var(--good-ink)}
+    .bottom-nav .bn-bad{color:var(--bad-ink)}
+    body[data-tab="good"] .bn-good{background:var(--good-bg)}
+    body[data-tab="bad"] .bn-bad{background:var(--bad-bg)}
+    .bottom-nav a:active,.bottom-nav button:active{transform:scale(.96)}
+    /* Join us floats above the bottom nav on mobile */
+    .join-btn{bottom:calc(5.3rem + env(safe-area-inset-bottom,0px) + max(var(--bottom-padding,0px),0px))}
+  }
   .print-only{display:none}
   @media print{
     @page{size:auto;margin:10mm}
     html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
-    .views-top,.nav-wrap,.nav-hint,.controls,.report-btn,.dev,footer,.join-btn,.popup-backdrop,.empty,.result-line,#list{display:none!important}
+    .views-top,.nav-wrap,.nav-hint,.controls,.report-btn,.dev,footer,.join-btn,.bottom-nav,.popup-backdrop,.empty,.result-line,#list{display:none!important}
     .brand{padding-top:.5rem}
     .print-only{display:block;color:#000}
     .print-page{position:relative;height:240mm;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
@@ -1720,13 +1747,21 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.0</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.1</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
   <span class="join-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
   <span class="join-label" id="join-label" aria-hidden="true">Join us</span>
 </a>
+
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="Main">
+  <button type="button" class="bn-good" id="bn-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="bn-good-label">Good</span></button>
+  <button type="button" class="bn-bad" id="bn-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="bn-bad-label">Bad</span></button>
+  <a href="submit/" id="bn-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="bn-submit-label">Submit</span></a>
+  <a href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" id="bn-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
+</nav>
 
 <div class="popup-backdrop" id="popup" hidden>
   <div class="popup" id="popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-title">
@@ -1876,7 +1911,7 @@ var I18N = {
     goodList:"Good suppliers:", badList:"Bad / fraud suppliers:",
     shown:function(a,b){ return a + " of " + b + " shown"; },
     reportBtn:"Want to add more suppliers? Click here.", join:"Join us",
-    joinAria:"Join us on our WhatsApp channel", dontCall:"(Don't Call)",
+    joinAria:"Join us on our WhatsApp channel", bnSubmit:"Submit", bnChannel:"Channel", dontCall:"(Don't Call)",
     madePrefix:"Made with", madeSuffix:"from Bangladesh", rights:"All Rights Reserved",
     privacy:"Privacy Policy", terms:"Terms of Use", notice:"Important Notice:",
     popup1:"This list is built from workers sharing their real experiences, so the next person can choose with open eyes. A name in the <strong>Good</strong> list is a hopeful sign, not a guarantee — and a name in the <strong>Bad</strong> list is a warning worth taking seriously.",
@@ -1913,7 +1948,7 @@ var I18N = {
     goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:",
     shown:function(a,b){ return fmtNum(b) + "টির মধ্যে " + fmtNum(a) + "টি দেখানো হচ্ছে"; },
     reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", join:"যোগ দিন",
-    joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", dontCall:"(কল করবেন না)",
+    joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", bnSubmit:"জমা দিন", bnChannel:"চ্যানেল", dontCall:"(কল করবেন না)",
     madePrefix:"বাংলাদেশ থেকে", madeSuffix:"দিয়ে তৈরি", rights:"সর্বস্বত্ব সংরক্ষিত",
     privacy:"গোপনীয়তা নীতি", terms:"ব্যবহারের শর্তাবলী", notice:"গুরুত্বপূর্ণ নোটিশ:",
     popup1:"এই তালিকা শ্রমিকদের বাস্তব অভিজ্ঞতা থেকে তৈরি, যাতে পরের ব্যক্তি খোলা চোখে সিদ্ধান্ত নিতে পারেন। <strong>ভালো</strong> তালিকার নাম আশার লক্ষণ, নিশ্চয়তা নয় — আর <strong>খারাপ</strong> তালিকার নাম গুরুত্ব দিয়ে নেওয়ার মতো সতর্কবার্তা।",
@@ -1950,7 +1985,7 @@ var I18N = {
     goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:",
     shown:function(a,b){ return b + " में से " + a + " दिखाए जा रहे हैं"; },
     reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", join:"जुड़ें",
-    joinAria:"हमारे WhatsApp चैनल से जुड़ें", dontCall:"(कॉल न करें)",
+    joinAria:"हमारे WhatsApp चैनल से जुड़ें", bnSubmit:"जमा करें", bnChannel:"चैनल", dontCall:"(कॉल न करें)",
     madePrefix:"बांग्लादेश से", madeSuffix:"के साथ बनाया गया", rights:"सर्वाधिकार सुरक्षित",
     privacy:"गोपनीयता नीति", terms:"उपयोग की शर्तें", notice:"महत्वपूर्ण सूचना:",
     popup1:"यह सूची मज़दूरों के असली अनुभवों से बनी है, ताकि अगला व्यक्ति खुली आँखों से फ़ैसला कर सके। <strong>अच्छी</strong> सूची का नाम उम्मीद की निशानी है, गारंटी नहीं — और <strong>बुरी</strong> सूची का नाम गंभीरता से लेने वाली चेतावनी है।",
@@ -1987,7 +2022,7 @@ var I18N = {
     goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:",
     shown:function(a,b){ return fmtNum(b) + " میں سے " + fmtNum(a) + " دکھائے جا رہے ہیں"; },
     reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", join:"شامل ہوں",
-    joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", dontCall:"(کال نہ کریں)",
+    joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", bnSubmit:"جمع کریں", bnChannel:"چینل", dontCall:"(کال نہ کریں)",
     madePrefix:"بنگلہ دیش سے", madeSuffix:"کے ساتھ بنایا گیا", rights:"جملہ حقوق محفوظ ہیں",
     privacy:"رازداری کی پالیسی", terms:"استعمال کی شرائط", notice:"اہم اطلاع:",
     popup1:"یہ فہرست مزدوروں کے حقیقی تجربات سے بنی ہے، تاکہ اگلا شخص کھلی آنکھوں سے فیصلہ کر سکے۔ <strong>اچھی</strong> فہرست کا نام امید کی نشانی ہے، ضمانت نہیں — اور <strong>بری</strong> فہرست کا نام سنجیدگی سے لینے والی تنبیہ ہے۔",
@@ -2569,6 +2604,15 @@ function setTab(tab){
 }
 
 document.getElementById("pill-good").addEventListener("click", function(){ setTab("good"); });
+["bn-good","bn-bad"].forEach(function(id){
+  var el=document.getElementById(id); if(!el) return;
+  el.addEventListener("mousedown", function(e){ e.preventDefault(); });
+  el.addEventListener("click", function(){
+    var tab = id === "bn-good" ? "good" : "bad";
+    if (tab === state.tab) window.scrollTo({top:0, behavior:"smooth"});
+    else setTab(tab);
+  });
+});
 document.getElementById("pill-bad").addEventListener("click", function(){ setTab("bad"); });
 /* a tap must not focus the pill: the bar is sticky, and browsers
    scroll a newly focused sticky element towards its original,
@@ -3704,11 +3748,26 @@ updateYear();
    a day, so most visits make no server request for it and the
    number shows instantly. If the worker is unreachable and no
    cached number exists, show a dash. */
+var viewsAnimated = false;
 function updateViews(){
   var el = document.getElementById("views-num");
-  if (window.__viewsValue === undefined) return; /* fetch pending: keep "…" */
-  el.textContent = (typeof window.__viewsValue === "number")
-    ? fmtNum(window.__viewsValue.toLocaleString("en-US")) : "—";
+  if (window.__viewsValue === undefined) return;
+  if (typeof window.__viewsValue !== "number"){ el.textContent = "—"; return; }
+  var target = window.__viewsValue;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || viewsAnimated || !window.requestAnimationFrame){
+    el.textContent = fmtNum(target.toLocaleString("en-US")); viewsAnimated = true; return;
+  }
+  viewsAnimated = true;
+  var start = null, dur = 900;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min(1, (ts - start) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtNum(Math.round(target * eased).toLocaleString("en-US"));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }
 (function(){
   var cached = null;
@@ -3741,10 +3800,29 @@ function updateViews(){
     });
 })();
 
+var countersAnimated = false;
+function animateCount(el, target, suffix){
+  if (!el) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || countersAnimated || !window.requestAnimationFrame){
+    el.textContent = fmtNum(target) + (suffix || ""); return;
+  }
+  var start = null, dur = 900;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min(1, (ts - start) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtNum(Math.round(target * eased)) + (p >= 1 ? (suffix || "") : "");
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 function updateCounts(){
-  document.getElementById("count-good").textContent = fmtNum(GOOD.length);
-  document.getElementById("count-bad").textContent = fmtNum(BAD.length);
-  document.getElementById("meta-total").textContent = fmtNum(Math.floor((GOOD.length + BAD.length) / 10) * 10) + "+";
+  animateCount(document.getElementById("count-good"), GOOD.length, "");
+  animateCount(document.getElementById("count-bad"), BAD.length, "");
+  animateCount(document.getElementById("meta-total"),
+    Math.floor((GOOD.length + BAD.length) / 10) * 10, "+");
+  countersAnimated = true;
 }
 updateCounts();
 
@@ -3837,6 +3915,8 @@ function applyLanguage(lang, save){
   setText("privacy-open", t("privacy"));
   setText("terms-open", t("terms"));
   setText("join-label", t("join"));
+  setText("bn-good-label", t("good")); setText("bn-bad-label", t("bad"));
+  setText("bn-submit-label", t("bnSubmit")); setText("bn-channel-label", t("bnChannel"));
   setText("popup-p2", t("popup2"));
   renderPrivacyText(document.getElementById("popup-privacy-text"), t(popupMode === "terms" ? "termsText" : "privacyText"));
   var p1 = document.getElementById("popup-p1");
