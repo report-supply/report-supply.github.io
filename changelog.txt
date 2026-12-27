@@ -557,5 +557,5 @@ v2.1.6  | 27-12-2026 15:02 | 1ad2178 | ◆ APC Arabia TRUSTED
 v2.1.7  | 27-12-2026 15:05 | 88311ac | ◆ APC Arabia desc off
 v2.1.8  | 27-12-2026 18:44 | 65e6205 | ◆ Bahrain Anvil TRUSTED
 v2.1.9  | 27-12-2026 19:33 | 3ece4b6 | ◆ EGT TRUSTED
-v2.1.10 | 27-12-2026 19:37 | (pending) | ◆ Vote counts cookie 20min cache
+v2.1.10 | 27-12-2026 19:37 | 9fb5607 | ◆ Vote counts cookie 20min cache
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
