@@ -6,7 +6,10 @@
    Only the name is required. description "" shows no line.
    critical "critical" (4th item) makes the icon red;
    label "fraud" (8th item) shows the red FRAUD label.
-   altName (9th item, optional) shows an Alt Name box above
+   addedAt (10th item): ISO date/time the supplier was added;
+   a red dot shows at the top-left of its list icon for
+   3 days, then disappears automatically. Always set it
+   when adding a new supplier. altName (9th item, optional) shows an Alt Name box above
    Contact info in the expanded row.
    Max 2 contact numbers, separated by " / ".
    Bad contacts/channel links are intentionally removed:
@@ -119,16 +122,16 @@ var BAD = [
   ["EYC - ESHRAQA Supply","","","critical","","","","fraud"],
   ["SUMOUO Supply","Many negative reports","","critical","","","","fraud","Al-Tanfeethe Cont. Co."],
   ["Moana Al Arabia","Salary delayed · Payment issues"],
-  ["SCC Supply","","","","","","","","Salda Contracting Company"],
-  ["Mawaz Al Arabia Gen. Cont.","Office closed · Salary pending","","critical","","","","fraud"],
-  ["Petropan Manpower Requirement",""],
-  ["Skyme",""],
-  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud"],
-  ["Era Arabia","Reported · Payment pending for 2 years","","","Near Jubail Mall 3rd Building"],
-  ["KD Contracting Est.","","","critical","","","","fraud"],
-  ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply"],
-  ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)"],
-  ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud"],
-  ["Asia Allied Industrial Services","","","critical","","","","fraud"],
-  ["Unique Innovations","Many negative reports","","critical","","","","fraud"]
+  ["SCC Supply","","","","","","","","Salda Contracting Company","2026-12-24T18:51:00+03:00"],
+  ["Mawaz Al Arabia Gen. Cont.","Office closed · Salary pending","","critical","","","","fraud","","2026-12-25T09:01:00+03:00"],
+  ["Petropan Manpower Requirement","","","","","","","","","2026-12-25T09:01:00+03:00"],
+  ["Skyme","","","","","","","","","2026-12-25T15:36:00+03:00"],
+  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud","","2026-12-26T09:10:00+03:00"],
+  ["Era Arabia","Reported · Payment pending for 2 years","","","Near Jubail Mall 3rd Building","","","","","2026-12-26T09:15:00+03:00"],
+  ["KD Contracting Est.","","","critical","","","","fraud","","2026-12-26T09:29:00+03:00"],
+  ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply","2026-12-26T09:39:00+03:00"],
+  ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)","","","","","2026-12-26T14:06:00+03:00"],
+  ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud","","2026-12-26T14:06:00+03:00"],
+  ["Asia Allied Industrial Services","","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
+  ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"]
 ];

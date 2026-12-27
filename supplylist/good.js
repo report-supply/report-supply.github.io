@@ -5,7 +5,10 @@
                 channelLink, "", label, altName]
    Only the name is required. description "" shows no line.
    label "trusted" (8th item) shows the blue TRUSTED label.
-   altName (9th item, optional) shows an Alt Name box above
+   addedAt (10th item): ISO date/time the supplier was added;
+   a red dot shows at the top-left of its list icon for
+   3 days, then disappears automatically. Always set it
+   when adding a new supplier. altName (9th item, optional) shows an Alt Name box above
    Contact info in the expanded row. Use an array of names
    for multiple Alt Name boxes, one box per name.
    Max 2 contact numbers, separated by " / ".
@@ -118,19 +121,19 @@ var GOOD = [
   ["Tekwing Engineering",""],
   ["Seven Door",""],
   ["Gulf Emerald",""],
-  ["Kian Arabia Manp. Serv.", "", "", "", "", "https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x"],
-  ["Pacific Gen. Cont. Co."],
-  ["Rowa Al-Jubail","","","","","","","delay"],
-  ["Globex Trading Est.","Affiliated with Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I"],
-  ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F"],
-  ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est."],
-  ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company"],
-  ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["Eastern Diamond Construction Co. LTD","EDC Supply"]],
-  ["Mainuddin Supply","","","","","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O"],
-  ["DHI Altaitir Est","","","","","","","delay"],
-  ["FAB Supply","","","","","","","delay","Faisal Abdullah Baker General Cont. Est"],
-  ["Al Tamer","","","","","https://whatsapp.com/channel/0029VbCATfy6xCSXhVkgG83w"],
-  ["Ideal Support Contracting"],
-  ["Project Team","Affiliated with Moosa Abdul Kareem","","","","","","trusted"],
-  ["ABN Arabia","","","","","","","delay"]
+  ["Kian Arabia Manp. Serv.","","","","","https://whatsapp.com/channel/0029Vb6ISqfJpe8e13p6gp2x","","","","2026-12-24T16:20:00+03:00"],
+  ["Pacific Gen. Cont. Co.","","","","","","","","","2026-12-24T16:32:00+03:00"],
+  ["Rowa Al-Jubail","","","","","","","delay","","2026-12-24T21:05:00+03:00"],
+  ["Globex Trading Est.","Affiliated with Moosa Abdul Kareem","","","","https://whatsapp.com/channel/0029Vb7pd7RKWEKmGrEj9B1I","","","","2026-12-25T16:34:00+03:00"],
+  ["Ramz United","","","","","https://whatsapp.com/channel/0029VbAqYWm65yDDinYSx82F","","","","2026-12-25T16:34:00+03:00"],
+  ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est.","2026-12-25T16:34:00+03:00"],
+  ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company","2026-12-25T17:07:00+03:00"],
+  ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["Eastern Diamond Construction Co. LTD","EDC Supply"],"2026-12-25T17:27:00+03:00"],
+  ["Mainuddin Supply","","","","","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O","","","","2026-12-25T17:27:00+03:00"],
+  ["DHI Altaitir Est","","","","","","","delay","","2026-12-25T17:34:00+03:00"],
+  ["FAB Supply","","","","","","","delay","Faisal Abdullah Baker General Cont. Est","2026-12-25T18:14:00+03:00"],
+  ["Al Tamer","","","","","https://whatsapp.com/channel/0029VbCATfy6xCSXhVkgG83w","","","","2026-12-25T19:46:00+03:00"],
+  ["Ideal Support Contracting","","","","","","","","","2026-12-26T08:54:00+03:00"],
+  ["Project Team","Affiliated with Moosa Abdul Kareem","","","","","","trusted","","2026-12-26T09:43:00+03:00"],
+  ["ABN Arabia","","","","","","","delay","","2026-12-26T12:07:00+03:00"]
 ];
