@@ -560,4 +560,5 @@ v2.1.9  | 27-12-2026 19:33 | 3ece4b6 | ◆ EGT TRUSTED
 v2.1.10 | 27-12-2026 19:37 | 9fb5607 | ◆ Vote counts cookie 20min cache
 v2.1.11 | 27-12-2026 19:42 | b0c658c | ◆ Votes localStorage, views cache, KV trim
 v2.1.12 | 27-12-2026 19:56 | 7ec20f9 | ◆ Search both lists, share, recents
+v2.1.13 | 27-12-2026 20:11 | (pending) | ◆ Report 80% Share supply 20%
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
