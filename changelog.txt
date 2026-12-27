@@ -548,4 +548,5 @@ v2.0.7  | 26-12-2026 22:55 | 3e3901c | ◆ Terms breaks, Agree button
 v2.0.8  | 26-12-2026 23:01 | 13ed6b6 | ◆ Submit desc Share experience
 ── ◆ 27-12-2026 ◆ ──────────────────────────
 v2.1.0  | 27-12-2026 05:00 | b27a1ec | ◆ Red dot new supply 3 days
+v2.1.1  | 27-12-2026 05:12 | (pending) | ◆ Red dot clears on expand
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

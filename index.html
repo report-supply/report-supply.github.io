@@ -638,7 +638,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     border-radius:50%;background:#dc2626;
     border:2px solid var(--surface);box-sizing:content-box;
     pointer-events:none;z-index:1;
+    transition:opacity .35s ease,transform .35s ease;
   }
+  .new-dot.seen{opacity:0;transform:scale(.3)}
   body[data-tab="bad"] .badge{color:var(--bad-icon)}
   .row.critical .badge{background:var(--critical-bg);color:var(--critical)}
   .row-text{flex:1;min-width:0}
@@ -1693,7 +1695,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.0</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.1</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2094,14 +2096,44 @@ function matchScore(query, item){
 var listEl = document.getElementById("list");
 var emptyBox = document.getElementById("empty");
 /* A supplier is "new" for 3 days after its addedAt date/time
-   (10th item field); the red dot then disappears by itself. */
+   (10th item field); the red dot then disappears by itself.
+   Expanding a row also clears its dot for this visitor only:
+   the seen key (tab|name|addedAt -> expiry) is kept in this
+   browser's localStorage, so other visitors/IPs still see the
+   dot, and a later re-add with a new addedAt shows it again. */
+var NEW_DOT_SEEN_KEY = "jubail-new-dot-seen";
+var newDotSeen = {};
+try{
+  newDotSeen = JSON.parse(localStorage.getItem(NEW_DOT_SEEN_KEY) || "{}") || {};
+  var nowMs = Date.now(), pruned = false;
+  for (var seenKey in newDotSeen){
+    if (!(newDotSeen[seenKey] > nowMs)){ delete newDotSeen[seenKey]; pruned = true; }
+  }
+  if (pruned) localStorage.setItem(NEW_DOT_SEEN_KEY, JSON.stringify(newDotSeen));
+}catch(e){ newDotSeen = {}; }
+function newDotKey(item, tab){
+  return tab + "|" + item[0] + "|" + item[9];
+}
 function isNewSupplier(item){
   var added = item[9];
   if (!added) return false;
   var t = Date.parse(added);
   if (isNaN(t)) return false;
   var age = Date.now() - t;
-  return age >= 0 && age < 3 * 24 * 60 * 60 * 1000;
+  if (!(age >= 0 && age < 3 * 24 * 60 * 60 * 1000)) return false;
+  return !newDotSeen[newDotKey(item, state.tab)];
+}
+function markNewDotSeen(row){
+  var key = row.getAttribute("data-new-dot");
+  if (!key || newDotSeen[key]) return;
+  var addedMs = Date.parse(key.split("|").pop());
+  newDotSeen[key] = (isNaN(addedMs) ? Date.now() : addedMs) + 3 * 24 * 60 * 60 * 1000;
+  try{ localStorage.setItem(NEW_DOT_SEEN_KEY, JSON.stringify(newDotSeen)); }catch(e){}
+  var dot = row.querySelector(".new-dot");
+  if (dot){
+    dot.classList.add("seen");
+    setTimeout(function(){ if (dot.parentNode) dot.parentNode.removeChild(dot); }, 400);
+  }
 }
 function rowHTML(item, index, score){
   var name = item[0], desc = item[1] || "", phone = item[2] || "";
@@ -2197,7 +2229,8 @@ function rowHTML(item, index, score){
   var detail = '<div class="detail-chips">'
     + voteChip + altNameChip + contactChip + locationChip + groupChip + reportChip
     + '</div>';
-  return '<div class="row' + (critical ? ' critical' : '') + (isTrusted ? ' row--trusted' : (isFraud ? ' row--fraud' : '')) + '">'
+  return '<div class="row' + (critical ? ' critical' : '') + (isTrusted ? ' row--trusted' : (isFraud ? ' row--fraud' : '')) + '"'
+    + (isNewSupplier(item) ? ' data-new-dot="' + esc(newDotKey(item, state.tab)) + '"' : '') + '>'
     + '<button class="row-main" type="button" aria-expanded="false">'
     + inner + '<span class="row-side"><span class="num">#' + fmtNum(index < 9 ? '0' + (index + 1) : index + 1) + '</span></span></button>'
     + '<div class="row-detail" aria-hidden="true"><div class="row-detail-inner">'
@@ -2590,6 +2623,7 @@ listEl.addEventListener("click", function(e){
     for (var j = 0; j < closedLinks.length; j++) closedLinks[j].setAttribute("tabindex", "-1");
   }
   if (!wasOpen){
+    markNewDotSeen(row);
     row.classList.add("open");
     main.setAttribute("aria-expanded", "true");
     row.querySelector(".row-detail").removeAttribute("aria-hidden");
