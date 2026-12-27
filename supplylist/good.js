@@ -112,7 +112,7 @@ var GOOD = [
   ["Business Link BLC","","","","","https://whatsapp.com/channel/0029Vb0Rg5o5PO19q2jWOg27"],
   ["Al Ahmadi Requirement",""],
   ["Ihtimal Cont. Co."],
-  ["Bahrain Anvil",""],
+  ["Bahrain Anvil","Affiliated with Asian Innovation","","","","","","trusted"],
   ["World Way",""],
   ["Golden Service",""],
   ["Impex Arabia","","","","","","","delay"],
