@@ -547,6 +547,21 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .filter-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .filter-chip[aria-pressed="true"] .chip-count{color:rgba(255,255,255,.85)}
   .filter-chip[hidden]{display:none}
+  /* recent searches: device-only chips under the search box */
+  .recent-searches{display:none;gap:.35rem;margin-top:.4rem;overflow-x:auto;scrollbar-width:none;align-items:center}
+  .recent-searches.show{display:flex}
+  .recent-searches::-webkit-scrollbar{display:none}
+  .recent-label{flex:none;font-size:.72rem;font-weight:700;color:var(--faint)}
+  .recent-chip{flex:none;height:1.65rem;padding:0 .6rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:700;white-space:nowrap;cursor:pointer}
+  .recent-chip:active{transform:scale(.94)}
+  .recent-clear{flex:none;width:1.65rem;height:1.65rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--faint);cursor:pointer}
+  /* cross-list banner: matches exist in the other list too */
+  .cross-banner{display:none;width:100%;margin:0 0 .6rem;padding:.55rem .8rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-bg);color:var(--accent-ink);font-size:.82rem;font-weight:800;cursor:pointer;text-align:center}
+  .cross-banner.show{display:block}
+  .cross-banner:active{transform:scale(.99)}
+  mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 .05em}
+  .detail-chip.share-supplier{justify-content:center;font-weight:800;font-family:inherit;cursor:pointer;width:100%}
+  .empty button.empty-suggest{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);margin-inline-start:.5rem}
 
   /* ---------- compact list ---------- */
   main{padding-top:1.1rem;padding-bottom:1.6rem}
@@ -1639,6 +1654,7 @@ try{
       <button class="clear-btn" id="clear" type="button" aria-label="Clear search">✕</button>
       <button class="sort-btn" id="sort" type="button" aria-pressed="false" aria-label="Sort A to Z">A–Z</button>
     </div>
+    <div class="recent-searches" id="recent-searches"></div>
     <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter suppliers">
       <button class="filter-chip" id="chip-trusted" type="button" aria-pressed="false"><span id="chip-trusted-label">Trusted</span><span class="chip-count" id="chip-trusted-count"></span></button>
       <button class="filter-chip" id="chip-delay" type="button" aria-pressed="false"><span id="chip-delay-label">Delay</span><span class="chip-count" id="chip-delay-count"></span></button>
@@ -1658,13 +1674,15 @@ try{
     <p id="result-count"></p>
   </div>
 
+  <button class="cross-banner" id="cross-banner" type="button"></button>
+
   <div class="list" id="list"></div>
 
   <div class="empty" id="empty">
     <strong id="empty-title">No match in this list</strong>
     <span id="empty-text"></span>
     <br />
-    <button id="empty-switch" type="button"></button>
+    <button id="empty-switch" type="button"></button><button id="empty-suggest" class="empty-suggest" type="button" hidden></button>
   </div>
 
   <a class="report-btn" href="submit/">
@@ -1700,7 +1718,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.11</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.12</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1791,6 +1809,7 @@ if (!GOOD.length || !BAD.length) console.error("Supplier lists failed to load fr
 var ICON_GOOD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 var ICON_BAD  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';
 var ICON_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>';
+var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
 var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
@@ -1872,6 +1891,7 @@ var I18N = {
     emptyOther:function(tab){ return "It does appear in the " + tab + " list — check there before you decide."; },
     emptyNone:"It is not in either list. That does not prove it is safe — verify it yourself first.",
     checkList:function(tab){ return "Check the " + tab + " list"; },
+    foundOther:function(n,tab){ return "Found in the " + tab + " list (" + n + ") — tap to check"; }, didYouMean:"Did you mean", recent:"Recent", clearRecent:"Clear recent searches", shareSupplier:"Share supplier", linkCopied:"Link copied", shareText:function(name,tab){ return name + " — " + tab + " list, Jubail Supply Info"; },
     language:"Language", viewsAria:"Total views", menu:"Menu", sharePdf:"Share as PDF", copyGood:"Copy Good List", copyBad:"Copy Bad List", showQr:"Show QR Code", latestLabel:"latest", copiedGood:"Good list copied", copiedBad:"Bad list copied", copyFailed:"Copy failed", madeBy:"Made by", close:"Close",
     rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",
     rpName:"Supplier name", rpMessage:"Information / issue details",
@@ -1908,6 +1928,7 @@ var I18N = {
     emptyOther:function(tab){ return "এটি " + tab + " তালিকায় আছে — সিদ্ধান্ত নেওয়ার আগে সেখানে দেখুন।"; },
     emptyNone:"এটি কোনো তালিকাতেই নেই। তার মানে এটি নিরাপদ, এমন নয় — নিজে যাচাই করুন।",
     checkList:function(tab){ return tab + " তালিকা দেখুন"; },
+    foundOther:function(n,tab){ return tab + " তালিকায় পাওয়া গেছে (" + n + ") — দেখতে ট্যাপ করুন"; }, didYouMean:"আপনি কি বোঝাতে চেয়েছেন", recent:"সাম্প্রতিক", clearRecent:"সাম্প্রতিক অনুসন্ধান মুছুন", shareSupplier:"সাপ্লায়ার শেয়ার করুন", linkCopied:"লিংক কপি হয়েছে", shareText:function(name,tab){ return name + " — " + tab + " তালিকা, Jubail Supply Info"; },
     language:"ভাষা", viewsAria:"মোট ভিউ", menu:"মেনু", sharePdf:"PDF হিসেবে শেয়ার করুন", copyGood:"ভালো তালিকা কপি করুন", copyBad:"খারাপ তালিকা কপি করুন", showQr:"QR কোড দেখুন", latestLabel:"সর্বশেষ", copiedGood:"ভালো তালিকা কপি হয়েছে", copiedBad:"খারাপ তালিকা কপি হয়েছে", copyFailed:"কপি হয়নি", madeBy:"তৈরি করেছেন", close:"বন্ধ করুন",
     rpType:"সাপ্লাইয়ের ধরন", rpBadFraud:"খারাপ / প্রতারক", rpReason:"কারণ", rpOptional:"(ঐচ্ছিক, যেকোনো বেছে নিন)",
     rpName:"সাপ্লাইয়ের নাম", rpMessage:"তথ্য / সমস্যার বিবরণ",
@@ -1944,6 +1965,7 @@ var I18N = {
     emptyOther:function(tab){ return "यह " + tab + " सूची में है — फ़ैसला करने से पहले वहाँ देखें।"; },
     emptyNone:"यह किसी भी सूची में नहीं है। इसका मतलब यह सुरक्षित है, ऐसा नहीं — पहले खुद जाँचें।",
     checkList:function(tab){ return tab + " सूची देखें"; },
+    foundOther:function(n,tab){ return tab + " सूची में मिला (" + n + ") — देखने के लिए टैप करें"; }, didYouMean:"क्या आपका मतलब था", recent:"हाल की खोजें", clearRecent:"हाल की खोजें हटाएँ", shareSupplier:"सप्लायर साझा करें", linkCopied:"लिंक कॉपी हो गया", shareText:function(name,tab){ return name + " — " + tab + " सूची, Jubail Supply Info"; },
     language:"भाषा", viewsAria:"कुल व्यू", menu:"मेन्यू", sharePdf:"PDF के रूप में शेयर करें", copyGood:"अच्छी सूची कॉपी करें", copyBad:"बुरी सूची कॉपी करें", showQr:"QR कोड दिखाएँ", latestLabel:"नवीनतम", copiedGood:"अच्छी सूची कॉपी हो गई", copiedBad:"बुरी सूची कॉपी हो गई", copyFailed:"कॉपी नहीं हुआ", madeBy:"बनाया है", close:"बंद करें",
     rpType:"सप्लाई का प्रकार", rpBadFraud:"बुरा / धोखेबाज़", rpReason:"कारण", rpOptional:"(वैकल्पिक, कोई भी चुनें)",
     rpName:"सप्लाई का नाम", rpMessage:"जानकारी / समस्या का विवरण",
@@ -1980,6 +2002,7 @@ var I18N = {
     emptyOther:function(tab){ return "یہ " + tab + " فہرست میں ہے — فیصلہ کرنے سے پہلے وہاں دیکھیں۔"; },
     emptyNone:"یہ کسی فہرست میں نہیں ہے۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — پہلے خود جانچیں۔",
     checkList:function(tab){ return tab + " فہرست دیکھیں"; },
+    foundOther:function(n,tab){ return tab + " فہرست میں ملا (" + n + ") — دیکھنے کے لیے ٹیپ کریں"; }, didYouMean:"کیا آپ کا مطلب تھا", recent:"حالیہ تلاشیں", clearRecent:"حالیہ تلاشیں حذف کریں", shareSupplier:"سپلائر شیئر کریں", linkCopied:"لنک کاپی ہو گیا", shareText:function(name,tab){ return name + " — " + tab + " فہرست، Jubail Supply Info"; },
     language:"زبان", viewsAria:"کل ویوز", menu:"مینیو", sharePdf:"PDF کے طور پر شیئر کریں", copyGood:"اچھی فہرست کاپی کریں", copyBad:"بری فہرست کاپی کریں", showQr:"QR کوڈ دکھائیں", latestLabel:"تازہ ترین", copiedGood:"اچھی فہرست کاپی ہو گئی", copiedBad:"بری فہرست کاپی ہو گئی", copyFailed:"کاپی نہیں ہوئی", madeBy:"بنایا ہے", close:"بند کریں",
     rpType:"سپلائی کی قسم", rpBadFraud:"برا / دھوکے باز", rpReason:"وجہ", rpOptional:"(اختیاری، کوئی بھی منتخب کریں)",
     rpName:"سپلائی کا نام", rpMessage:"معلومات / مسئلے کی تفصیل",
@@ -2024,6 +2047,54 @@ function esc(s){
    missing letters and small typos all count. Swapped letters
    count too, so "anb" finds "ABN Arabia" (same letters, wrong
    order), and one typo in a short word still matches.        */
+
+/* Bangla / Hindi / Urdu script search: typed script is converted
+   to approximate Latin sounds, then the normal fuzzy match runs,
+   so কিয়ান / कियान / کیان all find Kian, সাপ্লাই finds Supply. */
+var TRANSLIT = {
+  "ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ঞ":"n","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"y","র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","ড়":"r","ঢ়":"rh","য়":"y",
+  "অ":"a","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"ai","ও":"o","ঔ":"au",
+  "া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e","ৈ":"ai","ো":"o","ৌ":"au","ং":"ng","ঃ":"h","ঁ":"","্":"","়":"",
+  "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"ng","च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"f","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h",
+  "अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au",
+  "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ं":"ng","ः":"h","ँ":"","्":"","़":"",
+  "ا":"a","ب":"b","پ":"p","ت":"t","ٹ":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"d","ذ":"z","ر":"r","ڑ":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n","و":"o","ہ":"h","ھ":"h","ء":"","ی":"i","ے":"e","ة":"h","ى":"a","ئ":"i","ؤ":"o",
+  "َ":"","ِ":"","ُ":"","ْ":"","ّ":""
+};
+var TOKEN_ALIAS = { saplai:"supply", saplay:"supply", splai:"supply", splaii:"supply", saplaii:"supply", supplai:"supply", sapply:"supply", jbil:"jubail", jubel:"jubail", kiyan:"kian" };
+function transliterate(s){
+  return String(s).split("").map(function(c){ return TRANSLIT[c] !== undefined ? TRANSLIT[c] : c; }).join("");
+}
+function normTokens(query){
+  return wordsOf(transliterate(query)).map(function(w){ return TOKEN_ALIAS[w] || w; });
+}
+/* highlight the matched letters of the supplier name */
+function highlightName(name){
+  if (!state.query) return esc(name);
+  var tokens = normTokens(state.query).filter(function(w){ return w.length >= 2; });
+  if (!tokens.length) return esc(name);
+  var lower = name.toLowerCase(), ranges = [];
+  tokens.forEach(function(tok){
+    var at = lower.indexOf(tok);
+    if (at !== -1){ ranges.push([at, at + tok.length]); return; }
+    /* fuzzy: highlight the shared start of the closest word */
+    var re = /[a-z0-9]+/g, m;
+    while ((m = re.exec(lower))){
+      var w = m[0], n = 0;
+      while (n < Math.min(w.length, tok.length) && w.charAt(n) === tok.charAt(n)) n++;
+      if (n >= 2){ ranges.push([m.index, m.index + n]); break; }
+    }
+  });
+  if (!ranges.length) return esc(name);
+  ranges.sort(function(a,b){ return a[0] - b[0]; });
+  var out = "", pos = 0;
+  ranges.forEach(function(r){
+    if (r[0] < pos) return;
+    out += esc(name.slice(pos, r[0])) + '<mark class="hl">' + esc(name.slice(r[0], r[1])) + "</mark>";
+    pos = r[1];
+  });
+  return out + esc(name.slice(pos));
+}
 function wordsOf(s){
   return String(s).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 }
@@ -2083,7 +2154,7 @@ function tokenScore(token, words){
 }
 /* Returns 0.7–1 for a match, -1 for no match. */
 function matchScore(query, item){
-  var tokens = wordsOf(query);
+  var tokens = normTokens(query);
   if (!tokens.length) return 1;
   var altSearch = Array.isArray(item[8]) ? item[8].join(" ") : (item[8] || "");
   var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + altSearch);
@@ -2161,8 +2232,8 @@ function rowHTML(item, index, score){
     + (isNewSupplier(item) ? '<span class="new-dot" role="img" aria-label="' + esc(t("newAria")) + '"></span>' : '')
     + '</span>'
     + '<span class="row-text"><span class="row-name-line"><span class="row-name"><span class="row-name-track">'
-    + '<span class="row-name-text">' + esc(name) + '</span>'
-    + '<span class="row-name-text" aria-hidden="true">' + esc(name) + '</span>'
+    + '<span class="row-name-text">' + highlightName(name) + '</span>'
+    + '<span class="row-name-text" aria-hidden="true">' + highlightName(name) + '</span>'
     + '</span></span>'
     + labelHTML
     + '</span>'
@@ -2231,8 +2302,11 @@ function rowHTML(item, index, score){
     + '<button type="button" class="vote-btn" tabindex="-1" data-vote="dislike" aria-pressed="false" aria-label="' + esc(t("dislike")) + '">'
     + ICON_THUMB_DOWN + '<span>' + esc(t("dislike")) + '</span><span class="vote-count" data-count="dislike">–</span></button>'
     + '</div><span class="vote-msg" role="status"></span></div>';
+  var shareChip = '<button type="button" class="detail-chip share-supplier" tabindex="-1"'
+    + ' data-share-name="' + esc(name) + '" data-share-tab="' + state.tab + '">'
+    + ICON_SHARE + '<span>' + esc(t("shareSupplier")) + '</span></button>';
   var detail = '<div class="detail-chips">'
-    + voteChip + altNameChip + contactChip + locationChip + groupChip + reportChip
+    + voteChip + altNameChip + contactChip + locationChip + groupChip + shareChip + reportChip
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + (isTrusted ? ' row--trusted' : (isFraud ? ' row--fraud' : '')) + '"'
     + (isNewSupplier(item) ? ' data-new-dot="' + esc(newDotKey(item, state.tab)) + '"' : '') + '>'
@@ -2358,10 +2432,22 @@ function render(){
   document.getElementById("result-count").textContent =
     t("shown")(rows.length, list.length);
 
+  /* search both lists: matches in the other list get a tappable
+     banner even when this list also has results */
+  var other = state.tab === "good" ? "bad" : "good";
+  var otherList = other === "good" ? GOOD : BAD;
+  var otherMatches = searching ? otherList.filter(function(it){ return matchScore(state.query, it) >= 0.7; }) : [];
+  var banner = document.getElementById("cross-banner");
+  if (banner){
+    if (searching && rows.length && otherMatches.length){
+      banner.textContent = t("foundOther")(fmtNum(otherMatches.length), tabName(other)) + " · " + otherMatches[0][0];
+      banner.classList.add("show");
+      banner.onclick = function(){ setTab(other); };
+    } else banner.classList.remove("show");
+  }
+  renderRecents();
   if (rows.length === 0){
-    var other = state.tab === "good" ? "bad" : "good";
-    var otherList = other === "good" ? GOOD : BAD;
-    var inOther = otherList.some(function(it){ return matchScore(state.query, it) >= 0.7; });
+    var inOther = otherMatches.length > 0;
     document.getElementById("empty-title").textContent =
       t("emptyTitle")(state.query, tabName(state.tab));
     document.getElementById("empty-text").textContent = inOther
@@ -2369,7 +2455,19 @@ function render(){
       : t("emptyNone");
     var btn = document.getElementById("empty-switch");
     btn.textContent = t("checkList")(tabName(other));
+    btn.style.display = inOther ? "" : "none";
     btn.onclick = function(){ setTab(other); };
+    /* did you mean: closest name in either list */
+    var sugBtn = document.getElementById("empty-suggest");
+    var sug = inOther ? null : bestSuggestion(state.query);
+    if (sugBtn && sug){
+      sugBtn.hidden = false;
+      sugBtn.textContent = t("didYouMean") + " \u201C" + sug.name + "\u201D?";
+      sugBtn.onclick = function(){
+        if (sug.tab !== state.tab) setTab(sug.tab);
+        setSearchQuery(sug.name);
+      };
+    } else if (sugBtn) sugBtn.hidden = true;
     emptyBox.classList.add("show");
   } else {
     emptyBox.classList.remove("show");
@@ -2490,6 +2588,7 @@ function scheduleSearchLog(){
   searchLogTimer = setTimeout(function(){
     if (state.query !== q || lastLoggedSearch === q.toLowerCase()) return;
     lastLoggedSearch = q.toLowerCase();
+    saveRecent(q);
     var found = GOOD.concat(BAD).some(function(it){ return matchScore(q, it) >= 0.7; });
     try {
       fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/search-log", {
@@ -2513,6 +2612,71 @@ document.getElementById("clear").addEventListener("click", function(){
   syncUrl();
   render();
   searchInput.focus();
+});
+
+
+function setSearchQuery(q){
+  searchInput.value = q;
+  state.query = q.trim();
+  searchWrap.classList.toggle("has-text", state.query.length > 0);
+  syncUrl(); render(); scheduleSearchLog();
+}
+/* closest supplier name by relaxed similarity, for did-you-mean */
+function bestSuggestion(query){
+  var tokens = normTokens(query);
+  if (!tokens.length) return null;
+  var best = null;
+  [["good", GOOD], ["bad", BAD]].forEach(function(pair){
+    pair[1].forEach(function(item){
+      var alt = Array.isArray(item[8]) ? item[8].join(" ") : (item[8] || "");
+      var words = wordsOf(item[0] + " " + alt);
+      var total = 0;
+      tokens.forEach(function(tok){
+        var b = 0;
+        words.forEach(function(w){
+          var sim = 1 - lev(tok, w) / Math.max(tok.length, w.length);
+          if (w.indexOf(tok) === 0) sim = Math.max(sim, 0.85);
+          if (sim > b) b = sim;
+        });
+        total += b;
+      });
+      var score = total / tokens.length;
+      if (score >= 0.45 && (!best || score > best.score)) best = { name: item[0], tab: pair[0], score: score };
+    });
+  });
+  return best;
+}
+/* recent searches: last 6, this device only (localStorage) */
+var RECENT_KEY = "jubail-recent-searches";
+function getRecents(){
+  try { var r = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); return Array.isArray(r) ? r.filter(Boolean).slice(0, 6) : []; }
+  catch (e) { return []; }
+}
+function saveRecent(q){
+  q = String(q || "").trim();
+  if (q.length < 2) return;
+  var r = getRecents().filter(function(x){ return x.toLowerCase() !== q.toLowerCase(); });
+  r.unshift(q);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(r.slice(0, 6))); } catch (e) {}
+}
+function renderRecents(){
+  var box = document.getElementById("recent-searches");
+  if (!box) return;
+  var r = getRecents();
+  if (state.query || !r.length){ box.classList.remove("show"); box.innerHTML = ""; return; }
+  box.innerHTML = '<span class="recent-label">' + esc(t("recent")) + "</span>"
+    + r.map(function(q){ return '<button type="button" class="recent-chip" data-recent="' + esc(q) + '">' + esc(q) + "</button>"; }).join("")
+    + '<button type="button" class="recent-clear" data-recent-clear="1" aria-label="' + esc(t("clearRecent")) + '">✕</button>';
+  box.classList.add("show");
+}
+document.getElementById("recent-searches").addEventListener("click", function(e){
+  var clear = e.target.closest ? e.target.closest("[data-recent-clear]") : null;
+  if (clear){ try { localStorage.removeItem(RECENT_KEY); } catch (err) {} renderRecents(); return; }
+  var chip = e.target.closest ? e.target.closest("[data-recent]") : null;
+  if (chip) setSearchQuery(chip.getAttribute("data-recent") || "");
+});
+searchInput.addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ saveRecent(state.query); renderRecents(); }
 });
 
 var sortBtn = document.getElementById("sort");
@@ -2769,6 +2933,31 @@ function castVote(btn){
 listEl.addEventListener("click", function(e){
   var voteBtn = e.target.closest ? e.target.closest("button.vote-btn") : null;
   if (voteBtn){ castVote(voteBtn); return; }
+  var shareBtn = e.target.closest ? e.target.closest("button.share-supplier") : null;
+  if (shareBtn){
+    var sName = shareBtn.getAttribute("data-share-name") || "";
+    var sTab = shareBtn.getAttribute("data-share-tab") || state.tab;
+    var sUrl = window.location.origin + window.location.pathname + "?tab=" + sTab + "&q=" + encodeURIComponent(sName);
+    var sText = t("shareText")(sName, tabName(sTab));
+    var copied = function(){
+      var label = shareBtn.querySelector("span");
+      if (label){ var old = label.textContent; label.textContent = t("linkCopied");
+        setTimeout(function(){ label.textContent = old; }, 1800); }
+    };
+    var copyFallback = function(){
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(sText + "\n" + sUrl).then(copied).catch(function(){});
+      else {
+        var ta = document.createElement("textarea");
+        ta.value = sText + "\n" + sUrl; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand("copy"); copied(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    };
+    if (navigator.share) navigator.share({ title: "Jubail Supply Info", text: sText, url: sUrl }).catch(function(){});
+    else copyFallback();
+    return;
+  }
   var rep = e.target.closest ? e.target.closest("button.report-mistake") : null;
   if (rep){ openReportPopup(rep.getAttribute("data-report-name") || "", rep.getAttribute("data-report-type") || "bad"); return; }
   var main = e.target.closest ? e.target.closest("button.row-main") : null;
@@ -4205,6 +4394,20 @@ function sharePdf(){
   document.getElementById("search-wrap").classList.toggle("has-text", !!state.query);
 })();
 applyLanguage(currentLang, false);
+/* shared supplier link (?tab=&q=Exact Name): expand that row */
+(function(){
+  if (!state.query) return;
+  var btns = listEl.querySelectorAll("button.share-supplier");
+  for (var i = 0; i < btns.length; i++){
+    if ((btns[i].getAttribute("data-share-name") || "").toLowerCase() === state.query.toLowerCase()){
+      var row = btns[i].closest(".row");
+      var main = row && row.querySelector("button.row-main");
+      if (main){ main.click();
+        setTimeout(function(){ row.scrollIntoView({ block: "center", behavior: "smooth" }); }, 650); }
+      break;
+    }
+  }
+})();
 (function(){
   var dismissedAt = 0;
   try { dismissedAt = parseInt(localStorage.getItem(NOTICE_KEY), 10) || 0; } catch(e){}
