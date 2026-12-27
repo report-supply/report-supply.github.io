@@ -570,4 +570,5 @@ v2.2.2  | 28-12-2026 00:21 | f04ad98 | ◆ Floating compact bottom nav
 v2.2.3  | 28-12-2026 00:28 | 9351c88 | ◆ Join Us hidden on mobile
 v2.2.4  | 28-12-2026 00:35 | 25b8681 | ◆ Cache cleanup, no opaque caching
 v2.2.5  | 28-12-2026 00:48 | e17296a | ◆ Submit redesign match home
+v2.2.6  | 28-12-2026 00:53 | (pending) | ◆ Submit revert, keep new footer
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
