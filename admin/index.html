@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Admin — Jubail Supply Info</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f6f5;color:#17201b}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}h1{font-size:1.45rem;margin:0 0 6px}.sub{opacity:.7;margin:0 0 20px}
+.card{background:#fff;border:1px solid #dfe6e1;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+label{font-weight:650;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:1rem;background:transparent;color:inherit}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+button.secondary{background:#e7ede9;color:#17201b}button.danger{background:#b91c1c;width:auto;padding:6px 12px;margin:0;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center}.stat b{display:block;font-size:1.3rem}.stat span{opacity:.65;font-size:.85rem}
+h2{font-size:1.1rem;margin:0 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ee}.row:last-child{border:0}
+#msg{min-height:1.3em;color:#b91c1c}.ok{color:#15803d!important}.hidden{display:none}a{color:#15803d;font-weight:700}
+.bar-row{display:grid;grid-template-columns:74px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-size:.82rem}.bar{height:12px;background:#e7ede9;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#15803d}
+@media(prefers-color-scheme:dark){body{background:#101512;color:#eef4f0}.card{background:#18201b;border-color:#2a362e}input,select,textarea{border-color:#3a4a3f}.row{border-color:#263129}button.secondary{background:#263129;color:#eef4f0}.bar{background:#263129}}
+</style></head><body><main>
+<h1>Admin Panel</h1><p class="sub">Jubail Supply Info · only for Muaz · same password as analytics</p>
+<section class="card" id="login"><label for="pw">Admin password</label>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Enter password">
+<button id="go" type="button">Open admin panel</button><p id="msg" role="alert"></p></section>
+
+<div id="data" class="hidden">
+<section class="card stats">
+<div class="stat"><b id="views">–</b><span>Total views</span></div>
+<div class="stat"><b id="extra">–</b><span>Admin-added</span></div>
+<div class="stat"><b id="health">–</b><span>Site health</span></div>
+</section>
+
+<section class="card"><h2>Last 14 days (new views)</h2><div id="daily"></div>
+<p class="sub">Daily tracking starts 28 Dec 2026. Refresh shows latest.</p>
+<button id="uptime" class="secondary" type="button">Check site now (uptime)</button>
+<p id="health-detail" class="sub"></p></section>
+
+<section class="card"><h2>Add supplier (live, no push needed)</h2>
+<label>Name (exact)</label><input id="f-name" placeholder="Supplier name">
+<label>Section</label><select id="f-section"><option>Good</option><option>Bad</option></select>
+<label>Label</label><select id="f-label"><option value="">None</option><option>TRUSTED</option><option>DELAY</option><option>FRAUD</option></select>
+<label>Description (optional)</label><input id="f-desc">
+<label>Phone (Good only, max 2)</label><input id="f-phone">
+<label>Location (optional)</label><input id="f-location">
+<label>WhatsApp channel link (Good only)</label><input id="f-channel" placeholder="https://whatsapp.com/channel/...">
+<label>Alt Name (optional)</label><input id="f-alt">
+<button id="add" type="button">Add supplier</button><p id="add-msg"></p></section>
+
+<section class="card"><h2>Admin-added suppliers</h2><div id="list"></div>
+<p class="sub">Only suppliers added here can be deleted here. The main 242 list is edited by Shorekeeper push as before.</p></section>
+
+<section class="card"><h2>More</h2>
+<p><a href="../analytics/">Private analytics</a> · <a href="../">Open website</a></p>
+<button id="lock" class="secondary" type="button">Lock</button></section>
+</div>
+</main><script>
+var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
+var PW="";
+function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application/json"}}
+async function api(path,opts){var r=await fetch(API+path,Object.assign({headers:headers()},opts||{}));var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+async function load(pw){
+ PW=pw;var msg=document.getElementById("msg");msg.textContent="";
+ try{
+  var ov=await api("/admin/overview",{method:"POST"});
+  sessionStorage.setItem("jubail-analytics-pw",pw);
+  document.getElementById("views").textContent=ov.views;
+  document.getElementById("extra").textContent=ov.extraCount;
+  document.getElementById("health").textContent=ov.health?(ov.health.ok?"Up":"Down"):"–";
+  document.getElementById("health-detail").textContent=ov.health?("Last check: "+ov.health.at):"No uptime check yet — tap Check site now.";
+  var max=Math.max(1,...ov.daily.map(function(d){return d.views}));
+  document.getElementById("daily").innerHTML=ov.daily.map(function(d){
+    return '<div class="bar-row"><span>'+esc(d.date.slice(5))+'</span><span class="bar"><i style="width:'+Math.round(d.views/max*100)+'%"></i></span><b>'+d.views+'</b></div>'}).join("");
+  await loadList();
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("data").classList.remove("hidden");
+ }catch(e){msg.textContent=e.message==="unauthorized"?"Wrong password.":e.message==="rate_limited"?"Too many attempts. Try again in 10 minutes.":"Could not load. Check connection."}
+}
+async function loadList(){
+ var d=await api("/admin/suppliers");
+ var el=document.getElementById("list");
+ if(!d.suppliers.length){el.innerHTML='<p class="sub">None yet.</p>';return}
+ el.innerHTML="";
+ d.suppliers.forEach(function(x){
+  var row=document.createElement("div");row.className="row";
+  row.innerHTML="<span><b>"+esc(x.name)+"</b> · "+esc(x.section)+(x.label?" · "+esc(x.label):"")+"</span>";
+  var b=document.createElement("button");b.className="danger";b.textContent="Delete";
+  b.onclick=async function(){if(!confirm("Delete "+x.name+"?"))return;await api("/admin/suppliers",{method:"POST",body:JSON.stringify({action:"delete",id:x.id})});load(PW)};
+  row.appendChild(b);el.appendChild(row);
+ });
+}
+document.getElementById("go").onclick=function(){var pw=document.getElementById("pw").value.trim();if(pw)load(pw)};
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("go").click()});
+document.getElementById("lock").onclick=function(){sessionStorage.removeItem("jubail-analytics-pw");location.reload()};
+document.getElementById("uptime").onclick=async function(){
+ this.textContent="Checking…";
+ try{var d=await api("/admin/uptime-check",{method:"POST"});
+  document.getElementById("health").textContent=d.ok?"Up":"Down";
+  document.getElementById("health-detail").textContent="Checked "+d.at+" · site "+(d.checks.site.status||"error")+" ("+d.checks.site.ms+"ms) · submit "+(d.checks.submit.status||"error")+" ("+d.checks.submit.ms+"ms)";
+ }catch(e){document.getElementById("health-detail").textContent="Check failed: "+e.message}
+ this.textContent="Check site now (uptime)";
+};
+document.getElementById("add").onclick=async function(){
+ var m=document.getElementById("add-msg");m.className="";m.textContent="";
+ var body={action:"add",name:document.getElementById("f-name").value.trim(),section:document.getElementById("f-section").value,label:document.getElementById("f-label").value,description:document.getElementById("f-desc").value.trim(),phone:document.getElementById("f-phone").value.trim(),location:document.getElementById("f-location").value.trim(),channel:document.getElementById("f-channel").value.trim(),altName:document.getElementById("f-alt").value.trim()};
+ if(!body.name){m.textContent="Name is required.";return}
+ try{await api("/admin/suppliers",{method:"POST",body:JSON.stringify(body)});
+  m.className="ok";m.textContent="Added: "+body.name+" ("+body.section+"). It is live on the website now.";
+  document.getElementById("f-name").value="";load(PW);
+ }catch(e){m.textContent=e.message==="duplicate"?"Already added here.":"Failed: "+e.message}
+};
+var saved=sessionStorage.getItem("jubail-analytics-pw");if(saved)load(saved);
+</script></body></html>

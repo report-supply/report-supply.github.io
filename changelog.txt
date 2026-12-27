@@ -563,4 +563,6 @@ v2.1.12 | 27-12-2026 19:56 | 7ec20f9 | ◆ Search both lists, share, recents
 v2.1.13 | 27-12-2026 20:11 | bac4047 | ◆ Report 80% Share supply 20%
 v2.1.14 | 27-12-2026 20:14 | 43f2365 | ◆ Report Share 50/50 same design
 v2.1.15 | 27-12-2026 21:24 | be33aa4 | ◆ Asia Allied desc added
+── ◆ 28-12-2026 ◆ ──────────────────────────
+v2.2.0  | 28-12-2026 00:04 | (pending) | ◆ Admin, analytics graph, uptime, D1
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

@@ -1720,7 +1720,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.15</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.0</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3747,6 +3747,24 @@ function updateCounts(){
   document.getElementById("meta-total").textContent = fmtNum(Math.floor((GOOD.length + BAD.length) / 10) * 10) + "+";
 }
 updateCounts();
+
+/* Admin-added suppliers (v2.2.0): merged live from Worker, no push needed */
+(function(){
+  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra")
+    .then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!Array.isArray(d.suppliers)||!d.suppliers.length)return;
+      var changed=false;
+      d.suppliers.forEach(function(x){
+        var list=x.section==="Bad"?BAD:GOOD;
+        if(list.some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase()}))return;
+        var label=x.label?String(x.label).toLowerCase():"";
+        list.push([x.name,x.description||"",x.phone||"",label==="fraud"?"critical":"",x.location||"",x.channel||"","",label,x.altName||"",x.addedAt||""]);
+        if(typeof VOTE_ENTRIES!=="undefined")VOTE_ENTRIES.push({list:x.section==="Bad"?"bad":"good",name:x.name});
+        changed=true;
+      });
+      if(changed){updateCounts();render();}
+    }).catch(function(){});
+})();
 
 /* profile picture is display-only: block the right-click / long-press
    menu (Save image, Copy image), dragging it out, and selecting it.
