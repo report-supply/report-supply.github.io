@@ -100,7 +100,7 @@ var BAD = [
   ["Alkaabi","Salary delayed 10 months","","critical","","","","fraud"],
   ["Amaziy Global Limited Co.", "", "", "", "", "", "", "", "Amaziy Global Limited Company"],
   ["Middle East Con Co.", "Salary delayed 8 months", "", "", "", "", "", "", "Middle East Con Company"],
-  ["Expert Arabia","Salary delayed 6 months"],
+  ["Expert Arabia","Salary delayed 6–7 months","","critical","","","","fraud"],
   ["Innovative Solution","Salary delayed · Causes trouble"],
   ["MSQUARE","Salary delayed 8 months","","critical","","","","fraud"],
   ["Saleh Faraj al Amiri Al Khaldi",""],
@@ -133,5 +133,6 @@ var BAD = [
   ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)","","","","","2026-12-26T14:06:00+03:00"],
   ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud","","2026-12-26T14:06:00+03:00"],
   ["Asia Allied Industrial Services","","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
-  ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"]
+  ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"],
+  ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00"]
 ];

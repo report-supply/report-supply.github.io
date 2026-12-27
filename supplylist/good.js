@@ -33,7 +33,6 @@ var GOOD = [
   ["EWGC",""],
   ["Golden Zone","","","","","","","trusted"],
   ["Grabi Al Jubail","","+966 59 064 2864","","","","","trusted"],
-  ["Green Dot"],
   ["Green Network",""],
   ["Gulfams",""],
   ["ITC Kashmiri Naeem",""],
@@ -135,5 +134,6 @@ var GOOD = [
   ["Al Tamer","","","","","https://whatsapp.com/channel/0029VbCATfy6xCSXhVkgG83w","","","","2026-12-25T19:46:00+03:00"],
   ["Ideal Support Contracting","","","","","","","","","2026-12-26T08:54:00+03:00"],
   ["Project Team","Affiliated with Moosa Abdul Kareem","","","","","","trusted","","2026-12-26T09:43:00+03:00"],
-  ["ABN Arabia","","","","","","","delay","","2026-12-26T12:07:00+03:00"]
+  ["ABN Arabia","","","","","","","delay","","2026-12-26T12:07:00+03:00"],
+  ["APC Arabia","Good reputation","","","","","","","","2026-12-27T09:34:00+03:00"]
 ];
