@@ -132,7 +132,7 @@ var BAD = [
   ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply","2026-12-26T09:39:00+03:00"],
   ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)","","","","","2026-12-26T14:06:00+03:00"],
   ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud","","2026-12-26T14:06:00+03:00"],
-  ["Asia Allied Industrial Services","","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
+  ["Asia Allied Industrial Services","10 people didn't get salary - june 2026","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
   ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"],
   ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00"]
 ];
