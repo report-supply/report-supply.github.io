@@ -135,5 +135,6 @@ var GOOD = [
   ["Ideal Support Contracting","","","","","","","","","2026-12-26T08:54:00+03:00"],
   ["Project Team","Affiliated with Moosa Abdul Kareem","","","","","","trusted","","2026-12-26T09:43:00+03:00"],
   ["ABN Arabia","","","","","","","delay","","2026-12-26T12:07:00+03:00"],
-  ["APC Arabia","Good reputation","","","","","","","","2026-12-27T09:34:00+03:00"]
+  ["APC Arabia","Good reputation","","","","","","","","2026-12-27T09:34:00+03:00"],
+  ["Reem Al Harbi Gen. Cont. Co.","","","","","","","","","2026-12-27T10:44:00+03:00"]
 ];
