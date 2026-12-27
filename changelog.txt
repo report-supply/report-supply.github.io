@@ -568,4 +568,5 @@ v2.2.0  | 28-12-2026 00:04 | a6bbc9d | ◆ Admin, analytics graph, uptime, D1
 v2.2.1  | 28-12-2026 00:14 | 8ab731f | ◆ Bottom nav, animated counters
 v2.2.2  | 28-12-2026 00:21 | f04ad98 | ◆ Floating compact bottom nav
 v2.2.3  | 28-12-2026 00:28 | 9351c88 | ◆ Join Us hidden on mobile
+v2.2.4  | 28-12-2026 00:35 | (pending) | ◆ Cache cleanup, no opaque caching
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v249-20261228';
+var CACHE = 'jubail-supply-v250-20261228';
 var CORE = [
   './',
   './index.html',
@@ -33,16 +33,45 @@ self.addEventListener('activate', function (e) {
       return Promise.all(keys.map(function (k) {
         return k === CACHE ? null : caches.delete(k);
       }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(trimCache).then(function () { return self.clients.claim(); })
   );
 });
 
 function put(req, res) {
-  if (res && (res.ok || res.type === 'opaque')) {
-    var copy = res.clone();
-    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+  /* Never cache opaque (no-cors cross-origin) responses: Chrome pads each
+     opaque entry by ~7 MB in storage accounting, which ballooned site data
+     to 30 MB. Only same-origin (basic) and CORS responses are stored. */
+  if (res && res.ok && (res.type === 'basic' || res.type === 'cors')) {
+    var len = Number(res.headers.get('content-length') || 0);
+    if (!len || len <= 2000000) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    }
   }
   return res;
+}
+
+/* Drop stale entries from the current cache: opaque leftovers, old
+   ?v= list variants and private pages. Runs on every activation. */
+function trimCache() {
+  return caches.open(CACHE).then(function (c) {
+    return c.keys().then(function (reqs) {
+      return Promise.all(reqs.map(function (req) {
+        var url = new URL(req.url);
+        if (url.pathname.indexOf('/admin/') !== -1 || url.pathname.indexOf('/analytics/') !== -1) {
+          return c.delete(req);
+        }
+        if (url.pathname.indexOf('/supplylist/') !== -1 &&
+            CORE.indexOf('.' + url.pathname + url.search) === -1 &&
+            CORE.indexOf(url.pathname.replace(/^\//, './') + url.search) === -1) {
+          return c.delete(req);
+        }
+        return c.match(req).then(function (res) {
+          return res && res.type === 'opaque' ? c.delete(req) : null;
+        });
+      }));
+    });
+  }).catch(function () { /* trimming must never block activation */ });
 }
 
 /* Network-first: fresh when online (and cache updated), cache when offline. */
@@ -73,9 +102,16 @@ self.addEventListener('fetch', function (e) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   /* Never cache the live view counter or form endpoints. */
   if (url.hostname === 'jubail-supply-views.ahsanhabibmuaz.workers.dev' || url.hostname === 'api.web3forms.com') return;
+  /* Private pages are never cached. */
+  if (url.pathname.indexOf('/admin/') !== -1 || url.pathname.indexOf('/analytics/') !== -1) return;
   if (req.mode === 'navigate' || url.pathname.indexOf('/supplylist/') !== -1 || url.pathname.endsWith('/changelog.txt')) {
     e.respondWith(networkFirst(req));
-  } else if (url.origin === self.location.origin || FONT_HOSTS.indexOf(url.hostname) !== -1) {
+  } else if (url.origin === self.location.origin) {
+    e.respondWith(staleWhileRevalidate(req));
+  } else if (FONT_HOSTS.indexOf(url.hostname) !== -1 &&
+             (req.destination === 'font' || /\.(woff2?|ttf|otf)$/i.test(url.pathname))) {
+    /* Cross-origin: cache font files only (CORS). Font CSS and CDN scripts
+       are opaque no-cors responses; the browser HTTP cache handles them. */
     e.respondWith(staleWhileRevalidate(req));
   }
 });
