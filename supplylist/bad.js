@@ -85,7 +85,7 @@ var BAD = [
   ["Titan Cont. Co.", "", "", "", "", "", "", "", "Titan Contracting Company"],
   ["Jamal Jaafar Jamal For Cont. Est",""],
   ["Spire",""],
-  ["INDEX Supply","Alibaba Supply · Causes trouble","","critical","","","","fraud"],
+  ["INDEX Supply","Alibaba Supply · Causes trouble","","critical","Near Riyadh Parking","","","fraud"],
   ["MBCE - Middle Bahrain Cont. EST", "", "", "", "", "", "", "", "MBCE - Middle Bahrain Contracting EST"],
   ["Adnoc Arabia Supply", "", "", "", "", "", "", "", "Adnoc Arabia for Operation and Maintenance"],
   ["Ajasco",""],

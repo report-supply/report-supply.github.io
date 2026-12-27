@@ -56,7 +56,7 @@ window.loadLangFonts = (function(){
 })();
 try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang")); } catch(e){}
 </script>
-<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang');if(['en','bn','hi','ur'].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==='ur'?'rtl':'ltr');}}catch(e){}})();</script>
+<script>(function(){try{window.__ksaDark=function(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());var h=0,m=0;p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});var mins=h*60+m;return mins>=1350||mins<300;}catch(e){return false;}};var t=null;try{t=sessionStorage.getItem("theme-manual");}catch(e){}document.documentElement.setAttribute("data-theme",(t==="dark"||t==="light")?t:(window.__ksaDark()?"dark":"light"));setInterval(function(){try{if(sessionStorage.getItem("theme-manual"))return;}catch(e){}document.documentElement.setAttribute("data-theme",window.__ksaDark()?"dark":"light");},60000);var l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang');if(['en','bn','hi','ur'].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==='ur'?'rtl':'ltr');}}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}
 button,button *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -199,7 +199,7 @@ try{
 <footer>
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.1.3</a></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.1.4</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
