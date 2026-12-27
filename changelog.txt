@@ -550,5 +550,5 @@ v2.0.8  | 26-12-2026 23:01 | 13ed6b6 | ◆ Submit desc Share experience
 v2.1.0  | 27-12-2026 05:00 | b27a1ec | ◆ Red dot new supply 3 days
 v2.1.1  | 27-12-2026 05:12 | 82291a9 | ◆ Red dot clears on expand
 v2.1.2  | 27-12-2026 09:03 | 7c98ef9 | ◆ Notice no copy, disclaimer small
-v2.1.3  | 27-12-2026 09:34 | (pending) | ◆ Green Dot Bad, Expert FRAUD, APC Good
+v2.1.3  | 27-12-2026 09:34 | 6a85b7e | ◆ Green Dot Bad, Expert FRAUD, APC Good
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
