@@ -1700,7 +1700,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.9</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.1.10</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2252,37 +2252,14 @@ function matchesFilter(item, filter){
   if (filter === "dislike") return true; /* sort mode, not a filter: all Bad rows, most-disliked first */
   return String(item[7] || "").toLowerCase() === filter; /* trusted | delay | fraud */
 }
-/* Dislike chip (Bad only): counts come from the Worker's bulk
-   /votes-all aggregate map, keyed by the same supplier hash the
-   Worker stores (sha256 of "vote:bad|<normalized name>"). Loaded
-   once, only when the chip is first tapped. */
+/* Dislike chip (Bad only): counts come from the shared vote-count
+   cache below (one bulk /votes-all load, then a 20-minute cookie),
+   so tapping this chip does not make its own server request. */
 var dislikeCounts = null, dislikeLoading = false;
 function loadDislikeCounts(){
-  if (dislikeCounts || dislikeLoading) return;
-  dislikeLoading = true;
-  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/votes-all")
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(data){
-      var votes = (data && data.votes) || {};
-      var counts = {};
-      var jobs = BAD.map(function(item){
-        var name = String(item[0]).normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ").slice(0, 120);
-        return crypto.subtle.digest("SHA-256", new TextEncoder().encode("vote:bad|" + name))
-          .then(function(buf){
-            var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
-              return b.toString(16).padStart(2, "0");
-            }).join("");
-            counts[item[0]] = (votes[hex] && votes[hex].dislike) || 0;
-          });
-      });
-      return Promise.all(jobs).then(function(){ return counts; });
-    })
-    .then(function(counts){ dislikeCounts = counts || {}; })
-    .catch(function(){ dislikeCounts = {}; })
-    .then(function(){
-      dislikeLoading = false;
-      if (state.tab === "bad") render();
-    });
+  if (dislikeCounts) return;
+  if (voteCacheAt){ syncDislikeCounts(); return; }
+  fetchVoteCounts(true);
 }
 function filterCount(list, filter){
   var n = 0;
@@ -2558,28 +2535,195 @@ sortBtn.addEventListener("click", function(){
    Spam limits (Worker): max 5 votes per 30s, max 50 different
    suppliers per 5 minutes, per hashed IP. */
 var VOTE_API = "https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
-var voteCache = {};
+/* Vote-count cache (Muaz, 2026-12-27): the site does not talk to the
+   server for like/dislike numbers on every expand. On a visit the
+   counts load once in bulk (GET /votes-all); they are then stored
+   in a first-party cookie and re-checked only once every
+   20 minutes. A fresh cookie means no server request at all; if
+   the cookie was deleted, the counts load again. The cookie holds
+   counts in list order (base-36, ~1.3 KB for both lists) plus this
+   browser's own vote state per supplier, guarded by a fingerprint
+   of the supplier names so a list change can never shift counts
+   onto the wrong supplier. A supplier's own-vote highlight is
+   confirmed from the server at most once per cookie lifetime (the
+   first expand), then remembered in the cookie; casting a vote
+   always talks to the server and updates the cookie immediately. */
+var VOTE_COOKIE = "jubail-votes";
+var VOTE_TTL_MS = 20 * 60 * 1000;
+var voteCache = {};        /* "good|Name" -> {like, dislike, myVote, myKnown} */
+var voteCacheAt = 0;       /* when counts were last loaded from the server */
+var voteCacheLoading = false;
+var voteCookieBlocked = false;
+var voteRefreshTimer = null;
+var VOTE_ENTRIES = [];
+GOOD.forEach(function(item){ VOTE_ENTRIES.push({ list: "good", name: item[0] }); });
+BAD.forEach(function(item){ VOTE_ENTRIES.push({ list: "bad", name: item[0] }); });
+var VOTE_FINGERPRINT = (function(){
+  var h = 2166136261;
+  var s = VOTE_ENTRIES.map(function(e){ return e.list + "|" + e.name; }).join("\n");
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+})();
 function voteKeyOf(box){ return box.getAttribute("data-vote-list") + "|" + box.getAttribute("data-vote-name"); }
 function paintVote(box, data){
   if (!box || !data) return;
   var like = data.like || 0, dislike = data.dislike || 0;
   box.querySelector('[data-count="like"]').textContent = fmtNum(like);
   box.querySelector('[data-count="dislike"]').textContent = fmtNum(dislike);
-  var total = like + dislike;
   var btns = box.querySelectorAll(".vote-btn");
   for (var i = 0; i < btns.length; i++)
     btns[i].setAttribute("aria-pressed",
       data.myVote === btns[i].getAttribute("data-vote") ? "true" : "false");
+}
+function readVoteCookieRaw(){
+  var parts = document.cookie ? document.cookie.split(";") : [];
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i].trim();
+    if (p.indexOf(VOTE_COOKIE + "=") === 0) return p.slice(VOTE_COOKIE.length + 1);
+  }
+  return null;
+}
+function writeVoteCookie(){
+  if (!voteCacheAt) return; /* never stamp partial counts as fresh */
+  var counts = VOTE_ENTRIES.map(function(e){
+    var d = voteCache[e.list + "|" + e.name] || {};
+    return (d.like || 0).toString(36) + "-" + (d.dislike || 0).toString(36);
+  }).join("_");
+  var mine = VOTE_ENTRIES.map(function(e){
+    var d = voteCache[e.list + "|" + e.name] || {};
+    if (!d.myKnown) return "0";
+    return d.myVote === "like" ? "2" : (d.myVote === "dislike" ? "3" : "1");
+  }).join("");
+  var value = ["v1", Math.floor(voteCacheAt / 1000).toString(36),
+    VOTE_FINGERPRINT, counts, mine].join(".");
+  try {
+    document.cookie = VOTE_COOKIE + "=" + value +
+      "; path=/; max-age=2592000; SameSite=Lax" +
+      (location.protocol === "https:" ? "; Secure" : "");
+  } catch (err) {}
+  voteCookieBlocked = readVoteCookieRaw() !== value;
+}
+function readVoteCookie(){
+  var raw = readVoteCookieRaw();
+  if (!raw) return false;
+  var parts = raw.split(".");
+  if (parts.length !== 5 || parts[0] !== "v1" || parts[2] !== VOTE_FINGERPRINT)
+    return false;
+  var counts = parts[3].split("_");
+  if (counts.length !== VOTE_ENTRIES.length || parts[4].length !== VOTE_ENTRIES.length)
+    return false;
+  var ts = parseInt(parts[1], 36) * 1000;
+  if (!ts || ts > Date.now() + 60000) return false;
+  for (var i = 0; i < VOTE_ENTRIES.length; i++){
+    var pair = counts[i].split("-");
+    var like = parseInt(pair[0], 36), dislike = parseInt(pair[1], 36);
+    if (isNaN(like) || isNaN(dislike)) return false;
+    var my = parts[4].charAt(i);
+    voteCache[VOTE_ENTRIES[i].list + "|" + VOTE_ENTRIES[i].name] = {
+      like: like, dislike: dislike,
+      myVote: my === "2" ? "like" : (my === "3" ? "dislike" : null),
+      myKnown: my !== "0"
+    };
+  }
+  voteCacheAt = ts;
+  return true;
+}
+function syncDislikeCounts(){
+  if (!voteCacheAt) return;
+  var counts = {};
+  BAD.forEach(function(item){
+    var d = voteCache["bad|" + item[0]];
+    counts[item[0]] = d ? (d.dislike || 0) : 0;
+  });
+  dislikeCounts = counts;
+}
+function repaintOpenVote(){
+  var box = document.querySelector(".row.open .vote-box");
+  if (box && voteCache[voteKeyOf(box)]) paintVote(box, voteCache[voteKeyOf(box)]);
+}
+function scheduleVoteRefresh(delayMs){
+  clearTimeout(voteRefreshTimer);
+  voteRefreshTimer = setTimeout(function(){ checkVoteCache(); },
+    Math.max(1000, delayMs));
+}
+function fetchVoteCounts(){
+  if (voteCacheLoading) return;
+  voteCacheLoading = true;
+  fetch(VOTE_API + "/votes-all")
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if (!data) throw new Error("votes-all failed");
+      var votes = data.votes || {};
+      var jobs = VOTE_ENTRIES.map(function(e){
+        var name = String(e.name).normalize("NFKC").toLowerCase().trim()
+          .replace(/\s+/g, " ").slice(0, 120);
+        return crypto.subtle.digest("SHA-256",
+          new TextEncoder().encode("vote:" + e.list + "|" + name))
+          .then(function(buf){
+            var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
+              return b.toString(16).padStart(2, "0");
+            }).join("");
+            var agg = votes[hex] || {};
+            var key = e.list + "|" + e.name;
+            var prev = voteCache[key] || {};
+            voteCache[key] = {
+              like: agg.like | 0, dislike: agg.dislike | 0,
+              myVote: prev.myVote || null, myKnown: !!prev.myKnown
+            };
+          });
+      });
+      return Promise.all(jobs);
+    })
+    .then(function(){
+      voteCacheAt = Date.now();
+      writeVoteCookie();
+      syncDislikeCounts();
+      repaintOpenVote();
+      if (state.filter === "dislike" && state.tab === "bad") render();
+      else updateFilterChips();
+      scheduleVoteRefresh(VOTE_TTL_MS);
+    })
+    .catch(function(){
+      /* keep showing the last known counts; retry in 5 minutes,
+         never hammer the server */
+      scheduleVoteRefresh(5 * 60 * 1000);
+    })
+    .then(function(){ voteCacheLoading = false; });
+}
+function checkVoteCache(){
+  if (voteCacheLoading) return;
+  if (voteCacheAt && !voteCookieBlocked && !readVoteCookieRaw()){
+    /* cookie deleted: forget remembered own-votes and load again */
+    VOTE_ENTRIES.forEach(function(e){
+      var d = voteCache[e.list + "|" + e.name];
+      if (d){ d.myVote = null; d.myKnown = false; }
+    });
+    voteCacheAt = 0;
+    fetchVoteCounts();
+    return;
+  }
+  var age = Date.now() - voteCacheAt;
+  if (!voteCacheAt || age >= VOTE_TTL_MS) fetchVoteCounts();
+  else scheduleVoteRefresh(VOTE_TTL_MS - age);
 }
 function loadVotes(row){
   var box = row.querySelector(".vote-box");
   if (!box) return;
   var key = voteKeyOf(box);
   if (voteCache[key]) paintVote(box, voteCache[key]);
+  checkVoteCache(); /* loads again if the cookie was deleted / 20 min passed */
+  var entry = voteCache[key];
+  if (entry && entry.myKnown) return; /* numbers + own vote from cookie: no server */
   fetch(VOTE_API + "/votes?list=" + encodeURIComponent(box.getAttribute("data-vote-list"))
       + "&name=" + encodeURIComponent(box.getAttribute("data-vote-name")))
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(data){ if (data){ voteCache[key] = data; paintVote(box, data); } })
+    .then(function(data){
+      if (!data) return;
+      voteCache[key] = { like: data.like | 0, dislike: data.dislike | 0,
+        myVote: data.myVote || null, myKnown: true };
+      paintVote(box, voteCache[key]);
+      writeVoteCookie();
+    })
     .catch(function(){ /* counts stay as-is offline */ });
 }
 function castVote(btn){
@@ -2598,7 +2742,13 @@ function castVote(btn){
     })
   }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(data){
-      if (r.ok && data){ voteCache[voteKeyOf(box)] = data; paintVote(box, data); }
+      if (r.ok && data){
+        voteCache[voteKeyOf(box)] = { like: data.like | 0, dislike: data.dislike | 0,
+          myVote: data.myVote || null, myKnown: true };
+        paintVote(box, voteCache[voteKeyOf(box)]);
+        writeVoteCookie(); /* own vote + new numbers remembered at once */
+        syncDislikeCounts();
+      }
       else {
         msg.textContent = r.status === 429 ? t("voteWait") : t("voteError");
         msg.classList.add("show");
@@ -2608,6 +2758,17 @@ function castVote(btn){
     msg.textContent = t("voteError"); msg.classList.add("show");
   }).then(function(){ btns.forEach(function(b){ b.disabled = false; }); });
 }
+/* On visit: fresh cookie -> no server request; missing, deleted or
+   20+ minutes old -> one bulk load. Returning to the tab after
+   20 minutes also re-checks (still at most once per 20 minutes). */
+(function initVoteCache(){
+  var had = readVoteCookie();
+  if (had) syncDislikeCounts();
+  checkVoteCache();
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) checkVoteCache();
+  });
+})();
 
 /* tap any row to expand its contact / location / channel chips */
 listEl.addEventListener("click", function(e){
