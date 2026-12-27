@@ -29,7 +29,7 @@ var GOOD = [
   ["Blue Glitz",""],
   ["Desert Solutions",""],
   ["Al-EMAAR Gen. Cont. Co."],
-  ["EGT","","+966 56 838 6044","","","","","","Eid H. Rashid Contracting Co. Ltd"],
+  ["EGT","","+966 56 838 6044","","","","","trusted","Eid H. Rashid Contracting Co. Ltd"],
   ["EWGC",""],
   ["Golden Zone","","","","","","","trusted"],
   ["Grabi Al Jubail","","+966 59 064 2864","","","","","trusted"],
