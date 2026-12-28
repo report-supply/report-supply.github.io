@@ -576,7 +576,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.6";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.7";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -735,6 +735,10 @@ textarea{min-height:64px}
 @media(min-width:768px){.wrap{max-width:640px}.card{padding:20px 22px}}
 @media(max-width:359px){.field-row{gap:6px}.field label{font-size:.74rem}}
 @media(max-height:700px){textarea{min-height:48px}.field label{margin:6px 0 2px}}
+/* Placeholder smaller + more transparent (Muaz 28 Dec 2026) */
+input::placeholder,textarea::placeholder{font-size:.8rem;color:var(--muted);opacity:.55}
+.field input::placeholder{font-size:.76rem}
+textarea::placeholder{line-height:1.45}
 </style>
 </body>
 </html>

@@ -597,4 +597,5 @@ v3.0.3  | 28-12-2026 12:57 | 30ee23c | ◆ Submit header text
 v3.0.4  | 28-12-2026 13:02 | 205e3e3 | ◆ SEO titles, schema, sitemap
 v3.0.5  | 28-12-2026 13:04 | 898e8c5 | ◆ Browser theme green all pages
 v3.0.6  | 28-12-2026 13:21 | 11b960f | ◆ Submit texts, placeholders
+v3.0.7  | 28-12-2026 13:25 | (pending) | ◆ Submit placeholder smaller
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
