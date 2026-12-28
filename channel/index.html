@@ -103,6 +103,18 @@ footer.site-footer p{margin:0}
 <script>
 (function(){
   var CHANNEL = "https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X";
+  /* On Android, open the channel inside the WhatsApp app via an intent.
+     The plain https link can land on WhatsApp's generic channel web
+     page instead of this channel. Other platforms keep the https link. */
+  function openChannel(){
+    if (/Android/i.test(navigator.userAgent)) {
+      window.location.href = "intent://" + CHANNEL.replace(/^https:\/\//, "") +
+        "#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url=" +
+        encodeURIComponent(CHANNEL) + ";end";
+    } else {
+      window.location.href = CHANNEL;
+    }
+  }
   var I18N = {
     en:{motto:"Together, we can help you find jobs.",title:"WhatsApp Channel",lede:"Check updates and information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",redirect:"Redirecting to WhatsApp channel in {n} seconds…",stay:"Stay on this page",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
     bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"WhatsApp চ্যানেল",lede:"সাপ্লায়ার সম্পর্কে আপডেট ও তথ্য দেখতে চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",redirect:"{n} সেকেন্ডে WhatsApp চ্যানেলে নিয়ে যাওয়া হচ্ছে…",stay:"এই পেজেই থাকুন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
@@ -124,12 +136,15 @@ footer.site-footer p{margin:0}
     if (!document.hidden && !cancelled) left -= (now - last);
     last = now;
     if (cancelled) return;
-    if (left <= 0) { window.location.href = CHANNEL; return; }
+    if (left <= 0) { openChannel(); return; }
     bar.style.transform = "scaleX(" + (1 - left / TOTAL) + ")";
     label.textContent = t.redirect.replace("{n}", Math.ceil(left / 1000));
     setTimeout(tick, 100);
   }
   tick();
+  document.getElementById("ch-join").addEventListener("click", function(e){
+    if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); openChannel(); }
+  });
   document.getElementById("stay-btn").addEventListener("click", function() {
     cancelled = true;
     document.getElementById("redirect-box").style.display = "none";

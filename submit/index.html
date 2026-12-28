@@ -199,7 +199,7 @@ try{
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.12</a></p>
+<p><a class="privacy-link" id="privacy-open" href="../privacy/">Privacy Policy</a><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-link" id="terms-open" href="../terms/">Terms of Use</a><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.13</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -319,8 +319,6 @@ function show(ok,title,text,isPrivacy){
  document.getElementById('ptitle').textContent=title;if(isPrivacy){renderPrivacyText(document.getElementById('ptext'),text);}else{document.getElementById('ptext').textContent=text;}
  overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
 }
-document.getElementById('privacy-open').onclick=function(){show(true,t('privacy'),t('privacyText'),true);};
-document.getElementById('terms-open').onclick=function(){show(true,t('terms'),t('termsText'),true);};
 document.getElementById('ok').onclick=function(){overlay.classList.remove('show');};
 overlay.onclick=function(e){if(e.target===overlay)overlay.classList.remove('show');};
 document.getElementById('form').addEventListener('submit',async function(e){

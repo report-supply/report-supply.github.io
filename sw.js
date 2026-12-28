@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v258-20261228';
+var CACHE = 'jubail-supply-v259-20261228';
 var CORE = [
   './',
   './index.html',
@@ -11,8 +11,12 @@ var CORE = [
   './channel/',
   './channel/index.html',
   './channel-qr.svg',
-  './supplylist/good.js?v=20261227-asiaallied1',
-  './supplylist/bad.js?v=20261227-asiaallied1',
+  './privacy/',
+  './privacy/index.html',
+  './terms/',
+  './terms/index.html',
+  './supplylist/good.js?v=20261228-smartarabia1',
+  './supplylist/bad.js?v=20261228-smartarabia1',
   './changelog.txt',
   './manifest.webmanifest',
   './icon.svg',
