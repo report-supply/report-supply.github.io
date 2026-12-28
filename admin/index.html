@@ -46,7 +46,12 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .toolbar .btn{width:auto;margin:0;flex:none;padding:.6rem .9rem}
 .row{display:flex;align-items:center;gap:.6rem;padding:.6rem .15rem;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.badge{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.badge{position:relative;width:26px;height:26px;flex:none;display:grid;place-items:center}
+.badge .new-dot{position:absolute;top:-1px;left:-1px;width:9px;height:9px;border-radius:50%;background:var(--critical);border:2px solid var(--surface);z-index:1}
+.dot-toggle{display:flex;align-items:center;gap:.55rem;margin-top:.85rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink)}
+.dot-toggle input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--critical);margin:0}
+.dot-toggle .dot-ico{width:10px;height:10px;border-radius:50%;background:var(--critical);flex:none}
+.dot-toggle small{display:block;color:var(--muted);font-weight:600;font-size:.76rem;margin-top:.1rem}
 .badge svg{width:24px;height:24px;display:block}
 .badge .circ{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .badge .circ svg{width:14px;height:14px}
@@ -147,7 +152,7 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v3.0.26</a></p></footer>
+<p><a href="../changelog.txt" id="version">v3.0.27</a></p></footer>
 <script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
 <script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
 <script>
@@ -199,11 +204,13 @@ async function loadVotes(){
   }));
  }catch(e){}
 }
+function dotOn(x){var t=Date.parse(x&&x.addedAt||"");return !isNaN(t)&&(Date.now()-t)>=0&&(Date.now()-t)<24*60*60*1000}
 function badge(x){
- if(x.label==="TRUSTED")return '<span class="badge">'+ICON_SEAL+"</span>";
- if(x.label==="FRAUD")return '<span class="badge"><span class="circ fraud">'+ICON_BAN+"</span></span>";
- if(x.section==="Bad")return '<span class="badge"><span class="circ bad">'+ICON_WARN+"</span></span>";
- return '<span class="badge"><span class="circ good">'+ICON_CHECK+"</span></span>";
+ var dot=dotOn(x)?'<span class="new-dot" title="Red dot showing"></span>':"";
+ if(x.label==="TRUSTED")return '<span class="badge">'+ICON_SEAL+dot+"</span>";
+ if(x.label==="FRAUD")return '<span class="badge"><span class="circ fraud">'+ICON_BAN+"</span>"+dot+"</span>";
+ if(x.section==="Bad")return '<span class="badge"><span class="circ bad">'+ICON_WARN+"</span>"+dot+"</span>";
+ return '<span class="badge"><span class="circ good">'+ICON_CHECK+"</span>"+dot+"</span>";
 }
 function field(label,value,attrs){
  return "<label>"+label+'</label><input data-f="'+attrs+'" value="'+esc(value||"")+'">';
@@ -224,6 +231,7 @@ function buildEditor(x){
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
   +'<div class="grid2"><div><label>'+THUMB+' Like count</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
   +'<div><label>'+THUMB_DOWN+' Dislike count</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
+  +'<label class="dot-toggle"><input type="checkbox" data-f="redDot"'+(!x||dotOn(x)?" checked":"")+'><span class="dot-ico"></span><span>Red dot (new supply)<small>On: red dot shows on website for 24 hours. Off: no dot.</small></span></label>'
   +'<p class="form-msg"></p>'
   +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x?"Save changes":"Add supplier")+'</button>'
   +'<button class="btn secondary" data-a="cancel" type="button">Cancel</button>'
@@ -310,8 +318,10 @@ async function post(body,okText,ed){
 }
 async function saveFrom(ed,editing){
  function v(f){return ed.querySelector('[data-f="'+f+'"]').value.trim()}
+ var redDot=ed.querySelector('[data-f="redDot"]').checked;
  var body={name:v("name"),section:v("section"),label:v("label"),description:v("description"),
-  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName")};
+  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),
+  addedAt:!redDot?"":(editing&&dotOn(editing)?editing.addedAt:new Date().toISOString())};
  if(!body.name){setMsg(ed,"Name is required.",false);return}
  var mrg=merged(),all=mrg.good.concat(mrg.bad);
  var dup=all.some(function(x){
