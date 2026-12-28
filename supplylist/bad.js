@@ -134,5 +134,7 @@ var BAD = [
   ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud","","2026-12-26T14:06:00+03:00"],
   ["Asia Allied Industrial Services","10 people didn't get salary - june 2026","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
   ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"],
-  ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00"]
+  ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00"],
+  ["Fastzone General Contracting Est","Salary delayed up to 5 months","","critical","Near Shula Petrol Pump","","","fraud","","2026-12-28T19:55:09+03:00"],
+  ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00"]
 ];
