@@ -1751,7 +1751,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.15</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.16</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3373,7 +3373,8 @@ document.addEventListener("keydown", function(e){
    (the tail erases first, the pointer fades last), cleans up.
    It never appears again for that browser — scrolling away and
    back does not re-arm it, and neither does a refresh. English
-   only, light and dark mode; opening the navbar also marks it
+   only, light and dark mode, never while the on-screen
+   keyboard is open (count restarts after it closes); opening the navbar also marks it
    seen, since the visitor has found the menu.
    Reduced motion: the arrow simply appears, points, fades. */
 var navHintTimers = [], navHintEl = null, navHintRaf = null;
@@ -3420,6 +3421,22 @@ function navHintScrollTop(){
 function navHintAtTop(){ return navHintScrollTop() <= 48; }
 function navHintAllowed(){
   return currentLang === "en"; /* light + dark both allowed */
+}
+function navHintKeyboardOpen(){
+  /* Never show the doodle while the on-screen keyboard is open:
+     a focused text field means typing (search / report form), and
+     a visual viewport much shorter than the layout viewport is the
+     keyboard covering the lower part of the screen. Either one
+     pauses the 6s count; it restarts after the keyboard closes,
+     and the hint is not marked seen meanwhile. */
+  var ae = document.activeElement;
+  if (ae && (ae.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName || ""))) return true;
+  var vv = window.visualViewport;
+  if (vv && window.innerHeight &&
+      vv.height < window.innerHeight * 0.78 &&
+      window.innerHeight - vv.height > 140) return true;
+  return false;
 }
 function navHintLater(fn, ms){ navHintTimers.push(setTimeout(fn, ms)); }
 function clearNavHintTimers(){
@@ -3504,6 +3521,12 @@ function checkNavHint(){
     if (!navHintPlayed) navHintPollTimer = setTimeout(checkNavHint, 250);
     return;
   }
+  if (navHintKeyboardOpen()){ /* keyboard open: never show, restart count later */
+    navHintTopSince = null;
+    if (navHintEl) removeNavHint();
+    if (!navHintPlayed) navHintPollTimer = setTimeout(checkNavHint, 250);
+    return;
+  }
   if (navHintEl){ /* playing: only watch for disqualifying switches */
     navHintPollTimer = setTimeout(checkNavHint, 250);
     return;
@@ -3530,9 +3553,17 @@ document.getElementById("nav-btn").addEventListener("click", function(){
 document.addEventListener("visibilitychange", function(){
   if (document.hidden) navHintTopSince = null;
 });
+document.addEventListener("focusin", function(){
+  if (navHintKeyboardOpen()){ navHintTopSince = null; if (navHintEl) removeNavHint(); }
+});
+if (window.visualViewport){
+  window.visualViewport.addEventListener("resize", function(){
+    if (navHintKeyboardOpen()){ navHintTopSince = null; if (navHintEl) removeNavHint(); }
+  });
+}
 checkNavHint();
 function showNavHint(){
-  if (!navHintAllowed()) return;
+  if (!navHintAllowed() || navHintKeyboardOpen()) return;
   var btn = document.getElementById("nav-btn");
   if (!btn || navHintEl) return;
   if (btn.getAttribute("aria-expanded") === "true") return;
