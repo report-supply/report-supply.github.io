@@ -618,5 +618,5 @@ v3.0.24 | 28-12-2026 21:12 | 2f4f56b | ◆ Like/dislike under name
 v3.0.25 | 28-12-2026 21:17 | 302bb95 | ◆ Revert like/dislike row
 v3.0.26 | 28-12-2026 21:19 | efd16dd | ◆ No submit/channel bounce
 v3.0.27 | 28-12-2026 22:21 | f61a8dd | ◆ Admin red dot option
-v3.0.28 | 28-12-2026 22:24 | (pending) | ◆ Admin inbox, audit, dup check
+v3.0.28 | 28-12-2026 22:24 | 8df9e44 | ◆ Admin inbox, audit, dup check
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
