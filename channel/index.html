@@ -109,7 +109,7 @@ html.no-page-anim .wrap,html.no-page-anim .card{animation:none!important}
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
 <div class="redirect" id="redirect-box">
-<p id="ch-redirect">Redirecting to WhatsApp channel in 20 seconds…</p>
+<p id="ch-redirect">Redirecting to WhatsApp channel in 12 seconds…</p>
 <div class="bar" aria-hidden="true"><i id="redirect-bar"></i></div>
 <button class="stay" id="stay-btn" type="button">Stay on this page</button>
 </div>
@@ -188,9 +188,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
   set("ch-scan", t.scan); set("ch-join-label", t.join); set("stay-btn", t.stay);
-  /* stay 20 seconds on this page -> go to the WhatsApp channel.
+  /* stay 12 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
      Pauses while the tab is hidden; Stay button cancels. */
-  var TOTAL = 20000, left = TOTAL, last = Date.now(), cancelled = false;
+  var TOTAL = 12000, left = TOTAL, last = Date.now(), cancelled = false;
   var bar = document.getElementById("redirect-bar"), label = document.getElementById("ch-redirect");
   function tick() {
     var now = Date.now();
@@ -362,7 +362,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v2.2.25";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.0";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -424,5 +424,88 @@ fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra")
 })();
 })();
 </script>
+
+<style>
+/* v3.0.0 — Header identical to main page (Muaz 28 Dec 2026): same brand
+   width/padding, view count and top navbar positions at every breakpoint,
+   so the header does not move when switching Good/Bad <-> Submit/Channel. */
+.wrap{padding-top:0}
+.brand{position:relative;z-index:30;left:50%;transform:translateX(-50%);
+  width:min(760px,100vw);box-sizing:border-box;text-align:center;
+  padding:3.6rem 1rem .4rem}
+.views-top{top:1rem;left:1rem}
+html[dir="rtl"] .views-top{left:auto;right:1rem}
+.nav-wrap{top:1rem;right:1rem}
+html[dir="rtl"] .nav-wrap{right:auto;left:1rem}
+.meta{margin-top:.8rem}
+@media(min-width:600px){.brand{padding-left:1.25rem;padding-right:1.25rem}}
+@media(min-width:768px){
+  .brand{width:min(860px,100vw);padding-top:4.4rem}
+  .brand h1{font-size:3.15rem}.motto{font-size:2.2rem}
+  .nav-wrap{top:1.25rem;right:1.25rem}html[dir="rtl"] .nav-wrap{right:auto;left:1.25rem}
+  .nav-btn{width:2.6rem;height:2.6rem}
+  .views-top{top:1.25rem;left:1.25rem}html[dir="rtl"] .views-top{left:auto;right:1.25rem}}
+@media(min-width:1024px){
+  .brand{width:min(1080px,100vw);padding-top:4.8rem}
+  .brand h1{font-size:3.45rem}}
+@media(min-width:1440px){
+  .brand{width:min(1280px,100vw);padding-top:5.4rem}
+  .brand h1{font-size:3.7rem}.motto{font-size:2.4rem}}
+@media(min-width:1920px){.brand{width:min(1420px,100vw)}}
+@media(max-width:479px){
+  .brand{padding-top:3.4rem}
+  .nav-wrap{right:.75rem}html[dir="rtl"] .nav-wrap{right:auto;left:.75rem}
+  .views-top{left:.75rem}html[dir="rtl"] .views-top{left:auto;right:.75rem}}
+@media(max-width:359px){
+  .brand{padding:3.2rem .65rem .2rem}
+  .nav-wrap{top:.65rem;right:.65rem}html[dir="rtl"] .nav-wrap{right:auto;left:.65rem}
+  .views-top{top:.65rem;left:.65rem}html[dir="rtl"] .views-top{left:auto;right:.65rem}
+  .brand h1{font-size:1.72rem}.motto{font-size:1.38rem}
+  .meta{gap:.25rem;margin-top:.65rem}}
+@media(max-height:500px) and (orientation:landscape){
+  .brand{padding-top:2.6rem}.brand h1{font-size:2rem}
+  .motto{font-size:1.5rem}.meta{margin-top:.5rem}}
+</style>
+
+<style>
+/* v3.0.0 — Top navbar liquid glass, same style language as the bottom
+   navbar (Muaz 28 Dec 2026): near-clear tint, blur+saturate, diagonal
+   sheen, specular rim, page-matching 10px corners. */
+.views-top{padding:.34rem .55rem;border-radius:10px;
+  background:color-mix(in srgb,var(--surface) 16%,transparent);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.02) 45%,rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.10)}
+.nav-btn{border-radius:10px;color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 16%,transparent);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 45%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(255,255,255,.20),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.12)}
+.nav-btn:hover{color:var(--ink);background-color:color-mix(in srgb,var(--surface) 30%,transparent)}
+.nav-btn[aria-expanded="true"]{background-color:color-mix(in srgb,var(--accent-bg) 55%,transparent);color:var(--accent-ink)}
+.nav-menu{isolation:isolate;border-radius:10px;padding:.4rem;gap:.35rem;
+  background:color-mix(in srgb,var(--surface) 24%,transparent);
+  background-image:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.03) 42%,rgba(255,255,255,.10) 78%,rgba(255,255,255,.02));
+  -webkit-backdrop-filter:blur(18px) saturate(2) brightness(1.06);
+  backdrop-filter:blur(18px) saturate(2) brightness(1.06);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(255,255,255,.20),0 14px 34px rgba(0,0,0,.20)}
+.nav-menu::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 38%,transparent 62%,rgba(255,255,255,.08));
+  mix-blend-mode:screen}
+.nav-menu button{position:relative;z-index:1;border-radius:7px;
+  background:color-mix(in srgb,var(--surface) 30%,transparent);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(0,0,0,.08)}
+.nav-menu button:hover,.nav-menu button:focus-visible{
+  background:color-mix(in srgb,var(--accent-bg) 62%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.nav-menu button:active{background:color-mix(in srgb,var(--accent-bg) 78%,transparent)}
+@media print{.views-top,.nav-wrap{display:none!important}}
+</style>
 </body>
 </html>

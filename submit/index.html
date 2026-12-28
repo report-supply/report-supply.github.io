@@ -221,6 +221,10 @@ try{
 <label><span id="label-reason">Reason</span> <span class="optional" id="label-optional">(optional, choose any)</span></label>
 <div class="chips" id="chips"></div>
 <label for="name" id="label-name">Supplier name</label><input id="name" required autocomplete="off">
+<div class="field-row">
+<div class="field"><label for="location"><span id="label-location">Location</span> <span class="optional" id="label-location-optional">(optional)</span></label><input id="location" autocomplete="off" placeholder="Area / map link / number"></div>
+<div class="field"><label for="channel-link"><span id="label-channel">Channel link:</span> <span class="optional" id="label-channel-optional">(optional)</span></label><input id="channel-link" type="url" inputmode="url" autocomplete="off" dir="ltr" placeholder="https://whatsapp.com/channel/…"></div>
+</div>
 
 <label for="message" id="label-message">Information / issue details</label><textarea id="message" rows="3" placeholder="Payment status, salary issues, photo link, map location, phone, WhatsApp group…" required></textarea>
 <button class="submit" id="btn" type="submit">Submit report</button>
@@ -240,7 +244,7 @@ function updateYear(){var y=document.getElementById('year');if(y)y.textContent=f
 var I18N={
  en:{titleReport:'Report',titleRest:'Supply Info',docTitle:'Report Supply Info',motto:'Together, we can help you find jobs.',
   lede:'Report a supplier. Share your experience.',type:'Supplier type',good:'Good',bad:'Bad / Fraud',
-  reason:'Reason',optional:'(optional, choose any)',name:'Supplier name',message:'Information / issue details',
+  reason:'Reason',optional:'(optional, choose any)',name:'Supplier name',message:'Information / issue details',location:'Location',channelLink:'Channel link:',optionalShort:'(optional)',locationPh:'Area / map link / number',channelErrorTitle:'Channel link must be a link',channelErrorText:'Please paste a valid channel link starting with https:// — or leave the Channel link box empty.',
   placeholder:'Payment status, salary issues, photo link, map location, phone, WhatsApp group…',
   submit:'Submit report',submitting:'Submitting…',madePrefix:'Made with',madeSuffix:'from Bangladesh',
   rights:'All Rights Reserved',privacy:'Privacy Policy',terms:'Terms of Use',done:'Done',
@@ -253,7 +257,7 @@ var I18N={
   reasons:{'Trusted Supply':'Trusted Supply','Payment on-time':'Payment on-time','Good Reputation':'Good Reputation','Payment issues':'Payment issues','Salary Delay':'Salary Delay','Fake Job Offer':'Fake Job Offer'}},
  bn:{titleReport:'রিপোর্ট',titleRest:'সাপ্লাই তথ্য',docTitle:'সাপ্লাই তথ্য রিপোর্ট করুন',motto:'একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।',
   lede:'একটি সাপ্লাই রিপোর্ট করুন। আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',bad:'খারাপ / প্রতারক',
-  reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম',message:'তথ্য / সমস্যার বিবরণ',
+  reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম',message:'তথ্য / সমস্যার বিবরণ',location:'লোকেশন',channelLink:'চ্যানেল লিংক:',optionalShort:'(ঐচ্ছিক)',locationPh:'এলাকা / ম্যাপ লিংক / নম্বর',channelErrorTitle:'চ্যানেল লিংক অবশ্যই লিংক হতে হবে',channelErrorText:'অনুগ্রহ করে https:// দিয়ে শুরু হওয়া সঠিক চ্যানেল লিংক দিন — অথবা চ্যানেল লিংক বক্সটি খালি রাখুন।',
   placeholder:'পেমেন্টের অবস্থা, বেতনের সমস্যা, ছবির লিঙ্ক, ম্যাপের অবস্থান, ফোন, WhatsApp গ্রুপ…',
   submit:'রিপোর্ট জমা দিন',submitting:'জমা হচ্ছে…',madePrefix:'বাংলাদেশ থেকে',madeSuffix:'দিয়ে তৈরি',
   rights:'সর্বস্বত্ব সংরক্ষিত',privacy:'গোপনীয়তা নীতি',terms:'ব্যবহারের শর্তাবলী',done:'সম্পন্ন',
@@ -266,7 +270,7 @@ var I18N={
   reasons:{'Trusted Supply':'বিশ্বস্ত সাপ্লাই','Payment on-time':'সময়মতো পেমেন্ট','Good Reputation':'ভালো সুনাম','Payment issues':'পেমেন্ট সমস্যা','Salary Delay':'বেতন দেরি','Fake Job Offer':'ভুয়া চাকরির অফার'}},
  hi:{titleReport:'रिपोर्ट',titleRest:'सप्लाई जानकारी',docTitle:'सप्लाई जानकारी रिपोर्ट करें',motto:'मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।',
   lede:'एक सप्लाई रिपोर्ट करें। अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',bad:'बुरा / धोखेबाज़',
-  reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम',message:'जानकारी / समस्या का विवरण',
+  reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम',message:'जानकारी / समस्या का विवरण',location:'लोकेशन',channelLink:'चैनल लिंक:',optionalShort:'(वैकल्पिक)',locationPh:'इलाका / मैप लिंक / नंबर',channelErrorTitle:'चैनल लिंक एक लिंक होना चाहिए',channelErrorText:'कृपया https:// से शुरू होने वाला सही चैनल लिंक डालें — या चैनल लिंक बॉक्स खाली छोड़ दें।',
   placeholder:'पेमेंट स्थिति, वेतन समस्या, फोटो लिंक, मैप स्थान, फोन, WhatsApp ग्रुप…',
   submit:'रिपोर्ट जमा करें',submitting:'जमा हो रहा है…',madePrefix:'बांग्लादेश से',madeSuffix:'के साथ बनाया गया',
   rights:'सर्वाधिकार सुरक्षित',privacy:'गोपनीयता नीति',terms:'उपयोग की शर्तें',done:'हो गया',
@@ -279,7 +283,7 @@ var I18N={
   reasons:{'Trusted Supply':'भरोसेमंद सप्लाई','Payment on-time':'समय पर पेमेंट','Good Reputation':'अच्छी प्रतिष्ठा','Payment issues':'पेमेंट समस्या','Salary Delay':'वेतन में देरी','Fake Job Offer':'फर्जी नौकरी ऑफर'}},
  ur:{titleReport:'رپورٹ',titleRest:'سپلائی معلومات',docTitle:'سپلائی معلومات رپورٹ کریں',motto:'مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔',
   lede:'ایک سپلائی رپورٹ کریں۔ اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',bad:'برا / دھوکے باز',
-  reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام',message:'معلومات / مسئلے کی تفصیل',
+  reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام',message:'معلومات / مسئلے کی تفصیل',location:'لوکیشن',channelLink:'چینل لنک:',optionalShort:'(اختیاری)',locationPh:'علاقہ / میپ لنک / نمبر',channelErrorTitle:'چینل لنک لنک ہی ہونا چاہیے',channelErrorText:'براہ کرم https:// سے شروع ہونے والا درست چینل لنک ڈالیں — یا چینل لنک باکس خالی چھوڑ دیں۔',
   placeholder:'ادائیگی کی صورتحال، تنخواہ کے مسائل، تصویر کا لنک، نقشے کا مقام، فون، WhatsApp گروپ…',
   submit:'رپورٹ جمع کریں',submitting:'جمع ہو رہا ہے…',madePrefix:'بنگلہ دیش سے',madeSuffix:'کے ساتھ بنایا گیا',
   rights:'جملہ حقوق محفوظ ہیں',privacy:'رازداری کی پالیسی',terms:'استعمال کی شرائط',done:'ہو گیا',
@@ -322,6 +326,9 @@ function applyLanguage(){
  setText('pill-good',t('good'));setText('pill-bad',t('bad'));
  setText('label-reason',t('reason'));setText('label-optional',t('optional'));
  setText('label-name',t('name'));setText('label-message',t('message'));
+ setText('label-location',t('location'));setText('label-channel',t('channelLink'));
+ setText('label-location-optional',t('optionalShort'));setText('label-channel-optional',t('optionalShort'));
+ document.getElementById('location').placeholder=t('locationPh');
  document.getElementById('message').placeholder=t('placeholder');
  setText('btn',t('submit'));setText('made-prefix',t('madePrefix'));setText('made-suffix',t('madeSuffix'));
  setText('rights',t('rights'));setText('privacy-open',t('privacy'));setText('terms-open',t('terms'));setText('ok',t('done'));
@@ -335,7 +342,7 @@ document.querySelectorAll('.pill').forEach(function(p){p.onclick=function(){
  p.classList.add('active');type=p.dataset.type;
  document.body.classList.toggle('bad',type!=='Good');if(window.updateBrowserThemeColor)window.updateBrowserThemeColor(type==='Good'?'good':'bad');renderChips();
 };});
-(function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var lc=q.get('location');if(lc)document.getElementById('location').value=lc;var cl=q.get('channel');if(cl)document.getElementById('channel-link').value=cl;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
 var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
 function renderPrivacyText(el,text){el.textContent='';String(text).split(/\n\s*\n/).forEach(function(sec){var lines=sec.split('\n'),head=lines.shift(),body=lines.join(' ');var wrap=document.createElement('span');wrap.className='privacy-sec';var h=document.createElement('strong');h.className='privacy-head';h.textContent=head;wrap.appendChild(h);body.split('•').forEach(function(part,i){part=part.trim();if(!part)return;if(i===0){wrap.appendChild(document.createTextNode(part));}else{var b=document.createElement('span');b.className='privacy-bullet';b.textContent='• '+part;wrap.appendChild(b);}});el.appendChild(wrap);});}
 function show(ok,title,text,isPrivacy){
@@ -352,9 +359,11 @@ var __to=document.getElementById('terms-open');if(__to)__to.onclick=function(){s
 document.getElementById('form').addEventListener('submit',async function(e){
  e.preventDefault();if(document.getElementById('honeypot').value)return; /* honeypot: bots only */
  var nameVal=document.getElementById('name').value.trim(),messageVal=document.getElementById('message').value.trim();
+ var locationVal=document.getElementById('location').value.trim(),channelVal=document.getElementById('channel-link').value.trim();
+ if(channelVal&&!/^https?:\/\/[^\s]+\.[^\s]+$/i.test(channelVal)){show(false,t('channelErrorTitle'),t('channelErrorText'));document.getElementById('channel-link').focus();return;}
  if(!nameVal||!messageVal){document.getElementById(!nameVal?'name':'message').focus();return;}
  var btn=document.getElementById('btn');btn.disabled=true;btn.textContent=t('submitting');
- var data={botcheck:false,access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Supply Report [Web]',from_name:'Sent from supply website',supplier_type:type,reasons:Array.from(selected).join(', ')||'Not selected',name:nameVal,message:messageVal};
+ var data={botcheck:false,access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Supply Report [Web]',from_name:'Sent from supply website',supplier_type:type,reasons:Array.from(selected).join(', ')||'Not selected',name:nameVal,location:locationVal||'Not provided',channel_link:channelVal||'Not provided',message:messageVal};
  try{
   /* duplicate / rate guard (fail-open if worker unreachable) */
   try{
@@ -563,7 +572,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v2.2.25";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.0";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -625,5 +634,108 @@ fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra")
 })();
 })();
 </script>
+
+<style>
+/* v3.0.0 — Header identical to main page (Muaz 28 Dec 2026): same brand
+   width/padding, view count and top navbar positions at every breakpoint,
+   so the header does not move when switching Good/Bad <-> Submit/Channel. */
+.wrap{padding-top:0}
+.brand{position:relative;z-index:30;left:50%;transform:translateX(-50%);
+  width:min(760px,100vw);box-sizing:border-box;text-align:center;
+  padding:3.6rem 1rem .4rem}
+.views-top{top:1rem;left:1rem}
+html[dir="rtl"] .views-top{left:auto;right:1rem}
+.nav-wrap{top:1rem;right:1rem}
+html[dir="rtl"] .nav-wrap{right:auto;left:1rem}
+.meta{margin-top:.8rem}
+@media(min-width:600px){.brand{padding-left:1.25rem;padding-right:1.25rem}}
+@media(min-width:768px){
+  .brand{width:min(860px,100vw);padding-top:4.4rem}
+  .brand h1{font-size:3.15rem}.motto{font-size:2.2rem}
+  .nav-wrap{top:1.25rem;right:1.25rem}html[dir="rtl"] .nav-wrap{right:auto;left:1.25rem}
+  .nav-btn{width:2.6rem;height:2.6rem}
+  .views-top{top:1.25rem;left:1.25rem}html[dir="rtl"] .views-top{left:auto;right:1.25rem}}
+@media(min-width:1024px){
+  .brand{width:min(1080px,100vw);padding-top:4.8rem}
+  .brand h1{font-size:3.45rem}}
+@media(min-width:1440px){
+  .brand{width:min(1280px,100vw);padding-top:5.4rem}
+  .brand h1{font-size:3.7rem}.motto{font-size:2.4rem}}
+@media(min-width:1920px){.brand{width:min(1420px,100vw)}}
+@media(max-width:479px){
+  .brand{padding-top:3.4rem}
+  .nav-wrap{right:.75rem}html[dir="rtl"] .nav-wrap{right:auto;left:.75rem}
+  .views-top{left:.75rem}html[dir="rtl"] .views-top{left:auto;right:.75rem}}
+@media(max-width:359px){
+  .brand{padding:3.2rem .65rem .2rem}
+  .nav-wrap{top:.65rem;right:.65rem}html[dir="rtl"] .nav-wrap{right:auto;left:.65rem}
+  .views-top{top:.65rem;left:.65rem}html[dir="rtl"] .views-top{left:auto;right:.65rem}
+  .brand h1{font-size:1.72rem}.motto{font-size:1.38rem}
+  .meta{gap:.25rem;margin-top:.65rem}}
+@media(max-height:500px) and (orientation:landscape){
+  .brand{padding-top:2.6rem}.brand h1{font-size:2rem}
+  .motto{font-size:1.5rem}.meta{margin-top:.5rem}}
+</style>
+
+<style>
+/* v3.0.0 — Top navbar liquid glass, same style language as the bottom
+   navbar (Muaz 28 Dec 2026): near-clear tint, blur+saturate, diagonal
+   sheen, specular rim, page-matching 10px corners. */
+.views-top{padding:.34rem .55rem;border-radius:10px;
+  background:color-mix(in srgb,var(--surface) 16%,transparent);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.02) 45%,rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.10)}
+.nav-btn{border-radius:10px;color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 16%,transparent);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 45%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  backdrop-filter:blur(12px) saturate(2) brightness(1.05);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(255,255,255,.20),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.12)}
+.nav-btn:hover{color:var(--ink);background-color:color-mix(in srgb,var(--surface) 30%,transparent)}
+.nav-btn[aria-expanded="true"]{background-color:color-mix(in srgb,var(--accent-bg) 55%,transparent);color:var(--accent-ink)}
+.nav-menu{isolation:isolate;border-radius:10px;padding:.4rem;gap:.35rem;
+  background:color-mix(in srgb,var(--surface) 24%,transparent);
+  background-image:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.03) 42%,rgba(255,255,255,.10) 78%,rgba(255,255,255,.02));
+  -webkit-backdrop-filter:blur(18px) saturate(2) brightness(1.06);
+  backdrop-filter:blur(18px) saturate(2) brightness(1.06);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(255,255,255,.20),0 14px 34px rgba(0,0,0,.20)}
+.nav-menu::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 38%,transparent 62%,rgba(255,255,255,.08));
+  mix-blend-mode:screen}
+.nav-menu button{position:relative;z-index:1;border-radius:7px;
+  background:color-mix(in srgb,var(--surface) 30%,transparent);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 4px rgba(0,0,0,.08)}
+.nav-menu button:hover,.nav-menu button:focus-visible{
+  background:color-mix(in srgb,var(--accent-bg) 62%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.nav-menu button:active{background:color-mix(in srgb,var(--accent-bg) 78%,transparent)}
+@media print{.views-top,.nav-wrap{display:none!important}}
+</style>
+
+<style>
+/* v3.0.0 — Submit container same length/width as channel page (560px,
+   640px tablet+), card spacing like channel; compact Location + Channel
+   link row, 50/50, Location first (Muaz 28 Dec 2026). */
+.wrap{max-width:560px}
+.card{margin-top:.55rem;padding:14px 16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr}
+.field{min-width:0}
+.field label{margin:9px 0 3px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input{padding:7px 9px;font-size:.86rem;min-width:0}
+#location{direction:auto}
+#channel-link{direction:ltr;text-align:left}
+label{margin:9px 0 3px}
+textarea{min-height:64px}
+.submit{margin-top:10px}
+@media(min-width:768px){.wrap{max-width:640px}.card{padding:20px 22px}}
+@media(max-width:359px){.field-row{gap:6px}.field label{font-size:.74rem}}
+@media(max-height:700px){textarea{min-height:48px}.field label{margin:6px 0 2px}}
+</style>
 </body>
 </html>
