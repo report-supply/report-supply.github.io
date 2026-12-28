@@ -601,4 +601,5 @@ v3.0.7  | 28-12-2026 13:25 | d0d8d9c | ◆ Submit placeholder smaller
 v3.0.8  | 28-12-2026 13:30 | d89d466 | ◆ Channel 20s, QR logo
 v3.0.9  | 28-12-2026 13:34 | f800d6a | ◆ QR original logo
 v3.0.10 | 28-12-2026 13:40 | e458b6b | ◆ QR exact logo file
+v3.0.11 | 28-12-2026 13:45 | (pending) | ◆ Channel QR cache bust
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

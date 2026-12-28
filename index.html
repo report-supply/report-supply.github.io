@@ -1770,7 +1770,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.10</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.11</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1826,7 +1826,7 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
     <button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button>
     <h2 id="qr-title" dir="ltr">Jubail Supply Info</h2>
     <p class="qr-url" dir="ltr">report-supply.github.io</p>
-    <img src="supply-web-qr.svg" alt="Jubail Supply Info QR code" width="240" height="240">
+    <img src="supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code" width="240" height="240">
     <p class="qr-credit"><span id="qr-credit-label">Made by</span> <b>Habibullah Muaz</b></p>
   </div>
 </div>
@@ -4117,7 +4117,7 @@ function buildPrintList(){
     if (pi < pages.length - 1)
       h += '<div class="print-tracer"><a href="' + SITE_URL + '">Generated from report-supply.github.io</a></div>';
     else
-      h += '<div class="print-footer"><img src="supply-web-qr.svg" alt="QR code">' +
+      h += '<div class="print-footer"><img src="supply-web-qr.svg?v=3011" alt="QR code">' +
            '<p class="scan">Scan for updated list</p>' +
            '<p><a href="' + SITE_URL + '">' + SITE_URL + '</a></p>' +
            '<p class="note">This list does not 100% guarantee supply status.</p></div>';
