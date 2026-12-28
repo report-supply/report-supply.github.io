@@ -110,7 +110,7 @@ try{
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.18</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.19</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */
@@ -126,7 +126,7 @@ try{
 
     /* Sliding active pill */
     .bottom-nav{--bn-i:0}
-    .bottom-nav>.bn-pill{position:absolute;top:.18rem;bottom:.18rem;inset-inline-start:.18rem;width:calc((100% - .66rem)/4);border-radius:7px;z-index:0;pointer-events:none;background:var(--good-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent);transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .32s ease,opacity .25s ease;will-change:transform}
+    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.46rem)/4);border-radius:7px;z-index:0;pointer-events:none;background:var(--good-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent);transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .32s ease,opacity .25s ease;will-change:transform}
     .bottom-nav>.bn-pill.bn-pill-bad{background:var(--bad-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 35%,transparent)}
     @media (prefers-reduced-motion: reduce){.bottom-nav>.bn-pill{transition:none}}
 }
@@ -139,8 +139,8 @@ try{
   <a href="../channel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
 </nav>
 <script>(function(){var nav=document.getElementById('bottom-nav');if(!nav)return;var pill=document.createElement('span');pill.className='bn-pill';pill.setAttribute('aria-hidden','true');nav.insertBefore(pill,nav.firstChild);var items=[].slice.call(nav.querySelectorAll('a,button'));var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-function cur(){var a=nav.querySelector('.bn-active');if(a)return items.indexOf(a);var t=document.body.getAttribute('data-tab');if(t)return t==='bad'?1:0;return -1}
-function move(i){var rtl=document.documentElement.getAttribute('dir')==='rtl'||document.body.getAttribute('dir')==='rtl';var x=(rtl?-1:1)*i;pill.style.transform='translateX(calc('+(x*100)+'% + '+(x*0.15)+'rem))'}
+function cur(){var a=nav.querySelector('.bn-active');if(a)return items.indexOf(a);var q='';try{q=new URLSearchParams(location.search).get('tab')||''}catch(e){}if(q==='bad'||q==='good')return q==='bad'?1:0;var t=document.body.getAttribute('data-tab');if(t)return t==='bad'?1:0;return -1}
+function move(i){var rtl=document.documentElement.getAttribute('dir')==='rtl'||document.body.getAttribute('dir')==='rtl';var x=(rtl?-1:1)*i;pill.style.transform='translateX(calc('+(x*100)+'% + '+(x*0.3)+'rem))'}
 function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.getAttribute('data-tab'))}
 function set(i,anim){if(i<0){pill.style.opacity='0';return}pill.style.opacity='1';paint(i);if(!anim||reduced){pill.style.transition='none';move(i);void pill.offsetWidth;pill.style.transition=''}else{move(i)}try{sessionStorage.setItem('jubail-bn-prev',String(i))}catch(e){}}
 var start=cur();set(start,false);
