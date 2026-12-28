@@ -588,4 +588,5 @@ v2.2.20 | 28-12-2026 11:38 | 14e4f93 | ◆ Bottom nav more transparent
 v2.2.21 | 28-12-2026 11:42 | 65ac4e0 | ◆ Bottom nav active pill animation
 v2.2.22 | 28-12-2026 11:44 | 5762f97 | ◆ Bottom nav less rounded corners
 v2.2.23 | 28-12-2026 11:57 | a01c7af | ◆ Nav pill + submit/channel header
+v2.2.24 | 28-12-2026 12:17 | (pending) | ◆ Page animation first time only
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
