@@ -123,14 +123,11 @@ try{
 </div>
 </header>
 <main class="card">
-<h2 id="ch-title">WhatsApp Channel</h2>
-<p class="lede" id="ch-lede">Check updates and information about suppliers? Join us.</p>
+<h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
+<p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
 <div class="qr-box"><img src="../channel-qr.svg?v=3011" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
-<div class="redirect" id="redirect-box">
-<p id="ch-redirect">Redirecting to WhatsApp channel in 20 seconds…</p>
-</div>
 </main>
 </div>
 
@@ -179,26 +176,27 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
      page instead of this channel. Other platforms keep the https link. */
   function openChannel(auto){
     if (/Android/i.test(navigator.userAgent)) {
-      window.location.href = "intent://" + CHANNEL.replace(/^https:\/\//, "") +
-        "#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url=" +
-        encodeURIComponent(CHANNEL) + ";end";
-      /* Hot fix (Muaz 28 Dec 2026): Chrome can block an intent://
-         navigation that has no tap behind it, so the timer ran out
-         and nothing happened while the Join button worked. If we are
-         still on this page shortly after, fall back to the plain
-         https link so the auto-redirect always lands. */
+      /* Direct to the WhatsApp app (Muaz 28 Dec 2026): VIEW/BROWSABLE
+         intent pinned to com.whatsapp, no https browser fallback, so
+         it never lands on WhatsApp's official channel web page. */
+      var intent = "intent://" + CHANNEL.replace(/^https:\/\//, "") +
+        "#Intent;scheme=https;action=android.intent.action.VIEW;" +
+        "category=android.intent.category.BROWSABLE;package=com.whatsapp;end";
+      window.location.href = intent;
+      /* Auto-redirect has no tap behind it and Chrome may block the
+         first intent; retry the app intent once if still visible. */
       if (auto) setTimeout(function(){
-        if (!document.hidden) window.location.href = CHANNEL;
+        if (!document.hidden) window.location.href = intent;
       }, 1200);
     } else {
       window.location.href = CHANNEL;
     }
   }
   var I18N = {
-    en:{motto:"Together, we can help you find jobs.",title:"WhatsApp Channel",lede:"Check updates and information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",redirect:"Redirecting to WhatsApp channel in {n} seconds…",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
-    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"WhatsApp চ্যানেল",lede:"সাপ্লায়ার সম্পর্কে আপডেট ও তথ্য দেখতে চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",redirect:"{n} সেকেন্ডে WhatsApp চ্যানেলে নিয়ে যাওয়া হচ্ছে…",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
-    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"WhatsApp चैनल",lede:"सप्लायर के बारे में अपडेट और जानकारी देखना चाहते हैं? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",join:"WhatsApp चैनल से जुड़ें",redirect:"{n} सेकंड में WhatsApp चैनल पर ले जाया जा रहा है…",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
-    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"WhatsApp چینل",lede:"سپلائر کے بارے میں اپڈیٹس اور معلومات دیکھنا چاہتے ہیں؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",join:"WhatsApp چینل میں شامل ہوں",redirect:"{n} سیکنڈ میں WhatsApp چینل پر لے جایا جا رہا ہے…",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
+    en:{motto:"Together, we can help you find jobs.",title:"JUBAIL SUPPLY INFO [WEB]",lede:"More information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
+    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"সাপ্লায়ার সম্পর্কে আরও তথ্য চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
+    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"सप्लायर के बारे में और जानकारी चाहिए? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",join:"WhatsApp चैनल से जुड़ें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
+    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"JUBAIL SUPPLY INFO [WEB]",lede:"سپلائر کے بارے میں مزید معلومات چاہیے؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",join:"WhatsApp چینل میں شامل ہوں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
@@ -209,19 +207,17 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   /* stay 20 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
      Pauses while the tab is hidden. No stay button / progress bar. */
   var TOTAL = 20000, left = TOTAL, last = Date.now(), cancelled = false;
-  var label = document.getElementById("ch-redirect");
   function tick() {
     var now = Date.now();
     if (!document.hidden && !cancelled) left -= (now - last);
     last = now;
     if (cancelled) return;
-    if (left <= 0) { label.textContent = t.redirect.replace("{n}", 0); openChannel(true); return; }
-    label.textContent = t.redirect.replace("{n}", Math.ceil(left / 1000));
-    setTimeout(tick, 100);
+    if (left <= 0) { openChannel(true); return; }
+    setTimeout(tick, 250);
   }
   tick();
   window.addEventListener("pageshow", function(e){
-    if (e.persisted) { cancelled = true; document.getElementById("redirect-box").style.display = "none"; }
+    if (e.persisted) { cancelled = true; }
   });
   document.getElementById("ch-join").addEventListener("click", function(e){
     if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); openChannel(false); }
@@ -375,7 +371,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.15";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.16";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
