@@ -16,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script>(function(){try{window.__ksaDark=function(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());var h=0,m=0;p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value;});var mins=h*60+m;return mins>=1350||mins<300;}catch(e){return false;}};var t=null;try{t=sessionStorage.getItem("theme-manual");}catch(e){}document.documentElement.setAttribute("data-theme",(t==="dark"||t==="light")?t:(window.__ksaDark()?"dark":"light"));setInterval(function(){try{if(sessionStorage.getItem("theme-manual"))return;}catch(e){}document.documentElement.setAttribute("data-theme",window.__ksaDark()?"dark":"light");},60000);var l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang');if(['en','bn','hi','ur'].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==='ur'?'rtl':'ltr');}}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}
@@ -61,10 +61,38 @@ footer.site-footer p{margin:0}
 @media(min-width:640px){footer.site-footer{flex-direction:row;flex-wrap:wrap;column-gap:.5rem;row-gap:.18rem}footer.site-footer p{white-space:nowrap}.footer-copyright{order:0}}
 @media(prefers-reduced-motion:reduce){.wrap,.card{animation:none}.heart{animation:none}}
 </style>
+<script>window.loadLangFonts=(function(){var loaded={};var HREFS={bn:["https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap","https://fonts.maateen.me/kalpurush/font.css"],hi:["https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"],ur:["https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"]};return function(lang){if(!HREFS[lang]||loaded[lang])return;loaded[lang]=true;HREFS[lang].forEach(function(href){var l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);});if(lang==="ur"){var st=document.createElement("style");st.textContent='@font-face{font-family:"Jameel Noori Nastaleeq";src:url("https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}';document.head.appendChild(st);}};})();try{window.loadLangFonts(localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang"));}catch(e){}</script>
 </head>
 <body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap">
+<header class="brand">
+<span class="views views-top" aria-label="Total views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg><b class="views-num" id="views-num" aria-label="Total visits">…</b></span>
+<div class="nav-wrap">
+<button class="nav-btn" id="nav-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="nav-l1" d="M4 6h16"/><path class="nav-l2" d="M4 12h16"/><path class="nav-l3" d="M4 18h16"/></svg></button>
+<div class="nav-menu" id="nav-menu" role="menu" aria-label="Menu" hidden>
+<button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span><span class="nav-latest">latest</span></button>
+<button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good List</span><span class="nav-latest">latest</span></button>
+<button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span><span class="nav-latest">latest</span></button>
+<button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
+</div>
+</div>
+<h1 dir="ltr"><a href="../" style="color:inherit;text-decoration:none"><span class="jubail">Jubail</span> Supply Info</a></h1>
+<p class="motto" id="motto">Together, we can help you find jobs.</p>
+<div class="meta">
+<div class="lang-wrap">
+<button class="lang-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b id="lang-current">English</b><svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden>
+<button type="button" role="menuitemradio" aria-checked="true" data-lang="en">English <span class="lang-native">English</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="bn">Bangla <span class="lang-native">বাংলা</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="hi">Hindi <span class="lang-native">हिन्दी</span></button>
+<button type="button" role="menuitemradio" aria-checked="false" data-lang="ur">Urdu <span class="lang-native">اردو</span></button>
+</div>
+</div>
+<span class="meta-card"><span id="total-label">Total Supplies:</span> <b id="meta-total"></b></span>
+<span class="meta-card meta-updated"><span id="updated-label">Updated:</span> <b id="updated-date">28 Dec 2026</b></span>
+</div>
+</header>
 <main class="card">
 <h2 id="ch-title">WhatsApp Channel</h2>
 <p class="lede" id="ch-lede">Check updates and information about suppliers? Join us.</p>
@@ -77,24 +105,29 @@ footer.site-footer p{margin:0}
 <button class="stay" id="stay-btn" type="button">Stay on this page</button>
 </div>
 </main>
+<footer class="site-footer">
+<p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
+<p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
+<p><a class="privacy-version" id="privacy-open" href="../privacy/">Privacy Policy</a><span aria-hidden="true"> • </span><a class="privacy-version" id="terms-open" href="../terms/">Terms of Use</a><span aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.23</a></p>
+</footer>
 </div>
 
 <style>/* floating compact bottom nav (mobile only), same as home */
 .bottom-nav{display:none}
 @media(max-width:767px){
  body{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
- .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.15rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.65rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:26rem;margin-inline:auto;background:color-mix(in srgb,var(--surface) 8%,transparent);background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 42%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.01));backdrop-filter:blur(10px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(2) brightness(1.05);border:1px solid rgba(255,255,255,.42);border-radius:.28rem;box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12);padding:.28rem}
- .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.65rem;border-radius:.2rem;color:var(--muted);font:inherit;font-size:.66rem;font-weight:800;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.15rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.65rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:26rem;margin-inline:auto;background:color-mix(in srgb,var(--surface) 8%,transparent);background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 42%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.01));backdrop-filter:blur(10px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(2) brightness(1.05);border:1px solid rgba(255,255,255,.42);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12);padding:.28rem}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.65rem;border-radius:7px;color:var(--muted);font:inherit;font-size:.66rem;font-weight:800;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
  .bottom-nav{isolation:isolate}.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 38%,transparent 62%,rgba(255,255,255,.07));mix-blend-mode:screen}.bottom-nav>*{position:relative;z-index:1}.bottom-nav svg{width:18px;height:18px}
- .bottom-nav .bn-good{color:var(--good)}
- .bottom-nav .bn-bad{color:var(--bad)}
+ .bottom-nav .bn-good{color:var(--muted)}
+ .bottom-nav .bn-bad{color:var(--muted)}
  .bottom-nav a.bn-active{color:var(--good)}
  .bottom-nav a:active{transform:scale(.96)}
 
     /* Sliding active pill */
     .bottom-nav{--bn-i:0}
-    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.01rem)/4);border-radius:.2rem;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--good-bg) 36%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .38s cubic-bezier(.22,1.15,.36,1),background-color .3s ease,opacity .25s ease}
-    .bottom-nav>.bn-pill.bn-pill-bad{background:color-mix(in srgb,var(--bad-bg) 36%,transparent)}
+    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.01rem)/4);border-radius:7px;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--good-bg) 88%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px color-mix(in srgb,var(--good) 45%,transparent),0 1px 4px rgba(0,0,0,.10);transition:transform .38s cubic-bezier(.22,1.15,.36,1),background-color .3s ease,opacity .25s ease}
+    .bottom-nav>.bn-pill.bn-pill-bad{background:color-mix(in srgb,var(--bad-bg) 88%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px color-mix(in srgb,var(--bad) 45%,transparent),0 1px 4px rgba(0,0,0,.10)}
     @media (prefers-reduced-motion: reduce){.bottom-nav>.bn-pill{transition:none}}
 }
 @media print{.bottom-nav{display:none!important}}
@@ -170,6 +203,210 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
       navigator.serviceWorker.register("../sw.js").then(function(r) { r.update(); }).catch(function() {});
     });
   }
+})();
+</script>
+
+<style>
+/* Identical main-page header (views, top navbar, title, motto, meta), compact so submit fits without scrolling */
+:root{--surface-2:#f6f8fa;--faint:#8a95a3;--good-ink:#0a5c33;--bad-ink:#92400e;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink)}
+html[data-theme="dark"]{--surface-2:#1a212c;--faint:#6b7889;--good-ink:#5fd598;--bad-ink:#fbbf24}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang="bn"] body{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}
+html[lang="hi"] body{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}
+html[lang="ur"] body{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif}
+.brand{position:relative;z-index:30;text-align:center;padding:2.45rem 0 .35rem}
+.brand h1{font-family:"Manrope",system-ui,sans-serif;margin:0;font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand h1 .jubail{color:var(--accent)}
+body.bad .brand h1 .jubail{color:var(--bad)}
+.motto{margin:.1rem auto 0;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%;text-align:center}
+.views-top{direction:ltr;position:absolute;top:.55rem;left:0;z-index:46;display:inline-flex;align-items:center;gap:.32rem;color:var(--muted);font-size:.85rem}
+.views svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.views-num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--muted);line-height:1;font-variant-numeric:tabular-nums}
+.nav-wrap{position:absolute;top:.55rem;right:0;z-index:46}
+html[dir="rtl"] .nav-wrap{right:auto;left:0}
+html[dir="rtl"] .views-top{left:auto;right:0}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;padding:0;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted);cursor:pointer}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn svg{width:16px;height:16px;overflow:visible}
+.nav-btn svg path{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.34,1.3,.64,1),opacity .18s ease}
+.nav-btn[aria-expanded="true"] .nav-l1{transform:translateY(6px) rotate(45deg)}
+.nav-btn[aria-expanded="true"] .nav-l2{opacity:0;transform:scaleX(.2)}
+.nav-btn[aria-expanded="true"] .nav-l3{transform:translateY(-6px) rotate(-45deg)}
+.nav-menu{position:absolute;top:calc(100% + .35rem);right:0;width:max-content;min-width:216px;max-width:calc(100vw - 2rem);display:flex;flex-direction:column;gap:.3rem;padding:.35rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
+html[dir="rtl"] .nav-menu{right:auto;left:0;text-align:right}
+.nav-menu[hidden]{display:none}
+.nav-menu button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap}
+html[dir="rtl"] .nav-menu button{text-align:right}
+.nav-menu button:hover,.nav-menu button:focus-visible{background:color-mix(in srgb,var(--accent-bg) 60%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,transparent);outline:none}
+.nav-menu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
+.nav-latest{margin-inline-start:auto;flex:none;min-width:4.2rem;text-align:center;padding:.12rem .45rem;border-radius:999px;background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent-ink);font-size:.62rem;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.nav-scan{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.30);color:#b91c1c}
+.meta{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:center;align-items:stretch;margin:.55rem auto 0;width:100%;max-width:640px}
+.meta>.lang-wrap{flex:.82 1 0;min-width:0;position:relative}
+.meta>.meta-card{flex:1.22 1 0;min-width:0}
+.meta>.meta-updated{flex:1.24 1 0}
+.meta .meta-card,.lang-btn{display:flex;align-items:center;justify-content:center;gap:.3rem;width:100%;height:100%;min-width:0;white-space:nowrap;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;letter-spacing:-.01em;padding:.28rem .25rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.lang-btn{cursor:pointer}
+.lang-btn:hover,.lang-btn:focus-visible{border-color:var(--accent);color:var(--accent-ink);outline:none}
+.lang-btn svg{width:15px;height:15px;flex:none}
+.lang-btn .lang-chev{width:12px;height:12px;transition:transform .2s ease}
+.lang-btn[aria-expanded="true"] .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + .35rem);left:0;z-index:45;min-width:168px;padding:.3rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
+html[dir="rtl"] .lang-menu{left:auto;right:0;text-align:right}
+.lang-menu[hidden]{display:none}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:.5rem .6rem;border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap}
+html[dir="rtl"] .lang-menu button{text-align:right}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--surface-2);outline:none}
+.lang-menu button[aria-checked="true"]{background:var(--accent-bg);color:var(--accent-ink)}
+.lang-menu .lang-native{color:var(--muted);font-weight:500;font-size:.82rem}
+html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,html[lang="hi"] .meta .meta-card,html[lang="hi"] .lang-btn,html[lang="ur"] .meta .meta-card,html[lang="ur"] .lang-btn{font-family:inherit;font-size:.8rem;line-height:1.9;padding-top:.05rem;padding-bottom:.05rem}
+@media(max-width:430px){.meta{gap:.35rem}.meta .meta-card,.lang-btn{font-size:.64rem;padding:.26rem .2rem;gap:.22rem}.lang-btn svg{width:13px;height:13px}}
+@media(max-width:359px){.brand h1{font-size:1.72rem}.motto{font-size:1.38rem}.meta{gap:.25rem;margin-top:.45rem}.meta .meta-card,.lang-btn{font-size:.56rem;padding:.24rem .12rem;gap:.16rem;letter-spacing:-.03em}}
+.qr-overlay{position:fixed;inset:0;z-index:70;background:rgba(5,10,20,.58);display:flex;align-items:center;justify-content:center;padding:20px}
+.qr-overlay[hidden]{display:none}
+.qr-card{position:relative;text-align:center;max-width:360px;width:100%;padding:26px 24px 22px;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.qr-card h2{margin:0 0 14px;font-size:1.15rem}
+.qr-card img{display:block;margin:0 auto;width:min(240px,70vw);height:auto;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.qr-card p{color:var(--muted);font-weight:600;margin:14px 0 0}
+.qr-close{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border:0;border-radius:8px;background:var(--surface-2);color:var(--muted);cursor:pointer;font-size:1rem}
+.hdr-toast{position:fixed;left:50%;bottom:5.4rem;transform:translate(-50%,12px);z-index:80;background:var(--ink);color:var(--bg);padding:.55rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s}
+.hdr-toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<style>
+/* Compact channel page, identical header/footer to main page */
+.wrap{max-width:560px;padding:8px 12px 20px}
+.card{margin-top:.55rem;padding:14px 16px}
+.card h2{font-size:1.2rem}
+.lede{font-size:.9rem;margin:6px auto 2px}
+.qr-box{margin:10px auto 4px;padding:10px;border-radius:12px}
+.qr-box img{width:min(200px,58vw)}
+.scan{margin-top:6px}
+.join{margin-top:12px;padding:11px}
+.redirect{margin-top:10px}
+footer.site-footer{margin-top:1rem}
+@media(min-width:768px){.wrap{max-width:640px;padding:14px 24px 32px}.card{padding:20px 22px}.qr-box img{width:240px}}
+@media(max-width:359px){.wrap{padding:6px 8px 18px}.card{padding:11px 12px}.qr-box img{width:min(170px,56vw)}}
+
+@media(max-height:700px){.brand{padding-top:2rem}.brand h1{font-size:1.72rem}.motto{font-size:1.35rem}.meta{margin-top:.4rem}.card{margin-top:.4rem;padding:11px 12px}.qr-box img{width:min(165px,54vw)}}
+</style>
+<script>document.getElementById("year").textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}if(latest)document.getElementById("privacy-version").textContent=latest;}).catch(function(){});})();</script>
+<div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
+
+<script src="../supplylist/good.js?v=20261228-smartarabia1"></script>
+<script src="../supplylist/bad.js?v=20261228-smartarabia1"></script>
+<script>
+/* Identical main-page header behaviour: views, total, top navbar, language */
+(function(){
+var H={
+ en:{motto:"Together, we can help you find jobs.",name:"English",total:"Total Supplies:",updated:"Updated:",date:"28 Dec 2026",sharePdf:"Share as PDF",copyGood:"Copy Good List",copyBad:"Copy Bad List",showQr:"Show QR Code",latest:"latest",copiedGood:"Good list copied",copiedBad:"Bad list copied",copyFailed:"Copy failed",madeBy:"Made by",privacy:"Privacy Policy",terms:"Terms of Use",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",bn:["Good","Bad","Submit","Channel"]},
+ bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",name:"বাংলা",total:"মোট সাপ্লাই:",updated:"আপডেট:",date:"২৮ ডিসে ২০২৬",sharePdf:"PDF হিসেবে শেয়ার করুন",copyGood:"ভালো তালিকা কপি করুন",copyBad:"খারাপ তালিকা কপি করুন",showQr:"QR কোড দেখুন",latest:"সর্বশেষ",copiedGood:"ভালো তালিকা কপি হয়েছে",copiedBad:"খারাপ তালিকা কপি হয়েছে",copyFailed:"কপি হয়নি",madeBy:"তৈরি করেছেন",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্তাবলী",madePrefix:"বাংলাদেশ থেকে",madeSuffix:"দিয়ে তৈরি",rights:"সর্বস্বত্ব সংরক্ষিত",bn:["ভালো","খারাপ","জমা দিন","চ্যানেল"]},
+ hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",name:"हिन्दी",total:"कुल सप्लाई:",updated:"अपडेट:",date:"28 दिस 2026",sharePdf:"PDF के रूप में शेयर करें",copyGood:"अच्छी सूची कॉपी करें",copyBad:"बुरी सूची कॉपी करें",showQr:"QR कोड दिखाएँ",latest:"नवीनतम",copiedGood:"अच्छी सूची कॉपी हो गई",copiedBad:"बुरी सूची कॉपी हो गई",copyFailed:"कॉपी नहीं हुआ",madeBy:"बनाया है",privacy:"गोपनीयता नीति",terms:"उपयोग की शर्तें",madePrefix:"बांग्लादेश से",madeSuffix:"के साथ बनाया गया",rights:"सर्वाधिकार सुरक्षित",bn:["अच्छा","बुरा","जमा करें","चैनल"]},
+ ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",name:"اردو",total:"کل سپلائی:",updated:"اپڈیٹ:",date:"۲۸ دسمبر ۲۰۲۶",sharePdf:"PDF کے طور پر شیئر کریں",copyGood:"اچھی فہرست کاپی کریں",copyBad:"بری فہرست کاپی کریں",showQr:"QR کوڈ دکھائیں",latest:"تازہ ترین",copiedGood:"اچھی فہرست کاپی ہو گئی",copiedBad:"بری فہرست کاپی ہو گئی",copyFailed:"کاپی نہیں ہوئی",madeBy:"بنایا ہے",privacy:"رازداری کی پالیسی",terms:"استعمال کی شرائط",madePrefix:"بنگلہ دیش سے",madeSuffix:"کے ساتھ بنایا گیا",rights:"جملہ حقوق محفوظ ہیں",bn:["اچھا","برا","جمع کریں","چینل"]}
+};
+var cur="en";
+try{var sv=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(H[sv])cur=sv;}catch(e){}
+function digits(v){var d=cur==="ur"?"۰۱۲۳۴۵۶۷۸۹":cur==="bn"?"০১২৩৪৫৬৭৮৯":null;var s=String(v);return d?s.replace(/[0-9]/g,function(c){return d[+c];}):s;}
+function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+function paint(){
+ var t=H[cur];
+ set("lang-current",t.name);set("motto",t.motto);set("total-label",t.total);set("updated-label",t.updated);set("updated-date",t.date);
+ set("nav-pdf-label",t.sharePdf);set("nav-copy-good-label",t.copyGood);set("nav-copy-bad-label",t.copyBad);set("nav-qr-label",t.showQr);
+ document.querySelectorAll(".nav-latest:not(.nav-scan)").forEach(function(el){el.textContent=t.latest;});
+ ["bn-good-label","bn-bad-label","bn-submit-label","bn-channel-label"].forEach(function(id,i){set(id,t.bn[i]);});
+ set("qr-madeby",t.madeBy+" Habibullah Muaz");
+ var mp=document.getElementById("made-prefix");if(mp&&document.getElementById("ch-title")){set("made-prefix",t.madePrefix);set("made-suffix",t.madeSuffix);set("rights",t.rights);set("privacy-open",t.privacy);set("terms-open",t.terms);}
+ document.querySelectorAll("#lang-menu button").forEach(function(b){b.setAttribute("aria-checked",b.getAttribute("data-lang")===cur?"true":"false");});
+}
+paint();
+/* menus */
+function wire(btnId,menuId){
+ var btn=document.getElementById(btnId),menu=document.getElementById(menuId);
+ if(!btn||!menu)return;
+ btn.addEventListener("click",function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");});
+ document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;btn.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){menu.hidden=true;btn.setAttribute("aria-expanded","false");}});
+}
+wire("nav-btn","nav-menu");wire("lang-btn","lang-menu");
+document.querySelectorAll("#lang-menu button").forEach(function(b){
+ b.addEventListener("click",function(){
+  cur=b.getAttribute("data-lang");
+  try{localStorage.setItem("language",cur);localStorage.setItem("jubail-supply-lang",cur);}catch(e){}
+  document.getElementById("lang-menu").hidden=true;
+  if(document.getElementById("ch-title")){location.reload();return;}
+  if(typeof lang!=="undefined"){lang=cur;}
+  if(window.loadLangFonts)window.loadLangFonts(cur);
+  if(typeof applyLanguage==="function")applyLanguage();
+  paint();paintCounts(false);
+ });
+});
+/* toast + copy lists, same format as home */
+var toastEl=document.createElement("div");toastEl.className="hdr-toast";document.body.appendChild(toastEl);
+var toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
+function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
+function listText(list,title){
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v2.2.23";
+ var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
+ var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
+ list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
+ lines.push(divider);return lines.join("\n");
+}
+function copyList(list,title,ok){
+ var text=listText(list,title);
+ function fail(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(ok);}catch(e){toast(H[cur].copyFailed);}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast(ok);},fail);else fail();
+}
+function closeNav(){var m=document.getElementById("nav-menu");if(m)m.hidden=true;var b=document.getElementById("nav-btn");if(b)b.setAttribute("aria-expanded","false");}
+document.getElementById("nav-pdf").addEventListener("click",function(){closeNav();location.href="../?pdf=1";});
+document.getElementById("nav-copy-good").addEventListener("click",function(){closeNav();copyList(window.GOOD||[],"Good Suppliers",H[cur].copiedGood);});
+document.getElementById("nav-copy-bad").addEventListener("click",function(){closeNav();copyList(window.BAD||[],"Bad Suppliers",H[cur].copiedBad);});
+var qr=document.getElementById("qr-overlay");
+document.getElementById("nav-qr").addEventListener("click",function(){closeNav();if(qr)qr.hidden=false;});
+if(qr){qr.addEventListener("click",function(e){if(e.target===qr)qr.hidden=true;});
+ document.getElementById("qr-close").addEventListener("click",function(){qr.hidden=true;});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")qr.hidden=true;});}
+/* animated counters: views + Total Supplies only, + from the start, fixed label width */
+function animate(el,target,suffix){
+ if(!el)return;
+ el.style.display="inline-block";el.style.textAlign="center";el.style.fontVariantNumeric="tabular-nums";
+ el.style.minWidth=(digits(target)+(suffix||"")).length+"ch";
+ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce||!window.requestAnimationFrame){el.textContent=digits(target)+(suffix||"");return;}
+ var start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);var e=1-Math.pow(1-p,3);
+  el.textContent=digits(Math.round(target*e))+(suffix||"");if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+}
+var extraCount=0,totalAnimated=false;
+function paintCounts(anim){
+ var base=((window.GOOD||[]).length+(window.BAD||[]).length)+extraCount;
+ var target=Math.floor(base/10)*10,el=document.getElementById("meta-total");
+ if(anim&&!totalAnimated){totalAnimated=true;animate(el,target,"+");}
+ else if(el){el.style.display="inline-block";el.style.minWidth=(digits(target)+"+").length+"ch";el.textContent=digits(target)+"+";}
+}
+paintCounts(true);
+fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra")
+ .then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d||!Array.isArray(d.suppliers))return;
+  var names={};(window.GOOD||[]).concat(window.BAD||[]).forEach(function(e){names[String(e[0]).toLowerCase()]=1;});
+  extraCount=d.suppliers.filter(function(x){return x&&x.name&&!names[String(x.name).toLowerCase()];}).length;
+  if(extraCount)paintCounts(false);
+ }).catch(function(){});
+/* views: same device cache (once a day) as home */
+(function(){
+ var el=document.getElementById("views-num");if(!el)return;
+ function show(v){if(typeof v!=="number"){el.textContent="—";return;}animate(el,v,"");}
+ var cached=null;
+ try{cached=JSON.parse(localStorage.getItem("jubail-views")||"null");}catch(e){}
+ if(cached&&typeof cached.count==="number"&&cached.at&&Date.now()-cached.at<86400000){show(cached.count);return;}
+ if(cached&&typeof cached.count==="number")show(cached.count);
+ fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/count")
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){if(typeof d.count==="number"){try{localStorage.setItem("jubail-views",JSON.stringify({count:d.count,at:Date.now()}));}catch(e){}show(d.count);}else if(!cached)show(null);})
+  .catch(function(){if(!cached)show(null);});
+})();
 })();
 </script>
 </body>
