@@ -61,12 +61,7 @@ html[lang="bn"] .motto,html[lang="hi"] .motto,html[lang="ur"] .motto{font-family
 .join svg{width:20px;height:20px}
 .redirect{margin-top:16px}
 .redirect p{color:var(--muted);font-size:.86rem;font-weight:600;margin:0 0 8px}
-.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:100%;border-radius:999px;background:var(--good);transform-origin:left;transform:scaleX(0)}
-html[dir="rtl"] .bar i{transform-origin:right}
-.stay{margin-top:12px;background:none;border:0;color:var(--trusted);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;padding:.35rem .5rem}
-.stay:hover{text-decoration:underline;text-underline-offset:3px}
-footer.site-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;margin-top:2rem;padding-top:.45rem;padding-bottom:2.4rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35}
+html[dir="rtl"] footer.site-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;margin-top:2rem;padding-top:.45rem;padding-bottom:2.4rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35}
 footer.site-footer p{margin:0}
 .footer-copyright{order:3}
 .footer-made{color:var(--muted)}
@@ -134,9 +129,7 @@ try{
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
 <div class="redirect" id="redirect-box">
-<p id="ch-redirect">Redirecting to WhatsApp channel in 12 seconds…</p>
-<div class="bar" aria-hidden="true"><i id="redirect-bar"></i></div>
-<button class="stay" id="stay-btn" type="button">Stay on this page</button>
+<p id="ch-redirect">Redirecting to WhatsApp channel in 20 seconds…</p>
 </div>
 </main>
 </div>
@@ -202,28 +195,27 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
     }
   }
   var I18N = {
-    en:{motto:"Together, we can help you find jobs.",title:"WhatsApp Channel",lede:"Check updates and information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",redirect:"Redirecting to WhatsApp channel in {n} seconds…",stay:"Stay on this page",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
-    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"WhatsApp চ্যানেল",lede:"সাপ্লায়ার সম্পর্কে আপডেট ও তথ্য দেখতে চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",redirect:"{n} সেকেন্ডে WhatsApp চ্যানেলে নিয়ে যাওয়া হচ্ছে…",stay:"এই পেজেই থাকুন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
-    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"WhatsApp चैनल",lede:"सप्लायर के बारे में अपडेट और जानकारी देखना चाहते हैं? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",join:"WhatsApp चैनल से जुड़ें",redirect:"{n} सेकंड में WhatsApp चैनल पर ले जाया जा रहा है…",stay:"इसी पेज पर रहें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
-    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"WhatsApp چینل",lede:"سپلائر کے بارے میں اپڈیٹس اور معلومات دیکھنا چاہتے ہیں؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",join:"WhatsApp چینل میں شامل ہوں",redirect:"{n} سیکنڈ میں WhatsApp چینل پر لے جایا جا رہا ہے…",stay:"اسی صفحے پر رہیں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
+    en:{motto:"Together, we can help you find jobs.",title:"WhatsApp Channel",lede:"Check updates and information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",redirect:"Redirecting to WhatsApp channel in {n} seconds…",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
+    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"WhatsApp চ্যানেল",lede:"সাপ্লায়ার সম্পর্কে আপডেট ও তথ্য দেখতে চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",redirect:"{n} সেকেন্ডে WhatsApp চ্যানেলে নিয়ে যাওয়া হচ্ছে…",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
+    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"WhatsApp चैनल",lede:"सप्लायर के बारे में अपडेट और जानकारी देखना चाहते हैं? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",join:"WhatsApp चैनल से जुड़ें",redirect:"{n} सेकंड में WhatsApp चैनल पर ले जाया जा रहा है…",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
+    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"WhatsApp چینل",lede:"سپلائر کے بارے میں اپڈیٹس اور معلومات دیکھنا چاہتے ہیں؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",join:"WhatsApp چینل میں شامل ہوں",redirect:"{n} سیکنڈ میں WhatsApp چینل پر لے جایا جا رہا ہے…",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
   var t = I18N[lang] || I18N.en;
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
-  set("ch-scan", t.scan); set("ch-join-label", t.join); set("stay-btn", t.stay);
-  /* stay 12 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
-     Pauses while the tab is hidden; Stay button cancels. */
-  var TOTAL = 12000, left = TOTAL, last = Date.now(), cancelled = false;
-  var bar = document.getElementById("redirect-bar"), label = document.getElementById("ch-redirect");
+  set("ch-scan", t.scan); set("ch-join-label", t.join);
+  /* stay 20 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
+     Pauses while the tab is hidden. No stay button / progress bar. */
+  var TOTAL = 20000, left = TOTAL, last = Date.now(), cancelled = false;
+  var label = document.getElementById("ch-redirect");
   function tick() {
     var now = Date.now();
     if (!document.hidden && !cancelled) left -= (now - last);
     last = now;
     if (cancelled) return;
-    if (left <= 0) { bar.style.transform = "scaleX(1)"; label.textContent = t.redirect.replace("{n}", 0); openChannel(true); return; }
-    bar.style.transform = "scaleX(" + (1 - left / TOTAL) + ")";
+    if (left <= 0) { label.textContent = t.redirect.replace("{n}", 0); openChannel(true); return; }
     label.textContent = t.redirect.replace("{n}", Math.ceil(left / 1000));
     setTimeout(tick, 100);
   }
@@ -233,10 +225,6 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   });
   document.getElementById("ch-join").addEventListener("click", function(e){
     if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); openChannel(false); }
-  });
-  document.getElementById("stay-btn").addEventListener("click", function() {
-    cancelled = true;
-    document.getElementById("redirect-box").style.display = "none";
   });
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
@@ -387,7 +375,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.7";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.8";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});

@@ -230,7 +230,7 @@ try{
 <div class="field"><label for="channel-link"><span id="label-channel">Channel link:</span> <span class="optional" id="label-channel-optional">(optional)</span></label><input id="channel-link" type="url" inputmode="url" autocomplete="off" dir="ltr" placeholder="https://whatsapp.com/channel/…"></div>
 </div>
 
-<label for="message" id="label-message">Information / issue details:</label><textarea id="message" rows="3" placeholder="Write your issue in detail. What is the problem or praise? How long you're NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?" required></textarea>
+<label for="message" id="label-message">Information / issue details:</label><textarea id="message" rows="5" placeholder="Write your issue in detail. What is the problem or praise? How long you're NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?" required></textarea>
 <button class="submit" id="btn" type="submit">Submit report</button>
 </form>
 </main>
@@ -515,11 +515,11 @@ label{font-size:.84rem;margin:11px 0 4px}
 .pill{padding:7px;font-size:.88rem}
 .chip{padding:4px 8px;font-size:.76rem}
 input,textarea{padding:8px 10px;font-size:.92rem}
-textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:84px;max-height:200px}
+textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;max-height:220px}
 .submit{margin-top:12px;padding:11px}
 @media(min-width:768px){.wrap{max-width:680px;padding:14px 24px 32px}.card{padding:22px 24px}}
-@media(max-width:359px){.wrap{padding:6px 8px 18px}.card{padding:10px 11px}label{margin:7px 0 3px}textarea{min-height:56px}}
-@media(max-height:700px){.brand{padding-top:2rem}.brand h1{font-size:1.72rem}.motto{font-size:1.35rem}.meta{margin-top:.4rem}.card{margin-top:.4rem;padding:10px 12px}label{margin:6px 0 3px}textarea{min-height:52px}.submit{margin-top:8px;padding:9px}}
+@media(max-width:359px){.wrap{padding:6px 8px 18px}.card{padding:10px 11px}label{margin:7px 0 3px}textarea{min-height:96px}}
+@media(max-height:700px){.brand{padding-top:2rem}.brand h1{font-size:1.72rem}.motto{font-size:1.35rem}.meta{margin-top:.4rem}.card{margin-top:.4rem;padding:10px 12px}label{margin:6px 0 3px}textarea{min-height:92px}.submit{margin-top:8px;padding:9px}}
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
@@ -576,7 +576,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.7";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.8";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -730,11 +730,11 @@ html[dir="rtl"] .nav-wrap{right:auto;left:1rem}
 #location{direction:auto}
 #channel-link{direction:ltr;text-align:left}
 label{margin:9px 0 3px}
-textarea{min-height:64px}
+textarea{min-height:108px}
 .submit{margin-top:10px}
 @media(min-width:768px){.wrap{max-width:640px}.card{padding:20px 22px}}
 @media(max-width:359px){.field-row{gap:6px}.field label{font-size:.74rem}}
-@media(max-height:700px){textarea{min-height:48px}.field label{margin:6px 0 2px}}
+@media(max-height:700px){textarea{min-height:92px}.field label{margin:6px 0 2px}}
 /* Placeholder smaller + more transparent (Muaz 28 Dec 2026) */
 input::placeholder,textarea::placeholder{font-size:.8rem;color:var(--muted);opacity:.55}
 .field input::placeholder{font-size:.76rem}
