@@ -413,10 +413,18 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     border-bottom:1px solid var(--line);
   }
   .controls-in{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem .65rem}
+  /* accent border so the Good/Bad switch reads as a clickable
+     toggle, not just text: green on Good, amber on Bad (the
+     --accent variable flips with the tab), with a soft accent
+     ring/shadow easing along with the sliding thumb */
   .pills{
     position:relative;
     display:flex;gap:.3rem;padding:.3rem;
-    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    background:var(--surface-2);
+    border:1.5px solid color-mix(in srgb,var(--accent) 65%,var(--line));
+    border-radius:10px;
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent),0 1px 4px rgba(0,0,0,.06);
+    transition:border-color .38s ease,box-shadow .38s ease;
   }
   /* thumb slides between Good and Bad, colour easing with it */
   .pills::before{
@@ -430,7 +438,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .pill{
     position:relative;z-index:1;
     flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;
-    border:0;border-radius:7px;background:transparent;color:var(--muted);
+    border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;
     font-weight:800;font-size:.98rem;padding:.5rem;min-height:2.6rem;
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease);
   }
@@ -1770,7 +1778,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.11</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.12</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
