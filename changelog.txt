@@ -612,4 +612,5 @@ v3.0.18 | 28-12-2026 14:15 | e280266 | ◆ Smoother nav motion
 v3.0.19 | 28-12-2026 14:21 | fe6a828 | ◆ Bottom nav pill shape fix
 v3.0.20 | 28-12-2026 19:55 | ed94a8b | ◆ Fastzone, Multifix Bad
 v3.0.21 | 28-12-2026 20:32 | a549296 | ◆ Submit placeholder, channel box
+v3.0.22 | 28-12-2026 20:43 | (pending) | ◆ Channel countdown bar
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
