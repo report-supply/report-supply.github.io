@@ -314,6 +314,12 @@ footer.site-footer{margin-top:1rem}
 @media(max-width:359px){.wrap{padding:6px 8px 18px}.card{padding:11px 12px}.qr-box img{width:min(170px,56vw)}}
 
 @media(max-height:700px){.brand{padding-top:2rem}.brand h1{font-size:1.72rem}.motto{font-size:1.35rem}.meta{margin-top:.4rem}.card{margin-top:.4rem;padding:11px 12px}.qr-box img{width:min(165px,54vw)}}
+/* Channel background box same length (height) as submit page box,
+   content centred inside (Muaz 28 Dec 2026). */
+.card{min-height:497px;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:768px){.card{min-height:545px}}
+@media(max-width:359px){.card{min-height:460px}}
+@media(max-height:700px){.card{min-height:455px}}
 </style>
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
@@ -371,7 +377,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.20";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.21";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
