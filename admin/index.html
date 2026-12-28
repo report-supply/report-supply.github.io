@@ -6,133 +6,142 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script>
-/* KSA-time auto theme, same as home: dark 10:30pm-5:00am Asia/Riyadh */
 (function(){function t(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());var h=+p.find(function(x){return x.type==="hour"}).value%24,m=+p.find(function(x){return x.type==="minute"}).value;var mins=h*60+m;document.documentElement.dataset.theme=(mins>=1350||mins<300)?"dark":"light"}t();setInterval(t,60000)})();
 </script>
 <style>
-:root{--bg:#eef1f4;--surface:#fff;--surface-2:#f6f8fa;--ink:#141a21;--muted:#5b6774;--faint:#8a95a3;--line:#dde3ea;--good:#0d7a43;--good-bg:#e2f4e9;--good-ink:#0a5c33;--bad:#b45309;--bad-bg:#fef3c7;--bad-ink:#92400e;--critical:#c22727;--critical-bg:#fbe7e7;--trusted:#1d6fe0;--trusted-bg:#e1edfd;--delay-bg:rgba(234,179,8,.18);--delay-ink:#92400e;--shell:760px;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink);color-scheme:light}
+:root{--bg:#eef1f4;--surface:#fff;--surface-2:#f6f8fa;--ink:#141a21;--muted:#5b6774;--faint:#8a95a3;--line:#dde3ea;--good:#0d7a43;--good-bg:#e2f4e9;--good-ink:#0a5c33;--bad:#b45309;--bad-bg:#fef3c7;--bad-ink:#92400e;--critical:#c22727;--critical-bg:#fbe7e7;--trusted:#1d6fe0;--trusted-bg:#e1edfd;--delay-bg:rgba(234,179,8,.18);--delay-ink:#92400e;--shell:680px;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink);color-scheme:light}
 html[data-theme="dark"]{--bg:#0b0e13;--surface:#141a22;--surface-2:#1a212c;--ink:#e8edf3;--muted:#9aa7b6;--faint:#6b7889;--line:#242e3b;--good:#2fbf71;--good-bg:#0e2a1c;--good-ink:#5fd598;--bad:#d97706;--bad-bg:#33270a;--bad-ink:#fbbf24;--critical:#f0564f;--critical-bg:#331514;--trusted-bg:#122c4d;--delay-bg:rgba(250,204,21,.16);--delay-ink:#facc15;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
-button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-@keyframes rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.brand,main,footer{animation:rise-in .55s ease both}main{animation-delay:.12s}footer{animation-delay:.2s}
-.brand{max-width:var(--shell);margin:0 auto;text-align:center;padding:3rem 1rem .4rem}
-.brand h1{margin:0;font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.brand h1 .jubail{color:var(--accent)}
-.motto{margin:.1rem auto 0;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted)}
-.meta{display:flex;gap:.4rem;justify-content:center;margin:.8rem auto 0;max-width:640px}
-.meta-card{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;padding:.28rem .25rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
-.meta-card b{color:var(--ink);font-weight:600}
-main{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem 1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0;box-shadow:var(--shadow)}
-.card h2{font-size:1.05rem;font-weight:800;margin:0 0 .6rem}
-.sub{color:var(--muted);font-size:.88rem;margin:.4rem 0}
-label{font-weight:700;font-size:.88rem;display:block;margin:.8rem 0 .35rem}
-input,select,textarea{width:100%;padding:.65rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.95rem}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.btn{width:100%;min-height:2.9rem;margin-top:.9rem;padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink));font-weight:800;font-size:.95rem;box-shadow:var(--shadow);transition:transform .15s ease}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.brand,main,footer{animation:rise-in .45s ease both}main{animation-delay:.08s}
+.brand{max-width:var(--shell);margin:0 auto;text-align:center;padding:1.6rem 1rem .2rem}
+.brand h1{margin:0;font-size:clamp(1.65rem,6.5vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand h1 .jubail{color:var(--good)}
+.motto{margin:0;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(1.35rem,5vw,1.7rem);line-height:1.25;color:var(--muted)}
+main{max-width:var(--shell);margin:0 auto;padding:.5rem .75rem 1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem;margin:.7rem 0;box-shadow:var(--shadow)}
+.card h2{font-size:1rem;font-weight:800;margin:0 0 .35rem}
+.sub{color:var(--muted);font-size:.85rem;margin:.3rem 0;line-height:1.45}
+label{font-weight:700;font-size:.82rem;display:block;margin:.65rem 0 .3rem;color:var(--muted)}
+label .thumb{width:15px;height:15px;vertical-align:-2px}
+input,select{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.95rem;min-height:2.6rem}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.btn{width:100%;min-height:2.8rem;margin-top:.8rem;padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink));font-weight:800;font-size:.93rem;box-shadow:var(--shadow)}
 .btn:active{transform:scale(.99)}
-.btn.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
-.btn.danger{background:var(--critical-bg);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 35%,var(--line))}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.8rem}
-.stat{text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:.55rem .2rem}
-.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.15rem}
-.stat span{color:var(--muted);font-size:.72rem;font-weight:600}
-.bar-row{display:grid;grid-template-columns:64px 1fr 40px;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.8rem;font-family:"IBM Plex Mono",monospace}
-.bar{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
-.pills{position:relative;display:flex;gap:.3rem;padding:.3rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin:.6rem 0}
+.btn.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.danger{background:var(--critical-bg);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 35%,var(--line));box-shadow:none}
+.btn.small{width:auto;min-height:0;margin:0;padding:.45rem .85rem;font-size:.83rem;box-shadow:none;flex:none}
+.pills{position:relative;display:flex;gap:.3rem;padding:.3rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin:.55rem 0}
 .pills::before{content:"";position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .9rem)/2);border-radius:7px;background:var(--good);transition:transform .38s cubic-bezier(.3,.9,.3,1),background-color .38s ease}
 .pills.bad::before{transform:translateX(calc(100% + .3rem));background:#f2b705}
-.pill{position:relative;z-index:1;flex:1;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:800;font-size:.98rem;padding:.5rem;min-height:2.6rem}
+.pill{position:relative;z-index:1;flex:1;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:800;font-size:.96rem;padding:.45rem;min-height:2.55rem;display:flex;align-items:center;justify-content:center;gap:.45rem}
 .pill[aria-selected="true"]{color:#fff}.pills.bad .pill[aria-selected="true"]{color:#33270a}
-.pill .count{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:.05rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.pill .count{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;padding:.05rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .pill[aria-selected="true"] .count{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
-.row{display:flex;align-items:center;gap:.5rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.toolbar{display:flex;gap:.5rem;margin:.55rem 0 .2rem}
+.toolbar input{flex:1;min-width:0}
+.toolbar .btn{width:auto;margin:0;flex:none;padding:.6rem .9rem}
+.row{display:flex;align-items:center;gap:.6rem;padding:.6rem .15rem;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
+.badge{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.badge svg{width:24px;height:24px;display:block}
+.badge .circ{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.badge .circ svg{width:14px;height:14px}
+.badge .circ.good{background:var(--good)}
+.badge .circ.bad{background:var(--bad)}
+.badge .circ.fraud{background:var(--critical)}
 .row .grow{flex:1;min-width:0}
 .row .name{font-weight:700;font-size:.93rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .desc{color:var(--muted);font-size:.78rem;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:.12rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem}
+.row .meta-line{color:var(--muted);font-size:.78rem;display:flex;align-items:center;gap:.3rem;margin-top:.12rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row .meta-line .thumb{width:13px;height:13px;flex:none}
+.row .meta-line .like{color:var(--good-ink);display:inline-flex;align-items:center;gap:.22rem;font-weight:700}
+.row .meta-line .dislike{color:var(--critical);display:inline-flex;align-items:center;gap:.22rem;font-weight:700}
+.row .meta-line .desc{font-style:italic;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.04em;padding:.12rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem}
 .tag.trusted{background:var(--trusted-bg);color:var(--trusted)}
 .tag.delay{background:var(--delay-bg);color:var(--delay-ink)}
 .tag.fraud{background:var(--critical-bg);color:var(--critical)}
 .tag.edited{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
-.small{width:auto;min-height:0;margin:0;padding:.42rem .7rem;font-size:.82rem;box-shadow:none;flex:none}
-#msg,#form-msg{min-height:1.3em;color:var(--critical);font-size:.9rem;font-weight:600}
+.editor{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem .9rem;margin:.15rem 0 .7rem;animation:rise-in .3s ease both}
+.editor h3{margin:0;font-size:.95rem;font-weight:800}
+.editor .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.editor .actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.85rem}
+.editor .actions .btn{margin:0}
+.editor .actions .wide{grid-column:1/-1}
+#msg,.form-msg{min-height:1.25em;color:var(--critical);font-size:.88rem;font-weight:600;margin:.45rem 0 0}
 .ok{color:var(--good-ink)!important}
 .hidden{display:none!important}
 a{color:var(--trusted);font-weight:700;text-decoration:none}
-footer{max-width:var(--shell);margin:0 auto;padding:1rem;text-align:center;color:var(--muted);font-size:.84rem;font-weight:600}
+.plain-stats{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;color:var(--muted);font-size:.86rem;margin:.35rem 0 .6rem}
+.plain-stats b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.bar-row{display:grid;grid-template-columns:52px 1fr 36px;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.78rem;font-family:"IBM Plex Mono",monospace}
+.bar{height:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+footer{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem 1.4rem;text-align:center;color:var(--muted);font-size:.84rem;font-weight:600}
 footer .heart{color:var(--critical)}
-@media(prefers-reduced-motion:reduce){.brand,main,footer{animation:none}.pills::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.brand,main,footer,.editor{animation:none}.pills::before{transition:none}}
 </style></head><body>
 <header class="brand">
 <h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
 <p class="motto">Admin Panel</p>
-<div class="meta"><span class="meta-card">Private · only for Muaz</span><span class="meta-card">Total Supplies: <b id="meta-total">–</b></span><span class="meta-card">Health: <b id="meta-health">–</b></span></div>
 </header>
 <main>
 <section class="card" id="login"><h2>Admin password</h2>
-<p class="sub">Same password as analytics. It is yours — do not share it.</p>
+<p class="sub">Private panel, only for Muaz. Same password as analytics — do not share it.</p>
 <label for="pw">Password</label>
 <input id="pw" type="password" autocomplete="current-password" placeholder="Enter password">
 <button id="go" class="btn" type="button">Open admin panel</button><p id="msg" role="alert"></p></section>
 
 <div id="data" class="hidden">
-<section class="card stats">
-<div class="stat"><b id="views">–</b><span>Total views</span></div>
-<div class="stat"><b id="extra">–</b><span>Admin changes</span></div>
-<div class="stat"><b id="health">–</b><span>Site health</span></div>
-</section>
-
-<section class="card"><h2 id="form-title">Add supplier</h2>
-<p class="sub" id="form-sub">Goes live on the website immediately — no push needed.</p>
-<label>Name (exact)</label><input id="f-name" placeholder="Supplier name">
-<label>Section</label><select id="f-section"><option>Good</option><option>Bad</option></select>
-<label>Label</label><select id="f-label"><option value="">None</option><option>TRUSTED</option><option>DELAY</option><option>FRAUD</option></select>
-<label>Description (optional)</label><input id="f-desc">
-<label>Phone (Good only, max 2 numbers)</label><input id="f-phone">
-<label>Location (optional)</label><input id="f-location">
-<label>WhatsApp channel link (Good only)</label><input id="f-channel" placeholder="https://whatsapp.com/channel/...">
-<label>Alt Name (optional, separate multiple with | )</label><input id="f-alt">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
-<div><label>👍 Like count</label><input id="f-like" type="number" min="0" step="1" value="0"></div>
-<div><label>👎 Dislike count</label><input id="f-dislike" type="number" min="0" step="1" value="0"></div>
-</div>
-<button id="save" class="btn" type="button">Add supplier</button>
-<button id="cancel" class="btn secondary hidden" type="button">Cancel edit</button>
-<button id="restore" class="btn secondary hidden" type="button">Restore original</button>
-<p id="form-msg"></p></section>
-
-<section class="card"><h2>All suppliers — edit or delete any</h2>
-<p class="sub">Every supplier is here: the main list and admin-added ones. Tap Edit, change anything, Save. Changes go live immediately. Edited main-list suppliers can be restored to the original.</p>
+<section class="card">
+<h2>Suppliers</h2>
+<p class="sub">Tap Edit on any supplier — the editor opens right there. Save goes live immediately.</p>
 <div class="pills" id="pills">
 <button class="pill" id="pill-good" type="button" aria-selected="true">Good <span class="count" id="count-good">–</span></button>
 <button class="pill" id="pill-bad" type="button" aria-selected="false">Bad <span class="count" id="count-bad">–</span></button>
 </div>
+<div class="toolbar">
 <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers">
-<div id="list" style="margin-top:.5rem"></div>
+<button id="add-toggle" class="btn" type="button">+ Add</button>
+</div>
+<div id="add-slot"></div>
+<p class="form-msg" id="list-msg"></p>
+<div id="list"></div>
 <div id="deleted-wrap" class="hidden"><h2 style="margin-top:1rem">Deleted from main list</h2><div id="deleted"></div></div>
 </section>
 
-<section class="card"><h2>Last 14 days (new views)</h2><div id="daily"></div>
+<section class="card"><h2>Site</h2>
+<div class="plain-stats">
+<span>Views <b id="views">–</b></span>
+<span>Admin changes <b id="extra">–</b></span>
+<span>Health <b id="health">–</b></span>
+</div>
+<h2 style="margin-top:.7rem">Last 14 days (new views)</h2><div id="daily"></div>
 <p class="sub">Daily tracking starts 28 Dec 2026. Refresh shows latest.</p>
 <button id="uptime" class="btn secondary" type="button">Check site now (uptime)</button>
 <p id="health-detail" class="sub"></p></section>
 
 <section class="card"><h2>More</h2>
-<p><a href="../analytics/">Private analytics</a> · <a href="../">Open website</a></p>
+<p class="sub"><a href="../analytics/">Private analytics</a> · <a href="../">Open website</a></p>
 <button id="lock" class="btn secondary" type="button">Lock</button>
 <p class="sub">Lock logs you out — the password must be entered again. On your own phone you do not need to lock.</p></section>
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v2.2.8</a></p></footer>
+<p><a href="../changelog.txt" id="version">v2.2.9</a></p></footer>
 <script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
 <script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
-var PW="",tab="Good",editing=null,extra=[],overrides=[],voteCounts={};
+var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
+var THUMB='<svg class="thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+var THUMB_DOWN='<svg class="thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+var ICON_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19Z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>';
+var ICON_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+var ICON_SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--trusted)" d="M12 1.8l2.1 1.7 2.7-.4 1 2.5 2.5 1-.4 2.7L21.6 12l-1.7 2.1.4 2.7-2.5 1-1 2.5-2.7-.4L12 21.6l-2.1-1.7-2.7.4-1-2.5-2.5-1 .4-2.7L2.4 12l1.7-2.1-.4-2.7 2.5-1 1-2.5 2.7.4Z"/><path d="m8.6 12.4 2.3 2.3 4.5-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function $(id){return document.getElementById(id)}
 function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application/json"}}
 async function api(path,opts){var r=await fetch(API+path,Object.assign({headers:headers()},opts||{}));var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}
@@ -159,6 +168,7 @@ function merged(){
  return{good:good,bad:bad,deleted:deleted};
 }
 function voteKey(x){return x.section+"|"+x.name}
+function rowKey(x){return x.src==="extra"?"extra|"+x.id:"main|"+x.origSection+"|"+x.origName}
 async function loadVotes(){
  try{
   var r=await fetch(API+"/votes-all");var d=r.ok?await r.json():null;
@@ -172,10 +182,63 @@ async function loadVotes(){
   }));
  }catch(e){}
 }
+function badge(x){
+ if(x.label==="TRUSTED")return '<span class="badge">'+ICON_SEAL+"</span>";
+ if(x.label==="FRAUD")return '<span class="badge"><span class="circ fraud">'+ICON_BAN+"</span></span>";
+ if(x.section==="Bad")return '<span class="badge"><span class="circ bad">'+ICON_WARN+"</span></span>";
+ return '<span class="badge"><span class="circ good">'+ICON_CHECK+"</span></span>";
+}
+function field(label,value,attrs){
+ return "<label>"+label+'</label><input data-f="'+attrs+'" value="'+esc(value||"")+'">';
+}
+function buildEditor(x){
+ var vc=x?(voteCounts[voteKey(x)]||{like:0,dislike:0}):{like:0,dislike:0};
+ var ed=document.createElement("div");ed.className="editor";
+ ed.innerHTML="<h3>"+(x?"Edit — "+esc(x.name):"Add supplier")+"</h3>"
+  +field("Name (exact)",x?x.name:"","name")
+  +'<div class="grid2"><div><label>Section</label><select data-f="section"><option'+(!x||x.section==="Good"?" selected":"")+'>Good</option><option'+(x&&x.section==="Bad"?" selected":"")+">Bad</option></select></div>"
+  +'<div><label>Label</label><select data-f="label"><option value="">None</option>'
+  +["TRUSTED","DELAY","FRAUD"].map(function(l){return "<option"+(x&&x.label===l?" selected":"")+">"+l+"</option>"}).join("")
+  +"</select></div></div>"
+  +field("Description (optional)",x?x.description:"","description")
+  +field("Phone (Good only, max 2 numbers)",x?x.phone:"","phone")
+  +field("Location (optional)",x?x.location:"","location")
+  +field("WhatsApp channel link (Good only)",x?x.channel:"","channel")
+  +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
+  +'<div class="grid2"><div><label>'+THUMB+' Like count</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
+  +'<div><label>'+THUMB_DOWN+' Dislike count</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
+  +'<p class="form-msg"></p>'
+  +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x?"Save changes":"Add supplier")+'</button>'
+  +'<button class="btn secondary" data-a="cancel" type="button">Cancel</button>'
+  +(x&&x.src==="main"&&x.edited?'<button class="btn secondary wide" data-a="restore" type="button">Restore original</button>':"")
+  +(x?'<button class="btn danger wide" data-a="delete" type="button">Delete supplier</button>':"")
+  +"</div>";
+ ed.querySelector('[data-a="cancel"]').onclick=function(){
+  if(x)openKey=null;else addOpen=false;
+  renderList();
+ };
+ ed.querySelector('[data-a="save"]').onclick=function(){saveFrom(ed,x)};
+ var rb=ed.querySelector('[data-a="restore"]');
+ if(rb)rb.onclick=async function(){
+  var ok=await post({action:"restore",origSection:x.origSection,origName:x.origName},"Restored original: "+x.origName,ed);
+  if(ok){openKey=null;renderList()}
+ };
+ var db=ed.querySelector('[data-a="delete"]');
+ if(db)db.onclick=async function(){
+  if(!confirm("Delete "+x.name+" from the "+x.section+" list?"+(x.src==="main"?" You can restore it here later.":"")))return;
+  var ok=x.src==="extra"
+   ?await post({action:"delete",id:x.id},"Deleted: "+x.name,ed)
+   :await post({action:"delete-main",origSection:x.origSection,origName:x.origName},"Deleted: "+x.name+" (restore it below if needed)",ed);
+  if(ok){openKey=null;renderList()}
+ };
+ return ed;
+}
 function renderList(){
+ var y=window.scrollY;
  var m=merged(),list=tab==="Bad"?m.bad:m.good,q=$("search").value.trim().toLowerCase();
  $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;
- $("meta-total").textContent=(m.good.length+m.bad.length)+"+";
+ $("add-slot").innerHTML="";
+ if(addOpen)$("add-slot").appendChild(buildEditor(null));
  var shown=list.filter(function(x){return !q||x.name.toLowerCase().includes(q)||altText(x.altName).toLowerCase().includes(q)});
  $("list").innerHTML=shown.length?"":'<p class="sub">No supplier found.</p>';
  shown.forEach(function(x){
@@ -184,113 +247,89 @@ function renderList(){
   if(x.edited)tag+='<span class="tag edited">EDITED</span>';
   if(x.src==="extra")tag+='<span class="tag edited">ADMIN</span>';
   var vc=voteCounts[voteKey(x)]||{like:0,dislike:0};
-  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+tag+'</div><div class="desc">👍 '+vc.like+' · 👎 '+vc.dislike+(x.description?" · "+esc(x.description):"")+"</div></div>";
-  var eb=document.createElement("button");eb.className="btn secondary small";eb.textContent="Edit";
-  eb.onclick=function(){startEdit(x)};
-  var db=document.createElement("button");db.className="btn danger small";db.textContent="Delete";
-  db.onclick=function(){del(x)};
-  row.appendChild(eb);row.appendChild(db);$("list").appendChild(row);
+  row.innerHTML=badge(x)+'<div class="grow"><div class="name">'+esc(x.name)+tag+'</div>'
+   +'<div class="meta-line"><span class="like">'+THUMB+vc.like+'</span><span class="dislike">'+THUMB_DOWN+vc.dislike+"</span>"
+   +(x.description?'<span class="desc">· '+esc(x.description)+"</span>":"")+"</div></div>";
+  var eb=document.createElement("button");eb.className="btn secondary small";
+  eb.textContent=openKey===rowKey(x)?"Close":"Edit";
+  eb.onclick=function(){
+   openKey=openKey===rowKey(x)?null:rowKey(x);
+   renderList();
+  };
+  row.appendChild(eb);$("list").appendChild(row);
+  if(openKey===rowKey(x))$("list").appendChild(buildEditor(x));
  });
  $("deleted-wrap").classList.toggle("hidden",!m.deleted.length);
  $("deleted").innerHTML="";
  m.deleted.forEach(function(x){
   var row=document.createElement("div");row.className="row";
-  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+'</div><div class="desc">'+esc(x.origSection)+" · deleted</div></div>";
+  row.innerHTML=badge(x)+'<div class="grow"><div class="name">'+esc(x.name)+'</div><div class="meta-line"><span class="desc">'+esc(x.origSection)+" · deleted</span></div></div>";
   var rb=document.createElement("button");rb.className="btn secondary small";rb.textContent="Restore";
-  rb.onclick=async function(){await post({action:"restore",origSection:x.origSection,origName:x.origName},"Restored: "+x.name)};
+  rb.onclick=async function(){await post({action:"restore",origSection:x.origSection,origName:x.origName},"Restored: "+x.name,null)};
   row.appendChild(rb);$("deleted").appendChild(row);
  });
+ window.scrollTo(0,y);
 }
-function setTab(t){tab=t;$("pills").classList.toggle("bad",t==="Bad");$("pill-good").setAttribute("aria-selected",t==="Good");$("pill-bad").setAttribute("aria-selected",t==="Bad");renderList()}
+function setTab(t){tab=t;openKey=null;$("pills").classList.toggle("bad",t==="Bad");$("pill-good").setAttribute("aria-selected",t==="Good");$("pill-bad").setAttribute("aria-selected",t==="Bad");renderList()}
 $("pill-good").onclick=function(){setTab("Good")};
 $("pill-bad").onclick=function(){setTab("Bad")};
 $("search").addEventListener("input",renderList);
-function fillForm(x){
- $("f-name").value=x?x.name:"";$("f-section").value=x?x.section:"Good";
- $("f-label").value=x?(x.label||""):"";$("f-desc").value=x?x.description||"":"";
- $("f-phone").value=x?x.phone||"":"";$("f-location").value=x?x.location||"":"";
- $("f-channel").value=x?x.channel||"":"";$("f-alt").value=x?altText(x.altName):"";
- var vc=x?(voteCounts[voteKey(x)]||{like:0,dislike:0}):{like:0,dislike:0};
- $("f-like").value=vc.like;$("f-dislike").value=vc.dislike;
+$("add-toggle").onclick=function(){addOpen=!addOpen;renderList()};
+function setMsg(ed,text,ok){
+ var m=ed?ed.querySelector(".form-msg"):$("list-msg");
+ m.className="form-msg"+(ok?" ok":"");m.textContent=text;
 }
-function startEdit(x){
- editing=x;fillForm(x);
- $("form-title").textContent="Edit supplier";
- $("form-sub").textContent="Editing "+x.name+" ("+x.section+"). Save goes live immediately.";
- $("save").textContent="Save changes";
- $("cancel").classList.remove("hidden");
- $("restore").classList.toggle("hidden",!(x.src==="main"&&x.edited));
- $("form-msg").textContent="";$("form-msg").className="";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function resetForm(){
- editing=null;fillForm(null);
- $("form-title").textContent="Add supplier";
- $("form-sub").textContent="Goes live on the website immediately — no push needed.";
- $("save").textContent="Add supplier";
- $("cancel").classList.add("hidden");$("restore").classList.add("hidden");
-}
-$("cancel").onclick=function(){resetForm();$("form-msg").textContent=""};
-$("restore").onclick=async function(){
- if(!editing)return;
- await post({action:"restore",origSection:editing.origSection,origName:editing.origName},"Restored original: "+editing.origName);
- resetForm();
-};
-async function post(body,okText){
- var m=$("form-msg");m.className="";m.textContent="";
+async function post(body,okText,ed){
  try{
   var d=await api("/admin/suppliers",{method:"POST",body:JSON.stringify(body)});
   extra=d.suppliers||extra;overrides=d.overrides||overrides;
   renderList();refreshStats();
-  m.className="ok";m.textContent=okText;
+  setMsg(null,okText,true);
   return true;
- }catch(e){m.textContent=e.message==="duplicate"?"A supplier with this name already exists.":"Failed: "+e.message;return false}
+ }catch(e){
+  setMsg(ed,e.message==="duplicate"?"A supplier with this name already exists.":"Failed: "+e.message,false);
+  return false;
+ }
 }
-$("save").onclick=async function(){
- var body={name:$("f-name").value.trim(),section:$("f-section").value,label:$("f-label").value,
-  description:$("f-desc").value.trim(),phone:$("f-phone").value.trim(),
-  location:$("f-location").value.trim(),channel:$("f-channel").value.trim(),
-  altName:$("f-alt").value.trim()};
- var m=$("form-msg");
- if(!body.name){m.className="";m.textContent="Name is required.";return}
+async function saveFrom(ed,editing){
+ function v(f){return ed.querySelector('[data-f="'+f+'"]').value.trim()}
+ var body={name:v("name"),section:v("section"),label:v("label"),description:v("description"),
+  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName")};
+ if(!body.name){setMsg(ed,"Name is required.",false);return}
  var mrg=merged(),all=mrg.good.concat(mrg.bad);
  var dup=all.some(function(x){
-   if(editing&&x.src===editing.src&&((editing.src==="extra"&&x.id===editing.id)||(editing.src==="main"&&x.origSection===editing.origSection&&x.origName===editing.origName)))return false;
+   if(editing&&rowKey(x)===rowKey(editing))return false;
    return x.name.toLowerCase()===body.name.toLowerCase();
  });
- if(dup){m.className="";m.textContent="A supplier with this name already exists.";return}
+ if(dup){setMsg(ed,"A supplier with this name already exists.",false);return}
  var ok;
- if(!editing)ok=await post(Object.assign({action:"add"},body),"Added: "+body.name+" ("+body.section+"). It is live now.");
- else if(editing.src==="extra")ok=await post(Object.assign({action:"update",id:editing.id},body),"Saved: "+body.name+". It is live now.");
- else ok=await post(Object.assign({action:"override",origSection:editing.origSection,origName:editing.origName},body),"Saved: "+body.name+". It is live now.");
- if(ok){
-  var like=Math.max(0,parseInt($("f-like").value,10)||0);
-  var dislike=Math.max(0,parseInt($("f-dislike").value,10)||0);
-  var orig=editing?(voteCounts[voteKey(editing)]||{like:0,dislike:0}):{like:0,dislike:0};
-  var moved=editing&&(editing.name!==body.name||editing.section!==body.section);
-  if(like!==orig.like||dislike!==orig.dislike||moved){
-   try{
-    await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section==="Bad"?"bad":"good",name:body.name,like:like,dislike:dislike})});
-    voteCounts[body.section+"|"+body.name]={like:like,dislike:dislike};
-    renderList();
-    m.className="ok";m.textContent="Saved: "+body.name+" · 👍 "+like+" · 👎 "+dislike+". It is live now.";
-   }catch(e){m.textContent="Supplier saved, but like/dislike failed: "+e.message}
-  }
-  resetForm();
+ if(!editing)ok=await post(Object.assign({action:"add"},body),"Added: "+body.name+" ("+body.section+"). It is live now.",ed);
+ else if(editing.src==="extra")ok=await post(Object.assign({action:"update",id:editing.id},body),"Saved: "+body.name+". It is live now.",ed);
+ else ok=await post(Object.assign({action:"override",origSection:editing.origSection,origName:editing.origName},body),"Saved: "+body.name+". It is live now.",ed);
+ if(!ok)return;
+ var like=Math.max(0,parseInt(v("like"),10)||0);
+ var dislike=Math.max(0,parseInt(v("dislike"),10)||0);
+ var orig=editing?(voteCounts[voteKey(editing)]||{like:0,dislike:0}):{like:0,dislike:0};
+ var moved=editing&&(editing.name!==body.name||editing.section!==body.section);
+ if(like!==orig.like||dislike!==orig.dislike||moved){
+  try{
+   await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section==="Bad"?"bad":"good",name:body.name,like:like,dislike:dislike})});
+   voteCounts[body.section+"|"+body.name]={like:like,dislike:dislike};
+  }catch(e){setMsg(null,"Supplier saved, but like/dislike failed: "+e.message,false)}
  }
-};
-async function del(x){
- if(!confirm("Delete "+x.name+" from the "+x.section+" list?"+(x.src==="main"?" You can restore it here later.":"")))return;
- if(x.src==="extra")await post({action:"delete",id:x.id},"Deleted: "+x.name);
- else await post({action:"delete-main",origSection:x.origSection,origName:x.origName},"Deleted: "+x.name+" (restore it below if needed)");
- if(editing&&editing.name===x.name)resetForm();
+ if(editing)openKey=null;else addOpen=false;
+ tab=body.section;
+ $("pills").classList.toggle("bad",tab==="Bad");
+ $("pill-good").setAttribute("aria-selected",tab==="Good");
+ $("pill-bad").setAttribute("aria-selected",tab==="Bad");
+ renderList();
+ setMsg(null,"Saved: "+body.name+". It is live now.",true);
 }
 async function refreshStats(){
  try{var ov=await api("/admin/overview",{method:"POST"});
   $("views").textContent=ov.views;
   $("extra").textContent=(ov.extraCount||0)+(ov.overrideCount||0);
-  var h=ov.health?(ov.health.ok?"Up":"Down"):"–";
-  $("health").textContent=h;$("meta-health").textContent=h;
+  $("health").textContent=ov.health?(ov.health.ok?"Up":"Down"):"–";
   $("health-detail").textContent=ov.health?("Last check: "+ov.health.at):"No uptime check yet — tap Check site now.";
   var max=Math.max(1,...ov.daily.map(function(d){return d.views}));
   $("daily").innerHTML=ov.daily.map(function(d){
@@ -313,7 +352,7 @@ $("lock").onclick=function(){sessionStorage.removeItem("jubail-analytics-pw");lo
 $("uptime").onclick=async function(){
  this.textContent="Checking…";
  try{var d=await api("/admin/uptime-check",{method:"POST"});
-  $("health").textContent=d.ok?"Up":"Down";$("meta-health").textContent=d.ok?"Up":"Down";
+  $("health").textContent=d.ok?"Up":"Down";
   $("health-detail").textContent="Checked "+d.at+" · site "+(d.checks.site.status||"error")+" ("+d.checks.site.ms+"ms) · submit "+(d.checks.submit.status||"error")+" ("+d.checks.submit.ms+"ms)";
  }catch(e){$("health-detail").textContent="Check failed: "+e.message}
  this.textContent="Check site now (uptime)";
