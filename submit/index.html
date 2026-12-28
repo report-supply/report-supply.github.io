@@ -199,7 +199,7 @@ try{
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.10</a></p>
+<p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.11</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -360,5 +360,26 @@ document.getElementById('form').addEventListener('submit',async function(e){
 footer.site-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;margin-top:2rem;padding-top:.45rem;padding-bottom:2.4rem;text-align:center;color:var(--faint,var(--muted));font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.84rem;font-weight:600;line-height:1.35}
 footer.site-footer p{margin:0}.footer-copyright{order:3}.footer-made{color:var(--muted)}
 @media(min-width:640px){footer.site-footer{flex-direction:row;flex-wrap:wrap;column-gap:.5rem;row-gap:.18rem}footer.site-footer p{white-space:nowrap}.footer-copyright{order:0}}
-</style></body>
+</style>
+<style>/* floating compact bottom nav (mobile only), same as home */
+.bottom-nav{display:none}
+@media(max-width:767px){
+ body{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.15rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.65rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:26rem;margin-inline:auto;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:1.35rem;box-shadow:0 10px 28px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.10);padding:.28rem}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.65rem;border-radius:1.05rem;color:var(--muted);font:inherit;font-size:.66rem;font-weight:800;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .bottom-nav svg{width:18px;height:18px}
+ .bottom-nav .bn-good{color:var(--good)}
+ .bottom-nav .bn-bad{color:var(--bad)}
+ .bottom-nav a.bn-active{background:var(--good-bg);color:var(--good)}
+ .bottom-nav a:active{transform:scale(.96)}
+}
+@media print{.bottom-nav{display:none!important}}
+</style><nav class="bottom-nav" id="bottom-nav" aria-label="Main">
+  <a href="../?tab=good" class="bn-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="bn-good-label">Good</span></a>
+  <a href="../?tab=bad" class="bn-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="bn-bad-label">Bad</span></a>
+  <a href="../submit/" class="bn-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="bn-submit-label">Submit</span></a>
+  <a href="../channel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
+</nav>
+<script>(function(){var L={en:['Good','Bad','Submit','Channel'],bn:['ভালো','খারাপ','জমা দিন','চ্যানেল'],hi:['अच्छा','बुरा','जमा करें','चैनल'],ur:['اچھا','برا','جمع کریں','چینل']};var l='en';try{l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang')||'en';}catch(e){}var a=L[l]||L.en;['bn-good-label','bn-bad-label','bn-submit-label','bn-channel-label'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=a[i];});})();</script>
+</body>
 </html>

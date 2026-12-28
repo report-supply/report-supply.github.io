@@ -648,8 +648,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .badge svg{width:14px;height:14px}
   /* red dot at the top-left of the list icon for a supplier
-     added within the last 3 days (10th item field, addedAt);
-     it disappears automatically once 3 days have passed */
+     added within the last 24 hours (10th item field, addedAt);
+     it disappears automatically once 24 hours have passed */
   .new-dot{
     position:absolute;top:-2px;left:-2px;width:9px;height:9px;
     border-radius:50%;background:#dc2626;
@@ -1750,7 +1750,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.10</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.11</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1763,7 +1763,7 @@ try{
   <button type="button" class="bn-good" id="bn-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="bn-good-label">Good</span></button>
   <button type="button" class="bn-bad" id="bn-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="bn-bad-label">Bad</span></button>
   <a href="submit/" id="bn-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="bn-submit-label">Submit</span></a>
-  <a href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" id="bn-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
+  <a href="channel/" id="bn-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
 </nav>
 
 <div class="popup-backdrop" id="popup" hidden>
@@ -2236,14 +2236,14 @@ function isNewSupplier(item){
   var t = Date.parse(added);
   if (isNaN(t)) return false;
   var age = Date.now() - t;
-  if (!(age >= 0 && age < 3 * 24 * 60 * 60 * 1000)) return false;
+  if (!(age >= 0 && age < 24 * 60 * 60 * 1000)) return false;
   return !newDotSeen[newDotKey(item, state.tab)];
 }
 function markNewDotSeen(row){
   var key = row.getAttribute("data-new-dot");
   if (!key || newDotSeen[key]) return;
   var addedMs = Date.parse(key.split("|").pop());
-  newDotSeen[key] = (isNaN(addedMs) ? Date.now() : addedMs) + 3 * 24 * 60 * 60 * 1000;
+  newDotSeen[key] = (isNaN(addedMs) ? Date.now() : addedMs) + 24 * 60 * 60 * 1000;
   try{ localStorage.setItem(NEW_DOT_SEEN_KEY, JSON.stringify(newDotSeen)); }catch(e){}
   var dot = row.querySelector(".new-dot");
   if (dot){
