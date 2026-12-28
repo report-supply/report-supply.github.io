@@ -608,4 +608,5 @@ v3.0.14 | 28-12-2026 13:57 | 600ad97 | ◆ Toggle border transparent
 v3.0.15 | 28-12-2026 14:02 | bb06722 | ◆ Bottom nav accent border
 v3.0.16 | 28-12-2026 14:12 | f4398a3 | ◆ Channel header, direct WA
 v3.0.17 | 28-12-2026 14:14 | 561ed56 | ◆ Navs compact, normal style
+v3.0.18 | 28-12-2026 14:15 | (pending) | ◆ Smoother nav motion
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
