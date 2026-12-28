@@ -98,7 +98,7 @@ html[dir="rtl"] body.bad .pills::before{transform:translateX(-100%)}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px;animation:rise .65s .08s ease both;transition:background-color .22s cubic-bezier(.22,1,.36,1),border-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
 .back{color:var(--trusted);text-decoration:none;font-weight:700}
-.lede{color:var(--muted);line-height:1.5;font-size:.86rem;margin:10px 0 4px}
+.lede{color:var(--muted);line-height:1.5;font-size:.86rem;margin:10px 0 4px;text-align:center}
 label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px}
 input,textarea{width:100%;padding:10px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
 input:focus,textarea:focus{outline:none;border-color:var(--good);box-shadow:0 0 0 3px var(--good-bg)}
@@ -217,20 +217,20 @@ try{
 </header>
 <main class="card">
 
-<p class="lede" id="lede">Report a supplier. Share your experience.</p>
+<p class="lede" id="lede">Report a supply. Share your experience so far.</p>
 <form id="form">
 <input type="text" id="honeypot" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label id="label-type">Supplier type</label>
 <div class="pills"><button type="button" class="pill good active" data-type="Good" id="pill-good">Good</button><button type="button" class="pill bad" data-type="Bad / Fraud" id="pill-bad">Bad / Fraud</button></div>
 <label><span id="label-reason">Reason</span> <span class="optional" id="label-optional">(optional, choose any)</span></label>
 <div class="chips" id="chips"></div>
-<label for="name" id="label-name">Supplier name</label><input id="name" required autocomplete="off">
+<label for="name" id="label-name">Supply name:</label><input id="name" required autocomplete="off">
 <div class="field-row">
-<div class="field"><label for="location"><span id="label-location">Location</span> <span class="optional" id="label-location-optional">(optional)</span></label><input id="location" autocomplete="off" placeholder="Area / map link / number"></div>
+<div class="field"><label for="location"><span id="label-location">Location</span> <span class="optional" id="label-location-optional">(optional)</span></label><input id="location" autocomplete="off" placeholder="Map link / Road address"></div>
 <div class="field"><label for="channel-link"><span id="label-channel">Channel link:</span> <span class="optional" id="label-channel-optional">(optional)</span></label><input id="channel-link" type="url" inputmode="url" autocomplete="off" dir="ltr" placeholder="https://whatsapp.com/channel/…"></div>
 </div>
 
-<label for="message" id="label-message">Information / issue details</label><textarea id="message" rows="3" placeholder="Payment status, salary issues, photo link, map location, phone, WhatsApp group…" required></textarea>
+<label for="message" id="label-message">Information / issue details:</label><textarea id="message" rows="3" placeholder="Write your issue in detail. What is the problem or praise? How long you're NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?" required></textarea>
 <button class="submit" id="btn" type="submit">Submit report</button>
 </form>
 </main>
@@ -247,9 +247,9 @@ function updateYear(){var y=document.getElementById('year');if(y)y.textContent=f
    also accepts the artifact copy's "jubail-supply-lang") */
 var I18N={
  en:{titleReport:'Report',titleRest:'Supply Info',docTitle:'Report Supply Info',motto:'Together, we can help you find jobs.',
-  lede:'Report a supplier. Share your experience.',type:'Supplier type',good:'Good',bad:'Bad / Fraud',
-  reason:'Reason',optional:'(optional, choose any)',name:'Supplier name',message:'Information / issue details',location:'Location',channelLink:'Channel link:',optionalShort:'(optional)',locationPh:'Area / map link / number',channelErrorTitle:'Channel link must be a link',channelErrorText:'Please paste a valid channel link starting with https:// — or leave the Channel link box empty.',
-  placeholder:'Payment status, salary issues, photo link, map location, phone, WhatsApp group…',
+  lede:'Report a supply. Share your experience so far.',type:'Supplier type',good:'Good',bad:'Bad / Fraud',
+  reason:'Reason',optional:'(optional, choose any)',name:'Supply name:',message:'Information / issue details:',location:'Location',channelLink:'Channel link:',optionalShort:'(optional)',locationPh:'Map link / Road address',channelErrorTitle:'Channel link must be a link',channelErrorText:'Please paste a valid channel link starting with https:// — or leave the Channel link box empty.',
+  placeholder:'Write your issue in detail. What is the problem or praise? How long you\'re NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?',
   submit:'Submit report',submitting:'Submitting…',madePrefix:'Made with',madeSuffix:'from Bangladesh',
   rights:'All Rights Reserved',privacy:'Privacy Policy',terms:'Terms of Use',done:'Done',
   privacyText:'Community reports\nLists are based on workers\' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Search counts store no IP. Vote numbers and your own vote are stored on your device (local storage) so the site loads faster; clearing site data removes them. External links are third-party; use them at your own risk. Rules and lists may change anytime.',
@@ -260,9 +260,9 @@ var I18N={
   duplicateTitle:'Already submitted',duplicateText:'You already sent this same report. Please wait 24 hours before sending it again.',rateText:'You can send 1 report per 2 minutes. Please try again later.',
   reasons:{'Trusted Supply':'Trusted Supply','Payment on-time':'Payment on-time','Good Reputation':'Good Reputation','Payment issues':'Payment issues','Salary Delay':'Salary Delay','Fake Job Offer':'Fake Job Offer'}},
  bn:{titleReport:'রিপোর্ট',titleRest:'সাপ্লাই তথ্য',docTitle:'সাপ্লাই তথ্য রিপোর্ট করুন',motto:'একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।',
-  lede:'একটি সাপ্লাই রিপোর্ট করুন। আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',bad:'খারাপ / প্রতারক',
-  reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম',message:'তথ্য / সমস্যার বিবরণ',location:'লোকেশন',channelLink:'চ্যানেল লিংক:',optionalShort:'(ঐচ্ছিক)',locationPh:'এলাকা / ম্যাপ লিংক / নম্বর',channelErrorTitle:'চ্যানেল লিংক অবশ্যই লিংক হতে হবে',channelErrorText:'অনুগ্রহ করে https:// দিয়ে শুরু হওয়া সঠিক চ্যানেল লিংক দিন — অথবা চ্যানেল লিংক বক্সটি খালি রাখুন।',
-  placeholder:'পেমেন্টের অবস্থা, বেতনের সমস্যা, ছবির লিঙ্ক, ম্যাপের অবস্থান, ফোন, WhatsApp গ্রুপ…',
+  lede:'একটি সাপ্লাই রিপোর্ট করুন। এখন পর্যন্ত আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',bad:'খারাপ / প্রতারক',
+  reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম:',message:'তথ্য / সমস্যার বিবরণ:',location:'লোকেশন',channelLink:'চ্যানেল লিংক:',optionalShort:'(ঐচ্ছিক)',locationPh:'ম্যাপ লিংক / রাস্তার ঠিকানা',channelErrorTitle:'চ্যানেল লিংক অবশ্যই লিংক হতে হবে',channelErrorText:'অনুগ্রহ করে https:// দিয়ে শুরু হওয়া সঠিক চ্যানেল লিংক দিন — অথবা চ্যানেল লিংক বক্সটি খালি রাখুন।',
+  placeholder:'আপনার সমস্যা বিস্তারিত লিখুন। সমস্যা বা প্রশংসা কী? কতদিন ধরে আপনি বেতন পাচ্ছেন না? কোনো খারাপ আচরণ আছে কি, অফিস বন্ধ কি, নাকি অন্য কোনো সমস্যা আছে?',
   submit:'রিপোর্ট জমা দিন',submitting:'জমা হচ্ছে…',madePrefix:'বাংলাদেশ থেকে',madeSuffix:'দিয়ে তৈরি',
   rights:'সর্বস্বত্ব সংরক্ষিত',privacy:'গোপনীয়তা নীতি',terms:'ব্যবহারের শর্তাবলী',done:'সম্পন্ন',
   privacyText:'কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইলে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। ভোটের সংখ্যা ও আপনার নিজের ভোট আপনার ডিভাইসে (লোকাল স্টোরেজ) রাখা হয় যাতে সাইট দ্রুত লোড হয়; সাইট ডেটা মুছলে তা চলে যাবে। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।',
@@ -273,9 +273,9 @@ var I18N={
   duplicateTitle:'ইতিমধ্যে জমা হয়েছে',duplicateText:'আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।',rateText:'প্রতি ২ মিনিটে ১টি রিপোর্ট পাঠাতে পারবেন। অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
   reasons:{'Trusted Supply':'বিশ্বস্ত সাপ্লাই','Payment on-time':'সময়মতো পেমেন্ট','Good Reputation':'ভালো সুনাম','Payment issues':'পেমেন্ট সমস্যা','Salary Delay':'বেতন দেরি','Fake Job Offer':'ভুয়া চাকরির অফার'}},
  hi:{titleReport:'रिपोर्ट',titleRest:'सप्लाई जानकारी',docTitle:'सप्लाई जानकारी रिपोर्ट करें',motto:'मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।',
-  lede:'एक सप्लाई रिपोर्ट करें। अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',bad:'बुरा / धोखेबाज़',
-  reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम',message:'जानकारी / समस्या का विवरण',location:'लोकेशन',channelLink:'चैनल लिंक:',optionalShort:'(वैकल्पिक)',locationPh:'इलाका / मैप लिंक / नंबर',channelErrorTitle:'चैनल लिंक एक लिंक होना चाहिए',channelErrorText:'कृपया https:// से शुरू होने वाला सही चैनल लिंक डालें — या चैनल लिंक बॉक्स खाली छोड़ दें।',
-  placeholder:'पेमेंट स्थिति, वेतन समस्या, फोटो लिंक, मैप स्थान, फोन, WhatsApp ग्रुप…',
+  lede:'एक सप्लाई रिपोर्ट करें। अब तक का अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',bad:'बुरा / धोखेबाज़',
+  reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम:',message:'जानकारी / समस्या का विवरण:',location:'लोकेशन',channelLink:'चैनल लिंक:',optionalShort:'(वैकल्पिक)',locationPh:'मैप लिंक / सड़क का पता',channelErrorTitle:'चैनल लिंक एक लिंक होना चाहिए',channelErrorText:'कृपया https:// से शुरू होने वाला सही चैनल लिंक डालें — या चैनल लिंक बॉक्स खाली छोड़ दें।',
+  placeholder:'अपनी समस्या विस्तार से लिखें। समस्या या प्रशंसा क्या है? कितने समय से आपको वेतन नहीं मिल रहा है? क्या कोई बुरा व्यवहार है, क्या ऑफिस बंद है, या कोई और समस्या है?',
   submit:'रिपोर्ट जमा करें',submitting:'जमा हो रहा है…',madePrefix:'बांग्लादेश से',madeSuffix:'के साथ बनाया गया',
   rights:'सर्वाधिकार सुरक्षित',privacy:'गोपनीयता नीति',terms:'उपयोग की शर्तें',done:'हो गया',
   privacyText:'कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। वोट संख्याएँ और आपका अपना वोट आपके डिवाइस पर (लोकल स्टोरेज) रखा जाता है ताकि साइट तेज़ लोड हो; साइट डेटा साफ़ करने से यह हट जाएगा। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।',
@@ -286,9 +286,9 @@ var I18N={
   duplicateTitle:'पहले ही जमा हो चुकी है',duplicateText:'आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।',rateText:'आप प्रति 2 मिनट 1 रिपोर्ट भेज सकते हैं। कृपया बाद में फिर कोशिश करें।',
   reasons:{'Trusted Supply':'भरोसेमंद सप्लाई','Payment on-time':'समय पर पेमेंट','Good Reputation':'अच्छी प्रतिष्ठा','Payment issues':'पेमेंट समस्या','Salary Delay':'वेतन में देरी','Fake Job Offer':'फर्जी नौकरी ऑफर'}},
  ur:{titleReport:'رپورٹ',titleRest:'سپلائی معلومات',docTitle:'سپلائی معلومات رپورٹ کریں',motto:'مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔',
-  lede:'ایک سپلائی رپورٹ کریں۔ اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',bad:'برا / دھوکے باز',
-  reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام',message:'معلومات / مسئلے کی تفصیل',location:'لوکیشن',channelLink:'چینل لنک:',optionalShort:'(اختیاری)',locationPh:'علاقہ / میپ لنک / نمبر',channelErrorTitle:'چینل لنک لنک ہی ہونا چاہیے',channelErrorText:'براہ کرم https:// سے شروع ہونے والا درست چینل لنک ڈالیں — یا چینل لنک باکس خالی چھوڑ دیں۔',
-  placeholder:'ادائیگی کی صورتحال، تنخواہ کے مسائل، تصویر کا لنک، نقشے کا مقام، فون، WhatsApp گروپ…',
+  lede:'ایک سپلائی رپورٹ کریں۔ اب تک کا اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',bad:'برا / دھوکے باز',
+  reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام:',message:'معلومات / مسئلے کی تفصیل:',location:'لوکیشن',channelLink:'چینل لنک:',optionalShort:'(اختیاری)',locationPh:'میپ لنک / سڑک کا پتہ',channelErrorTitle:'چینل لنک لنک ہی ہونا چاہیے',channelErrorText:'براہ کرم https:// سے شروع ہونے والا درست چینل لنک ڈالیں — یا چینل لنک باکس خالی چھوڑ دیں۔',
+  placeholder:'اپنا مسئلہ تفصیل سے لکھیں۔ مسئلہ یا تعریف کیا ہے؟ کتنے عرصے سے آپ کو تنخواہ نہیں مل رہی؟ کیا کوئی برا رویہ ہے، کیا دفتر بند ہے، یا کوئی اور مسئلہ ہے؟',
   submit:'رپورٹ جمع کریں',submitting:'جمع ہو رہا ہے…',madePrefix:'بنگلہ دیش سے',madeSuffix:'کے ساتھ بنایا گیا',
   rights:'جملہ حقوق محفوظ ہیں',privacy:'رازداری کی پالیسی',terms:'استعمال کی شرائط',done:'ہو گیا',
   privacyText:'کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ ووٹوں کی تعداد اور آپ کا اپنا ووٹ آپ کے آلے پر (لوکل اسٹوریج) رکھا جاتا ہے تاکہ سائٹ تیزی سے لوڈ ہو؛ سائٹ ڈیٹا صاف کرنے سے یہ ختم ہو جائے گا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔',
@@ -510,7 +510,7 @@ html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,html[lang="hi"] .meta
    Main container larger like the channel page card (Muaz 28 Dec 2026); no footer. */
 .wrap{max-width:640px;padding:8px 12px 20px}
 .card{margin-top:.7rem;padding:18px 18px 16px}
-.lede{margin:0;font-size:.84rem;line-height:1.4}
+.lede{margin:0;font-size:.84rem;line-height:1.4;text-align:center}
 label{font-size:.84rem;margin:11px 0 4px}
 .pill{padding:7px;font-size:.88rem}
 .chip{padding:4px 8px;font-size:.76rem}
@@ -576,7 +576,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.5";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.6";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
