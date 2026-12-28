@@ -84,6 +84,21 @@ a{color:var(--trusted);font-weight:700;text-decoration:none}
 .plain-stats b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
 .bar-row{display:grid;grid-template-columns:52px 1fr 36px;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.78rem;font-family:"IBM Plex Mono",monospace}
 .bar{height:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.inbox-item,.audit-item,.dup-item{border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;margin:.55rem 0;background:var(--surface-2)}
+.inbox-item .head,.audit-item .head,.dup-item .head{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;font-weight:800;font-size:.92rem}
+.inbox-item .when{color:var(--faint);font-weight:600;font-size:.76rem}
+.inbox-item .body{color:var(--ink);font-size:.88rem;line-height:1.45;margin:.4rem 0;white-space:pre-wrap;word-break:break-word}
+.inbox-item .meta{color:var(--muted);font-size:.8rem;line-height:1.5;word-break:break-word}
+.inbox-item .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem;align-items:center}
+.inbox-item select{width:auto;min-height:2.3rem;padding:.35rem .5rem;font-size:.85rem}
+.inbox-item .check{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--muted);margin:0}
+.inbox-item .check input{width:18px;height:18px;min-height:0;accent-color:var(--good);margin:0}
+.tag.pending{background:var(--delay-bg);color:var(--delay-ink)}
+.tag.approved{background:var(--good-bg);color:var(--good-ink)}
+.tag.rejected{background:var(--critical-bg);color:var(--critical)}
+.tag.flag{background:var(--critical-bg);color:var(--critical)}
+.audit-item .meta,.dup-item .meta{color:var(--muted);font-size:.82rem;line-height:1.55;margin-top:.25rem;word-break:break-word}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
 footer{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem 1.4rem;text-align:center;color:var(--muted);font-size:.84rem;font-weight:600}
 footer .heart{color:var(--critical)}
 @media(prefers-reduced-motion:reduce){.brand,main,footer,.editor{animation:none}.pills::before{transition:none}}
@@ -134,6 +149,22 @@ try{
 <div id="deleted-wrap" class="hidden"><h2 style="margin-top:1rem">Deleted from main list</h2><div id="deleted"></div></div>
 </section>
 
+<section class="card" id="report-inbox"><h2>Report inbox <span class="tag pending" id="inbox-count">–</span></h2>
+<p class="sub">New reports from the website land here and in your email. Approve adds the supplier live immediately. Reports from before this inbox existed are only in email.</p>
+<p class="form-msg" id="inbox-msg"></p>
+<div id="inbox-list"><p class="sub">Loading…</p></div>
+<button id="inbox-clear" class="btn secondary" type="button">Clear approved / rejected</button></section>
+
+<section class="card" id="vote-audit"><h2>Vote suspicious activity</h2>
+<p class="sub">Voters are hashed fingerprints only — raw IP is never stored, so no person can be identified here. Vote records have no time, so this shows totals and one-sided patterns, not when votes happened.</p>
+<button id="audit-load" class="btn secondary" type="button">Load vote audit</button>
+<p class="form-msg" id="audit-msg"></p>
+<div id="audit-list"></div></section>
+
+<section class="card" id="dup-check"><h2>Duplicate / similar names <span class="tag edited" id="dup-count">–</span></h2>
+<p class="sub">Possible duplicates across Good, Bad and Alt Names. Nothing is merged or deleted automatically — check each pair, then Edit if needed. Similar names can be different suppliers.</p>
+<div id="dup-list"><p class="sub">Checking…</p></div></section>
+
 <section class="card"><h2>Site</h2>
 <div class="plain-stats">
 <span>Views <b id="views">–</b></span>
@@ -152,7 +183,7 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v3.0.27</a></p></footer>
+<p><a href="../changelog.txt" id="version">v3.0.28</a></p></footer>
 <script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
 <script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
 <script>
@@ -352,6 +383,217 @@ async function saveFrom(ed,editing){
  renderList();
  setMsg(null,"Saved: "+body.name+". It is live now.",true);
 }
+/* --- Report inbox --- */
+var reports=[];
+function ksaTime(iso){
+ try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(iso))}catch(e){return iso||""}
+}
+function defaultLabel(r){
+ var t=(r.type+" "+r.reasons).toLowerCase();
+ if(/bad|fraud/.test(t))return "FRAUD";
+ if(/trusted/.test(t))return "TRUSTED";
+ if(/delay/.test(t))return "DELAY";
+ return "";
+}
+function renderInbox(){
+ var pending=reports.filter(function(r){return r.status==="pending"});
+ $("inbox-count").textContent=pending.length+" pending";
+ var box=$("inbox-list");box.innerHTML=reports.length?"":'<p class="sub">No reports yet. New website reports will appear here.</p>';
+ reports.forEach(function(r){
+  var d=document.createElement("div");d.className="inbox-item";
+  var section=/bad/i.test(r.type)?"Bad":"Good";
+  var m=merged(),exists=m.good.concat(m.bad).some(function(x){return x.name.toLowerCase()===r.name.toLowerCase()});
+  d.innerHTML='<div class="head">'+esc(r.name)
+   +'<span class="tag '+(section==="Bad"?"fraud":"approved")+'">'+section.toUpperCase()+'</span>'
+   +'<span class="tag '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span>'
+   +(exists?'<span class="tag edited">ALREADY IN LIST</span>':"")
+   +'<span class="when">'+esc(ksaTime(r.at))+" · "+esc(r.source||"")+"</span></div>"
+   +(r.reasons?'<div class="meta">Reason: '+esc(r.reasons)+"</div>":"")
+   +'<div class="body">'+esc(r.message)+"</div>"
+   +(r.location&&r.location!=="Not provided"?'<div class="meta">Location: '+esc(r.location)+"</div>":"")
+   +(r.channel&&r.channel!=="Not provided"?'<div class="meta">Channel: '+esc(r.channel)+"</div>":"");
+  if(r.status==="pending"){
+   var act=document.createElement("div");act.className="actions";
+   var sel=document.createElement("select");sel.setAttribute("aria-label","Label");
+   sel.innerHTML='<option value="">No label</option>'+["TRUSTED","DELAY","FRAUD"].map(function(l){
+    return "<option"+(defaultLabel(r)===l?" selected":"")+">"+l+"</option>"}).join("");
+   var lab=document.createElement("label");lab.className="check";
+   lab.innerHTML='<input type="checkbox"> Message as description';
+   var ab=document.createElement("button");ab.className="btn small";ab.type="button";
+   ab.textContent="Approve & add";
+   ab.onclick=async function(){
+    if(exists&&!confirm(r.name+" is already in the list. Approve will fail unless it is a different supplier. Continue?"))return;
+    ab.disabled=true;
+    try{
+     var out=await api("/admin/reports",{method:"POST",body:JSON.stringify({action:"approve",id:r.id,label:sel.value,includeMessage:lab.querySelector("input").checked})});
+     reports=out.reports||reports;extra=out.suppliers||extra;
+     await loadVotes();renderList();renderInbox();renderDuplicates();refreshStats();
+     setInboxMsg("Approved: "+out.added+" added to "+out.section+". It is live now.",true);
+    }catch(e){ab.disabled=false;setInboxMsg(e.message==="duplicate"?"Already exists — not added. Edit the existing supplier instead, then Reject this report.":"Approve failed: "+e.message,false)}
+   };
+   var rb=document.createElement("button");rb.className="btn secondary small";rb.type="button";rb.textContent="Reject";
+   rb.onclick=function(){inboxAction({action:"reject",id:r.id},"Rejected: "+r.name)};
+   act.appendChild(sel);act.appendChild(lab);act.appendChild(ab);act.appendChild(rb);
+   d.appendChild(act);
+  }else{
+   var act2=document.createElement("div");act2.className="actions";
+   var db=document.createElement("button");db.className="btn secondary small";db.type="button";db.textContent="Delete";
+   db.onclick=function(){inboxAction({action:"delete",id:r.id},"Deleted report: "+r.name)};
+   act2.appendChild(db);d.appendChild(act2);
+  }
+  box.appendChild(d);
+ });
+}
+function setInboxMsg(t,ok){var m=$("inbox-msg");m.className="form-msg"+(ok?" ok":"");m.textContent=t}
+async function inboxAction(body,okText){
+ try{var out=await api("/admin/reports",{method:"POST",body:JSON.stringify(body)});
+  reports=out.reports||reports;renderInbox();setInboxMsg(okText,true);
+ }catch(e){setInboxMsg("Failed: "+e.message,false)}
+}
+async function loadInbox(){
+ try{var d=await api("/admin/reports");reports=d.reports||[];renderInbox()}
+ catch(e){$("inbox-list").innerHTML='<p class="sub">Inbox could not load: '+esc(e.message)+"</p>"}
+}
+$("inbox-clear").onclick=function(){inboxAction({action:"clear-decided"},"Approved / rejected reports cleared.")};
+
+/* --- Vote suspicious activity --- */
+async function supplierHashMap(){
+ var m=merged(),all=m.good.concat(m.bad),map={};
+ await Promise.all(all.map(async function(x){
+  var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+(x.section==="Bad"?"bad":"good")+"|"+name));
+  var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
+  map[hex]=x;
+ }));
+ return map;
+}
+$("audit-load").onclick=async function(){
+ var btn=this;btn.disabled=true;btn.textContent="Loading…";
+ var msg=$("audit-msg");msg.className="form-msg";msg.textContent="";
+ try{
+  var d=await api("/admin/vote-audit",{method:"POST"});
+  var map=await supplierHashMap();
+  var box=$("audit-list");box.innerHTML="";
+  var head=document.createElement("p");head.className="sub";
+  head.textContent="Total recorded votes: "+d.totalVotes+" · voters: "+d.voters.length+" · checked "+ksaTime(d.at)+". Counts can differ from like/dislike numbers you edited by hand.";
+  box.appendChild(head);
+  var flagged=d.voters.filter(function(v){
+   var oneSide=v.total>=5&&(v.like===0||v.dislike===0);
+   return v.total>=10||oneSide;
+  });
+  var h1=document.createElement("h2");h1.style.marginTop=".7rem";
+  h1.textContent="Flagged voters ("+flagged.length+")";box.appendChild(h1);
+  if(!flagged.length)box.insertAdjacentHTML("beforeend",'<p class="sub">No voter with 10+ votes or 5+ one-sided votes.</p>');
+  flagged.forEach(function(v){
+   var names=v.suppliers.map(function(h){return map[h]?map[h].name+" ("+map[h].section+")":"unknown"}).slice(0,12);
+   var d1=document.createElement("div");d1.className="audit-item";
+   d1.innerHTML='<div class="head"><span class="mono">voter '+esc(v.fp)+'</span>'
+    +'<span class="tag flag">'+v.total+' votes</span>'
+    +'<span class="like" style="color:var(--good-ink)">'+THUMB+" "+v.like+'</span>'
+    +'<span style="color:var(--critical)">'+THUMB_DOWN+" "+v.dislike+"</span></div>"
+    +'<div class="meta">'+esc(names.join(" · "))+"</div>";
+   box.appendChild(d1);
+  });
+  if(d.bursts.length){
+   var h2=document.createElement("h2");h2.style.marginTop=".7rem";
+   h2.textContent="Recent bursts (last 5 minutes)";box.appendChild(h2);
+   d.bursts.forEach(function(b){
+    box.insertAdjacentHTML("beforeend",'<div class="audit-item"><div class="head"><span class="mono">voter '+esc(b.fp)+'</span><span class="tag '+(b.distinct>=10?"flag":"edited")+'">'+b.actions+" actions · "+b.distinct+" suppliers</span></div></div>");
+   });
+  }
+  var oneSided=d.suppliers.filter(function(sp){
+   var t=sp.like+sp.dislike;return t>=5&&(sp.like===0||sp.dislike===0);
+  });
+  var h3=document.createElement("h2");h3.style.marginTop=".7rem";
+  h3.textContent="One-sided suppliers, 5+ votes ("+oneSided.length+")";box.appendChild(h3);
+  if(!oneSided.length)box.insertAdjacentHTML("beforeend",'<p class="sub">None.</p>');
+  oneSided.forEach(function(sp){
+   var x=map[sp.hash];
+   box.insertAdjacentHTML("beforeend",'<div class="audit-item"><div class="head">'+esc(x?x.name:"Unknown supplier")
+    +(x?' <span class="tag edited">'+esc(x.section.toUpperCase())+"</span>":"")
+    +'</div><div class="meta">Recorded voters: '+sp.like+" like · "+sp.dislike+" dislike</div></div>");
+  });
+ }catch(e){msg.textContent="Audit failed: "+e.message}
+ btn.disabled=false;btn.textContent="Load vote audit";
+};
+
+/* --- Duplicate / similar name detector --- */
+var GENERIC={supply:1,supplies:1,contracting:1,cont:1,co:1,company:1,est:1,general:1,gen:1,industrial:1,services:1,service:1,ltd:1,llc:1,the:1,and:1,al:1};
+function normName(v){return String(v||"").normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function coreTokens(v){return normName(v).split(" ").filter(function(t){return t&&!GENERIC[t]})}
+function editDist(a,b){
+ var m=a.length,n=b.length;if(Math.abs(m-n)>3)return 99;
+ var prev=[],cur=[],i,j;
+ for(j=0;j<=n;j++)prev[j]=j;
+ for(i=1;i<=m;i++){cur[0]=i;
+  for(j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  var t=prev;prev=cur;cur=t;
+ }
+ return prev[n];
+}
+function similarReason(a,b){
+ var na=normName(a.name),nb=normName(b.name);
+ if(na&&na===nb)return "Same name";
+ var altsA=(Array.isArray(a.altName)?a.altName:[a.altName]).filter(Boolean);
+ var altsB=(Array.isArray(b.altName)?b.altName:[b.altName]).filter(Boolean);
+ var i;
+ for(i=0;i<altsA.length;i++)if(normName(altsA[i])===nb)return "Alt Name of first = second name";
+ for(i=0;i<altsB.length;i++)if(normName(altsB[i])===na)return "Alt Name of second = first name";
+ for(i=0;i<altsA.length;i++)for(var j=0;j<altsB.length;j++)
+  if(normName(altsA[i])&&normName(altsA[i])===normName(altsB[j]))return "Same Alt Name";
+ var ca=coreTokens(a.name),cb=coreTokens(b.name);
+ if(!ca.length||!cb.length)return "";
+ var sa=ca.join(""),sb=cb.join("");
+ if(sa===sb)return "Same core name";
+ var setB={};cb.forEach(function(t){setB[t]=1});
+ var shared=ca.filter(function(t){return setB[t]}).length;
+ var minLen=Math.min(ca.length,cb.length);
+ if(shared===minLen&&minLen>=2)return "One name inside the other";
+ if(shared>=2&&shared/Math.max(ca.length,cb.length)>=0.66)return "Most name words shared";
+ if(sa.length>=5&&sb.length>=5){
+  if(sa.split("").sort().join("")===sb.split("").sort().join(""))return "Same letters, different order";
+  var d=editDist(sa,sb);
+  if(d<=2||(d===3&&Math.max(sa.length,sb.length)>=12))return "Very similar spelling";
+ }
+ return "";
+}
+function openSupplier(x){
+ tab=x.section;openKey=rowKey(x);addOpen=false;
+ $("search").value=x.name;
+ $("pills").classList.toggle("bad",tab==="Bad");
+ $("pill-good").setAttribute("aria-selected",tab==="Good");
+ $("pill-bad").setAttribute("aria-selected",tab==="Bad");
+ renderList();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderDuplicates(){
+ var m=merged(),all=m.good.concat(m.bad),pairs=[];
+ for(var i=0;i<all.length;i++)for(var j=i+1;j<all.length;j++){
+  var why=similarReason(all[i],all[j]);
+  if(why)pairs.push({a:all[i],b:all[j],why:why});
+ }
+ $("dup-count").textContent=pairs.length+" pairs";
+ var box=$("dup-list");box.innerHTML=pairs.length?"":'<p class="sub">No duplicate or similar pairs found.</p>';
+ pairs.slice(0,80).forEach(function(pr){
+  var d=document.createElement("div");d.className="dup-item";
+  d.innerHTML='<div class="head">'+esc(pr.a.name)+' <span class="tag edited">'+esc(pr.a.section.toUpperCase())+"</span>"
+   +' <span style="color:var(--faint)">vs</span> '+esc(pr.b.name)
+   +' <span class="tag edited">'+esc(pr.b.section.toUpperCase())+"</span></div>"
+   +'<div class="meta">'+esc(pr.why)
+   +(altText(pr.a.altName)?" · Alt: "+esc(altText(pr.a.altName)):"")
+   +(altText(pr.b.altName)?" · Alt: "+esc(altText(pr.b.altName)):"")+"</div>";
+  var act=document.createElement("div");act.className="actions";
+  act.style.cssText="display:flex;gap:.45rem;margin-top:.55rem;flex-wrap:wrap";
+  [pr.a,pr.b].forEach(function(x){
+   var b=document.createElement("button");b.className="btn secondary small";b.type="button";
+   b.textContent="Edit "+x.name;
+   b.onclick=function(){openSupplier(x)};
+   act.appendChild(b);
+  });
+  d.appendChild(act);box.appendChild(d);
+ });
+ if(pairs.length>80)box.insertAdjacentHTML("beforeend",'<p class="sub">Showing first 80 of '+pairs.length+" pairs.</p>");
+}
 async function refreshStats(){
  try{var ov=await api("/admin/overview",{method:"POST"});
   $("views").textContent=ov.views;
@@ -369,7 +611,7 @@ async function load(pw){
   var d=await api("/admin/suppliers");
   extra=d.suppliers||[];overrides=d.overrides||[];
   sessionStorage.setItem("jubail-analytics-pw",pw);
-  await refreshStats();await loadVotes();renderList();
+  await refreshStats();await loadVotes();renderList();renderDuplicates();loadInbox();
   $("login").classList.add("hidden");$("data").classList.remove("hidden");
  }catch(e){msg.textContent=e.message==="unauthorized"?"Wrong password.":e.message==="rate_limited"?"Too many attempts. Try again in 10 minutes.":"Could not load. Check connection."}
 }
