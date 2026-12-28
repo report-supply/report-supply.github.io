@@ -88,8 +88,14 @@ footer.site-footer p{margin:0}
  .bottom-nav{isolation:isolate}.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 38%,transparent 62%,rgba(255,255,255,.07));mix-blend-mode:screen}.bottom-nav>*{position:relative;z-index:1}.bottom-nav svg{width:18px;height:18px}
  .bottom-nav .bn-good{color:var(--good)}
  .bottom-nav .bn-bad{color:var(--bad)}
- .bottom-nav a.bn-active{background:color-mix(in srgb,var(--good-bg) 36%,transparent);color:var(--good);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.28)}
+ .bottom-nav a.bn-active{color:var(--good)}
  .bottom-nav a:active{transform:scale(.96)}
+
+    /* Sliding active pill */
+    .bottom-nav{--bn-i:0}
+    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.01rem)/4);border-radius:.65rem;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--good-bg) 36%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .38s cubic-bezier(.22,1.15,.36,1),background-color .3s ease,opacity .25s ease}
+    .bottom-nav>.bn-pill.bn-pill-bad{background:color-mix(in srgb,var(--bad-bg) 36%,transparent)}
+    @media (prefers-reduced-motion: reduce){.bottom-nav>.bn-pill{transition:none}}
 }
 @media print{.bottom-nav{display:none!important}}
 </style>
@@ -99,6 +105,16 @@ footer.site-footer p{margin:0}
   <a href="../submit/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="bn-submit-label">Submit</span></a>
   <a href="../channel/" class="bn-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
 </nav>
+<script>(function(){var nav=document.getElementById('bottom-nav');if(!nav)return;var pill=document.createElement('span');pill.className='bn-pill';pill.setAttribute('aria-hidden','true');nav.insertBefore(pill,nav.firstChild);var items=[].slice.call(nav.querySelectorAll('a,button'));var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function cur(){var a=nav.querySelector('.bn-active');if(a)return items.indexOf(a);var t=document.body.getAttribute('data-tab');if(t)return t==='bad'?1:0;return -1}
+function move(i){var rtl=document.documentElement.getAttribute('dir')==='rtl'||document.body.getAttribute('dir')==='rtl';var x=(rtl?-1:1)*i;pill.style.transform='translateX(calc('+(x*100)+'% + '+(x*0.15)+'rem))'}
+function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.getAttribute('data-tab'))}
+function set(i,anim){if(i<0){pill.style.opacity='0';return}pill.style.opacity='1';paint(i);if(!anim||reduced){pill.style.transition='none';move(i);void pill.offsetWidth;pill.style.transition=''}else{move(i)}try{sessionStorage.setItem('jubail-bn-prev',String(i))}catch(e){}}
+var start=cur();set(start,false);
+if(document.body.getAttribute('data-tab')&&window.MutationObserver){new MutationObserver(function(){set(cur(),true)}).observe(document.body,{attributes:true,attributeFilter:['data-tab']})}
+items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagName==='BUTTON'){set(i,true);return}if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;if(i===cur()||reduced){set(i,false);return}e.preventDefault();set(i,true);var href=el.href;setTimeout(function(){location.href=href},300)})});
+})();</script>
+
 <script>(function(){var L={en:['Good','Bad','Submit','Channel'],bn:['ভালো','খারাপ','জমা দিন','চ্যানেল'],hi:['अच्छा','बुरा','जमा करें','चैनल'],ur:['اچھا','برا','جمع کریں','چینل']};var l='en';try{l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang')||'en';}catch(e){}var a=L[l]||L.en;['bn-good-label','bn-bad-label','bn-submit-label','bn-channel-label'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=a[i];});})();</script>
 <script>
 (function(){
