@@ -573,5 +573,5 @@ v2.2.5  | 28-12-2026 00:48 | e17296a | ◆ Submit redesign match home
 v2.2.6  | 28-12-2026 00:53 | fd90047 | ◆ Submit revert, keep new footer
 v2.2.7  | 28-12-2026 07:50 | 08bb1f6 | ◆ Admin edit/delete all, UI match
 v2.2.8  | 28-12-2026 07:51 | 7a251df | ◆ Admin like/dislike edit
-v2.2.9  | 28-12-2026 08:04 | (pending) | ◆ Admin redesign, inline edit, SVG votes
+v2.2.9  | 28-12-2026 08:04 | 8610cdf | ◆ Admin redesign, inline edit, SVG votes
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
