@@ -586,4 +586,5 @@ v2.2.18 | 28-12-2026 11:32 | 9dae07e | ◆ Bottom nav less rounded corners
 v2.2.19 | 28-12-2026 11:35 | 316291f | ◆ Bottom nav liquid glass
 v2.2.20 | 28-12-2026 11:38 | 14e4f93 | ◆ Bottom nav more transparent
 v2.2.21 | 28-12-2026 11:42 | 65ac4e0 | ◆ Bottom nav active pill animation
+v2.2.22 | 28-12-2026 11:44 | (pending) | ◆ Bottom nav less rounded corners
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

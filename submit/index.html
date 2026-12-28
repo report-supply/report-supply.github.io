@@ -199,7 +199,7 @@ try{
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.21</a></p>
+<p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.22</a></p>
 </footer>
 </div>
 <div class="overlay" id="overlay"><div class="popup" id="popup" role="dialog" aria-modal="true">
@@ -366,8 +366,8 @@ footer.site-footer p{margin:0}.footer-copyright{order:3}.footer-made{color:var(-
 .bottom-nav{display:none}
 @media(max-width:767px){
  body{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
- .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.15rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.65rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:26rem;margin-inline:auto;background:color-mix(in srgb,var(--surface) 8%,transparent);background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 42%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.01));backdrop-filter:blur(10px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(2) brightness(1.05);border:1px solid rgba(255,255,255,.42);border-radius:.85rem;box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12);padding:.28rem}
- .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.65rem;border-radius:.65rem;color:var(--muted);font:inherit;font-size:.66rem;font-weight:800;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.15rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.65rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:26rem;margin-inline:auto;background:color-mix(in srgb,var(--surface) 8%,transparent);background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 42%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.01));backdrop-filter:blur(10px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(10px) saturate(2) brightness(1.05);border:1px solid rgba(255,255,255,.42);border-radius:.28rem;box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12);padding:.28rem}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.65rem;border-radius:.2rem;color:var(--muted);font:inherit;font-size:.66rem;font-weight:800;line-height:1.1;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
  .bottom-nav{isolation:isolate}.bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 38%,transparent 62%,rgba(255,255,255,.07));mix-blend-mode:screen}.bottom-nav>*{position:relative;z-index:1}.bottom-nav svg{width:18px;height:18px}
  .bottom-nav .bn-good{color:var(--good)}
  .bottom-nav .bn-bad{color:var(--bad)}
@@ -376,7 +376,7 @@ footer.site-footer p{margin:0}.footer-copyright{order:3}.footer-made{color:var(-
 
     /* Sliding active pill */
     .bottom-nav{--bn-i:0}
-    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.01rem)/4);border-radius:.65rem;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--good-bg) 36%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .38s cubic-bezier(.22,1.15,.36,1),background-color .3s ease,opacity .25s ease}
+    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.01rem)/4);border-radius:.2rem;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--good-bg) 36%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .38s cubic-bezier(.22,1.15,.36,1),background-color .3s ease,opacity .25s ease}
     .bottom-nav>.bn-pill.bn-pill-bad{background:color-mix(in srgb,var(--bad-bg) 36%,transparent)}
     @media (prefers-reduced-motion: reduce){.bottom-nav>.bn-pill{transition:none}}
 }
