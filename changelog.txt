@@ -616,4 +616,5 @@ v3.0.22 | 28-12-2026 20:43 | 38b9453 | ◆ Channel countdown bar
 v3.0.23 | 28-12-2026 20:49 | 37308c2 | ◆ Channel bar fill, WA fallback
 v3.0.24 | 28-12-2026 21:12 | 2f4f56b | ◆ Like/dislike under name
 v3.0.25 | 28-12-2026 21:17 | 302bb95 | ◆ Revert like/dislike row
+v3.0.26 | 28-12-2026 21:19 | (pending) | ◆ No submit/channel bounce
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
