@@ -613,4 +613,5 @@ v3.0.19 | 28-12-2026 14:21 | fe6a828 | ◆ Bottom nav pill shape fix
 v3.0.20 | 28-12-2026 19:55 | ed94a8b | ◆ Fastzone, Multifix Bad
 v3.0.21 | 28-12-2026 20:32 | a549296 | ◆ Submit placeholder, channel box
 v3.0.22 | 28-12-2026 20:43 | 38b9453 | ◆ Channel countdown bar
+v3.0.23 | 28-12-2026 20:49 | (pending) | ◆ Channel bar fill, WA fallback
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

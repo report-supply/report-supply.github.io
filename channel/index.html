@@ -60,7 +60,7 @@ html[lang="bn"] .motto,html[lang="hi"] .motto,html[lang="ur"] .motto{font-family
 .join:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .join svg{width:20px;height:20px}
 .ch-progress{direction:ltr;height:6px;margin-top:12px;border-radius:999px;background:color-mix(in srgb,var(--good) 16%,transparent);overflow:hidden}
-.ch-progress-bar{display:block;height:100%;width:100%;border-radius:999px;background:var(--good);transition:width .25s linear}
+.ch-progress-bar{display:block;height:100%;width:0%;border-radius:999px;background:var(--good);transition:width .25s linear}
 @media(prefers-reduced-motion:reduce){.ch-progress-bar{transition:none}}
 .redirect{margin-top:16px}
 .redirect p{color:var(--muted);font-size:.86rem;font-weight:600;margin:0 0 8px}
@@ -180,18 +180,22 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
      page instead of this channel. Other platforms keep the https link. */
   function openChannel(auto){
     if (/Android/i.test(navigator.userAgent)) {
-      /* Direct to the WhatsApp app (Muaz 28 Dec 2026): VIEW/BROWSABLE
-         intent pinned to com.whatsapp, no https browser fallback, so
-         it never lands on WhatsApp's official channel web page. */
+      /* Direct to the WhatsApp app first (Muaz 28 Dec 2026):
+         VIEW/BROWSABLE intent pinned to com.whatsapp. If direct app
+         open is not possible (still visible after the intent), fall
+         back to the official WhatsApp channel page. */
       var intent = "intent://" + CHANNEL.replace(/^https:\/\//, "") +
         "#Intent;scheme=https;action=android.intent.action.VIEW;" +
         "category=android.intent.category.BROWSABLE;package=com.whatsapp;end";
+      var opened = false;
+      function markOpened(){ if (document.hidden) opened = true; }
+      document.addEventListener("visibilitychange", markOpened);
+      window.addEventListener("pagehide", function(){ opened = true; });
       window.location.href = intent;
-      /* Auto-redirect has no tap behind it and Chrome may block the
-         first intent; retry the app intent once if still visible. */
-      if (auto) setTimeout(function(){
-        if (!document.hidden) window.location.href = intent;
-      }, 1200);
+      setTimeout(function(){
+        document.removeEventListener("visibilitychange", markOpened);
+        if (!opened && !document.hidden) window.location.href = CHANNEL;
+      }, 1500);
     } else {
       window.location.href = CHANNEL;
     }
@@ -208,16 +212,16 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
   set("ch-scan", t.scan); set("ch-join-label", t.join);
-  /* stay 20 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
+  /* stay 13 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
      Pauses while the tab is hidden. Countdown progress bar below the
      Join button (Muaz 28 Dec 2026); no redirect text / stay button. */
-  var TOTAL = 20000, left = TOTAL, last = Date.now(), cancelled = false;
+  var TOTAL = 13000, left = TOTAL, last = Date.now(), cancelled = false;
   var bar = document.getElementById("ch-progress-bar");
   function tick() {
     var now = Date.now();
     if (!document.hidden && !cancelled) left -= (now - last);
     last = now;
-    if (bar) bar.style.width = Math.max(0, Math.min(100, left / TOTAL * 100)) + "%";
+    if (bar) bar.style.width = Math.max(0, Math.min(100, (TOTAL - left) / TOTAL * 100)) + "%";
     if (cancelled) return;
     if (left <= 0) { openChannel(true); return; }
     setTimeout(tick, 250);
@@ -314,7 +318,9 @@ html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,html[lang="hi"] .meta
 .qr-box{margin:10px auto 4px;padding:10px;border-radius:12px}
 .qr-box img{width:min(200px,58vw)}
 .scan{margin-top:6px}
-.join{margin-top:12px;padding:11px}
+.join{margin-top:auto;padding:11px;font-size:.95rem}
+.join svg{width:18px;height:18px}
+.scan{margin-bottom:12px}
 .redirect{margin-top:10px}
 footer.site-footer{margin-top:1rem}
 @media(min-width:768px){.wrap{max-width:640px;padding:14px 24px 32px}.card{padding:20px 22px}.qr-box img{width:240px}}
@@ -323,10 +329,11 @@ footer.site-footer{margin-top:1rem}
 @media(max-height:700px){.brand{padding-top:2rem}.brand h1{font-size:1.72rem}.motto{font-size:1.35rem}.meta{margin-top:.4rem}.card{margin-top:.4rem;padding:11px 12px}.qr-box img{width:min(165px,54vw)}}
 /* Channel background box same length (height) as submit page box,
    content centred inside (Muaz 28 Dec 2026). */
-.card{min-height:497px;display:flex;flex-direction:column;justify-content:center}
+.card{min-height:497px;display:flex;flex-direction:column;justify-content:flex-start}
 @media(min-width:768px){.card{min-height:545px}}
 @media(max-width:359px){.card{min-height:460px}}
-@media(max-height:700px){.card{min-height:455px}}
+@media(max-height:700px){.card{min-height:455px}.join{padding:9px}}
+@media(min-width:1024px){.join{padding:14px;font-size:1rem}}
 </style>
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
@@ -384,7 +391,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.22";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.23";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
