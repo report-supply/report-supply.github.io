@@ -605,4 +605,5 @@ v3.0.11 | 28-12-2026 13:45 | f62c3cf | ◆ Channel QR cache bust
 v3.0.12 | 28-12-2026 13:51 | f50b0c7 | ◆ Good/Bad toggle accent border
 v3.0.13 | 28-12-2026 13:57 | dbcc16b | ◆ Toggle border accent only
 v3.0.14 | 28-12-2026 13:57 | 600ad97 | ◆ Toggle border transparent
+v3.0.15 | 28-12-2026 14:02 | (pending) | ◆ Bottom nav accent border
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

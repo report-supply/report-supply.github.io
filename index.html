@@ -1576,7 +1576,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
       background:color-mix(in srgb,var(--surface) 8%,transparent);
       background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 42%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.01));
       -webkit-backdrop-filter:blur(10px) saturate(2) brightness(1.05);backdrop-filter:blur(10px) saturate(2) brightness(1.05);
-      border:1px solid rgba(255,255,255,.42);border-radius:10px;
+      border:1.5px solid color-mix(in srgb,var(--accent,var(--good)) 40%,transparent);border-radius:10px;transition:border-color .38s ease;
       box-shadow:0 12px 32px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12);
       padding:.28rem;
     }
@@ -1778,7 +1778,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.14</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.15</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
