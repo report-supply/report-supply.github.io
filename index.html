@@ -1751,7 +1751,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.14</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.15</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3826,14 +3826,17 @@ function animateCount(el, target, suffix){
     if (!start) start = ts;
     var p = Math.min(1, (ts - start) / dur);
     var eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmtNum(Math.round(target * eased)) + (p >= 1 ? (suffix || "") : "");
+    el.textContent = fmtNum(Math.round(target * eased)) + (suffix || ""); /* suffix (e.g. "+") shown from the start: 0+, 10+, 100+ */
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 function updateCounts(){
-  animateCount(document.getElementById("count-good"), GOOD.length, "");
-  animateCount(document.getElementById("count-bad"), BAD.length, "");
+  /* Good/Bad totals: set instantly, no animation (Muaz 28 Dec 2026).
+     Only view count and Total Supplies animate. */
+  var cg=document.getElementById("count-good"), cb=document.getElementById("count-bad");
+  if(cg) cg.textContent = fmtNum(GOOD.length);
+  if(cb) cb.textContent = fmtNum(BAD.length);
   animateCount(document.getElementById("meta-total"),
     Math.floor((GOOD.length + BAD.length) / 10) * 10, "+");
   countersAnimated = true;
