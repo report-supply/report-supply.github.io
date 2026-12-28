@@ -579,5 +579,5 @@ v2.2.11 | 28-12-2026 08:38 | 18162f1 | ◆ Channel page QR, dot 24h, submit nav
 v2.2.12 | 28-12-2026 08:45 | 02b0e4e | ◆ Channel timer 20s, no header/footer
 v2.2.13 | 28-12-2026 08:58 | d443a74 | ◆ Channel fix, Privacy/Terms pages, count
 v2.2.14 | 28-12-2026 09:07 | d71fd1d | ◆ Footer Privacy/Terms popup back
-v2.2.15 | 28-12-2026 09:10 | (pending) | ◆ Count anim views/total only, + always
+v2.2.15 | 28-12-2026 09:10 | 84e0c49 | ◆ Count anim views/total only, + always
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
