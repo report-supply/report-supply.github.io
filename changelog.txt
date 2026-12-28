@@ -595,4 +595,5 @@ v3.0.1  | 28-12-2026 12:48 | 9855b14 | ◆ Visitor number no background
 v3.0.2  | 28-12-2026 12:50 | b30bd14 | ◆ Search bar compact rounded
 v3.0.3  | 28-12-2026 12:57 | 30ee23c | ◆ Submit header text
 v3.0.4  | 28-12-2026 13:02 | 205e3e3 | ◆ SEO titles, schema, sitemap
+v3.0.5  | 28-12-2026 13:04 | (pending) | ◆ Browser theme green all pages
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

@@ -82,7 +82,24 @@ a{color:var(--trusted);font-weight:700;text-decoration:none}
 footer{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem 1.4rem;text-align:center;color:var(--muted);font-size:.84rem;font-weight:600}
 footer .heart{color:var(--critical)}
 @media(prefers-reduced-motion:reduce){.brand,main,footer,.editor{animation:none}.pills::before{transition:none}}
-</style></head><body>
+</style><meta name="theme-color" id="theme-color-meta" content="#0d7a43">
+<script>
+/* Browser chrome colour: accent green on every page except the
+   Bad section (home Bad tab / submit Bad type stay amber there).
+   Deeper green in dark theme. */
+window.updateBrowserThemeColor = function(){
+  var meta = document.getElementById("theme-color-meta");
+  if(!meta) return;
+  var dark = document.documentElement.dataset.theme === "dark";
+  meta.setAttribute("content", dark ? "#0a3d24" : "#0d7a43");
+};
+window.updateBrowserThemeColor();
+try{
+  new MutationObserver(function(){ window.updateBrowserThemeColor(); })
+    .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+}catch(e){}
+</script>
+</head><body>
 <header class="brand">
 <h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
 <p class="motto">Admin Panel</p>
@@ -130,7 +147,7 @@ footer .heart{color:var(--critical)}
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v3.0.4</a></p></footer>
+<p><a href="../changelog.txt" id="version">v3.0.5</a></p></footer>
 <script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
 <script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
 <script>

@@ -70,6 +70,23 @@ footer.site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wrap,.card{animation:none}.heart{animation:none}}
 html.no-page-anim .wrap,html.no-page-anim .card{animation:none!important}
 </style>
+<meta name="theme-color" id="theme-color-meta" content="#0d7a43">
+<script>
+/* Browser chrome colour: accent green on every page except the
+   Bad section (home Bad tab / submit Bad type stay amber there).
+   Deeper green in dark theme. */
+window.updateBrowserThemeColor = function(){
+  var meta = document.getElementById("theme-color-meta");
+  if(!meta) return;
+  var dark = document.documentElement.dataset.theme === "dark";
+  meta.setAttribute("content", dark ? "#0a3d24" : "#0d7a43");
+};
+window.updateBrowserThemeColor();
+try{
+  new MutationObserver(function(){ window.updateBrowserThemeColor(); })
+    .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+}catch(e){}
+</script>
 </head>
 <body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website.</div></noscript>
@@ -96,7 +113,7 @@ html.no-page-anim .wrap,html.no-page-anim .card{animation:none!important}
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.4</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.5</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */
