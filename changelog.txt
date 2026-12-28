@@ -593,4 +593,5 @@ v2.2.25 | 28-12-2026 12:30 | dc83ec9 | ◆ No footer, channel redirect fix
 v3.0.0  | 28-12-2026 12:42 | fc494d7 | ◆ Liquid top nav, submit fields
 v3.0.1  | 28-12-2026 12:48 | 9855b14 | ◆ Visitor number no background
 v3.0.2  | 28-12-2026 12:50 | b30bd14 | ◆ Search bar compact rounded
+v3.0.3  | 28-12-2026 12:57 | (pending) | ◆ Submit header text
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

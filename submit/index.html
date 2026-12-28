@@ -195,7 +195,7 @@ try{
 <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
 </div>
 </div>
-<h1 dir="ltr"><a href="../" style="color:inherit;text-decoration:none"><span class="jubail">Jubail</span> Supply Info</a></h1>
+<h1 dir="ltr"><a href="../" style="color:inherit;text-decoration:none"><span class="jubail">Submit</span> Supply Info</a></h1>
 <p class="motto" id="motto">Together, we can help you find jobs.</p>
 <div class="meta">
 <div class="lang-wrap">
@@ -572,7 +572,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.2";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.3";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
