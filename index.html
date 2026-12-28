@@ -747,14 +747,6 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* trusted supplier description: highlight follows the trusted
      blue accent, same 10% tint/opacity as other descriptions */
   .row-desc--trusted{background:color-mix(in srgb,var(--trusted) 10%,transparent)}
-  /* like/dislike under the name, same design as the admin panel
-     meta line: green thumb + count, red thumb + count, then the
-     description after a dot in italic */
-  .row-meta{color:var(--muted);font-size:.78rem;display:flex;align-items:center;gap:.3rem;margin-top:.12rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .row-meta svg{width:13px;height:13px;flex:none}
-  .row-meta-like{color:var(--good-ink);display:inline-flex;align-items:center;gap:.22rem;font-weight:700}
-  .row-meta-dislike{color:var(--critical);display:inline-flex;align-items:center;gap:.22rem;font-weight:700}
-  .row-meta-desc{font-style:italic;font-weight:600;overflow:hidden;text-overflow:ellipsis}
   .match{
     flex:none;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;
     padding:.12rem .45rem;border-radius:7px;
@@ -1784,7 +1776,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.24</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.25</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2308,8 +2300,6 @@ function rowHTML(item, index, score){
           + ICON_CLOCK + esc(t("delay")) + '</span>'
         : '<span class="row-label">' + esc(label.toLowerCase() === "fraud" ? t("fraud") : label) + '</span>';
   var isTrusted = label.toLowerCase() === "trusted";
-  var rowVote = (typeof voteCache !== "undefined" && voteCache)
-    ? voteCache[state.tab + "|" + name] : null;
   var isFraud = label.toLowerCase() === "fraud";
   /* DELAY rows keep the normal Good green tick badge; only the
      yellow clock DELAY label marks them */
@@ -2323,11 +2313,7 @@ function rowHTML(item, index, score){
     + '</span></span>'
     + labelHTML
     + '</span>'
-    + '<span class="row-meta" data-vote-list="' + state.tab + '" data-vote-name="' + esc(name) + '">'
-    + '<span class="row-meta-like">' + ICON_THUMB + '<span data-meta-count="like">' + (rowVote ? fmtNum(rowVote.like || 0) : '–') + '</span></span>'
-    + '<span class="row-meta-dislike">' + ICON_THUMB_DOWN + '<span data-meta-count="dislike">' + (rowVote ? fmtNum(rowVote.dislike || 0) : '–') + '</span></span>'
-    + (desc ? '<span class="row-meta-desc">· ' + esc(desc) + '</span>' : '')
-    + '</span>'
+    + (desc ? '<span class="row-desc' + (isTrusted ? ' row-desc--trusted' : '') + '">' + esc(desc) + '</span>' : '')
     + '</span>';
   if (score !== null) inner += '<span class="match">' + fmtNum(Math.round(score * 100)) + (currentLang === "ur" ? '٪' : '%') + '</span>';
 
@@ -2790,7 +2776,7 @@ sortBtn.addEventListener("click", function(){
 });
 
 
-/* ---------- Like / Dislike (meta line + expanded row) ----------
+/* ---------- Like / Dislike (expanded row) ----------
    One vote per IP per supplier, forever: the Worker stores only a
    salted hash of the IP, never the raw IP, so the same connection
    cannot vote twice on one supplier. Tapping the same side again
@@ -2839,16 +2825,6 @@ function paintVote(box, data){
   for (var i = 0; i < btns.length; i++)
     btns[i].setAttribute("aria-pressed",
       data.myVote === btns[i].getAttribute("data-vote") ? "true" : "false");
-}
-function paintRowVotes(){
-  var metas = document.querySelectorAll(".row-meta[data-vote-name]");
-  for (var i = 0; i < metas.length; i++){
-    var d = voteCache[metas[i].getAttribute("data-vote-list") + "|" +
-      metas[i].getAttribute("data-vote-name")];
-    if (!d) continue;
-    metas[i].querySelector('[data-meta-count="like"]').textContent = fmtNum(d.like || 0);
-    metas[i].querySelector('[data-meta-count="dislike"]').textContent = fmtNum(d.dislike || 0);
-  }
 }
 function readVoteStoreRaw(){
   try { return localStorage.getItem(VOTE_STORE); } catch (e) { return null; }
@@ -2945,7 +2921,7 @@ function fetchVoteCounts(){
       writeVoteStore();
       syncDislikeCounts();
       repaintOpenVote();
-      paintRowVotes();
+      
       if (state.filter === "dislike" && state.tab === "bad") render();
       else updateFilterChips();
       scheduleVoteRefresh(VOTE_TTL_MS);
@@ -2989,7 +2965,7 @@ function loadVotes(row){
       voteCache[key] = { like: data.like | 0, dislike: data.dislike | 0,
         myVote: data.myVote || null, myKnown: true };
       paintVote(box, voteCache[key]);
-      paintRowVotes();
+      
       writeVoteStore();
     })
     .catch(function(){ /* counts stay as-is offline */ });
@@ -3014,7 +2990,7 @@ function castVote(btn){
         voteCache[voteKeyOf(box)] = { like: data.like | 0, dislike: data.dislike | 0,
           myVote: data.myVote || null, myKnown: true };
         paintVote(box, voteCache[voteKeyOf(box)]);
-        paintRowVotes();
+        
         writeVoteStore(); /* own vote + new numbers remembered at once */
         syncDislikeCounts();
       }
@@ -3035,7 +3011,7 @@ function castVote(btn){
 (function initVoteCache(){
   try { document.cookie = "jubail-votes=; path=/; max-age=0; SameSite=Lax"; } catch (e) {}
   var had = readVoteStore();
-  if (had){ syncDislikeCounts(); paintRowVotes(); }
+  if (had){ syncDislikeCounts(); }
   checkVoteCache();
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) checkVoteCache();
