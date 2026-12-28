@@ -2,7 +2,14 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>/* Page entrance animation: first page of the session only — switching via bottom nav stays instant (Muaz 28 Dec 2026). */try{if(sessionStorage.getItem('jubail-page-anim')){document.documentElement.classList.add('no-page-anim');window.__jubailFirstAnim=false}else{sessionStorage.setItem('jubail-page-anim','1');window.__jubailFirstAnim=true}}catch(e){window.__jubailFirstAnim=true}</script>
+<script>/* Page entrance animation: first page of the session only — switching via bottom nav stays instant (Muaz 28 Dec 2026). */try{if(sessionStorage.getItem('jubail-page-anim')){document.documentElement.classList.add('no-page-anim');window.__jubailFirstAnim=false}else{sessionStorage.setItem('jubail-page-anim','1');window.__jubailFirstAnim=true}}catch(e){window.__jubailFirstAnim=true}
+/* Counter increase animation: only on a direct visit or refresh.
+   Arriving by switching the bottom navbar (or any same-site link)
+   shows the final numbers instantly (Muaz 28 Dec 2026). */
+try{var __navSwitch=sessionStorage.getItem('jubail-nav-switch');if(__navSwitch)sessionStorage.removeItem('jubail-nav-switch');
+var __navType='';try{var __pe=performance.getEntriesByType('navigation')[0];__navType=__pe?__pe.type:(performance.navigation&&performance.navigation.type===1?'reload':'');}catch(e){}
+var __sameSite=false;try{__sameSite=!!document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname;}catch(e){}
+window.__jubailCounterAnim=!__navSwitch&&(__navType==='reload'||!__sameSite);}catch(e){window.__jubailCounterAnim=true}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Jubail Supply Info, Al Jubail, Saudi Arabia</title>
 <meta name="description" content="Privacy Policy of Jubail Supply Info — community supplier list for Al Jubail, Saudi Arabia.">
@@ -77,7 +84,7 @@ html.no-page-anim .wrap,html.no-page-anim .card{animation:none!important}
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v2.2.24</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v2.2.25</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */
@@ -112,7 +119,7 @@ function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.get
 function set(i,anim){if(i<0){pill.style.opacity='0';return}pill.style.opacity='1';paint(i);if(!anim||reduced){pill.style.transition='none';move(i);void pill.offsetWidth;pill.style.transition=''}else{move(i)}try{sessionStorage.setItem('jubail-bn-prev',String(i))}catch(e){}}
 var start=cur();set(start,false);
 if(document.body.getAttribute('data-tab')&&window.MutationObserver){new MutationObserver(function(){set(cur(),true)}).observe(document.body,{attributes:true,attributeFilter:['data-tab']})}
-items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagName==='BUTTON'){set(i,true);return}if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;if(i===cur()||reduced){set(i,false);return}e.preventDefault();set(i,true);var href=el.href;setTimeout(function(){location.href=href},300)})});
+items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagName==='BUTTON'){set(i,true);return}if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;if(i===cur()||reduced){set(i,false);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}return}e.preventDefault();set(i,true);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}var href=el.href;setTimeout(function(){location.href=href},300)})});
 })();</script>
 
 <script>

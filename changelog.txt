@@ -589,4 +589,5 @@ v2.2.21 | 28-12-2026 11:42 | 65ac4e0 | ◆ Bottom nav active pill animation
 v2.2.22 | 28-12-2026 11:44 | 5762f97 | ◆ Bottom nav less rounded corners
 v2.2.23 | 28-12-2026 11:57 | a01c7af | ◆ Nav pill + submit/channel header
 v2.2.24 | 28-12-2026 12:17 | 1a750b8 | ◆ Page animation first time only
+v2.2.25 | 28-12-2026 12:30 | (pending) | ◆ No footer, channel redirect fix
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
