@@ -14,7 +14,7 @@ window.__jubailCounterAnim=!__navSwitch&&(__navType==='reload'||!__sameSite);}ca
 <title>Report a Supplier — Jubail Supply Info, Al Jubail, Saudi Arabia</title>
 <meta name="description" content="Report a good or bad/fraud manpower supplier in Al Jubail, Dammam, Saudi Arabia, or add missing supplier information to Jubail Supply Info.">
 <meta name="keywords" content="report supplier Jubail, add supplier Al Jubail, fraud supplier report Saudi Arabia, Jubail Supply Info report">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://report-supply.github.io/submit/">
 <meta name="geo.region" content="SA-04">
 <meta name="geo.placename" content="Al Jubail, Dammam, Saudi Arabia">
@@ -24,6 +24,10 @@ window.__jubailCounterAnim=!__navSwitch&&(__navType==='reload'||!__sameSite);}ca
 <meta property="og:description" content="Report a good or bad/fraud manpower supplier in Al Jubail, Dammam, Saudi Arabia, or add missing supplier information to Jubail Supply Info.">
 <meta property="og:url" content="https://report-supply.github.io/submit/">
 <meta property="og:image" content="https://jubail-supply-views.ahsanhabibmuaz.workers.dev/og-image.png">
+<meta property="og:image:alt" content="Jubail Supply Info — good and bad supplier list for Al Jubail, Saudi Arabia">
+<meta property="og:locale" content="en_US">
+<meta name="author" content="Habibullah Muaz">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://report-supply.github.io/submit/#webpage","url":"https://report-supply.github.io/submit/","name":"Report a Supplier — Jubail Supply Info, Al Jubail, Saudi Arabia","description":"Report a good or bad/fraud manpower supplier in Al Jubail, Dammam, Saudi Arabia, or add missing supplier information to Jubail Supply Info.","inLanguage":"en","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","@id":"https://report-supply.github.io/#website","name":"Jubail Supply Info","url":"https://report-supply.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jubail Supply Info","item":"https://report-supply.github.io/"},{"@type":"ListItem","position":2,"name":"Report a Supplier","item":"https://report-supply.github.io/submit/"}]}]}</script>
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -572,7 +576,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.3";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v3.0.4";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 28 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
