@@ -572,4 +572,5 @@ v2.2.4  | 28-12-2026 00:35 | 25b8681 | ◆ Cache cleanup, no opaque caching
 v2.2.5  | 28-12-2026 00:48 | e17296a | ◆ Submit redesign match home
 v2.2.6  | 28-12-2026 00:53 | fd90047 | ◆ Submit revert, keep new footer
 v2.2.7  | 28-12-2026 07:50 | 08bb1f6 | ◆ Admin edit/delete all, UI match
+v2.2.8  | 28-12-2026 07:51 | (pending) | ◆ Admin like/dislike edit
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

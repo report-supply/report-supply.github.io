@@ -95,6 +95,10 @@ footer .heart{color:var(--critical)}
 <label>Location (optional)</label><input id="f-location">
 <label>WhatsApp channel link (Good only)</label><input id="f-channel" placeholder="https://whatsapp.com/channel/...">
 <label>Alt Name (optional, separate multiple with | )</label><input id="f-alt">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+<div><label>👍 Like count</label><input id="f-like" type="number" min="0" step="1" value="0"></div>
+<div><label>👎 Dislike count</label><input id="f-dislike" type="number" min="0" step="1" value="0"></div>
+</div>
 <button id="save" class="btn" type="button">Add supplier</button>
 <button id="cancel" class="btn secondary hidden" type="button">Cancel edit</button>
 <button id="restore" class="btn secondary hidden" type="button">Restore original</button>
@@ -123,12 +127,12 @@ footer .heart{color:var(--critical)}
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v2.2.7</a></p></footer>
+<p><a href="../changelog.txt" id="version">v2.2.8</a></p></footer>
 <script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
 <script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
-var PW="",tab="Good",editing=null,extra=[],overrides=[];
+var PW="",tab="Good",editing=null,extra=[],overrides=[],voteCounts={};
 function $(id){return document.getElementById(id)}
 function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application/json"}}
 async function api(path,opts){var r=await fetch(API+path,Object.assign({headers:headers()},opts||{}));var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}
@@ -154,6 +158,20 @@ function merged(){
  });
  return{good:good,bad:bad,deleted:deleted};
 }
+function voteKey(x){return x.section+"|"+x.name}
+async function loadVotes(){
+ try{
+  var r=await fetch(API+"/votes-all");var d=r.ok?await r.json():null;
+  if(!d||!d.votes)return;
+  var m=merged(),all=m.good.concat(m.bad);
+  await Promise.all(all.map(async function(x){
+   var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
+   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+(x.section==="Bad"?"bad":"good")+"|"+name));
+   var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
+   voteCounts[voteKey(x)]=d.votes[hex]||{like:0,dislike:0};
+  }));
+ }catch(e){}
+}
 function renderList(){
  var m=merged(),list=tab==="Bad"?m.bad:m.good,q=$("search").value.trim().toLowerCase();
  $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;
@@ -165,7 +183,8 @@ function renderList(){
   var tag=x.label?'<span class="tag '+x.label.toLowerCase()+'">'+esc(x.label)+"</span>":"";
   if(x.edited)tag+='<span class="tag edited">EDITED</span>';
   if(x.src==="extra")tag+='<span class="tag edited">ADMIN</span>';
-  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+tag+'</div>'+(x.description?'<div class="desc">'+esc(x.description)+"</div>":"")+"</div>";
+  var vc=voteCounts[voteKey(x)]||{like:0,dislike:0};
+  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+tag+'</div><div class="desc">👍 '+vc.like+' · 👎 '+vc.dislike+(x.description?" · "+esc(x.description):"")+"</div></div>";
   var eb=document.createElement("button");eb.className="btn secondary small";eb.textContent="Edit";
   eb.onclick=function(){startEdit(x)};
   var db=document.createElement("button");db.className="btn danger small";db.textContent="Delete";
@@ -191,6 +210,8 @@ function fillForm(x){
  $("f-label").value=x?(x.label||""):"";$("f-desc").value=x?x.description||"":"";
  $("f-phone").value=x?x.phone||"":"";$("f-location").value=x?x.location||"":"";
  $("f-channel").value=x?x.channel||"":"";$("f-alt").value=x?altText(x.altName):"";
+ var vc=x?(voteCounts[voteKey(x)]||{like:0,dislike:0}):{like:0,dislike:0};
+ $("f-like").value=vc.like;$("f-dislike").value=vc.dislike;
 }
 function startEdit(x){
  editing=x;fillForm(x);
@@ -242,7 +263,21 @@ $("save").onclick=async function(){
  if(!editing)ok=await post(Object.assign({action:"add"},body),"Added: "+body.name+" ("+body.section+"). It is live now.");
  else if(editing.src==="extra")ok=await post(Object.assign({action:"update",id:editing.id},body),"Saved: "+body.name+". It is live now.");
  else ok=await post(Object.assign({action:"override",origSection:editing.origSection,origName:editing.origName},body),"Saved: "+body.name+". It is live now.");
- if(ok)resetForm();
+ if(ok){
+  var like=Math.max(0,parseInt($("f-like").value,10)||0);
+  var dislike=Math.max(0,parseInt($("f-dislike").value,10)||0);
+  var orig=editing?(voteCounts[voteKey(editing)]||{like:0,dislike:0}):{like:0,dislike:0};
+  var moved=editing&&(editing.name!==body.name||editing.section!==body.section);
+  if(like!==orig.like||dislike!==orig.dislike||moved){
+   try{
+    await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section==="Bad"?"bad":"good",name:body.name,like:like,dislike:dislike})});
+    voteCounts[body.section+"|"+body.name]={like:like,dislike:dislike};
+    renderList();
+    m.className="ok";m.textContent="Saved: "+body.name+" · 👍 "+like+" · 👎 "+dislike+". It is live now.";
+   }catch(e){m.textContent="Supplier saved, but like/dislike failed: "+e.message}
+  }
+  resetForm();
+ }
 };
 async function del(x){
  if(!confirm("Delete "+x.name+" from the "+x.section+" list?"+(x.src==="main"?" You can restore it here later.":"")))return;
@@ -268,7 +303,7 @@ async function load(pw){
   var d=await api("/admin/suppliers");
   extra=d.suppliers||[];overrides=d.overrides||[];
   sessionStorage.setItem("jubail-analytics-pw",pw);
-  await refreshStats();renderList();
+  await refreshStats();await loadVotes();renderList();
   $("login").classList.add("hidden");$("data").classList.remove("hidden");
  }catch(e){msg.textContent=e.message==="unauthorized"?"Wrong password.":e.message==="rate_limited"?"Too many attempts. Try again in 10 minutes.":"Could not load. Check connection."}
 }
