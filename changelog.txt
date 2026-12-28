@@ -583,5 +583,5 @@ v2.2.15 | 28-12-2026 09:10 | 84e0c49 | ◆ Count anim views/total only, + always
 v2.2.16 | 28-12-2026 09:19 | d8fe358 | ◆ Doodle hidden while keyboard open
 v2.2.17 | 28-12-2026 11:32 | 5d274aa | ◆ Bottom nav frosted transparent
 v2.2.18 | 28-12-2026 11:32 | 9dae07e | ◆ Bottom nav less rounded corners
-v2.2.19 | 28-12-2026 11:35 | (pending) | ◆ Bottom nav liquid glass
+v2.2.19 | 28-12-2026 11:35 | 316291f | ◆ Bottom nav liquid glass
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
