@@ -1,111 +1,287 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Admin — Jubail Supply Info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>
+/* KSA-time auto theme, same as home: dark 10:30pm-5:00am Asia/Riyadh */
+(function(){function t(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());var h=+p.find(function(x){return x.type==="hour"}).value%24,m=+p.find(function(x){return x.type==="minute"}).value;var mins=h*60+m;document.documentElement.dataset.theme=(mins>=1350||mins<300)?"dark":"light"}t();setInterval(t,60000)})();
+</script>
 <style>
-:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f6f5;color:#17201b}
-main{max-width:760px;margin:0 auto;padding:28px 16px 48px}h1{font-size:1.45rem;margin:0 0 6px}.sub{opacity:.7;margin:0 0 20px}
-.card{background:#fff;border:1px solid #dfe6e1;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-label{font-weight:650;display:block;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:1rem;background:transparent;color:inherit}
-button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-button.secondary{background:#e7ede9;color:#17201b}button.danger{background:#b91c1c;width:auto;padding:6px 12px;margin:0;font-size:.85rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center}.stat b{display:block;font-size:1.3rem}.stat span{opacity:.65;font-size:.85rem}
-h2{font-size:1.1rem;margin:0 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ee}.row:last-child{border:0}
-#msg{min-height:1.3em;color:#b91c1c}.ok{color:#15803d!important}.hidden{display:none}a{color:#15803d;font-weight:700}
-.bar-row{display:grid;grid-template-columns:74px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-size:.82rem}.bar{height:12px;background:#e7ede9;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#15803d}
-@media(prefers-color-scheme:dark){body{background:#101512;color:#eef4f0}.card{background:#18201b;border-color:#2a362e}input,select,textarea{border-color:#3a4a3f}.row{border-color:#263129}button.secondary{background:#263129;color:#eef4f0}.bar{background:#263129}}
-</style></head><body><main>
-<h1>Admin Panel</h1><p class="sub">Jubail Supply Info · only for Muaz · same password as analytics</p>
-<section class="card" id="login"><label for="pw">Admin password</label>
+:root{--bg:#eef1f4;--surface:#fff;--surface-2:#f6f8fa;--ink:#141a21;--muted:#5b6774;--faint:#8a95a3;--line:#dde3ea;--good:#0d7a43;--good-bg:#e2f4e9;--good-ink:#0a5c33;--bad:#b45309;--bad-bg:#fef3c7;--bad-ink:#92400e;--critical:#c22727;--critical-bg:#fbe7e7;--trusted:#1d6fe0;--trusted-bg:#e1edfd;--delay-bg:rgba(234,179,8,.18);--delay-ink:#92400e;--shell:760px;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink);color-scheme:light}
+html[data-theme="dark"]{--bg:#0b0e13;--surface:#141a22;--surface-2:#1a212c;--ink:#e8edf3;--muted:#9aa7b6;--faint:#6b7889;--line:#242e3b;--good:#2fbf71;--good-bg:#0e2a1c;--good-ink:#5fd598;--bad:#d97706;--bad-bg:#33270a;--bad-ink:#fbbf24;--critical:#f0564f;--critical-bg:#331514;--trusted-bg:#122c4d;--delay-bg:rgba(250,204,21,.16);--delay-ink:#facc15;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@keyframes rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.brand,main,footer{animation:rise-in .55s ease both}main{animation-delay:.12s}footer{animation-delay:.2s}
+.brand{max-width:var(--shell);margin:0 auto;text-align:center;padding:3rem 1rem .4rem}
+.brand h1{margin:0;font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand h1 .jubail{color:var(--accent)}
+.motto{margin:.1rem auto 0;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(1.55rem,5.5vw,2rem);line-height:1.25;color:var(--muted)}
+.meta{display:flex;gap:.4rem;justify-content:center;margin:.8rem auto 0;max-width:640px}
+.meta-card{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;padding:.28rem .25rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.meta-card b{color:var(--ink);font-weight:600}
+main{max-width:var(--shell);margin:0 auto;padding:.6rem 1rem 1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.05rem;font-weight:800;margin:0 0 .6rem}
+.sub{color:var(--muted);font-size:.88rem;margin:.4rem 0}
+label{font-weight:700;font-size:.88rem;display:block;margin:.8rem 0 .35rem}
+input,select,textarea{width:100%;padding:.65rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.95rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.btn{width:100%;min-height:2.9rem;margin-top:.9rem;padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink));font-weight:800;font-size:.95rem;box-shadow:var(--shadow);transition:transform .15s ease}
+.btn:active{transform:scale(.99)}
+.btn.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+.btn.danger{background:var(--critical-bg);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 35%,var(--line))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.8rem}
+.stat{text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:.55rem .2rem}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.15rem}
+.stat span{color:var(--muted);font-size:.72rem;font-weight:600}
+.bar-row{display:grid;grid-template-columns:64px 1fr 40px;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.8rem;font-family:"IBM Plex Mono",monospace}
+.bar{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.pills{position:relative;display:flex;gap:.3rem;padding:.3rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin:.6rem 0}
+.pills::before{content:"";position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .9rem)/2);border-radius:7px;background:var(--good);transition:transform .38s cubic-bezier(.3,.9,.3,1),background-color .38s ease}
+.pills.bad::before{transform:translateX(calc(100% + .3rem));background:#f2b705}
+.pill{position:relative;z-index:1;flex:1;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:800;font-size:.98rem;padding:.5rem;min-height:2.6rem}
+.pill[aria-selected="true"]{color:#fff}.pills.bad .pill[aria-selected="true"]{color:#33270a}
+.pill .count{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:.05rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.pill[aria-selected="true"] .count{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+.row{display:flex;align-items:center;gap:.5rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .grow{flex:1;min-width:0}
+.row .name{font-weight:700;font-size:.93rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .desc{color:var(--muted);font-size:.78rem;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:.12rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem}
+.tag.trusted{background:var(--trusted-bg);color:var(--trusted)}
+.tag.delay{background:var(--delay-bg);color:var(--delay-ink)}
+.tag.fraud{background:var(--critical-bg);color:var(--critical)}
+.tag.edited{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.small{width:auto;min-height:0;margin:0;padding:.42rem .7rem;font-size:.82rem;box-shadow:none;flex:none}
+#msg,#form-msg{min-height:1.3em;color:var(--critical);font-size:.9rem;font-weight:600}
+.ok{color:var(--good-ink)!important}
+.hidden{display:none!important}
+a{color:var(--trusted);font-weight:700;text-decoration:none}
+footer{max-width:var(--shell);margin:0 auto;padding:1rem;text-align:center;color:var(--muted);font-size:.84rem;font-weight:600}
+footer .heart{color:var(--critical)}
+@media(prefers-reduced-motion:reduce){.brand,main,footer{animation:none}.pills::before{transition:none}}
+</style></head><body>
+<header class="brand">
+<h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
+<p class="motto">Admin Panel</p>
+<div class="meta"><span class="meta-card">Private · only for Muaz</span><span class="meta-card">Total Supplies: <b id="meta-total">–</b></span><span class="meta-card">Health: <b id="meta-health">–</b></span></div>
+</header>
+<main>
+<section class="card" id="login"><h2>Admin password</h2>
+<p class="sub">Same password as analytics. It is yours — do not share it.</p>
+<label for="pw">Password</label>
 <input id="pw" type="password" autocomplete="current-password" placeholder="Enter password">
-<button id="go" type="button">Open admin panel</button><p id="msg" role="alert"></p></section>
+<button id="go" class="btn" type="button">Open admin panel</button><p id="msg" role="alert"></p></section>
 
 <div id="data" class="hidden">
 <section class="card stats">
 <div class="stat"><b id="views">–</b><span>Total views</span></div>
-<div class="stat"><b id="extra">–</b><span>Admin-added</span></div>
+<div class="stat"><b id="extra">–</b><span>Admin changes</span></div>
 <div class="stat"><b id="health">–</b><span>Site health</span></div>
 </section>
 
-<section class="card"><h2>Last 14 days (new views)</h2><div id="daily"></div>
-<p class="sub">Daily tracking starts 28 Dec 2026. Refresh shows latest.</p>
-<button id="uptime" class="secondary" type="button">Check site now (uptime)</button>
-<p id="health-detail" class="sub"></p></section>
-
-<section class="card"><h2>Add supplier (live, no push needed)</h2>
+<section class="card"><h2 id="form-title">Add supplier</h2>
+<p class="sub" id="form-sub">Goes live on the website immediately — no push needed.</p>
 <label>Name (exact)</label><input id="f-name" placeholder="Supplier name">
 <label>Section</label><select id="f-section"><option>Good</option><option>Bad</option></select>
 <label>Label</label><select id="f-label"><option value="">None</option><option>TRUSTED</option><option>DELAY</option><option>FRAUD</option></select>
 <label>Description (optional)</label><input id="f-desc">
-<label>Phone (Good only, max 2)</label><input id="f-phone">
+<label>Phone (Good only, max 2 numbers)</label><input id="f-phone">
 <label>Location (optional)</label><input id="f-location">
 <label>WhatsApp channel link (Good only)</label><input id="f-channel" placeholder="https://whatsapp.com/channel/...">
-<label>Alt Name (optional)</label><input id="f-alt">
-<button id="add" type="button">Add supplier</button><p id="add-msg"></p></section>
+<label>Alt Name (optional, separate multiple with | )</label><input id="f-alt">
+<button id="save" class="btn" type="button">Add supplier</button>
+<button id="cancel" class="btn secondary hidden" type="button">Cancel edit</button>
+<button id="restore" class="btn secondary hidden" type="button">Restore original</button>
+<p id="form-msg"></p></section>
 
-<section class="card"><h2>Admin-added suppliers</h2><div id="list"></div>
-<p class="sub">Only suppliers added here can be deleted here. The main 242 list is edited by Shorekeeper push as before.</p></section>
+<section class="card"><h2>All suppliers — edit or delete any</h2>
+<p class="sub">Every supplier is here: the main list and admin-added ones. Tap Edit, change anything, Save. Changes go live immediately. Edited main-list suppliers can be restored to the original.</p>
+<div class="pills" id="pills">
+<button class="pill" id="pill-good" type="button" aria-selected="true">Good <span class="count" id="count-good">–</span></button>
+<button class="pill" id="pill-bad" type="button" aria-selected="false">Bad <span class="count" id="count-bad">–</span></button>
+</div>
+<input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers">
+<div id="list" style="margin-top:.5rem"></div>
+<div id="deleted-wrap" class="hidden"><h2 style="margin-top:1rem">Deleted from main list</h2><div id="deleted"></div></div>
+</section>
+
+<section class="card"><h2>Last 14 days (new views)</h2><div id="daily"></div>
+<p class="sub">Daily tracking starts 28 Dec 2026. Refresh shows latest.</p>
+<button id="uptime" class="btn secondary" type="button">Check site now (uptime)</button>
+<p id="health-detail" class="sub"></p></section>
 
 <section class="card"><h2>More</h2>
 <p><a href="../analytics/">Private analytics</a> · <a href="../">Open website</a></p>
-<button id="lock" class="secondary" type="button">Lock</button></section>
+<button id="lock" class="btn secondary" type="button">Lock</button>
+<p class="sub">Lock logs you out — the password must be entered again. On your own phone you do not need to lock.</p></section>
 </div>
-</main><script>
+</main>
+<footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
+<p><a href="../changelog.txt" id="version">v2.2.7</a></p></footer>
+<script src="../supplylist/good.js?v=20261227-asiaallied1"></script>
+<script src="../supplylist/bad.js?v=20261227-asiaallied1"></script>
+<script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
-var PW="";
+var PW="",tab="Good",editing=null,extra=[],overrides=[];
+function $(id){return document.getElementById(id)}
 function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application/json"}}
 async function api(path,opts){var r=await fetch(API+path,Object.assign({headers:headers()},opts||{}));var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
-async function load(pw){
- PW=pw;var msg=document.getElementById("msg");msg.textContent="";
- try{
-  var ov=await api("/admin/overview",{method:"POST"});
-  sessionStorage.setItem("jubail-analytics-pw",pw);
-  document.getElementById("views").textContent=ov.views;
-  document.getElementById("extra").textContent=ov.extraCount;
-  document.getElementById("health").textContent=ov.health?(ov.health.ok?"Up":"Down"):"–";
-  document.getElementById("health-detail").textContent=ov.health?("Last check: "+ov.health.at):"No uptime check yet — tap Check site now.";
-  var max=Math.max(1,...ov.daily.map(function(d){return d.views}));
-  document.getElementById("daily").innerHTML=ov.daily.map(function(d){
-    return '<div class="bar-row"><span>'+esc(d.date.slice(5))+'</span><span class="bar"><i style="width:'+Math.round(d.views/max*100)+'%"></i></span><b>'+d.views+'</b></div>'}).join("");
-  await loadList();
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("data").classList.remove("hidden");
- }catch(e){msg.textContent=e.message==="unauthorized"?"Wrong password.":e.message==="rate_limited"?"Too many attempts. Try again in 10 minutes.":"Could not load. Check connection."}
+function altText(a){return Array.isArray(a)?a.join(" | "):(a||"")}
+function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"").toUpperCase()||"",description:it[1]||"",phone:it[2]||"",location:it[4]||"",channel:it[5]||"",altName:altText(it[8]),addedAt:it[9]||""}}
+function merged(){
+ var good=(typeof GOOD!=="undefined"?GOOD:[]).map(function(it){return Object.assign(mainEntry(it,"Good"),{src:"main",origSection:"Good",origName:it[0]})});
+ var bad=(typeof BAD!=="undefined"?BAD:[]).map(function(it){return Object.assign(mainEntry(it,"Bad"),{src:"main",origSection:"Bad",origName:it[0]})});
+ var deleted=[];
+ overrides.forEach(function(o){
+  var list=o.origSection==="Bad"?bad:good;
+  var i=list.findIndex(function(x){return x.origName.toLowerCase()===String(o.origName).toLowerCase()});
+  if(i<0)return;
+  var orig=list[i];list.splice(i,1);
+  if(o.deleted){deleted.push(Object.assign({},orig,{deleted:true}));return}
+  var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName)});
+  (e.section==="Bad"?bad:good).splice(Math.min(i,(e.section==="Bad"?bad:good).length),0,e);
+ });
+ extra.forEach(function(x){
+  if(good.concat(bad).some(function(y){return y.name.toLowerCase()===x.name.toLowerCase()}))return;
+  (x.section==="Bad"?bad:good).push(Object.assign({},x,{src:"extra",altName:altText(x.altName)}));
+ });
+ return{good:good,bad:bad,deleted:deleted};
 }
-async function loadList(){
- var d=await api("/admin/suppliers");
- var el=document.getElementById("list");
- if(!d.suppliers.length){el.innerHTML='<p class="sub">None yet.</p>';return}
- el.innerHTML="";
- d.suppliers.forEach(function(x){
+function renderList(){
+ var m=merged(),list=tab==="Bad"?m.bad:m.good,q=$("search").value.trim().toLowerCase();
+ $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;
+ $("meta-total").textContent=(m.good.length+m.bad.length)+"+";
+ var shown=list.filter(function(x){return !q||x.name.toLowerCase().includes(q)||altText(x.altName).toLowerCase().includes(q)});
+ $("list").innerHTML=shown.length?"":'<p class="sub">No supplier found.</p>';
+ shown.forEach(function(x){
   var row=document.createElement("div");row.className="row";
-  row.innerHTML="<span><b>"+esc(x.name)+"</b> · "+esc(x.section)+(x.label?" · "+esc(x.label):"")+"</span>";
-  var b=document.createElement("button");b.className="danger";b.textContent="Delete";
-  b.onclick=async function(){if(!confirm("Delete "+x.name+"?"))return;await api("/admin/suppliers",{method:"POST",body:JSON.stringify({action:"delete",id:x.id})});load(PW)};
-  row.appendChild(b);el.appendChild(row);
+  var tag=x.label?'<span class="tag '+x.label.toLowerCase()+'">'+esc(x.label)+"</span>":"";
+  if(x.edited)tag+='<span class="tag edited">EDITED</span>';
+  if(x.src==="extra")tag+='<span class="tag edited">ADMIN</span>';
+  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+tag+'</div>'+(x.description?'<div class="desc">'+esc(x.description)+"</div>":"")+"</div>";
+  var eb=document.createElement("button");eb.className="btn secondary small";eb.textContent="Edit";
+  eb.onclick=function(){startEdit(x)};
+  var db=document.createElement("button");db.className="btn danger small";db.textContent="Delete";
+  db.onclick=function(){del(x)};
+  row.appendChild(eb);row.appendChild(db);$("list").appendChild(row);
+ });
+ $("deleted-wrap").classList.toggle("hidden",!m.deleted.length);
+ $("deleted").innerHTML="";
+ m.deleted.forEach(function(x){
+  var row=document.createElement("div");row.className="row";
+  row.innerHTML='<div class="grow"><div class="name">'+esc(x.name)+'</div><div class="desc">'+esc(x.origSection)+" · deleted</div></div>";
+  var rb=document.createElement("button");rb.className="btn secondary small";rb.textContent="Restore";
+  rb.onclick=async function(){await post({action:"restore",origSection:x.origSection,origName:x.origName},"Restored: "+x.name)};
+  row.appendChild(rb);$("deleted").appendChild(row);
  });
 }
-document.getElementById("go").onclick=function(){var pw=document.getElementById("pw").value.trim();if(pw)load(pw)};
-document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("go").click()});
-document.getElementById("lock").onclick=function(){sessionStorage.removeItem("jubail-analytics-pw");location.reload()};
-document.getElementById("uptime").onclick=async function(){
+function setTab(t){tab=t;$("pills").classList.toggle("bad",t==="Bad");$("pill-good").setAttribute("aria-selected",t==="Good");$("pill-bad").setAttribute("aria-selected",t==="Bad");renderList()}
+$("pill-good").onclick=function(){setTab("Good")};
+$("pill-bad").onclick=function(){setTab("Bad")};
+$("search").addEventListener("input",renderList);
+function fillForm(x){
+ $("f-name").value=x?x.name:"";$("f-section").value=x?x.section:"Good";
+ $("f-label").value=x?(x.label||""):"";$("f-desc").value=x?x.description||"":"";
+ $("f-phone").value=x?x.phone||"":"";$("f-location").value=x?x.location||"":"";
+ $("f-channel").value=x?x.channel||"":"";$("f-alt").value=x?altText(x.altName):"";
+}
+function startEdit(x){
+ editing=x;fillForm(x);
+ $("form-title").textContent="Edit supplier";
+ $("form-sub").textContent="Editing "+x.name+" ("+x.section+"). Save goes live immediately.";
+ $("save").textContent="Save changes";
+ $("cancel").classList.remove("hidden");
+ $("restore").classList.toggle("hidden",!(x.src==="main"&&x.edited));
+ $("form-msg").textContent="";$("form-msg").className="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm(){
+ editing=null;fillForm(null);
+ $("form-title").textContent="Add supplier";
+ $("form-sub").textContent="Goes live on the website immediately — no push needed.";
+ $("save").textContent="Add supplier";
+ $("cancel").classList.add("hidden");$("restore").classList.add("hidden");
+}
+$("cancel").onclick=function(){resetForm();$("form-msg").textContent=""};
+$("restore").onclick=async function(){
+ if(!editing)return;
+ await post({action:"restore",origSection:editing.origSection,origName:editing.origName},"Restored original: "+editing.origName);
+ resetForm();
+};
+async function post(body,okText){
+ var m=$("form-msg");m.className="";m.textContent="";
+ try{
+  var d=await api("/admin/suppliers",{method:"POST",body:JSON.stringify(body)});
+  extra=d.suppliers||extra;overrides=d.overrides||overrides;
+  renderList();refreshStats();
+  m.className="ok";m.textContent=okText;
+  return true;
+ }catch(e){m.textContent=e.message==="duplicate"?"A supplier with this name already exists.":"Failed: "+e.message;return false}
+}
+$("save").onclick=async function(){
+ var body={name:$("f-name").value.trim(),section:$("f-section").value,label:$("f-label").value,
+  description:$("f-desc").value.trim(),phone:$("f-phone").value.trim(),
+  location:$("f-location").value.trim(),channel:$("f-channel").value.trim(),
+  altName:$("f-alt").value.trim()};
+ var m=$("form-msg");
+ if(!body.name){m.className="";m.textContent="Name is required.";return}
+ var mrg=merged(),all=mrg.good.concat(mrg.bad);
+ var dup=all.some(function(x){
+   if(editing&&x.src===editing.src&&((editing.src==="extra"&&x.id===editing.id)||(editing.src==="main"&&x.origSection===editing.origSection&&x.origName===editing.origName)))return false;
+   return x.name.toLowerCase()===body.name.toLowerCase();
+ });
+ if(dup){m.className="";m.textContent="A supplier with this name already exists.";return}
+ var ok;
+ if(!editing)ok=await post(Object.assign({action:"add"},body),"Added: "+body.name+" ("+body.section+"). It is live now.");
+ else if(editing.src==="extra")ok=await post(Object.assign({action:"update",id:editing.id},body),"Saved: "+body.name+". It is live now.");
+ else ok=await post(Object.assign({action:"override",origSection:editing.origSection,origName:editing.origName},body),"Saved: "+body.name+". It is live now.");
+ if(ok)resetForm();
+};
+async function del(x){
+ if(!confirm("Delete "+x.name+" from the "+x.section+" list?"+(x.src==="main"?" You can restore it here later.":"")))return;
+ if(x.src==="extra")await post({action:"delete",id:x.id},"Deleted: "+x.name);
+ else await post({action:"delete-main",origSection:x.origSection,origName:x.origName},"Deleted: "+x.name+" (restore it below if needed)");
+ if(editing&&editing.name===x.name)resetForm();
+}
+async function refreshStats(){
+ try{var ov=await api("/admin/overview",{method:"POST"});
+  $("views").textContent=ov.views;
+  $("extra").textContent=(ov.extraCount||0)+(ov.overrideCount||0);
+  var h=ov.health?(ov.health.ok?"Up":"Down"):"–";
+  $("health").textContent=h;$("meta-health").textContent=h;
+  $("health-detail").textContent=ov.health?("Last check: "+ov.health.at):"No uptime check yet — tap Check site now.";
+  var max=Math.max(1,...ov.daily.map(function(d){return d.views}));
+  $("daily").innerHTML=ov.daily.map(function(d){
+   return '<div class="bar-row"><span>'+esc(d.date.slice(5))+'</span><span class="bar"><i style="width:'+Math.round(d.views/max*100)+'%"></i></span><b>'+d.views+"</b></div>"}).join("");
+ }catch(e){}
+}
+async function load(pw){
+ PW=pw;var msg=$("msg");msg.textContent="";
+ try{
+  var d=await api("/admin/suppliers");
+  extra=d.suppliers||[];overrides=d.overrides||[];
+  sessionStorage.setItem("jubail-analytics-pw",pw);
+  await refreshStats();renderList();
+  $("login").classList.add("hidden");$("data").classList.remove("hidden");
+ }catch(e){msg.textContent=e.message==="unauthorized"?"Wrong password.":e.message==="rate_limited"?"Too many attempts. Try again in 10 minutes.":"Could not load. Check connection."}
+}
+$("go").onclick=function(){var pw=$("pw").value.trim();if(pw)load(pw)};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("lock").onclick=function(){sessionStorage.removeItem("jubail-analytics-pw");location.reload()};
+$("uptime").onclick=async function(){
  this.textContent="Checking…";
  try{var d=await api("/admin/uptime-check",{method:"POST"});
-  document.getElementById("health").textContent=d.ok?"Up":"Down";
-  document.getElementById("health-detail").textContent="Checked "+d.at+" · site "+(d.checks.site.status||"error")+" ("+d.checks.site.ms+"ms) · submit "+(d.checks.submit.status||"error")+" ("+d.checks.submit.ms+"ms)";
- }catch(e){document.getElementById("health-detail").textContent="Check failed: "+e.message}
+  $("health").textContent=d.ok?"Up":"Down";$("meta-health").textContent=d.ok?"Up":"Down";
+  $("health-detail").textContent="Checked "+d.at+" · site "+(d.checks.site.status||"error")+" ("+d.checks.site.ms+"ms) · submit "+(d.checks.submit.status||"error")+" ("+d.checks.submit.ms+"ms)";
+ }catch(e){$("health-detail").textContent="Check failed: "+e.message}
  this.textContent="Check site now (uptime)";
-};
-document.getElementById("add").onclick=async function(){
- var m=document.getElementById("add-msg");m.className="";m.textContent="";
- var body={action:"add",name:document.getElementById("f-name").value.trim(),section:document.getElementById("f-section").value,label:document.getElementById("f-label").value,description:document.getElementById("f-desc").value.trim(),phone:document.getElementById("f-phone").value.trim(),location:document.getElementById("f-location").value.trim(),channel:document.getElementById("f-channel").value.trim(),altName:document.getElementById("f-alt").value.trim()};
- if(!body.name){m.textContent="Name is required.";return}
- try{await api("/admin/suppliers",{method:"POST",body:JSON.stringify(body)});
-  m.className="ok";m.textContent="Added: "+body.name+" ("+body.section+"). It is live on the website now.";
-  document.getElementById("f-name").value="";load(PW);
- }catch(e){m.textContent=e.message==="duplicate"?"Already added here.":"Failed: "+e.message}
 };
 var saved=sessionStorage.getItem("jubail-analytics-pw");if(saved)load(saved);
 </script></body></html>

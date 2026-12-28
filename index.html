@@ -1750,7 +1750,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.6</a></p>
+  <p><button class="privacy-link" id="privacy-open" type="button">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button class="privacy-link" id="terms-open" type="button">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v2.2.7</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -3829,21 +3829,52 @@ function updateCounts(){
 }
 updateCounts();
 
-/* Admin-added suppliers (v2.2.0): merged live from Worker, no push needed */
+/* Admin suppliers (v2.2.0, full edit v2.2.7): admin-added entries plus
+   live overrides (edit/delete/restore) for main-list suppliers,
+   merged from the Worker — no push needed for admin changes. */
 (function(){
   fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra")
     .then(function(r){return r.ok?r.json():null}).then(function(d){
-      if(!d||!Array.isArray(d.suppliers)||!d.suppliers.length)return;
-      var changed=false;
-      d.suppliers.forEach(function(x){
-        var list=x.section==="Bad"?BAD:GOOD;
-        if(list.some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase()}))return;
+      if(!d)return;
+      var extra=Array.isArray(d.suppliers)?d.suppliers:[];
+      var overrides=Array.isArray(d.overrides)?d.overrides:[];
+      if(!extra.length&&!overrides.length)return;
+      function toRow(x){
         var label=x.label?String(x.label).toLowerCase():"";
-        list.push([x.name,x.description||"",x.phone||"",label==="fraud"?"critical":"",x.location||"",x.channel||"","",label,x.altName||"",x.addedAt||""]);
-        if(typeof VOTE_ENTRIES!=="undefined")VOTE_ENTRIES.push({list:x.section==="Bad"?"bad":"good",name:x.name});
-        changed=true;
+        return [x.name,x.description||"",x.section==="Bad"?"":(x.phone||""),
+          label==="fraud"?"critical":"",x.location||"",
+          x.section==="Bad"?"":(x.channel||""),"",label,x.altName||"",x.addedAt||""];
+      }
+      var changed=false;
+      overrides.forEach(function(o){
+        var list=o.origSection==="Bad"?BAD:GOOD;
+        var i=-1;
+        for(var j=0;j<list.length;j++)
+          if(list[j][0].toLowerCase()===String(o.origName).toLowerCase()){i=j;break}
+        if(i<0)return;
+        list.splice(i,1);changed=true;
+        if(o.deleted||!o.entry)return;
+        var target=o.entry.section==="Bad"?BAD:GOOD;
+        target.splice(Math.min(i,target.length),0,toRow(o.entry));
       });
-      if(changed){updateCounts();render();}
+      extra.forEach(function(x){
+        var list=x.section==="Bad"?BAD:GOOD;
+        if(GOOD.concat(BAD).some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase()}))return;
+        list.push(toRow(x));changed=true;
+      });
+      if(changed){
+        /* rebuild vote entries for the merged names */
+        if(typeof VOTE_ENTRIES!=="undefined"){
+          VOTE_ENTRIES.length=0;
+          GOOD.forEach(function(it){VOTE_ENTRIES.push({list:"good",name:it[0]})});
+          BAD.forEach(function(it){VOTE_ENTRIES.push({list:"bad",name:it[0]})});
+          var h=2166136261,str=VOTE_ENTRIES.map(function(e){return e.list+"|"+e.name}).join("\n");
+          for(var k=0;k<str.length;k++){h^=str.charCodeAt(k);h=Math.imul(h,16777619)}
+          VOTE_FINGERPRINT=(h>>>0).toString(36);
+          if(typeof checkVoteCache==="function"){voteCacheAt=0;checkVoteCache()}
+        }
+        updateCounts();render();
+      }
     }).catch(function(){});
 })();
 
