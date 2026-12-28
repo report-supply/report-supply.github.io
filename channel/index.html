@@ -26,7 +26,7 @@ body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-seri
 html[lang="bn"] body{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}
 html[lang="hi"] body{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}
 html[lang="ur"] body{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif;font-size:1.02em;line-height:1.85}
-.wrap{max-width:560px;margin:0 auto;padding:14px 12px 32px;animation:rise .55s ease both}
+.wrap{max-width:560px;margin:0 auto;padding:28px 12px 32px;animation:rise .55s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .brand{text-align:center;padding:18px 8px 14px}
 h1{margin:6px 0 0;font-size:clamp(1.72rem,7vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
@@ -65,10 +65,6 @@ footer.site-footer p{margin:0}
 <body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap">
-<header class="brand">
-<h1><a href="../"><span class="jubail">Jubail</span> <span>Supply Info</span></a></h1>
-<p class="motto" id="motto">Together, we can help you find jobs.</p>
-</header>
 <main class="card">
 <h2 id="ch-title">WhatsApp Channel</h2>
 <p class="lede" id="ch-lede">Check updates and information about suppliers? Join us.</p>
@@ -76,16 +72,11 @@ footer.site-footer p{margin:0}
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
 <div class="redirect" id="redirect-box">
-<p id="ch-redirect">Redirecting to WhatsApp channel in 6 seconds…</p>
+<p id="ch-redirect">Redirecting to WhatsApp channel in 20 seconds…</p>
 <div class="bar" aria-hidden="true"><i id="redirect-bar"></i></div>
 <button class="stay" id="stay-btn" type="button">Stay on this page</button>
 </div>
 </main>
-<footer class="site-footer">
-<p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
-<p class="footer-copyright">© <span id="year"></span> <span id="rights">All Rights Reserved</span></p>
-<p><a class="privacy-version" id="privacy-version" href="../changelog.txt">v2.2.11</a></p>
-</footer>
 </div>
 
 <style>/* floating compact bottom nav (mobile only), same as home */
@@ -122,13 +113,11 @@ footer.site-footer p{margin:0}
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
   var t = I18N[lang] || I18N.en;
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
-  set("motto", t.motto); set("ch-title", t.title); set("ch-lede", t.lede);
+  set("ch-title", t.title); set("ch-lede", t.lede);
   set("ch-scan", t.scan); set("ch-join-label", t.join); set("stay-btn", t.stay);
-  set("made-prefix", t.madePrefix); set("made-suffix", t.madeSuffix); set("rights", t.rights);
-  document.getElementById("year").textContent = new Date().getFullYear();
-  /* stay 6 seconds on this page -> go to the WhatsApp channel.
+  /* stay 20 seconds on this page -> go to the WhatsApp channel.
      Pauses while the tab is hidden; Stay button cancels. */
-  var TOTAL = 6000, left = TOTAL, last = Date.now(), cancelled = false;
+  var TOTAL = 20000, left = TOTAL, last = Date.now(), cancelled = false;
   var bar = document.getElementById("redirect-bar"), label = document.getElementById("ch-redirect");
   function tick() {
     var now = Date.now();
