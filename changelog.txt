@@ -602,5 +602,5 @@ v3.0.8  | 28-12-2026 13:30 | d89d466 | ◆ Channel 20s, QR logo
 v3.0.9  | 28-12-2026 13:34 | f800d6a | ◆ QR original logo
 v3.0.10 | 28-12-2026 13:40 | e458b6b | ◆ QR exact logo file
 v3.0.11 | 28-12-2026 13:45 | f62c3cf | ◆ Channel QR cache bust
-v3.0.12 | 28-12-2026 13:51 | (pending) | ◆ Good/Bad toggle accent border
+v3.0.12 | 28-12-2026 13:51 | f50b0c7 | ◆ Good/Bad toggle accent border
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
