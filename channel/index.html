@@ -363,7 +363,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.9";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.10";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -622,6 +622,22 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 .ch-row[data-k="fraud"] .ch-fill{background:#dc2626}
 .ch-row[data-k="delay"] .ch-fill{background:#eab308}
 .ch-sep{height:1px;margin:.45rem 0;background:var(--line)}
+/* Trusted/Fraud/Delay use the exact same label marks as the home
+   list rows: TRUSTED blue chip, FRAUD red chip, DELAY pale-yellow
+   chip with clock icon (Muaz 29 Dec 2026). */
+.ch-row{grid-template-columns:5.6rem 1fr 2rem}
+.ch-label{display:inline-flex;align-items:center;gap:.28rem;justify-self:start;
+ font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:700;
+ letter-spacing:.06em;text-transform:uppercase;padding:.14rem .28rem;
+ border-radius:3px;background:#c22727;color:#fff;line-height:1.2;white-space:nowrap}
+.ch-label svg{width:12px;height:12px;flex:none}
+.ch-label--trusted{background:var(--trusted);padding:.18rem .26rem;line-height:1}
+.ch-label--delay{background:rgba(234,179,8,.18);color:#92400e;padding:.18rem .26rem;line-height:1}
+html[data-theme="dark"] .ch-label{background:#f0564f}
+html[data-theme="dark"] .ch-label--trusted{background:var(--trusted)}
+html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.16);color:#facc15}
+html[lang="bn"] .ch-label,html[lang="hi"] .ch-label,html[lang="ur"] .ch-label{font-family:inherit;letter-spacing:0;text-transform:none;line-height:1.55}
+@media(max-width:359px){.ch-row{grid-template-columns:5rem 1fr 1.8rem}.ch-label{font-size:.62rem;padding:.12rem .22rem}}
 .qr-box{position:relative;margin:16px auto 0;padding:13px;border-radius:16px;border:1px solid var(--line);
  background:#fff;box-shadow:0 8px 24px rgba(16,24,40,.12)}
 .qr-box img{width:min(208px,60vw);border-radius:6px}
@@ -677,8 +693,11 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
         +'<span class="ch-leg-name">'+labels[i]+'</span><b>'+r[1]+'</b><span class="ch-leg-pct">'+pct+'%</span></div>';
   }).join('');
   var max=Math.max.apply(null,bars.map(function(r){return r[1];}).concat([1]));
+  var clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
   var barHtml=bars.map(function(r,i){
-   return '<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[i+3]+'</span>'
+   var chip='<span class="ch-label'+(r[0]==="trusted"?" ch-label--trusted":r[0]==="delay"?" ch-label--delay":"")+'">'
+     +(r[0]==="delay"?clock:"")+labels[i+3]+'</span>';
+   return '<div class="ch-row" data-k="'+r[0]+'">'+chip
         +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
         +'<b>'+r[1]+'</b></div>';
   }).join('');
