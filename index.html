@@ -1819,7 +1819,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.0.13</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.0.14</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2536,6 +2536,48 @@ function updateFilterChips(){
   });
 });
 
+/* Randomised order (Muaz, 2026-12-29): each section shuffles
+   every 3 hours so the same suppliers are not always on top
+   collecting likes. The shuffle is seeded by the 3-hour bucket
+   + section + supplier id, so every visitor sees the same order
+   within a bucket and it changes by itself at the next bucket —
+   no server/Cloudflare needed. Suppliers still inside their
+   24-hour red-dot window stay at the END of the section; once
+   the dot expires they join the shuffle. A-Z sort, search
+   relevance and the Bad Dislike sort still override this. */
+function shuffleBucket(){ return Math.floor(Date.now() / (3 * 60 * 60 * 1000)); }
+function shuffleKey(item){
+  var str = shuffleBucket() + "|" + state.tab + "|" + (item[11] || item[0]);
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 15; h = Math.imul(h, 2246822507);
+  h ^= h >>> 13; h = Math.imul(h, 3266489909);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+function inRedDotWindow(item){
+  var t = Date.parse(item[9] || "");
+  if (isNaN(t)) return false;
+  var age = Date.now() - t;
+  return age >= 0 && age < 24 * 60 * 60 * 1000;
+}
+function randomisedOrder(a, b){
+  var ra = inRedDotWindow(a.item) ? 1 : 0;
+  var rb = inRedDotWindow(b.item) ? 1 : 0;
+  if (ra !== rb) return ra - rb; /* red-dot suppliers last */
+  if (ra && rb){
+    var ta = Date.parse(a.item[9] || "") || 0;
+    var tb = Date.parse(b.item[9] || "") || 0;
+    if (ta !== tb) return ta - tb; /* oldest new first, newest very last */
+  }
+  var ka = shuffleKey(a.item), kb = shuffleKey(b.item);
+  if (ka !== kb) return ka < kb ? -1 : 1;
+  return a.item[0].localeCompare(b.item[0], undefined, { sensitivity: "base" });
+}
+
 function render(){
   /* plain renders (search, sort) must not replay the tab-switch cascade */
   listEl.classList.remove("switch-to-bad", "switch-to-good");
@@ -2566,6 +2608,7 @@ function render(){
   else if (searching) rows.sort(function(a, b){
     return b.score - a.score || a.item[0].length - b.item[0].length;
   });
+  else rows.sort(randomisedOrder);
 
   listEl.innerHTML = rows.map(function(r){ return rowHTML(r.item, r.i, r.score); }).join("");
   if (typeof voteCache !== "undefined" && typeof paintUnknownPreviews === "function") paintUnknownPreviews();
@@ -2865,6 +2908,16 @@ document.getElementById("recent-searches").addEventListener("click", function(e)
 searchInput.addEventListener("keydown", function(e){
   if (e.key === "Enter"){ saveRecent(state.query); renderRecents(); }
 });
+
+/* If the page stays open across a 3-hour boundary, reshuffle
+   in place (default browse only — never interrupt search/A-Z). */
+var lastShuffleBucket = shuffleBucket();
+setInterval(function(){
+  var bucket = shuffleBucket();
+  if (bucket === lastShuffleBucket) return;
+  lastShuffleBucket = bucket;
+  if (!state.query && !state.az && !(state.filter === "dislike" && state.tab === "bad")) render();
+}, 60 * 1000);
 
 var sortBtn = document.getElementById("sort");
 sortBtn.addEventListener("click", function(){
