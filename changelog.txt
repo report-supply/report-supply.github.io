@@ -641,5 +641,5 @@ v3.0.42 | 29-12-2026 11:31 | 1a35bd8 | ◆ Share vote lock, 10s cooldown
 v3.0.43 | 29-12-2026 12:46 | 72f0f21 | ◆ Unknown Supply Info section
 v3.0.44 | 29-12-2026 13:11 | eef1177 | ◆ Unknown nav/search/vote, top accent
 v3.0.45  | 29-12-2026 13:31 | a842cd6 | ◆ Modern top navbar, dim blur backdrop
-v4.0.0   | 29-12-2026 13:35 | (pending) | ◆ Major: admin Unknown, total sync
+v4.0.0   | 29-12-2026 13:35 | 72ae775 | ◆ Major: admin Unknown, total sync
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
