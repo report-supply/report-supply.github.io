@@ -70,6 +70,28 @@ footer.site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wrap,.card{animation:none}.heart{animation:none}}
 html.no-page-anim .wrap,html.no-page-anim .card{animation:none!important}
 </style>
+<style>
+/* v4.0.1 — modern professional document page, no popup card (Muaz).
+   Header and footer kept as they were. */
+.wrap{max-width:820px;padding:30px 20px 36px}
+.brand{padding:8px 8px 24px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;max-width:720px;margin:0 auto}
+.card>h2{text-align:start;font-size:clamp(1.7rem,5vw,2.15rem);letter-spacing:-.02em;margin:0}
+.card>h2::after{content:"";display:block;width:52px;height:4px;border-radius:2px;background:var(--good);margin-top:14px}
+.card section{margin:0;padding:20px 0;border-bottom:1px solid var(--line)}
+.card section:last-child{border-bottom:0;padding-bottom:4px}
+.card section h2{display:flex;align-items:baseline;gap:.6rem;font-size:1.05rem;margin:0 0 7px}
+.card section h2::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--good);transform:translateY(-1px)}
+.card section p{font-size:.98rem;line-height:1.75}
+.visit-main{display:flex;align-items:center;justify-content:center;gap:.55rem;width:min(100%,360px);margin:34px auto 0;padding:13px 22px;background:var(--good);color:#fff;border-radius:10px;font-weight:800;font-size:.98rem;text-decoration:none;box-shadow:0 8px 20px color-mix(in srgb,var(--good) 32%,transparent);transition:filter .18s ease,transform .18s ease}
+.visit-main:hover{filter:brightness(1.07)}
+.visit-main:active{transform:scale(.98)}
+.visit-main svg{flex:none}
+html[dir="rtl"] .visit-main svg{transform:scaleX(-1)}
+@media(max-width:479px){.wrap{padding:22px 16px 30px}.brand{margin-bottom:24px}.card section{padding:17px 0}}
+@media(prefers-reduced-motion:reduce){.visit-main{transition:none}}
+@media print{.visit-main{display:none!important}.card{box-shadow:none}}
+</style>
 <meta name="theme-color" id="theme-color-meta" content="#0d7a43">
 <script>
 /* Browser chrome colour: accent green on every page except the
@@ -95,7 +117,6 @@ try{
 <h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1>
 <p class="motto" id="motto">Together, we can help you find jobs.</p>
 </header>
-<a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span id="back-label">Back to supplier list</span></a>
 <main class="card">
 <h2 id="page-title">Privacy Policy</h2>
 <div id="page-body">
@@ -107,10 +128,11 @@ try{
 <section><h2>Your data</h2><p>No account is needed. The form sends only what you type to our email and private admin inbox — never send passwords, ID or bank details. Views, votes and report limits store only a hashed IP, never your raw IP. Search counts store no IP. Vote numbers and your own vote are stored on your device (local storage) so the site loads faster; clearing site data removes them. External links are third-party; use them at your own risk. Rules and lists may change anytime.</p></section>
 </div>
 </main>
+<a class="visit-main" href="../"><span id="visit-main-label">Visit main page</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v4.0.0</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v4.0.1</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */
@@ -152,12 +174,12 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 <script>
 (function(){
   var DATA = {"en": {"title": "Privacy Policy", "html": "<section><h2>Community reports</h2><p>Lists are based on workers&#x27; reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.</p></section>\n<section><h2>Not verified</h2><p>Information may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.</p></section>\n<section><h2>Check yourself</h2><p>Before joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.</p></section>\n<section><h2>Author not responsible</h2><p>To the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.</p></section>\n<section><h2>Send true reports</h2><p>Only send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.</p></section>\n<section><h2>Your data</h2><p>No account is needed. The form sends only what you type to our email and private admin inbox — never send passwords, ID or bank details. Views, votes and report limits store only a hashed IP, never your raw IP. Search counts store no IP. Vote numbers and your own vote are stored on your device (local storage) so the site loads faster; clearing site data removes them. External links are third-party; use them at your own risk. Rules and lists may change anytime.</p></section>", "privacy": "Privacy Policy", "terms": "Terms of Use"}, "bn": {"title": "গোপনীয়তা নীতি", "html": "<section><h2>কমিউনিটি রিপোর্ট</h2><p>তালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।</p></section>\n<section><h2>যাচাই করা নয়</h2><p>তথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।</p></section>\n<section><h2>নিজে যাচাই করুন</h2><p>যোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।</p></section>\n<section><h2>লেখক দায়ী নন</h2><p>আইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।</p></section>\n<section><h2>সত্য রিপোর্ট পাঠান</h2><p>শুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।</p></section>\n<section><h2>আপনার ডেটা</h2><p>অ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইল ও ব্যক্তিগত অ্যাডমিন ইনবক্সে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ, ভোট ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। সার্চ গণনায় কোনো IP রাখা হয় না। ভোটের সংখ্যা ও আপনার নিজের ভোট আপনার ডিভাইসে (লোকাল স্টোরেজ) রাখা হয় যাতে সাইট দ্রুত লোড হয়; সাইট ডেটা মুছলে তা চলে যাবে। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।</p></section>", "privacy": "গোপনীয়তা নীতি", "terms": "ব্যবহারের শর্তাবলী"}, "hi": {"title": "गोपनीयता नीति", "html": "<section><h2>कम्युनिटी रिपोर्ट</h2><p>सूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।</p></section>\n<section><h2>सत्यापित नहीं</h2><p>जानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।</p></section>\n<section><h2>खुद जाँचें</h2><p>जुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।</p></section>\n<section><h2>लेखक ज़िम्मेदार नहीं</h2><p>कानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।</p></section>\n<section><h2>सच्ची रिपोर्ट भेजें</h2><p>केवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।</p></section>\n<section><h2>आपका डेटा</h2><p>खाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल और निजी एडमिन इनबॉक्स पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू, वोट और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। वोट संख्याएँ और आपका अपना वोट आपके डिवाइस पर (लोकल स्टोरेज) रखा जाता है ताकि साइट तेज़ लोड हो; साइट डेटा साफ़ करने से यह हट जाएगा। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।</p></section>", "privacy": "गोपनीयता नीति", "terms": "उपयोग की शर्तें"}, "ur": {"title": "رازداری کی پالیسی", "html": "<section><h2>کمیونٹی رپورٹس</h2><p>فہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔</p></section>\n<section><h2>تصدیق شدہ نہیں</h2><p>معلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔</p></section>\n<section><h2>خود جانچیں</h2><p>شامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔</p></section>\n<section><h2>مصنف ذمہ دار نہیں</h2><p>قانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔</p></section>\n<section><h2>سچی رپورٹ بھیجیں</h2><p>صرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔</p></section>\n<section><h2>آپ کا ڈیٹا</h2><p>اکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل اور نجی ایڈمن ان باکس پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو، ووٹ اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ تلاش کی گنتی میں کوئی IP نہیں رکھا جاتا۔ ووٹوں کی تعداد اور آپ کا اپنا ووٹ آپ کے آلے پر (لوکل اسٹوریج) رکھا جاتا ہے تاکہ سائٹ تیزی سے لوڈ ہو؛ سائٹ ڈیٹا صاف کرنے سے یہ ختم ہو جائے گا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔</p></section>", "privacy": "رازداری کی پالیسی", "terms": "استعمال کی شرائط"}};
-  var BN = {"en": ["Good", "Bad", "Submit", "Channel"], "bn": ["ভালো", "খারাপ", "জমা দিন", "চ্যানেল"], "hi": ["अच्छा", "बुरा", "जमा करें", "चैनल"], "ur": ["اچھا", "برا", "جمع کریں", "چینل"]};
+  var BN = {"en": ["Good", "Bad", "Unknown", "Submit", "Channel"], "bn": ["ভালো", "খারাপ", "অজানা", "জমা দিন", "চ্যানেল"], "hi": ["अच्छा", "बुरा", "अज्ञात", "जमा करें", "चैनल"], "ur": ["اچھا", "برا", "نامعلوم", "جمع کریں", "چینل"]};
   var EXTRA = {
-    en:{motto:"Together, we can help you find jobs.",back:"Back to supplier list",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
-    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",back:"সাপ্লায়ার তালিকায় ফিরুন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
-    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",back:"सप्लायर सूची पर वापस जाएँ",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
-    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",back:"سپلائر فہرست پر واپس جائیں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
+    en:{motto:"Together, we can help you find jobs.",back:"Back to supplier list",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",visitMain:"Visit main page"},
+    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",back:"সাপ্লায়ার তালিকায় ফিরুন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত",visitMain:"মূল পেজে যান"},
+    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",back:"सप्लायर सूची पर वापस जाएँ",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित",visitMain:"मुख्य पेज पर जाएँ"},
+    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",back:"سپلائر فہرست پر واپس جائیں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں",visitMain:"مرکزی صفحے پر جائیں"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
@@ -165,6 +187,7 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("page-title", d.title); set("privacy-link", d.privacy); set("terms-link", d.terms);
   set("motto", x.motto); set("back-label", x.back);
+  set("visit-main-label", x.visitMain);
   set("made-prefix", x.madePrefix); set("made-suffix", x.madeSuffix); set("rights", x.rights);
   document.title = d.title + " — Jubail Supply Info";
   if (lang !== "en") document.getElementById("page-body").innerHTML = d.html;
