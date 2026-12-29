@@ -629,4 +629,5 @@ v3.0.34 | 29-12-2026 09:04 | 78b7c08 | ◆ Restricted text muted
 v3.0.35 | 29-12-2026 10:14 | 993e300 | ◆ New profile photo
 v3.0.36 | 29-12-2026 10:23 | 2f6a0d7 | ◆ Updates show on refresh
 v3.0.37 | 29-12-2026 10:29 | 05cbad6 | ◆ Single supply share page
+v3.0.38 | 29-12-2026 10:39 | (pending) | ◆ Share link permanent ID
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
