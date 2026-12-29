@@ -145,5 +145,6 @@ var BAD = [
   ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00","","b119"],
   ["Fastzone General Contracting Est","Salary delayed 5 months","","","Near Shula Petrol Pump","","","","","2026-12-28T17:11:25.878Z","","b120"],
   ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00","","b121"],
-  ["Techniford Cont. Co.","New office, Looks suspicious","","","Behind Jubail Mall (2nd Floor)","","","","","2026-12-28T17:14:55.237Z","","b122"]
+  ["Techniford Cont. Co.","New office, Looks suspicious","","","Behind Jubail Mall (2nd Floor)","","","","","2026-12-28T17:14:55.237Z","","b122"],
+  ["Ihtimal Company for Gen. Con.","","","","","","","","Prospect Gen. Cont. Est.","2026-12-29T10:22:31.368Z","This supplier changed their name recently, and has negative reports.","g098"]
 ];

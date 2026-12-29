@@ -123,7 +123,6 @@ var GOOD = [
   ["NCC Supply","","","","","","","","","","","g095"],
   ["Business Link BLC","","","","","https://whatsapp.com/channel/0029Vb0Rg5o5PO19q2jWOg27","","","","","","g096"],
   ["Al Ahmadi Requirement","","","","","","","","","","","g097"],
-  ["Ihtimal Cont. Co.","","","","","","","","","","","g098"],
   ["Bahrain Anvil","Affiliated with Asian Innovation","","","","","","trusted","","","","g099"],
   ["World Way","","","","","","","","","","","g100"],
   ["Golden Service","","","","","","","","","","","g101"],
