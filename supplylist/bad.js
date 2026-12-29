@@ -135,6 +135,7 @@ var BAD = [
   ["Asia Allied Industrial Services","10 people didn't get salary - june 2026","","critical","","","","fraud","","2026-12-26T16:45:00+03:00"],
   ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00"],
   ["Green Dot","Rude behaviour with workers","","","","","","","Green Point","2026-12-27T09:34:00+03:00"],
-  ["Fastzone General Contracting Est","Salary delayed up to 5 months","","critical","Near Shula Petrol Pump","","","fraud","","2026-12-28T19:55:09+03:00"],
-  ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00"]
+  ["Fastzone General Contracting Est","Salary delayed 5 months","","","Near Shula Petrol Pump","","","","","2026-12-28T17:11:25.878Z"],
+  ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00"],
+  ["Techniford Cont. Co.","New office, Looks suspicious","","","Behind Jubail Mall (2nd Floor)","","","","","2026-12-28T17:14:55.237Z"]
 ];

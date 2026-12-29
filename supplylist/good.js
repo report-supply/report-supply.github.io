@@ -77,7 +77,7 @@ var GOOD = [
   ["Falcom United","","","","","","","trusted"],
   ["Accel Service",""],
   ["MIS Supply","","","","","","","delay","Manal Industrial Service"],
-  ["Skywalk","Salary delayed 5 months","+966 53 936 2275 / +966 53 916 9879","","","https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V","","delay",["Sky East United General Cont. LTD","Vision Time Cont. Est."]],
+  ["Skywalk","Salary delayed 6 months","+966 53 936 2275 / +966 53 916 9879","","","https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V","","delay",["Sky East United General Cont. LTD","Vision Time Cont. Est."],"2026-12-28T17:16:54.782Z"],
   ["Hassan Al Aithan Cont. Ltd","","+966 13 362 7147","","","https://whatsapp.com/channel/0029Vaojwsa7j6g7no2yqK3n","","delay"],
   ["GCC Supply","","","","","","","trusted"],
   ["JB Global",""],
