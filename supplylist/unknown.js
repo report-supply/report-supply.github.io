@@ -12,5 +12,8 @@ var UNKNOWN = [
 ["Arabian Outlook Gen. Cont.","","","","","","","","","2026-12-29T12:46:11+03:00","","u004"],
 ["Thrive Innovation Contracting","","","","","","","","","2026-12-29T12:46:11+03:00","","u005"],
 ["Aamcon Engineers & Inspectors","","","","","","","","Ahmed Abdullah Masoud Industrial Services Co.","2026-12-29T12:46:11+03:00","","u006"],
-["National Excellence Cont. Est.","","","","","","","","","2026-12-29T14:26:13+03:00","","u007"]
+["National Excellence Cont. Est.","","","","","","","","","2026-12-29T14:26:13+03:00","","u007"],
+["MGcE Supply","","","","Near Saudi Ishara","","","","","2026-12-29T15:01:38+03:00","","u008"],
+["Sharp Solution","","","","","","","","","2026-12-29T15:13:31+03:00","","u009"],
+["MJC Supply","","","","","","","","Manarat Al-Jubail General Contracting Co.","2026-12-29T15:28:53+03:00","","u010"]
 ];

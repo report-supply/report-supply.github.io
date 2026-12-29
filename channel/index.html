@@ -309,9 +309,9 @@ footer.site-footer{margin-top:1rem}
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261229-nav45"></script>
+<script src="../supplylist/good.js?v=20261229-v407"></script>
 <script src="../supplylist/bad.js?v=20261229-v404"></script>
-<script src="../supplylist/unknown.js?v=20261229-v405"></script>
+<script src="../supplylist/unknown.js?v=20261229-v407"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -363,7 +363,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.6";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.7";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -590,7 +590,7 @@ body.nav-open .lang-wrap{z-index:auto}
 </style>
 
 <style>
-/* v4.0.6 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+/* v4.0.7 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
    WhatsApp-green identity, even gaps, framed QR, one clear Join action.
    Header, bottom nav, 13s redirect + progress behaviour unchanged. */
 .card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
@@ -645,49 +645,98 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 @media(prefers-reduced-motion:reduce){.ch-fill,.join{transition:none}}
 </style>
 <script>
-/* v4.0.6 — channel circle (donut) chart: Good/Bad/Unknown comparison
-   with centre total + legend; Trusted/Fraud/Delay stay as small bars. */
+/* v4.0.7 — channel circle (donut) chart: Good/Bad/Unknown comparison
+   with centre total + legend; Trusted/Fraud/Delay stay as small bars.
+   Counts auto-update: code lists merged with live admin data
+   (/suppliers-extra, same merge as home) on load, every 60s while the
+   page is visible, and when the tab becomes visible again — so admin
+   adds/moves/label edits/deletes show without a push or refresh. */
 (function(){
  var box=document.getElementById("ch-chart");if(!box)return;
- var G=window.GOOD||[],B=window.BAD||[],U=window.UNKNOWN||[];
+ var lastSig="";
  function lab(list,name){return list.filter(function(e){return String(e[7]||"").toLowerCase()===name;}).length;}
- var labels=window.__chChartLabels||["Good","Bad","Unknown","Trusted","Fraud","Delay"];
- var seg=[["good",G.length,"#0d7a43"],["bad",B.length,"#d97706"],["unknown",U.length,"#8a95a3"]];
- var total=seg.reduce(function(a,r){return a+r[1];},0)||1;
- var R=52,C=2*Math.PI*R,off=0,svg='';
- seg.forEach(function(r){
-  var len=r[1]/total*C;
-  svg+='<circle class="ch-seg" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+r[2]+'" stroke-width="15"'
-      +' stroke-dasharray="'+Math.max(0,len-2)+' '+(C-len+2)+'" stroke-dashoffset="'+(-off)+'"'
-      +' transform="rotate(-90 60 60)"><title>'+r[1]+'</title></circle>';
-  off+=len;
- });
- var legend=seg.map(function(r,i){
-  var pct=Math.round(r[1]/total*100);
-  return '<div class="ch-leg" data-k="'+r[0]+'"><span class="ch-dot" style="background:'+r[2]+'"></span>'
-       +'<span class="ch-leg-name">'+labels[i]+'</span><b>'+r[1]+'</b><span class="ch-leg-pct">'+pct+'%</span></div>';
- }).join('');
- var bars=[["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]];
- var max=Math.max.apply(null,bars.map(function(r){return r[1];}).concat([1]));
- var barHtml=bars.map(function(r,i){
-  return '<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[i+3]+'</span>'
-       +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
-       +'<b>'+r[1]+'</b></div>';
- }).join('');
- box.innerHTML='<div class="ch-donut-wrap"><div class="ch-donut">'
-   +'<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="color-mix(in srgb,var(--muted) 14%,transparent)" stroke-width="15"/>'+svg+'</svg>'
-   +'<div class="ch-donut-centre"><b>'+total+'</b><span>'+(window.__chTotalLabel||"Supplies")+'</span></div></div>'
-   +'<div class="ch-legend">'+legend+'</div></div>'
-   +'<div class="ch-sep"></div>'+barHtml;
- box.setAttribute("aria-label",labels.join(", ")+": "+seg.concat(bars).map(function(r){return r[1];}).join(", "));
- requestAnimationFrame(function(){requestAnimationFrame(function(){
-  box.classList.add("ch-in");
-  box.querySelectorAll(".ch-fill").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%";});
- });});
+ function render(G,B,U){
+  var labels=window.__chChartLabels||["Good","Bad","Unknown","Trusted","Fraud","Delay"];
+  var seg=[["good",G.length,"#0d7a43"],["bad",B.length,"#d97706"],["unknown",U.length,"#8a95a3"]];
+  var bars=[["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]];
+  var sig=seg.concat(bars).map(function(r){return r[1];}).join("|")+"|"+labels.join("|");
+  if(sig===lastSig)return;
+  lastSig=sig;
+  var total=seg.reduce(function(a,r){return a+r[1];},0)||1;
+  var R=52,C=2*Math.PI*R,off=0,svg='';
+  seg.forEach(function(r){
+   var len=r[1]/total*C;
+   svg+='<circle class="ch-seg" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+r[2]+'" stroke-width="15"'
+       +' stroke-dasharray="'+Math.max(0,len-2)+' '+(C-len+2)+'" stroke-dashoffset="'+(-off)+'"'
+       +' transform="rotate(-90 60 60)"><title>'+r[1]+'</title></circle>';
+   off+=len;
+  });
+  var legend=seg.map(function(r,i){
+   var pct=Math.round(r[1]/total*100);
+   return '<div class="ch-leg" data-k="'+r[0]+'"><span class="ch-dot" style="background:'+r[2]+'"></span>'
+        +'<span class="ch-leg-name">'+labels[i]+'</span><b>'+r[1]+'</b><span class="ch-leg-pct">'+pct+'%</span></div>';
+  }).join('');
+  var max=Math.max.apply(null,bars.map(function(r){return r[1];}).concat([1]));
+  var barHtml=bars.map(function(r,i){
+   return '<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[i+3]+'</span>'
+        +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
+        +'<b>'+r[1]+'</b></div>';
+  }).join('');
+  box.classList.remove("ch-in");
+  box.innerHTML='<div class="ch-donut-wrap"><div class="ch-donut">'
+    +'<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="color-mix(in srgb,var(--muted) 14%,transparent)" stroke-width="15"/>'+svg+'</svg>'
+    +'<div class="ch-donut-centre"><b>'+total+'</b><span>'+(window.__chTotalLabel||"Supplies")+'</span></div></div>'
+    +'<div class="ch-legend">'+legend+'</div></div>'
+    +'<div class="ch-sep"></div>'+barHtml;
+  box.setAttribute("aria-label",labels.join(", ")+": "+seg.concat(bars).map(function(r){return r[1];}).join(", "));
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   box.classList.add("ch-in");
+   box.querySelectorAll(".ch-fill").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%";});
+  });});
+ }
+ function merged(d){
+  var G=(window.GOOD||[]).slice(),B=(window.BAD||[]).slice(),U=(window.UNKNOWN||[]).slice();
+  if(!d)return[G,B,U];
+  function listOf(s){return s==="Bad"?B:s==="Unknown"?U:G;}
+  function toRow(x){
+   var label=x.label?String(x.label).toLowerCase():"";
+   return [x.name,x.description||"",x.section==="Bad"?"":(x.phone||""),
+     label==="fraud"?"critical":"",x.location||"",
+     x.section==="Bad"?"":(x.channel||""),"",label,x.altName||"",x.addedAt||"",x.note||"",x.uid||x.id||""];
+  }
+  (Array.isArray(d.overrides)?d.overrides:[]).forEach(function(o){
+   var list=listOf(o.origSection),i=-1;
+   for(var j=0;j<list.length;j++)
+     if(list[j][0].toLowerCase()===String(o.origName).toLowerCase()){i=j;break;}
+   if(i<0)return;
+   var origId=list[i][11]||"";
+   list.splice(i,1);
+   if(o.deleted||!o.entry)return;
+   var target=listOf(o.entry.section),row=toRow(o.entry);
+   if(!row[11])row[11]=origId;
+   target.splice(Math.min(i,target.length),0,row);
+  });
+  (Array.isArray(d.suppliers)?d.suppliers:[]).forEach(function(x){
+   if(!x||!x.name)return;
+   if(G.concat(B,U).some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase();}))return;
+   listOf(x.section).push(toRow(x));
+  });
+  return[G,B,U];
+ }
+ function refresh(){
+  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra",{cache:"no-store"})
+   .then(function(r){return r.ok?r.json():null;})
+   .then(function(d){if(d){var m=merged(d);render(m[0],m[1],m[2]);}})
+   .catch(function(){});
+ }
+ render(window.GOOD||[],window.BAD||[],window.UNKNOWN||[]);
+ refresh();
+ setInterval(function(){if(!document.hidden)refresh();},60000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
 })();
 </script>
 <style>
-/* v4.0.6 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
+/* v4.0.7 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
    Only the container box (chart + WhatsApp channel) + bottom navbar.
    Mobile fits one screen, no scroll; compact on short screens. */
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -724,7 +773,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 @media(max-width:359px){.wrap{padding:8px 8px 6px}.card{padding:10px 10px 9px}}
 </style>
 <style>
-/* v4.0.6 — circle chart + no progress bar / no auto-forward (Muaz). */
+/* v4.0.7 — circle chart + no progress bar / no auto-forward (Muaz). */
 .ch-donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px;direction:ltr}
 .ch-donut{position:relative;flex:none;width:132px;height:132px}
 .ch-donut svg{display:block;width:100%;height:100%}
