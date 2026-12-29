@@ -139,10 +139,13 @@ try{
 </div>
 </header>
 <main class="card">
+<span class="ch-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-pill-label">WhatsApp Channel</span></span>
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
+<div class="ch-chart" id="ch-chart" role="img" aria-label="Supplier list chart"></div>
 <div class="qr-box"><img src="../channel-qr.svg?v=3011" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
+<div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
 <div class="ch-progress" aria-hidden="true"><span class="ch-progress-bar" id="ch-progress-bar"></span><span class="ch-progress-pct" id="ch-progress-pct">0%</span></div>
 </main>
@@ -215,17 +218,17 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
     }
   }
   var I18N = {
-    en:{motto:"Together, we can help you find jobs.",title:"JUBAIL SUPPLY INFO [WEB]",lede:"More information about suppliers? Join us.",scan:"Scan the QR code to join",join:"Join WhatsApp Channel",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
-    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"সাপ্লায়ার সম্পর্কে আরও তথ্য চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",join:"WhatsApp চ্যানেলে যোগ দিন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
-    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"सप्लायर के बारे में और जानकारी चाहिए? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",join:"WhatsApp चैनल से जुड़ें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
-    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"JUBAIL SUPPLY INFO [WEB]",lede:"سپلائر کے بارے میں مزید معلومات چاہیے؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",join:"WhatsApp چینل میں شامل ہوں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
+    en:{motto:"Together, we can help you find jobs.",title:"JUBAIL SUPPLY INFO [WEB]",lede:"More information about suppliers? Join us.",scan:"Scan the QR code to join",pill:"WhatsApp Channel",or:"or",chart:["Good","Bad","Unknown","Trusted","Fraud","Delay"],join:"Join WhatsApp Channel",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
+    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"সাপ্লায়ার সম্পর্কে আরও তথ্য চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",pill:"WhatsApp চ্যানেল",or:"অথবা",chart:["ভালো","খারাপ","অজানা","বিশ্বস্ত","প্রতারণা","বিলম্ব"],join:"WhatsApp চ্যানেলে যোগ দিন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
+    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"सप्लायर के बारे में और जानकारी चाहिए? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",pill:"WhatsApp चैनल",or:"या",chart:["अच्छा","बुरा","अज्ञात","भरोसेमंद","धोखा","देरी"],join:"WhatsApp चैनल से जुड़ें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
+    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"JUBAIL SUPPLY INFO [WEB]",lede:"سپلائر کے بارے میں مزید معلومات چاہیے؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",pill:"WhatsApp چینل",or:"یا",chart:["اچھا","برا","نامعلوم","قابلِ اعتماد","دھوکا","تاخیر"],join:"WhatsApp چینل میں شامل ہوں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
   var t = I18N[lang] || I18N.en;
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
-  set("ch-scan", t.scan); set("ch-join-label", t.join);
+  set("ch-scan", t.scan); set("ch-join-label", t.join); set("ch-pill-label", t.pill); set("ch-or-label", t.or); window.__chChartLabels=t.chart;
   /* stay 13 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
      Pauses while the tab is hidden. Countdown progress bar below the
      Join button (Muaz 28 Dec 2026); no redirect text / stay button. */
@@ -421,7 +424,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.2";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.3";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -646,5 +649,88 @@ body.nav-open .brand h1,body.nav-open .brand .motto,body.nav-open .brand .meta{f
 body.nav-open .lang-wrap{z-index:auto}
 @media (prefers-reduced-motion:reduce){.brand h1,.brand .motto,.brand .meta{transition:none}}
 </style>
+
+<style>
+/* v4.0.3 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+   WhatsApp-green identity, even gaps, framed QR, one clear Join action.
+   Header, bottom nav, 13s redirect + progress behaviour unchanged. */
+.card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--good) 7%,var(--surface)) 0,var(--surface) 180px);
+ box-shadow:0 2px 6px rgba(16,24,40,.06),0 14px 34px rgba(16,24,40,.11)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+ background:linear-gradient(90deg,#128c7e,#25d366 55%,#128c7e)}
+.ch-pill{align-self:center;display:inline-flex;align-items:center;gap:.38rem;margin-top:2px;
+ padding:.3rem .7rem;border-radius:999px;background:color-mix(in srgb,#25d366 16%,transparent);
+ border:1px solid color-mix(in srgb,#128c7e 35%,transparent);color:var(--good-ink,#0a5c33);
+ font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+html[data-theme="dark"] .ch-pill{color:#5fd598}
+.ch-pill svg{width:14px;height:14px}
+.card h2{margin-top:12px;font-size:1.28rem;letter-spacing:.01em}
+.lede{margin:7px auto 0;font-size:.93rem;line-height:1.55}
+/* supplier chart: compact horizontal bars, counts from the live lists */
+.ch-chart{margin:16px auto 2px;width:100%;max-width:26rem;text-align:start;
+ padding:13px 14px 11px;border:1px solid var(--line);border-radius:12px;
+ background:color-mix(in srgb,var(--surface) 88%,var(--bg))}
+.ch-row{display:grid;grid-template-columns:4.6rem 1fr 2rem;align-items:center;gap:.55rem;
+ padding:.24rem 0;font-size:.78rem;font-weight:700;color:var(--muted)}
+.ch-row b{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink);text-align:end;font-variant-numeric:tabular-nums}
+.ch-track{height:8px;border-radius:99px;background:color-mix(in srgb,var(--muted) 16%,transparent);overflow:hidden}
+.ch-fill{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.ch-row[data-k="good"] .ch-fill{background:#0d7a43}
+.ch-row[data-k="bad"] .ch-fill{background:#d97706}
+.ch-row[data-k="unknown"] .ch-fill{background:#8a95a3}
+.ch-row[data-k="trusted"] .ch-fill{background:#1d6fe0}
+.ch-row[data-k="fraud"] .ch-fill{background:#dc2626}
+.ch-row[data-k="delay"] .ch-fill{background:#eab308}
+.ch-sep{height:1px;margin:.45rem 0;background:var(--line)}
+.qr-box{position:relative;margin:16px auto 0;padding:13px;border-radius:16px;border:1px solid var(--line);
+ background:#fff;box-shadow:0 8px 24px rgba(16,24,40,.12)}
+.qr-box img{width:min(208px,60vw);border-radius:6px}
+.scan{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:11px 0 0;
+ font-size:.84rem;font-weight:700;color:var(--muted)}
+.ch-or{display:flex;align-items:center;gap:.7rem;margin:14px 2px 0;color:var(--faint);
+ font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ch-or::before,.ch-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.join{margin-top:14px;padding:14px 16px;border-radius:12px;gap:.55rem;font-size:1rem;
+ background:linear-gradient(180deg,#1eb85c,#128c7e);color:#fff;
+ box-shadow:0 8px 20px rgba(18,140,126,.35),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:filter .2s ease,transform .15s ease,box-shadow .2s ease}
+.join:hover{filter:brightness(1.06)}
+.join:active{transform:scale(.985);box-shadow:0 4px 12px rgba(18,140,126,.32)}
+.join:focus-visible{outline:3px solid color-mix(in srgb,#25d366 55%,transparent);outline-offset:2px}
+.join svg{width:20px;height:20px}
+.ch-progress{margin-top:12px;height:14px;border-radius:99px}
+.ch-progress-bar{border-radius:99px;background:linear-gradient(90deg,#128c7e,#25d366)}
+@media(min-width:768px){.card{padding:26px 28px 22px}.qr-box img{width:232px}.join{padding:15px 16px}}
+@media(max-width:359px){.card{padding:18px 13px 15px}.qr-box{padding:10px}.qr-box img{width:min(176px,58vw)}
+ .ch-row{grid-template-columns:4rem 1fr 1.8rem;font-size:.74rem}.ch-chart{padding:11px 11px 9px}}
+@media(max-height:700px){.qr-box img{width:min(172px,54vw)}.card{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){.ch-fill,.join{transition:none}}
+</style>
+<script>
+/* v4.0.3 — channel supplier chart from the code lists (Good/Bad/Unknown
+   totals + Trusted/Fraud/Delay label counts). */
+(function(){
+ var box=document.getElementById("ch-chart");if(!box)return;
+ var G=window.GOOD||[],B=window.BAD||[],U=window.UNKNOWN||[];
+ function lab(list,name){return list.filter(function(e){return String(e[7]||"").toLowerCase()===name;}).length;}
+ var rows=[["good",G.length],["bad",B.length],["unknown",U.length],null,
+           ["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]];
+ var labels=window.__chChartLabels||["Good","Bad","Unknown","Trusted","Fraud","Delay"];
+ var max=Math.max.apply(null,rows.filter(Boolean).map(function(r){return r[1];}).concat([1]));
+ var li=0,html="";
+ rows.forEach(function(r){
+  if(!r){html+='<div class="ch-sep"></div>';return;}
+  html+='<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[li++]+'</span>'
+       +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
+       +'<b>'+r[1]+'</b></div>';
+ });
+ box.innerHTML=html;
+ box.setAttribute("aria-label",labels.join(", ")+": "+rows.filter(Boolean).map(function(r){return r[1];}).join(", "));
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  box.querySelectorAll(".ch-fill").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%";});
+ });});
+})();
+</script>
 </body>
 </html>
