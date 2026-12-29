@@ -153,7 +153,7 @@ function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.get
 function set(i,anim){if(i<0){pill.style.opacity='0';return}pill.style.opacity='1';paint(i);if(!anim||reduced){pill.style.transition='none';move(i);void pill.offsetWidth;pill.style.transition=''}else{move(i)}try{sessionStorage.setItem('jubail-bn-prev',String(i))}catch(e){}}
 var start=cur();set(start,false);
 if(document.body.getAttribute('data-tab')&&window.MutationObserver){new MutationObserver(function(){set(cur(),true)}).observe(document.body,{attributes:true,attributeFilter:['data-tab']})}
-items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagName==='BUTTON'){set(i,true);return}if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;if(i===cur()||reduced){set(i,false);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}return}e.preventDefault();set(i,true);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}var href=el.href;setTimeout(function(){location.href=href},300)})});
+items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagName==='BUTTON'){set(i,true);return}if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;if(i===cur()){location.reload();return}if(reduced){set(i,false);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}return}e.preventDefault();set(i,true);try{sessionStorage.setItem('jubail-nav-switch','1')}catch(e){}var href=el.href;setTimeout(function(){location.href=href},300)})});
 })();</script>
 
 <script>(function(){var L={en:['Good','Bad','Unknown','Submit','Channel'],bn:['ভালো','খারাপ','অজানা','জমা দিন','চ্যানেল'],hi:['अच्छा','बुरा','जमा करें','चैनल'],ur:['اچھا','برا','جمع کریں','چینل']};var l='en';try{l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang')||'en';}catch(e){}var a=L[l]||L.en;['bn-good-label','bn-bad-label','bn-unknown-label','bn-submit-label','bn-channel-label'].forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=a[i];});})();</script>
@@ -363,7 +363,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.5";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.6";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -590,7 +590,7 @@ body.nav-open .lang-wrap{z-index:auto}
 </style>
 
 <style>
-/* v4.0.5 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+/* v4.0.6 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
    WhatsApp-green identity, even gaps, framed QR, one clear Join action.
    Header, bottom nav, 13s redirect + progress behaviour unchanged. */
 .card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
@@ -645,7 +645,7 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 @media(prefers-reduced-motion:reduce){.ch-fill,.join{transition:none}}
 </style>
 <script>
-/* v4.0.5 — channel circle (donut) chart: Good/Bad/Unknown comparison
+/* v4.0.6 — channel circle (donut) chart: Good/Bad/Unknown comparison
    with centre total + legend; Trusted/Fraud/Delay stay as small bars. */
 (function(){
  var box=document.getElementById("ch-chart");if(!box)return;
@@ -687,14 +687,14 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 })();
 </script>
 <style>
-/* v4.0.5 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
+/* v4.0.6 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
    Only the container box (chart + WhatsApp channel) + bottom navbar.
    Mobile fits one screen, no scroll; compact on short screens. */
 body{min-height:100dvh;display:flex;flex-direction:column}
 .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding:14px 12px 18px}
 .card{margin-top:0;min-height:0}
 @media(max-width:767px){
- body{height:100dvh;overflow:hidden;padding-bottom:calc(4.05rem + env(safe-area-inset-bottom,0px))}
+ body{min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto;touch-action:pan-y;padding-bottom:calc(4.05rem + env(safe-area-inset-bottom,0px))}
  .wrap{padding:10px 10px 8px;min-height:0}
  .card{padding:14px 14px 12px;max-height:100%;overflow:hidden}
  .ch-pill{font-size:.66rem;padding:.24rem .6rem}
@@ -724,7 +724,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 @media(max-width:359px){.wrap{padding:8px 8px 6px}.card{padding:10px 10px 9px}}
 </style>
 <style>
-/* v4.0.5 — circle chart + no progress bar / no auto-forward (Muaz). */
+/* v4.0.6 — circle chart + no progress bar / no auto-forward (Muaz). */
 .ch-donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px;direction:ltr}
 .ch-donut{position:relative;flex:none;width:132px;height:132px}
 .ch-donut svg{display:block;width:100%;height:100%}
