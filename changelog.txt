@@ -655,5 +655,5 @@ v4.0.8   | 29-12-2026 16:13 | 91aca62 | ◆ Submit Good/Unknown/Bad type
 v4.0.9   | 29-12-2026 18:35 | 66f76c7 | ◆ Email retry, report edit-submit
 v4.0.10  | 29-12-2026 18:41 | 119e415 | ◆ Channel label marks like home
 v4.0.11  | 29-12-2026 19:32 | bd07ff2 | ◆ Unknown vote preview on rows
-v4.0.12  | 29-12-2026 20:22 | (pending) | ◆ Fana Al Jubail moved to Good
+v4.0.12  | 29-12-2026 20:22 | fb61ca5 | ◆ Fana Al Jubail moved to Good
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
