@@ -154,7 +154,7 @@ try{
 </section>
 
 <section class="card" id="report-inbox"><h2>Report inbox <span class="tag pending" id="inbox-count">–</span></h2>
-<p class="sub">New reports from the website land here and in your email. Approve adds the supplier live immediately. Reports from before this inbox existed are only in email.</p>
+<p class="sub">New reports from the website land here and in your email. Approve & add is quick; Edit & submit opens the full editor so you can fix every field before it goes live. Reports from before this inbox existed are only in email.</p>
 <p class="form-msg" id="inbox-msg"></p>
 <div id="inbox-list"><p class="sub">Loading…</p></div>
 <button id="inbox-clear" class="btn secondary" type="button">Clear approved / rejected</button></section>
@@ -187,10 +187,10 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.0.8</a></p></footer>
-<script src="../supplylist/good.js?v=20261229-v407"></script>
-<script src="../supplylist/bad.js?v=20261229-v408"></script>
-<script src="../supplylist/unknown.js?v=20261229-v408"></script>
+<p><a href="../changelog.txt" id="version">v4.0.9</a></p></footer>
+<script src="../supplylist/good.js?v=20261229-v409"></script>
+<script src="../supplylist/bad.js?v=20261229-v409"></script>
+<script src="../supplylist/unknown.js?v=20261229-v409"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -258,7 +258,7 @@ function field(label,value,attrs){
 function buildEditor(x){
  var vc=x?(voteCounts[voteKey(x)]||{like:0,dislike:0}):{like:0,dislike:0};
  var ed=document.createElement("div");ed.className="editor";
- ed.innerHTML="<h3>"+(x?"Edit — "+esc(x.name):"Add supplier")+"</h3>"
+ ed.innerHTML="<h3>"+(x&&x.src==="report"?"Edit reported supply — "+esc(x.name):x?"Edit — "+esc(x.name):"Add supplier")+"</h3>"
   +field("Name (exact)",x?x.name:"","name")
   +'<div class="grid2"><div><label>Section</label><select data-f="section">'
   +["Good","Bad","Unknown"].map(function(sec){return "<option"+((x?x.section:tab)===sec?" selected":"")+">"+sec+"</option>"}).join("")
@@ -276,12 +276,13 @@ function buildEditor(x){
   +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Vote for Bad count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
   +'<label class="dot-toggle"><input type="checkbox" data-f="redDot"'+(!x||dotOn(x)?" checked":"")+'><span class="dot-ico"></span><span>Red dot (new supply)<small>On: red dot shows on website for 24 hours. Off: no dot.</small></span></label>'
   +'<p class="form-msg"></p>'
-  +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x?"Save changes":"Add supplier")+'</button>'
+  +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x&&x.src==="report"?"Submit to list":x?"Save changes":"Add supplier")+'</button>'
   +'<button class="btn secondary" data-a="cancel" type="button">Cancel</button>'
   +(x&&x.src==="main"&&x.edited?'<button class="btn secondary wide" data-a="restore" type="button">Restore original</button>':"")
-  +(x?'<button class="btn danger wide" data-a="delete" type="button">Delete supplier</button>':"")
+  +(x&&x.src!=="report"?'<button class="btn danger wide" data-a="delete" type="button">Delete supplier</button>':"")
   +"</div>";
  ed.querySelector('[data-a="cancel"]').onclick=function(){
+  if(x&&x.src==="report"){openReportId=null;renderInbox();return}
   if(x)openKey=null;else addOpen=false;
   renderList();
  };
@@ -374,7 +375,36 @@ async function saveFrom(ed,editing){
    if(editing&&rowKey(x)===rowKey(editing))return false;
    return x.name.toLowerCase()===body.name.toLowerCase();
  });
- if(dup){setMsg(ed,"A supplier with this name already exists.",false);return}
+ if(dup&&!(editing&&editing.src==="report")){setMsg(ed,"A supplier with this name already exists.",false);return}
+ if(editing&&editing.src==="report"){
+  /* Reported supply: Muaz edited every field, now submit to list.
+     Already listed -> update that supplier in place, then close
+     the report. New -> approve with the edited entry. */
+  var existing=all.find(function(x){return x.name.toLowerCase()===body.name.toLowerCase()});
+  if(existing&&!confirm(body.name+" is already in the "+existing.section+" list. Submit will update that supplier with these edited details. Continue?"))return;
+  try{
+   if(existing){
+    var saved=existing.src==="extra"
+     ?await post(Object.assign({action:"update",id:existing.id},body,{uid:existing.uid||body.uid}),"Updated: "+body.name,ed)
+     :await post(Object.assign({action:"override",origSection:existing.origSection,origName:existing.origName},body,{uid:existing.uid||body.uid}),"Updated: "+body.name,ed);
+    if(!saved)return;
+    var out1=await api("/admin/reports",{method:"POST",body:JSON.stringify({action:"mark-approved",id:editing.reportId})});
+    reports=out1.reports||reports;
+   }else{
+    var out2=await api("/admin/reports",{method:"POST",body:JSON.stringify({action:"approve",id:editing.reportId,entry:body})});
+    reports=out2.reports||reports;extra=out2.suppliers||extra;
+   }
+  }catch(e){setMsg(ed,"Submit failed: "+e.message,false);return}
+  var like2=Math.max(0,parseInt(v("like"),10)||0),dislike2=Math.max(0,parseInt(v("dislike"),10)||0);
+  if(like2||dislike2){
+   try{await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section.toLowerCase(),name:body.name,like:like2,dislike:dislike2})});
+   voteCounts[body.section+"|"+body.name]={like:like2,dislike:dislike2};}catch(e){}
+  }
+  openReportId=null;tab=body.section;syncPills();
+  await loadVotes();renderList();renderInbox();renderDuplicates();refreshStats();
+  setInboxMsg((existing?"Updated ":"Submitted ")+body.name+" ("+body.section+"). It is live now.",true);
+  return;
+ }
  var ok;
  if(!editing)ok=await post(Object.assign({action:"add"},body),"Added: "+body.name+" ("+body.section+"). It is live now.",ed);
  else if(editing.src==="extra")ok=await post(Object.assign({action:"update",id:editing.id},body),"Saved: "+body.name+". It is live now.",ed);
@@ -397,7 +427,7 @@ async function saveFrom(ed,editing){
  setMsg(null,"Saved: "+body.name+". It is live now.",true);
 }
 /* --- Report inbox --- */
-var reports=[];
+var reports=[],openReportId=null;
 function ksaTime(iso){
  try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(iso))}catch(e){return iso||""}
 }
@@ -446,8 +476,21 @@ function renderInbox(){
    };
    var rb=document.createElement("button");rb.className="btn secondary small";rb.type="button";rb.textContent="Reject";
    rb.onclick=function(){inboxAction({action:"reject",id:r.id},"Rejected: "+r.name)};
-   if(section!=="Unknown")act.appendChild(sel);act.appendChild(lab);act.appendChild(ab);act.appendChild(rb);
+   var eb2=document.createElement("button");eb2.className="btn secondary small";eb2.type="button";
+   eb2.textContent=openReportId===r.id?"Close editor":"Edit & submit";
+   eb2.onclick=function(){openReportId=openReportId===r.id?null:r.id;renderInbox()};
+   if(section!=="Unknown")act.appendChild(sel);act.appendChild(lab);act.appendChild(ab);act.appendChild(eb2);act.appendChild(rb);
    d.appendChild(act);
+   if(openReportId===r.id){
+    /* Full editor prefilled from the report: message goes to Note
+       (editable), location/channel carried over. Nothing is
+       submitted until Muaz taps Submit to list. */
+    d.appendChild(buildEditor({src:"report",reportId:r.id,name:r.name,section:section,
+     label:section==="Unknown"?"":defaultLabel(r),description:"",
+     phone:"",location:r.location&&r.location!=="Not provided"?r.location:"",
+     channel:r.channel&&r.channel!=="Not provided"?r.channel:"",
+     altName:"",note:r.message||"",addedAt:new Date().toISOString(),uid:""}));
+   }
   }else{
    var act2=document.createElement("div");act2.className="actions";
    var db=document.createElement("button");db.className="btn secondary small";db.type="button";db.textContent="Delete";

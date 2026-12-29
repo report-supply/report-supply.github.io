@@ -126,7 +126,7 @@ var BAD = [
   ["Red Allied International","Salary delayed","","","","","","","","","","b100"],
   ["Arab Planet Cont. Co. LLC","Many negative reports","","critical","","","","fraud","","","","b101"],
   ["Source Experts Con. Co.","","","","","","","","","","","b102"],
-  ["Blue Lines","","","","","","","","","","","b103"],
+  ["Blue Lines","Salary delay","","","","","","","","","","b103"],
   ["EYC - ESHRAQA Supply","","","critical","","","","fraud","","","","b104"],
   ["SUMOUO Supply","Many negative reports","","critical","","","","fraud","Al-Tanfeethe Cont. Co.","","","b105"],
   ["Moana Al Arabia","Salary delayed · Payment issues","","","","","","","","","","b106"],
