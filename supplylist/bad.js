@@ -147,5 +147,7 @@ var BAD = [
   ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00","","b121"],
   ["Techniford Cont. Co.","New office, Looks suspicious","","","Behind Jubail Mall (2nd Floor)","","","","","2026-12-28T17:14:55.237Z","","b122"],
   ["Ihtimal Company for Gen. Con.","","","","","","","","Prospect Gen. Cont. Est.","2026-12-29T10:22:31.368Z","This supplier changed their name recently, and has negative reports.","g098"],
-  ["ARMS Arabia Trading Est.","Salary delayed too much","","critical","Near Saudi Ishara","","","fraud","","2026-12-29T11:18:24.423Z","","b123"]
+  ["ARMS Arabia Trading Est.","Salary delayed too much","","critical","Near Saudi Ishara","","","fraud","","2026-12-29T11:18:24.423Z","","b123"],
+  ["Fanar Al Shamal General Cont. EST","Massive negative reports","","critical","","","","fraud","FGC Supply","2026-12-29T12:39:33.736Z","They collect colour documents and pretend to reject them after 5–6 days. They don't actually have any demands; they're just scamming people.","b124"],
+  ["Zahra Arabia Thuimer Contracting Co.","Massive negative reports/Rude behavior","","critical","","","","fraud","","2026-12-29T13:06:25.302Z","Someone didn't receive 2 salaries from this supplier. This supplier will not respond to calls. This supplier blocks anyone who raises salary issues during the job period. This is a fraud company, don't ever join. Someone had 4 pending salaries, but recovered 2 during their job period by going on strike. However, they lost their 2 salaries. It's very painful.","b125"]
 ];

@@ -15,5 +15,6 @@ var UNKNOWN = [
 ["National Excellence Cont. Est.","","","","","","","","","2026-12-29T14:26:13+03:00","","u007"],
 ["MGcE Supply","","","","Near Saudi Ishara","","","","","2026-12-29T15:01:38+03:00","","u008"],
 ["Sharp Solution","","","","","","","","","2026-12-29T15:13:31+03:00","","u009"],
-["MJC Supply","","","","","","","","Manarat Al-Jubail General Contracting Co.","2026-12-29T15:28:53+03:00","","u010"]
+["MJC Supply","","","","","","","","Manarat Al-Jubail General Contracting Co.","2026-12-29T15:28:53+03:00","","u010"],
+["Ruz Al- Balad General Cont. Est","","","","","","","","R.A.B. Supply","2026-12-29T12:48:59.415Z","","u011"]
 ];

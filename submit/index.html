@@ -161,16 +161,17 @@ html.no-page-anim .wrap,html.no-page-anim .card,html.no-page-anim .chip{animatio
 window.updateBrowserThemeColor = function(tab){
   var meta = document.getElementById("theme-color-meta");
   if(!meta) return;
+  var unknown = tab === "unknown" || (document.body && document.body.classList.contains("unknown"));
   var bad = tab === "bad" ||
     (document.body && (document.body.dataset.tab === "bad" ||
                        document.body.classList.contains("bad")));
   var dark = document.documentElement.dataset.theme === "dark";
   meta.setAttribute("content",
-    bad ? (dark ? "#5c2e06" : "#b45309")
+    unknown ? (dark ? "#374151" : "#6b7280") : bad ? (dark ? "#5c2e06" : "#b45309")
         : (dark ? "#0a3d24" : "#0d7a43"));
 };
 window.updateBrowserThemeColor(
-  /[?&](?:type|tab)=bad\b/i.test(location.search) ? "bad" : "good");
+  /[?&](?:type|tab)=unknown\b/i.test(location.search) ? "unknown" : /[?&](?:type|tab)=bad\b/i.test(location.search) ? "bad" : "good");
 try{
   new MutationObserver(function(){ window.updateBrowserThemeColor(); })
     .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
@@ -190,6 +191,28 @@ try{
 @media(min-width:768px){.wrap{max-width:640px;padding:0 24px 32px}.card{padding:20px 22px}.brand{width:min(860px,100vw);padding-top:4.4rem}}
 @media(max-width:479px){.brand{padding-top:3.4rem}}
 @media(max-width:359px){.wrap{padding:0 8px 18px}.card{padding:10px 11px}.brand{padding:3.2rem .65rem .2rem}}
+</style>
+<style>/* v4.0.8 — three supply types Good/Unknown/Bad (Muaz 29 Dec 2026) */
+:root{--unknown:#6b7280;--unknown-bg:#e5e7eb}
+html[data-theme="dark"]{--unknown:#9ca3af;--unknown-bg:#262c36}
+.pills::before{width:calc((100% - 8px)/3)}
+body.unknown .pills::before{transform:translateX(100%);background:#6b7280}
+body.bad .pills::before{transform:translateX(200%);background:var(--bad)}
+html[dir="rtl"] body.unknown .pills::before{transform:translateX(-100%)}
+html[dir="rtl"] body.bad .pills::before{transform:translateX(-200%)}
+.pill{padding:9px 4px;font-size:.84rem;white-space:nowrap}
+.chip.selected.unknown{background:var(--unknown-bg);border-color:var(--unknown);color:var(--unknown)}
+body.unknown input:focus,body.unknown textarea:focus{border-color:var(--unknown);box-shadow:0 0 0 3px var(--unknown-bg)}
+body.unknown .submit{background:#6b7280}
+body.unknown .brand h1 .jubail{color:#6b7280}
+body.unknown .popup{border-top-color:#6b7280}
+body.unknown .popup button{background:#6b7280}
+body.unknown .popup:not(.error):not(.privacy){border-top-color:#6b7280}
+body.unknown .popup:not(.error):not(.privacy) .check circle,body.unknown .popup:not(.error):not(.privacy) .check path{stroke:#6b7280}
+body.unknown .popup:not(.error):not(.privacy) button{background:#6b7280}
+body.unknown{--accent:#6b7280;--accent-bg:#e5e7eb;--accent-ink:#374151}
+html[data-theme="dark"] body.unknown{--accent:#9ca3af;--accent-bg:#262c36;--accent-ink:#d1d5db}
+@media(max-width:359px){.pill{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -228,7 +251,7 @@ try{
 <form id="form">
 <input type="text" id="honeypot" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label id="label-type">Supplier type</label>
-<div class="pills"><button type="button" class="pill good active" data-type="Good" id="pill-good">Good</button><button type="button" class="pill bad" data-type="Bad / Fraud" id="pill-bad">Bad / Fraud</button></div>
+<div class="pills"><button type="button" class="pill good active" data-type="Good" id="pill-good">Good</button><button type="button" class="pill unknown" data-type="Unknown" id="pill-unknown">Unknown</button><button type="button" class="pill bad" data-type="Bad / Fraud" id="pill-bad">Bad / Fraud</button></div>
 <label><span id="label-reason">Reason</span> <span class="optional" id="label-optional">(optional, choose any)</span></label>
 <div class="chips" id="chips"></div>
 <label for="name" id="label-name">Supply name:</label><input id="name" required autocomplete="off" placeholder="ABC Industrial Cont. Co.">
@@ -254,7 +277,7 @@ function updateYear(){var y=document.getElementById('year');if(y)y.textContent=f
    also accepts the artifact copy's "jubail-supply-lang") */
 var I18N={
  en:{titleReport:'Report',titleRest:'Supply Info',docTitle:'Report Supply Info',motto:'Together, we can help you find jobs.',
-  lede:'Report a supply. Share your experience so far.',type:'Supplier type',good:'Good',bad:'Bad / Fraud',
+  lede:'Report a supply. Share your experience so far.',type:'Supplier type',good:'Good',unknown:'Unknown',bad:'Bad / Fraud',
   reason:'Reason',optional:'(optional, choose any)',name:'Supply name:',message:'Information / issue details:',location:'Location:',channelLink:'Channel link:',optionalShort:'(optional)',locationPh:'Map link / Road address',channelErrorTitle:'Channel link must be a link',channelErrorText:'Please paste a valid channel link starting with https:// — or leave the Channel link box empty.',
   placeholder:'Write your issue in detail. What is the problem or praise? How long you\'re NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?',
   submit:'Submit report',submitting:'Submitting…',madePrefix:'Made with',madeSuffix:'from Bangladesh',
@@ -265,9 +288,9 @@ var I18N={
   errorTitle:'Could not submit',errorText:'Something went wrong. Please check your details and try again.',
   networkText:'Network problem. Please try again, or report on WhatsApp from the main page.',
   duplicateTitle:'Already submitted',duplicateText:'You already sent this same report. Please wait 24 hours before sending it again.',rateText:'You can send 1 report per 2 minutes. Please try again later.',
-  reasons:{'Trusted Supply':'Trusted Supply','Payment on-time':'Payment on-time','Good Reputation':'Good Reputation','Payment issues':'Payment issues','Salary Delay':'Salary Delay','Fake Job Offer':'Fake Job Offer'}},
+  reasons:{'Trusted Supply':'Trusted Supply','Payment on-time':'Payment on-time','Good Reputation':'Good Reputation','Payment issues':'Payment issues','Salary Delay':'Salary Delay','Fake Job Offer':'Fake Job Offer','Not sure':'Not sure','Need information':'Need information','Mixed experience':'Mixed experience'}},
  bn:{titleReport:'রিপোর্ট',titleRest:'সাপ্লাই তথ্য',docTitle:'সাপ্লাই তথ্য রিপোর্ট করুন',motto:'একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।',
-  lede:'একটি সাপ্লাই রিপোর্ট করুন। এখন পর্যন্ত আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',bad:'খারাপ / প্রতারক',
+  lede:'একটি সাপ্লাই রিপোর্ট করুন। এখন পর্যন্ত আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',unknown:'অজানা',bad:'খারাপ / প্রতারক',
   reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম:',message:'তথ্য / সমস্যার বিবরণ:',location:'লোকেশন:',channelLink:'চ্যানেল লিংক:',optionalShort:'(ঐচ্ছিক)',locationPh:'ম্যাপ লিংক / রাস্তার ঠিকানা',channelErrorTitle:'চ্যানেল লিংক অবশ্যই লিংক হতে হবে',channelErrorText:'অনুগ্রহ করে https:// দিয়ে শুরু হওয়া সঠিক চ্যানেল লিংক দিন — অথবা চ্যানেল লিংক বক্সটি খালি রাখুন।',
   placeholder:'আপনার সমস্যা বিস্তারিত লিখুন। সমস্যা বা প্রশংসা কী? কতদিন ধরে আপনি বেতন পাচ্ছেন না? কোনো খারাপ আচরণ আছে কি, অফিস বন্ধ কি, নাকি অন্য কোনো সমস্যা আছে?',
   submit:'রিপোর্ট জমা দিন',submitting:'জমা হচ্ছে…',madePrefix:'বাংলাদেশ থেকে',madeSuffix:'দিয়ে তৈরি',
@@ -278,9 +301,9 @@ var I18N={
   errorTitle:'জমা দেওয়া যায়নি',errorText:'কিছু ভুল হয়েছে। অনুগ্রহ করে আপনার তথ্য যাচাই করে আবার চেষ্টা করুন।',
   networkText:'নেটওয়ার্ক সমস্যা। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা মূল পেজ থেকে WhatsApp-এ রিপোর্ট করুন।',
   duplicateTitle:'ইতিমধ্যে জমা হয়েছে',duplicateText:'আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।',rateText:'প্রতি ২ মিনিটে ১টি রিপোর্ট পাঠাতে পারবেন। অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
-  reasons:{'Trusted Supply':'বিশ্বস্ত সাপ্লাই','Payment on-time':'সময়মতো পেমেন্ট','Good Reputation':'ভালো সুনাম','Payment issues':'পেমেন্ট সমস্যা','Salary Delay':'বেতন দেরি','Fake Job Offer':'ভুয়া চাকরির অফার'}},
+  reasons:{'Trusted Supply':'বিশ্বস্ত সাপ্লাই','Payment on-time':'সময়মতো পেমেন্ট','Good Reputation':'ভালো সুনাম','Payment issues':'পেমেন্ট সমস্যা','Salary Delay':'বেতন দেরি','Fake Job Offer':'ভুয়া চাকরির অফার','Not sure':'নিশ্চিত নই','Need information':'তথ্য দরকার','Mixed experience':'মিশ্র অভিজ্ঞতা'}},
  hi:{titleReport:'रिपोर्ट',titleRest:'सप्लाई जानकारी',docTitle:'सप्लाई जानकारी रिपोर्ट करें',motto:'मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।',
-  lede:'एक सप्लाई रिपोर्ट करें। अब तक का अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',bad:'बुरा / धोखेबाज़',
+  lede:'एक सप्लाई रिपोर्ट करें। अब तक का अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',unknown:'अज्ञात',bad:'बुरा / धोखेबाज़',
   reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम:',message:'जानकारी / समस्या का विवरण:',location:'लोकेशन:',channelLink:'चैनल लिंक:',optionalShort:'(वैकल्पिक)',locationPh:'मैप लिंक / सड़क का पता',channelErrorTitle:'चैनल लिंक एक लिंक होना चाहिए',channelErrorText:'कृपया https:// से शुरू होने वाला सही चैनल लिंक डालें — या चैनल लिंक बॉक्स खाली छोड़ दें।',
   placeholder:'अपनी समस्या विस्तार से लिखें। समस्या या प्रशंसा क्या है? कितने समय से आपको वेतन नहीं मिल रहा है? क्या कोई बुरा व्यवहार है, क्या ऑफिस बंद है, या कोई और समस्या है?',
   submit:'रिपोर्ट जमा करें',submitting:'जमा हो रहा है…',madePrefix:'बांग्लादेश से',madeSuffix:'के साथ बनाया गया',
@@ -291,9 +314,9 @@ var I18N={
   errorTitle:'जमा नहीं हो सका',errorText:'कुछ गलत हो गया। कृपया अपनी जानकारी जाँचकर फिर कोशिश करें।',
   networkText:'नेटवर्क समस्या। कृपया फिर कोशिश करें, या मुख्य पेज से WhatsApp पर रिपोर्ट करें।',
   duplicateTitle:'पहले ही जमा हो चुकी है',duplicateText:'आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।',rateText:'आप प्रति 2 मिनट 1 रिपोर्ट भेज सकते हैं। कृपया बाद में फिर कोशिश करें।',
-  reasons:{'Trusted Supply':'भरोसेमंद सप्लाई','Payment on-time':'समय पर पेमेंट','Good Reputation':'अच्छी प्रतिष्ठा','Payment issues':'पेमेंट समस्या','Salary Delay':'वेतन में देरी','Fake Job Offer':'फर्जी नौकरी ऑफर'}},
+  reasons:{'Trusted Supply':'भरोसेमंद सप्लाई','Payment on-time':'समय पर पेमेंट','Good Reputation':'अच्छी प्रतिष्ठा','Payment issues':'पेमेंट समस्या','Salary Delay':'वेतन में देरी','Fake Job Offer':'फर्जी नौकरी ऑफर','Not sure':'पक्का नहीं','Need information':'जानकारी चाहिए','Mixed experience':'मिला-जुला अनुभव'}},
  ur:{titleReport:'رپورٹ',titleRest:'سپلائی معلومات',docTitle:'سپلائی معلومات رپورٹ کریں',motto:'مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔',
-  lede:'ایک سپلائی رپورٹ کریں۔ اب تک کا اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',bad:'برا / دھوکے باز',
+  lede:'ایک سپلائی رپورٹ کریں۔ اب تک کا اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',unknown:'نامعلوم',bad:'برا / دھوکے باز',
   reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام:',message:'معلومات / مسئلے کی تفصیل:',location:'لوکیشن:',channelLink:'چینل لنک:',optionalShort:'(اختیاری)',locationPh:'میپ لنک / سڑک کا پتہ',channelErrorTitle:'چینل لنک لنک ہی ہونا چاہیے',channelErrorText:'براہ کرم https:// سے شروع ہونے والا درست چینل لنک ڈالیں — یا چینل لنک باکس خالی چھوڑ دیں۔',
   placeholder:'اپنا مسئلہ تفصیل سے لکھیں۔ مسئلہ یا تعریف کیا ہے؟ کتنے عرصے سے آپ کو تنخواہ نہیں مل رہی؟ کیا کوئی برا رویہ ہے، کیا دفتر بند ہے، یا کوئی اور مسئلہ ہے؟',
   submit:'رپورٹ جمع کریں',submitting:'جمع ہو رہا ہے…',madePrefix:'بنگلہ دیش سے',madeSuffix:'کے ساتھ بنایا گیا',
@@ -304,7 +327,7 @@ var I18N={
   errorTitle:'جمع نہیں ہو سکا',errorText:'کچھ غلط ہو گیا۔ براہ کرم اپنی معلومات جانچ کر دوبارہ کوشش کریں۔',
   networkText:'نیٹ ورک مسئلہ۔ براہ کرم دوبارہ کوشش کریں، یا مرکزی صفحے سے WhatsApp پر رپورٹ کریں۔',
   duplicateTitle:'پہلے ہی جمع ہو چکی ہے',duplicateText:'آپ یہی رپورٹ پہلے بھیج چکے ہیں۔ دوبارہ بھیجنے سے پہلے ۲۴ گھنٹے انتظار کریں۔',rateText:'آپ فی ۲ منٹ ۱ رپورٹ بھیج سکتے ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔',
-  reasons:{'Trusted Supply':'قابلِ اعتماد سپلائی','Payment on-time':'وقت پر ادائیگی','Good Reputation':'اچھی شہرت','Payment issues':'ادائیگی کے مسائل','Salary Delay':'تنخواہ میں تاخیر','Fake Job Offer':'جعلی نوکری کی پیشکش'}}
+  reasons:{'Trusted Supply':'قابلِ اعتماد سپلائی','Payment on-time':'وقت پر ادائیگی','Good Reputation':'اچھی شہرت','Payment issues':'ادائیگی کے مسائل','Salary Delay':'تنخواہ میں تاخیر','Fake Job Offer':'جعلی نوکری کی پیشکش','Not sure':'یقین نہیں','Need information':'معلومات چاہیے','Mixed experience':'ملا جلا تجربہ'}}
 };
 var lang='en';
 try{var saved=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang');if(saved&&I18N[saved])lang=saved;}catch(e){}
@@ -317,11 +340,11 @@ function fitMotto(){
  while(el.scrollWidth>avail&&size>10&&guard++<40){size-=0.5;el.style.fontSize=size+'px';}
 }
 var type='Good',selected=new Set();
-var reasons={'Good':['Trusted Supply','Payment on-time','Good Reputation'],'Bad / Fraud':['Payment issues','Salary Delay','Fake Job Offer']};
+var reasons={'Good':['Trusted Supply','Payment on-time','Good Reputation'],'Unknown':['Not sure','Need information','Mixed experience'],'Bad / Fraud':['Payment issues','Salary Delay','Fake Job Offer']};
 function renderChips(preserve){
  var box=document.getElementById('chips');box.innerHTML='';if(!preserve)selected.clear();
  reasons[type].forEach(function(r,i){
-  var b=document.createElement('button');b.type='button';b.className='chip '+(type==='Good'?'good':'bad')+(selected.has(r)?' selected':'');
+  var b=document.createElement('button');b.type='button';b.className='chip '+(type==='Good'?'good':type==='Unknown'?'unknown':'bad')+(selected.has(r)?' selected':'');
   b.textContent=t('reasons')[r]||r;b.style.animationDelay=(i*0.06)+'s';
   b.onclick=function(){if(selected.has(r)){selected.delete(r);b.classList.remove('selected');}else{selected.add(r);b.classList.add('selected');}};
   box.appendChild(b);
@@ -334,7 +357,7 @@ function applyLanguage(){
  document.title=t('docTitle');
  setText('title-report',t('titleReport'));setText('title-rest',t('titleRest'));
  setText('motto',t('motto'));setText('lede',t('lede'));setText('label-type',t('type'));
- setText('pill-good',t('good'));setText('pill-bad',t('bad'));
+ setText('pill-good',t('good'));setText('pill-unknown',t('unknown'));setText('pill-bad',t('bad'));
  setText('label-reason',t('reason'));setText('label-optional',t('optional'));
  setText('label-name',t('name'));setText('label-message',t('message'));
  setText('label-location',t('location'));setText('label-channel',t('channelLink'));
@@ -351,9 +374,9 @@ applyLanguage();
 document.querySelectorAll('.pill').forEach(function(p){p.onclick=function(){
  document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('active');});
  p.classList.add('active');type=p.dataset.type;
- document.body.classList.toggle('bad',type!=='Good');if(window.updateBrowserThemeColor)window.updateBrowserThemeColor(type==='Good'?'good':'bad');renderChips();
+ document.body.classList.toggle('bad',type==='Bad / Fraud');document.body.classList.toggle('unknown',type==='Unknown');if(window.updateBrowserThemeColor)window.updateBrowserThemeColor(type==='Good'?'good':type==='Unknown'?'unknown':'bad');renderChips();
 };});
-(function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var lc=q.get('location');if(lc)document.getElementById('location').value=lc;var cl=q.get('channel');if(cl)document.getElementById('channel-link').value=cl;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search);var n=q.get('name');if(n)document.getElementById('name').value=n;var lc=q.get('location');if(lc)document.getElementById('location').value=lc;var cl=q.get('channel');if(cl)document.getElementById('channel-link').value=cl;var tt=(q.get('type')||'').toLowerCase();if(tt==='bad'||tt==='unknown'||tt==='good'){var want=tt==='bad'?'Bad / Fraud':tt==='unknown'?'Unknown':'Good';document.querySelectorAll('.pill').forEach(function(p){if(p.dataset.type===want)p.click();});}}catch(e){}})();
 var overlay=document.getElementById('overlay'),popup=document.getElementById('popup');
 function renderPrivacyText(el,text){el.textContent='';String(text).split(/\n\s*\n/).forEach(function(sec){var lines=sec.split('\n'),head=lines.shift(),body=lines.join(' ');var wrap=document.createElement('span');wrap.className='privacy-sec';var h=document.createElement('strong');h.className='privacy-head';h.textContent=head;wrap.appendChild(h);body.split('•').forEach(function(part,i){part=part.trim();if(!part)return;if(i===0){wrap.appendChild(document.createTextNode(part));}else{var b=document.createElement('span');b.className='privacy-bullet';b.textContent='• '+part;wrap.appendChild(b);}});el.appendChild(wrap);});}
 function show(ok,title,text,isPrivacy){
@@ -532,8 +555,8 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
 <script src="../supplylist/good.js?v=20261229-v407"></script>
-<script src="../supplylist/bad.js?v=20261229-v404"></script>
-<script src="../supplylist/unknown.js?v=20261229-v407"></script>
+<script src="../supplylist/bad.js?v=20261229-v408"></script>
+<script src="../supplylist/unknown.js?v=20261229-v408"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -585,7 +608,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.7";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.8";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});

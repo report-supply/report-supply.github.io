@@ -187,10 +187,10 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.0.7</a></p></footer>
+<p><a href="../changelog.txt" id="version">v4.0.8</a></p></footer>
 <script src="../supplylist/good.js?v=20261229-v407"></script>
-<script src="../supplylist/bad.js?v=20261229-v404"></script>
-<script src="../supplylist/unknown.js?v=20261229-v407"></script>
+<script src="../supplylist/bad.js?v=20261229-v408"></script>
+<script src="../supplylist/unknown.js?v=20261229-v408"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -414,10 +414,10 @@ function renderInbox(){
  var box=$("inbox-list");box.innerHTML=reports.length?"":'<p class="sub">No reports yet. New website reports will appear here.</p>';
  reports.forEach(function(r){
   var d=document.createElement("div");d.className="inbox-item";
-  var section=/bad/i.test(r.type)?"Bad":"Good";
+  var section=/unknown/i.test(r.type)?"Unknown":/bad/i.test(r.type)?"Bad":"Good";
   var m=merged(),exists=m.good.concat(m.bad,m.unknown).some(function(x){return x.name.toLowerCase()===r.name.toLowerCase()});
   d.innerHTML='<div class="head">'+esc(r.name)
-   +'<span class="tag '+(section==="Bad"?"fraud":"approved")+'">'+section.toUpperCase()+'</span>'
+   +'<span class="tag '+(section==="Bad"?"fraud":section==="Unknown"?"edited":"approved")+'">'+section.toUpperCase()+'</span>'
    +'<span class="tag '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span>'
    +(exists?'<span class="tag edited">ALREADY IN LIST</span>':"")
    +'<span class="when">'+esc(ksaTime(r.at))+" · "+esc(r.source||"")+"</span></div>"
@@ -446,7 +446,7 @@ function renderInbox(){
    };
    var rb=document.createElement("button");rb.className="btn secondary small";rb.type="button";rb.textContent="Reject";
    rb.onclick=function(){inboxAction({action:"reject",id:r.id},"Rejected: "+r.name)};
-   act.appendChild(sel);act.appendChild(lab);act.appendChild(ab);act.appendChild(rb);
+   if(section!=="Unknown")act.appendChild(sel);act.appendChild(lab);act.appendChild(ab);act.appendChild(rb);
    d.appendChild(act);
   }else{
    var act2=document.createElement("div");act2.className="actions";
