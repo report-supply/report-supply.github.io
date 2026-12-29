@@ -58,10 +58,6 @@ html[lang="bn"] .motto,html[lang="hi"] .motto,html[lang="ur"] .motto{font-family
 .join{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:18px;padding:13px;border-radius:9px;background:var(--good);color:#fff;font-size:.98rem;font-weight:800;text-decoration:none;transition:.3s}
 .join:hover{filter:brightness(1.07)}
 .join svg{width:20px;height:20px}
-.ch-progress{direction:ltr;position:relative;height:15px;margin-top:10px;border-radius:4px;background:color-mix(in srgb,var(--good) 14%,transparent);overflow:hidden;flex:none}
-.ch-progress-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:800;line-height:1;color:var(--ink);pointer-events:none}
-.ch-progress-bar{display:block;height:100%;width:0%;border-radius:4px;background:color-mix(in srgb,var(--good) 55%,transparent);transition:width .1s linear}
-@media(prefers-reduced-motion:reduce){.ch-progress-bar{transition:none}}
 .redirect{margin-top:16px}
 .redirect p{color:var(--muted);font-size:.86rem;font-weight:600;margin:0 0 8px}
 html[dir="rtl"] footer.site-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;margin-top:2rem;padding-top:.45rem;padding-bottom:2.4rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35}
@@ -120,7 +116,6 @@ try{
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
-<div class="ch-progress" aria-hidden="true"><span class="ch-progress-bar" id="ch-progress-bar"></span><span class="ch-progress-pct" id="ch-progress-pct">0%</span></div>
 </main>
 </div>
 
@@ -201,38 +196,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   var t = I18N[lang] || I18N.en;
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
-  set("ch-scan", t.scan); set("ch-join-label", t.join); set("ch-pill-label", t.pill); set("ch-or-label", t.or); window.__chChartLabels=t.chart;
-  /* stay 13 seconds on this page (Muaz 28 Dec 2026) -> go to the WhatsApp channel.
-     Pauses while the tab is hidden. Countdown progress bar below the
-     Join button (Muaz 28 Dec 2026); no redirect text / stay button. */
-  var TOTAL = 13000, left = TOTAL, last = Date.now(), cancelled = false;
-  var bar = document.getElementById("ch-progress-bar");
-  var pct = document.getElementById("ch-progress-pct");
-  /* Bar speed (Muaz 29 Dec 2026), total stays 13s:
-     fast 0-3s -> 40%, slow 3-7s -> 55%, fast 7-8s -> 80%,
-     normal 8-13s -> 100%. */
-  function progressPct(elapsed) {
-    var t = Math.max(0, Math.min(TOTAL, elapsed)) / 1000;
-    if (t <= 3) return t / 3 * 40;
-    if (t <= 7) return 40 + (t - 3) / 4 * 15;
-    if (t <= 8) return 55 + (t - 7) * 25;
-    return 80 + (t - 8) / 5 * 20;
-  }
-  function tick() {
-    var now = Date.now();
-    if (!document.hidden && !cancelled) left -= (now - last);
-    last = now;
-    var pc = progressPct(TOTAL - left);
-    if (bar) bar.style.width = pc + "%";
-    if (pct) pct.textContent = Math.floor(pc) + "%";
-    if (cancelled) return;
-    if (left <= 0) { if (pct) pct.textContent = "100%"; openChannel(true); return; }
-    setTimeout(tick, 100);
-  }
-  tick();
-  window.addEventListener("pageshow", function(e){
-    if (e.persisted) { cancelled = true; }
-  });
+  set("ch-scan", t.scan); set("ch-join-label", t.join); set("ch-pill-label", t.pill); set("ch-or-label", t.or); window.__chChartLabels=t.chart; window.__chTotalLabel={en:"Supplies",bn:"সাপ্লাই",hi:"सप्लाई",ur:"سپلائی"}[lang]||"Supplies";
+  /* No auto-forward (Muaz 29 Dec 2026): the channel opens only when
+     the visitor taps Join or scans the QR code. */
   document.getElementById("ch-join").addEventListener("click", function(e){
     if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); openChannel(false); }
   });
@@ -345,7 +311,7 @@ footer.site-footer{margin-top:1rem}
 
 <script src="../supplylist/good.js?v=20261229-nav45"></script>
 <script src="../supplylist/bad.js?v=20261229-v404"></script>
-<script src="../supplylist/unknown.js?v=20261229-nav45"></script>
+<script src="../supplylist/unknown.js?v=20261229-v405"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -397,7 +363,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.4";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.5";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -624,7 +590,7 @@ body.nav-open .lang-wrap{z-index:auto}
 </style>
 
 <style>
-/* v4.0.4 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+/* v4.0.5 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
    WhatsApp-green identity, even gaps, framed QR, one clear Join action.
    Header, bottom nav, 13s redirect + progress behaviour unchanged. */
 .card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
@@ -672,8 +638,6 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 .join:active{transform:scale(.985);box-shadow:0 4px 12px rgba(18,140,126,.32)}
 .join:focus-visible{outline:3px solid color-mix(in srgb,#25d366 55%,transparent);outline-offset:2px}
 .join svg{width:20px;height:20px}
-.ch-progress{margin-top:12px;height:14px;border-radius:99px}
-.ch-progress-bar{border-radius:99px;background:linear-gradient(90deg,#128c7e,#25d366)}
 @media(min-width:768px){.card{padding:26px 28px 22px}.qr-box img{width:232px}.join{padding:15px 16px}}
 @media(max-width:359px){.card{padding:18px 13px 15px}.qr-box{padding:10px}.qr-box img{width:min(176px,58vw)}
  .ch-row{grid-template-columns:4rem 1fr 1.8rem;font-size:.74rem}.ch-chart{padding:11px 11px 9px}}
@@ -681,32 +645,49 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 @media(prefers-reduced-motion:reduce){.ch-fill,.join{transition:none}}
 </style>
 <script>
-/* v4.0.4 — channel supplier chart from the code lists (Good/Bad/Unknown
-   totals + Trusted/Fraud/Delay label counts). */
+/* v4.0.5 — channel circle (donut) chart: Good/Bad/Unknown comparison
+   with centre total + legend; Trusted/Fraud/Delay stay as small bars. */
 (function(){
  var box=document.getElementById("ch-chart");if(!box)return;
  var G=window.GOOD||[],B=window.BAD||[],U=window.UNKNOWN||[];
  function lab(list,name){return list.filter(function(e){return String(e[7]||"").toLowerCase()===name;}).length;}
- var rows=[["good",G.length],["bad",B.length],["unknown",U.length],null,
-           ["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]];
  var labels=window.__chChartLabels||["Good","Bad","Unknown","Trusted","Fraud","Delay"];
- var max=Math.max.apply(null,rows.filter(Boolean).map(function(r){return r[1];}).concat([1]));
- var li=0,html="";
- rows.forEach(function(r){
-  if(!r){html+='<div class="ch-sep"></div>';return;}
-  html+='<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[li++]+'</span>'
+ var seg=[["good",G.length,"#0d7a43"],["bad",B.length,"#d97706"],["unknown",U.length,"#8a95a3"]];
+ var total=seg.reduce(function(a,r){return a+r[1];},0)||1;
+ var R=52,C=2*Math.PI*R,off=0,svg='';
+ seg.forEach(function(r){
+  var len=r[1]/total*C;
+  svg+='<circle class="ch-seg" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+r[2]+'" stroke-width="15"'
+      +' stroke-dasharray="'+Math.max(0,len-2)+' '+(C-len+2)+'" stroke-dashoffset="'+(-off)+'"'
+      +' transform="rotate(-90 60 60)"><title>'+r[1]+'</title></circle>';
+  off+=len;
+ });
+ var legend=seg.map(function(r,i){
+  var pct=Math.round(r[1]/total*100);
+  return '<div class="ch-leg" data-k="'+r[0]+'"><span class="ch-dot" style="background:'+r[2]+'"></span>'
+       +'<span class="ch-leg-name">'+labels[i]+'</span><b>'+r[1]+'</b><span class="ch-leg-pct">'+pct+'%</span></div>';
+ }).join('');
+ var bars=[["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]];
+ var max=Math.max.apply(null,bars.map(function(r){return r[1];}).concat([1]));
+ var barHtml=bars.map(function(r,i){
+  return '<div class="ch-row" data-k="'+r[0]+'"><span>'+labels[i+3]+'</span>'
        +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
        +'<b>'+r[1]+'</b></div>';
- });
- box.innerHTML=html;
- box.setAttribute("aria-label",labels.join(", ")+": "+rows.filter(Boolean).map(function(r){return r[1];}).join(", "));
+ }).join('');
+ box.innerHTML='<div class="ch-donut-wrap"><div class="ch-donut">'
+   +'<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="color-mix(in srgb,var(--muted) 14%,transparent)" stroke-width="15"/>'+svg+'</svg>'
+   +'<div class="ch-donut-centre"><b>'+total+'</b><span>'+(window.__chTotalLabel||"Supplies")+'</span></div></div>'
+   +'<div class="ch-legend">'+legend+'</div></div>'
+   +'<div class="ch-sep"></div>'+barHtml;
+ box.setAttribute("aria-label",labels.join(", ")+": "+seg.concat(bars).map(function(r){return r[1];}).join(", "));
  requestAnimationFrame(function(){requestAnimationFrame(function(){
+  box.classList.add("ch-in");
   box.querySelectorAll(".ch-fill").forEach(function(el){el.style.width=el.getAttribute("data-w")+"%";});
  });});
 })();
 </script>
 <style>
-/* v4.0.4 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
+/* v4.0.5 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
    Only the container box (chart + WhatsApp channel) + bottom navbar.
    Mobile fits one screen, no scroll; compact on short screens. */
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -727,7 +708,6 @@ body{min-height:100dvh;display:flex;flex-direction:column}
  .scan{margin-top:7px;font-size:.8rem}
  .ch-or{margin-top:9px}
  .join{margin-top:9px;padding:11px 14px;font-size:.95rem}
- .ch-progress{margin-top:8px;height:12px}
 }
 @media(max-width:767px) and (max-height:700px){
  .card{padding:10px 12px 9px}
@@ -740,9 +720,40 @@ body{min-height:100dvh;display:flex;flex-direction:column}
  .scan{margin-top:5px;font-size:.76rem}
  .ch-or{display:none}
  .join{margin-top:8px;padding:10px 12px;font-size:.9rem}
- .ch-progress{margin-top:7px;height:11px}
 }
 @media(max-width:359px){.wrap{padding:8px 8px 6px}.card{padding:10px 10px 9px}}
+</style>
+<style>
+/* v4.0.5 — circle chart + no progress bar / no auto-forward (Muaz). */
+.ch-donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px;direction:ltr}
+.ch-donut{position:relative;flex:none;width:132px;height:132px}
+.ch-donut svg{display:block;width:100%;height:100%}
+.ch-seg{opacity:0;transition:opacity .7s ease}
+.ch-chart.ch-in .ch-seg{opacity:1}
+.ch-donut-centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ch-donut-centre b{font-size:1.55rem;font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ch-donut-centre span{font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ch-legend{display:flex;flex-direction:column;gap:.45rem;min-width:8.2rem}
+.ch-leg{display:grid;grid-template-columns:.65rem 1fr auto 2.4rem;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.ch-dot{width:.65rem;height:.65rem;border-radius:50%}
+.ch-leg b{font-family:"IBM Plex Mono",monospace;font-size:.88rem;color:var(--ink);text-align:end;font-variant-numeric:tabular-nums}
+.ch-leg-pct{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--faint);text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:767px){
+ .ch-donut{width:112px;height:112px}
+ .ch-donut-centre b{font-size:1.3rem}
+ .ch-legend{min-width:7.4rem;gap:.35rem}
+ .ch-leg{font-size:.8rem}
+ .qr-box img{width:min(178px,54vw,24dvh)}
+}
+@media(max-width:767px) and (max-height:700px){
+ .ch-donut{width:92px;height:92px}
+ .ch-donut-centre b{font-size:1.1rem}
+ .ch-legend{gap:.25rem;min-width:6.8rem}
+ .ch-leg{font-size:.74rem}
+ .qr-box img{width:min(140px,46vw,19dvh)}
+}
+@media(max-width:359px){.ch-donut-wrap{gap:12px}.ch-legend{min-width:6.4rem}}
+@media(prefers-reduced-motion:reduce){.ch-seg{transition:none;opacity:1}}
 </style>
 </body>
 </html>
