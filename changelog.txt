@@ -652,5 +652,5 @@ v4.0.5   | 29-12-2026 14:32 | 4379498 | ◆ Channel circle chart, no auto-forwar
 v4.0.6   | 29-12-2026 14:35 | 8c8f803 | ◆ Channel refresh allowed
 v4.0.7   | 29-12-2026 15:31 | cf4e35c | ◆ Channel chart auto-updates
 v4.0.8   | 29-12-2026 16:13 | 91aca62 | ◆ Submit Good/Unknown/Bad type
-v4.0.9   | 29-12-2026 18:35 | (pending) | ◆ Email retry, report edit-submit
+v4.0.9   | 29-12-2026 18:35 | 66f76c7 | ◆ Email retry, report edit-submit
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
