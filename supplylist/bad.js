@@ -43,7 +43,7 @@ var BAD = [
   ["NAYS Supplier",""],
   ["Gulf Mountain",""],
   ["Fast Way Arabia",""],
-  ["ANCC",""],
+  ["ANCC","","","critical","","","","fraud","","","There are allegations against this supplier; they did not provide salary."],
   ["Emad Nayed Al Rasheed",""],
   ["NMC Gen. Cont.",""],
   ["Golden Flag",""],
