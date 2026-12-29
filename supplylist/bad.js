@@ -134,7 +134,6 @@ var BAD = [
   ["Mawaz Al Arabia Gen. Cont.","Office closed · Salary pending","","critical","","","","fraud","","2026-12-25T09:01:00+03:00","","b108"],
   ["Petropan Manpower Requirement","","","","","","","","","2026-12-25T09:01:00+03:00","","b109"],
   ["Skyme","","","","","","","","","2026-12-25T15:36:00+03:00","","b110"],
-  ["Fana Al Jubail","No payment since Oct 2022","","critical","","","","fraud","","2026-12-26T09:10:00+03:00","","b111"],
   ["Era Arabia","Reported · Payment pending for 2 years","","","Near Jubail Mall 3rd Building","","","","","2026-12-26T09:15:00+03:00","","b112"],
   ["KD Contracting Est.","","","critical","","","","fraud","","2026-12-26T09:29:00+03:00","","b113"],
   ["Faris Atallah Khalaf Contracting","","","critical","","","","fraud","FAK Supply","2026-12-26T09:39:00+03:00","","b114"],
