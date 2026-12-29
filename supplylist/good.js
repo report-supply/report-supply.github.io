@@ -95,7 +95,7 @@ var GOOD = [
   ["JB Global","","","","","","","","","","","g067"],
   ["Safa Supply","","+966 53 603 4066","","Kala Building","https://whatsapp.com/channel/0029Vb8ahGFLY6d32jqp6I0s","","","Naseem Al Safa Manpower Requirements","","","g068"],
   ["Delta Gulf Cont. Co","","+966 59 737 9260 / +966 53 693 8441","","","","","","","","","g069"],
-  ["Aqua Tech Con. Est","","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7","https://whatsapp.com/channel/0029VbDIO5X4Spk8DMsx1u09","","","","","","g070"],
+  ["Aqua Tech Con. Est","Affiliated with IP Supply","+966 56 241 8223","","https://maps.app.goo.gl/RtTwdsLBBvGXrGxf7","https://whatsapp.com/channel/0029VbDIO5X4Spk8DMsx1u09","","","","","","g070"],
   ["Suhana Global","","","","","","","","","","","g071"],
   ["Highness Development","","","","","https://whatsapp.com/channel/0029Vb4JKSNGJP8Np4Tiv40p","","","","","","g072"],
   ["Gulf Island Supply","Sometimes causes trouble","","","","","","delay","","","","g073"],
