@@ -648,5 +648,5 @@ v4.0.1   | 29-12-2026 13:54 | 6a5270a | ◆ Nav blur exceptions, legal pages
 v4.0.2   | 29-12-2026 14:03 | 3f2227e | ◆ Blur header + language bar
 v4.0.3   | 29-12-2026 14:10 | d685a9d | ◆ Channel design + supplier chart
 v4.0.4   | 29-12-2026 14:23 | 7bbba53 | ◆ Channel box only, fits screen
-v4.0.5   | 29-12-2026 14:32 | (pending) | ◆ Channel circle chart, no auto-forward
+v4.0.5   | 29-12-2026 14:32 | 4379498 | ◆ Channel circle chart, no auto-forward
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
