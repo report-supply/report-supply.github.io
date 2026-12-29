@@ -646,5 +646,5 @@ v3.0.45  | 29-12-2026 13:31 | a842cd6 | ◆ Modern top navbar, dim blur backdrop
 v4.0.0   | 29-12-2026 13:35 | 72ae775 | ◆ Major: admin Unknown, total sync
 v4.0.1   | 29-12-2026 13:54 | 6a5270a | ◆ Nav blur exceptions, legal pages
 v4.0.2   | 29-12-2026 14:03 | 3f2227e | ◆ Blur header + language bar
-v4.0.3   | 29-12-2026 14:10 | (pending) | ◆ Channel design + supplier chart
+v4.0.3   | 29-12-2026 14:10 | d685a9d | ◆ Channel design + supplier chart
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
