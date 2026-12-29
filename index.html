@@ -1799,7 +1799,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.45</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.0.0</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2889,6 +2889,7 @@ var voteRefreshTimer = null;
 var VOTE_ENTRIES = [];
 GOOD.forEach(function(item){ VOTE_ENTRIES.push({ list: "good", name: item[0] }); });
 BAD.forEach(function(item){ VOTE_ENTRIES.push({ list: "bad", name: item[0] }); });
+UNKNOWN.forEach(function(item){ VOTE_ENTRIES.push({ list: "unknown", name: item[0] }); });
 var VOTE_FINGERPRINT = (function(){
   var h = 2166136261;
   var s = VOTE_ENTRIES.map(function(e){ return e.list + "|" + e.name; }).join("\n");
@@ -4013,7 +4014,7 @@ updateCounts();
       }
       var changed=false;
       overrides.forEach(function(o){
-        var list=o.origSection==="Bad"?BAD:GOOD;
+        var list=o.origSection==="Bad"?BAD:o.origSection==="Unknown"?UNKNOWN:GOOD;
         var i=-1;
         for(var j=0;j<list.length;j++)
           if(list[j][0].toLowerCase()===String(o.origName).toLowerCase()){i=j;break}
@@ -4021,13 +4022,13 @@ updateCounts();
         var origId=list[i][11]||"";
         list.splice(i,1);changed=true;
         if(o.deleted||!o.entry)return;
-        var target=o.entry.section==="Bad"?BAD:GOOD;
+        var target=o.entry.section==="Bad"?BAD:o.entry.section==="Unknown"?UNKNOWN:GOOD;
         var row=toRow(o.entry); if(!row[11])row[11]=origId;
         target.splice(Math.min(i,target.length),0,row);
       });
       extra.forEach(function(x){
-        var list=x.section==="Bad"?BAD:GOOD;
-        if(GOOD.concat(BAD).some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase()}))return;
+        var list=x.section==="Bad"?BAD:x.section==="Unknown"?UNKNOWN:GOOD;
+        if(GOOD.concat(BAD,UNKNOWN).some(function(it){return it[0].toLowerCase()===String(x.name).toLowerCase()}))return;
         list.push(toRow(x));changed=true;
       });
       if(changed){
@@ -4036,6 +4037,7 @@ updateCounts();
           VOTE_ENTRIES.length=0;
           GOOD.forEach(function(it){VOTE_ENTRIES.push({list:"good",name:it[0]})});
           BAD.forEach(function(it){VOTE_ENTRIES.push({list:"bad",name:it[0]})});
+          UNKNOWN.forEach(function(it){VOTE_ENTRIES.push({list:"unknown",name:it[0]})});
           var h=2166136261,str=VOTE_ENTRIES.map(function(e){return e.list+"|"+e.name}).join("\n");
           for(var k=0;k<str.length;k++){h^=str.charCodeAt(k);h=Math.imul(h,16777619)}
           VOTE_FINGERPRINT=(h>>>0).toString(36);

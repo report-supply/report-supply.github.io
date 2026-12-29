@@ -36,8 +36,9 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .btn.danger{background:var(--critical-bg);color:var(--critical);border-color:color-mix(in srgb,var(--critical) 35%,var(--line));box-shadow:none}
 .btn.small{width:auto;min-height:0;margin:0;padding:.45rem .85rem;font-size:.83rem;box-shadow:none;flex:none}
 .pills{position:relative;display:flex;gap:.3rem;padding:.3rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin:.55rem 0}
-.pills::before{content:"";position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .9rem)/2);border-radius:7px;background:var(--good);transition:transform .38s cubic-bezier(.3,.9,.3,1),background-color .38s ease}
+.pills::before{content:"";position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - 1.2rem)/3);border-radius:7px;background:var(--good);transition:transform .38s cubic-bezier(.3,.9,.3,1),background-color .38s ease}
 .pills.bad::before{transform:translateX(calc(100% + .3rem));background:#f2b705}
+.pills.unknown::before{transform:translateX(calc(200% + .6rem));background:#6b7280}
 .pill{position:relative;z-index:1;flex:1;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:800;font-size:.96rem;padding:.45rem;min-height:2.55rem;display:flex;align-items:center;justify-content:center;gap:.45rem}
 .pill[aria-selected="true"]{color:#fff}.pills.bad .pill[aria-selected="true"]{color:#33270a}
 .pill .count{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;padding:.05rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
@@ -58,6 +59,7 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .badge .circ svg{width:14px;height:14px}
 .badge .circ.good{background:var(--good)}
 .badge .circ.bad{background:var(--bad)}
+.badge .circ.unknown{background:#6b7280}
 .badge .circ.fraud{background:var(--critical)}
 .row .grow{flex:1;min-width:0}
 .row .name{font-weight:700;font-size:.93rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -139,6 +141,7 @@ try{
 <div class="pills" id="pills">
 <button class="pill" id="pill-good" type="button" aria-selected="true">Good <span class="count" id="count-good">–</span></button>
 <button class="pill" id="pill-bad" type="button" aria-selected="false">Bad <span class="count" id="count-bad">–</span></button>
+<button class="pill" id="pill-unknown" type="button" aria-selected="false">Unknown <span class="count" id="count-unknown">–</span></button>
 </div>
 <div class="toolbar">
 <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers">
@@ -163,7 +166,7 @@ try{
 <div id="audit-list"></div></section>
 
 <section class="card" id="dup-check"><h2>Duplicate / similar names <span class="tag edited" id="dup-count">–</span></h2>
-<p class="sub">Possible duplicates across Good, Bad and Alt Names. Nothing is merged or deleted automatically — check each pair, then Edit if needed. Similar names can be different suppliers.</p>
+<p class="sub">Possible duplicates across Good, Bad, Unknown and Alt Names. Nothing is merged or deleted automatically — check each pair, then Edit if needed. Similar names can be different suppliers.</p>
 <div id="dup-list"><p class="sub">Checking…</p></div></section>
 
 <section class="card"><h2>Site</h2>
@@ -184,9 +187,10 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v3.0.45</a></p></footer>
+<p><a href="../changelog.txt" id="version">v4.0.0</a></p></footer>
 <script src="../supplylist/good.js?v=20261229-nav45"></script>
 <script src="../supplylist/bad.js?v=20261229-nav45"></script>
+<script src="../supplylist/unknown.js?v=20261229-nav45"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -195,6 +199,7 @@ var THUMB_DOWN='<svg class="thumb" viewBox="0 0 24 24" fill="none" stroke="curre
 var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 var ICON_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19Z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>';
 var ICON_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+var ICON_QUESTION='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.7-2.6 2.7"/><path d="M12 17h.01"/></svg>';
 var ICON_SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--trusted)" d="M12 1.8l2.1 1.7 2.7-.4 1 2.5 2.5 1-.4 2.7L21.6 12l-1.7 2.1.4 2.7-2.5 1-1 2.5-2.7-.4L12 21.6l-2.1-1.7-2.7.4-1-2.5-2.5-1 .4-2.7L2.4 12l1.7-2.1-.4-2.7 2.5-1 1-2.5 2.7.4Z"/><path d="m8.6 12.4 2.3 2.3 4.5-4.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function $(id){return document.getElementById(id)}
 function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application/json"}}
@@ -205,21 +210,23 @@ function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"
 function merged(){
  var good=(typeof GOOD!=="undefined"?GOOD:[]).map(function(it){return Object.assign(mainEntry(it,"Good"),{src:"main",origSection:"Good",origName:it[0]})});
  var bad=(typeof BAD!=="undefined"?BAD:[]).map(function(it){return Object.assign(mainEntry(it,"Bad"),{src:"main",origSection:"Bad",origName:it[0]})});
+ var unknown=(typeof UNKNOWN!=="undefined"?UNKNOWN:[]).map(function(it){return Object.assign(mainEntry(it,"Unknown"),{src:"main",origSection:"Unknown",origName:it[0]})});
+ var lists={Good:good,Bad:bad,Unknown:unknown};
  var deleted=[];
  overrides.forEach(function(o){
-  var list=o.origSection==="Bad"?bad:good;
+  var list=lists[o.origSection]||good;
   var i=list.findIndex(function(x){return x.origName.toLowerCase()===String(o.origName).toLowerCase()});
   if(i<0)return;
   var orig=list[i];list.splice(i,1);
   if(o.deleted){deleted.push(Object.assign({},orig,{deleted:true}));return}
   var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName),uid:(o.entry&&o.entry.uid)||orig.uid||""});
-  (e.section==="Bad"?bad:good).splice(Math.min(i,(e.section==="Bad"?bad:good).length),0,e);
+  var target=lists[e.section]||good;target.splice(Math.min(i,target.length),0,e);
  });
  extra.forEach(function(x){
-  if(good.concat(bad).some(function(y){return y.name.toLowerCase()===x.name.toLowerCase()}))return;
-  (x.section==="Bad"?bad:good).push(Object.assign({},x,{src:"extra",altName:altText(x.altName),uid:x.uid||x.id||""}));
+  if(good.concat(bad,unknown).some(function(y){return y.name.toLowerCase()===x.name.toLowerCase()}))return;
+  (lists[x.section]||good).push(Object.assign({},x,{src:"extra",altName:altText(x.altName),uid:x.uid||x.id||""}));
  });
- return{good:good,bad:bad,deleted:deleted};
+ return{good:good,bad:bad,unknown:unknown,deleted:deleted};
 }
 function voteKey(x){return x.section+"|"+x.name}
 function rowKey(x){return x.src==="extra"?"extra|"+x.id:"main|"+x.origSection+"|"+x.origName}
@@ -227,10 +234,10 @@ async function loadVotes(){
  try{
   var r=await fetch(API+"/votes-all");var d=r.ok?await r.json():null;
   if(!d||!d.votes)return;
-  var m=merged(),all=m.good.concat(m.bad);
+  var m=merged(),all=m.good.concat(m.bad,m.unknown);
   await Promise.all(all.map(async function(x){
    var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
-   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+(x.section==="Bad"?"bad":"good")+"|"+name));
+   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+x.section.toLowerCase()+"|"+name));
    var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
    voteCounts[voteKey(x)]=d.votes[hex]||{like:0,dislike:0};
   }));
@@ -242,6 +249,7 @@ function badge(x){
  if(x.label==="TRUSTED")return '<span class="badge">'+ICON_SEAL+dot+"</span>";
  if(x.label==="FRAUD")return '<span class="badge"><span class="circ fraud">'+ICON_BAN+"</span>"+dot+"</span>";
  if(x.section==="Bad")return '<span class="badge"><span class="circ bad">'+ICON_WARN+"</span>"+dot+"</span>";
+ if(x.section==="Unknown")return '<span class="badge"><span class="circ unknown">'+ICON_QUESTION+"</span>"+dot+"</span>";
  return '<span class="badge"><span class="circ good">'+ICON_CHECK+"</span>"+dot+"</span>";
 }
 function field(label,value,attrs){
@@ -252,18 +260,20 @@ function buildEditor(x){
  var ed=document.createElement("div");ed.className="editor";
  ed.innerHTML="<h3>"+(x?"Edit — "+esc(x.name):"Add supplier")+"</h3>"
   +field("Name (exact)",x?x.name:"","name")
-  +'<div class="grid2"><div><label>Section</label><select data-f="section"><option'+(!x||x.section==="Good"?" selected":"")+'>Good</option><option'+(x&&x.section==="Bad"?" selected":"")+">Bad</option></select></div>"
+  +'<div class="grid2"><div><label>Section</label><select data-f="section">'
+  +["Good","Bad","Unknown"].map(function(sec){return "<option"+((x?x.section:tab)===sec?" selected":"")+">"+sec+"</option>"}).join("")
+  +'</select></div>'
   +'<div><label>Label</label><select data-f="label"><option value="">None</option>'
   +["TRUSTED","DELAY","FRAUD"].map(function(l){return "<option"+(x&&x.label===l?" selected":"")+">"+l+"</option>"}).join("")
   +"</select></div></div>"
   +field("Description (optional)",x?x.description:"","description")
-  +field("Phone (Good only, max 2 numbers)",x?x.phone:"","phone")
+  +field("Phone (max 2 numbers, hidden in Bad)",x?x.phone:"","phone")
   +field("Location (optional)",x?x.location:"","location")
-  +field("WhatsApp channel link (Good only)",x?x.channel:"","channel")
+  +field("WhatsApp channel link (hidden in Bad)",x?x.channel:"","channel")
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
   +'<label>Note (optional — detailed info for other users, shown below Alt Name)</label><textarea data-f="note" rows="4" placeholder="Write detailed supplier info… longer text expands the box on the website. Leave empty for no Note.">'+esc(x?x.note||"":"")+'</textarea>'
-  +'<div class="grid2"><div><label>'+THUMB+' Like count</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
-  +'<div><label>'+THUMB_DOWN+' Dislike count</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
+  +'<div class="grid2"><div><label>'+THUMB+' '+((x?x.section:tab)==="Unknown"?"Vote for Good count":"Like count")+'</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
+  +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Vote for Bad count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
   +'<label class="dot-toggle"><input type="checkbox" data-f="redDot"'+(!x||dotOn(x)?" checked":"")+'><span class="dot-ico"></span><span>Red dot (new supply)<small>On: red dot shows on website for 24 hours. Off: no dot.</small></span></label>'
   +'<p class="form-msg"></p>'
   +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x?"Save changes":"Add supplier")+'</button>'
@@ -293,8 +303,8 @@ function buildEditor(x){
 }
 function renderList(){
  var y=window.scrollY;
- var m=merged(),list=tab==="Bad"?m.bad:m.good,q=$("search").value.trim().toLowerCase();
- $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;
+ var m=merged(),list=tab==="Bad"?m.bad:tab==="Unknown"?m.unknown:m.good,q=$("search").value.trim().toLowerCase();
+ $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;$("count-unknown").textContent=m.unknown.length;
  $("add-slot").innerHTML="";
  if(addOpen)$("add-slot").appendChild(buildEditor(null));
  var shown=list.filter(function(x){return !q||x.name.toLowerCase().includes(q)||altText(x.altName).toLowerCase().includes(q)});
@@ -328,9 +338,11 @@ function renderList(){
  });
  window.scrollTo(0,y);
 }
-function setTab(t){tab=t;openKey=null;$("pills").classList.toggle("bad",t==="Bad");$("pill-good").setAttribute("aria-selected",t==="Good");$("pill-bad").setAttribute("aria-selected",t==="Bad");renderList()}
+function syncPills(){$("pills").classList.toggle("bad",tab==="Bad");$("pills").classList.toggle("unknown",tab==="Unknown");$("pill-good").setAttribute("aria-selected",tab==="Good");$("pill-bad").setAttribute("aria-selected",tab==="Bad");$("pill-unknown").setAttribute("aria-selected",tab==="Unknown")}
+function setTab(t){tab=t;openKey=null;syncPills();renderList()}
 $("pill-good").onclick=function(){setTab("Good")};
 $("pill-bad").onclick=function(){setTab("Bad")};
+$("pill-unknown").onclick=function(){setTab("Unknown")};
 $("search").addEventListener("input",renderList);
 $("add-toggle").onclick=function(){addOpen=!addOpen;renderList()};
 function setMsg(ed,text,ok){
@@ -355,8 +367,9 @@ async function saveFrom(ed,editing){
  var body={name:v("name"),section:v("section"),label:v("label"),description:v("description"),
   phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),note:v("note"),uid:editing?(editing.uid||""):"",
   addedAt:!redDot?"":(editing&&dotOn(editing)?editing.addedAt:new Date().toISOString())};
+ if(body.section==="Unknown")body.label="";
  if(!body.name){setMsg(ed,"Name is required.",false);return}
- var mrg=merged(),all=mrg.good.concat(mrg.bad);
+ var mrg=merged(),all=mrg.good.concat(mrg.bad,mrg.unknown);
  var dup=all.some(function(x){
    if(editing&&rowKey(x)===rowKey(editing))return false;
    return x.name.toLowerCase()===body.name.toLowerCase();
@@ -373,15 +386,13 @@ async function saveFrom(ed,editing){
  var moved=editing&&(editing.name!==body.name||editing.section!==body.section);
  if(like!==orig.like||dislike!==orig.dislike||moved){
   try{
-   await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section==="Bad"?"bad":"good",name:body.name,like:like,dislike:dislike})});
+   await api("/admin/votes",{method:"POST",body:JSON.stringify({list:body.section.toLowerCase(),name:body.name,like:like,dislike:dislike})});
    voteCounts[body.section+"|"+body.name]={like:like,dislike:dislike};
   }catch(e){setMsg(null,"Supplier saved, but like/dislike failed: "+e.message,false)}
  }
  if(editing)openKey=null;else addOpen=false;
  tab=body.section;
- $("pills").classList.toggle("bad",tab==="Bad");
- $("pill-good").setAttribute("aria-selected",tab==="Good");
- $("pill-bad").setAttribute("aria-selected",tab==="Bad");
+ syncPills();
  renderList();
  setMsg(null,"Saved: "+body.name+". It is live now.",true);
 }
@@ -404,7 +415,7 @@ function renderInbox(){
  reports.forEach(function(r){
   var d=document.createElement("div");d.className="inbox-item";
   var section=/bad/i.test(r.type)?"Bad":"Good";
-  var m=merged(),exists=m.good.concat(m.bad).some(function(x){return x.name.toLowerCase()===r.name.toLowerCase()});
+  var m=merged(),exists=m.good.concat(m.bad,m.unknown).some(function(x){return x.name.toLowerCase()===r.name.toLowerCase()});
   d.innerHTML='<div class="head">'+esc(r.name)
    +'<span class="tag '+(section==="Bad"?"fraud":"approved")+'">'+section.toUpperCase()+'</span>'
    +'<span class="tag '+esc(r.status)+'">'+esc(r.status.toUpperCase())+'</span>'
@@ -463,7 +474,7 @@ async function supplierHashMap(){
  var m=merged(),all=m.good.concat(m.bad),map={};
  await Promise.all(all.map(async function(x){
   var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
-  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+(x.section==="Bad"?"bad":"good")+"|"+name));
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+x.section.toLowerCase()+"|"+name));
   var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
   map[hex]=x;
  }));
@@ -562,9 +573,7 @@ function similarReason(a,b){
 function openSupplier(x){
  tab=x.section;openKey=rowKey(x);addOpen=false;
  $("search").value=x.name;
- $("pills").classList.toggle("bad",tab==="Bad");
- $("pill-good").setAttribute("aria-selected",tab==="Good");
- $("pill-bad").setAttribute("aria-selected",tab==="Bad");
+ syncPills();
  renderList();
  window.scrollTo({top:0,behavior:"smooth"});
 }
