@@ -1799,7 +1799,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.0.1</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.0.2</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -5009,7 +5009,7 @@ html[data-theme="dark"] body[data-tab="unknown"] .nav-menu button svg{color:var(
 </script>
 
 <style>
-/* v4.0.1 — top navbar open: blur everything except bottom navbar,
+/* v4.0.2 — top navbar open: blur everything except bottom navbar,
    top navbar, header title/motto and the language switch (Muaz). */
 .nav-backdrop{-webkit-backdrop-filter:blur(8px) saturate(.8);backdrop-filter:blur(8px) saturate(.8)}
 body.nav-open .brand{z-index:50}
@@ -5020,6 +5020,14 @@ body.nav-open .lang-wrap{position:relative;z-index:51}
 .brand .meta-card,.brand .views-top{transition:filter .28s ease,opacity .28s ease}
 body.nav-open .brand .meta-card,body.nav-open .brand .views-top{filter:blur(3px);opacity:.55;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.brand .meta-card,.brand .views-top{transition:none}}
+</style>
+<style>
+/* v4.0.2 — top navbar open: blur header + language bar too;
+   only top navbar and bottom navbar stay clear (Muaz). */
+.brand h1,.brand .motto,.brand .meta{transition:filter .28s ease,opacity .28s ease}
+body.nav-open .brand h1,body.nav-open .brand .motto,body.nav-open .brand .meta{filter:blur(4px);opacity:.5;pointer-events:none}
+body.nav-open .lang-wrap{z-index:auto}
+@media (prefers-reduced-motion:reduce){.brand h1,.brand .motto,.brand .meta{transition:none}}
 </style>
 </body>
 </html>

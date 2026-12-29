@@ -585,7 +585,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.1";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.2";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -814,7 +814,7 @@ html[data-theme="dark"] body[data-tab="unknown"] .nav-menu button svg{color:var(
 </script>
 
 <style>
-/* v4.0.1 — top navbar open: blur everything except bottom navbar,
+/* v4.0.2 — top navbar open: blur everything except bottom navbar,
    top navbar, header title/motto and the language switch (Muaz). */
 .nav-backdrop{-webkit-backdrop-filter:blur(8px) saturate(.8);backdrop-filter:blur(8px) saturate(.8)}
 body.nav-open .brand{z-index:50}
@@ -825,6 +825,14 @@ body.nav-open .lang-wrap{position:relative;z-index:51}
 .brand .meta-card,.brand .views-top{transition:filter .28s ease,opacity .28s ease}
 body.nav-open .brand .meta-card,body.nav-open .brand .views-top{filter:blur(3px);opacity:.55;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.brand .meta-card,.brand .views-top{transition:none}}
+</style>
+<style>
+/* v4.0.2 — top navbar open: blur header + language bar too;
+   only top navbar and bottom navbar stay clear (Muaz). */
+.brand h1,.brand .motto,.brand .meta{transition:filter .28s ease,opacity .28s ease}
+body.nav-open .brand h1,body.nav-open .brand .motto,body.nav-open .brand .meta{filter:blur(4px);opacity:.5;pointer-events:none}
+body.nav-open .lang-wrap{z-index:auto}
+@media (prefers-reduced-motion:reduce){.brand h1,.brand .motto,.brand .meta{transition:none}}
 </style>
 </body>
 </html>
