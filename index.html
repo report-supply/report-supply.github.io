@@ -129,6 +129,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   html[data-theme="dark"] body[data-tab="unknown"] .badge{background:#262c36;color:#d1d5db}
   body[data-tab="unknown"] #pill-bad{cursor:not-allowed;opacity:.55}
   body[data-tab="unknown"] .jubail{color:#6b7280}
+  .home-link{color:inherit;text-decoration:none;cursor:pointer}
+  .home-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
   /* developer card accents follow the Good/Bad tab and the
      light/dark theme together: green on Good, amber/yellow on
      Bad, deeper in light theme and brighter in dark theme.
@@ -583,6 +585,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .cross-banner{display:none;width:100%;margin:0 0 .6rem;padding:.55rem .8rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-bg);color:var(--accent-ink);font-size:.82rem;font-weight:800;cursor:pointer;text-align:center}
   .cross-banner.show{display:block}
   .cross-banner:active{transform:scale(.99)}
+  .cross-banner.cross-unknown{border-color:color-mix(in srgb,#6b7280 45%,var(--line));background:#e5e7eb;color:#374151}
+  html[data-theme="dark"] .cross-banner.cross-unknown{background:#262c36;color:#d1d5db}
+  .empty button#empty-switch.switch-unknown{background:#6b7280}
   mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 .05em}
   /* Report mistakes + Share supply: one row, 50% / 50%, same design */
   .report-share-row{display:flex;gap:.45rem;direction:ltr}
@@ -867,6 +872,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .vote-btn[aria-pressed="true"][data-vote="like"],.vote-btn[aria-pressed="true"][data-vote="like"]:hover{background:#22c55e;color:#fff}
   .vote-btn[aria-pressed="true"][data-vote="dislike"],.vote-btn[aria-pressed="true"][data-vote="dislike"]:hover{background:#ef4444;color:#fff}
   .vote-btn:disabled{opacity:.65;cursor:wait}
+  .vote-box--unknown .vote-btn{font-size:.74rem;gap:.3rem;padding:.45rem .3rem;line-height:1.15;text-align:center}
   .vote-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .vote-msg{display:none;font-size:.75rem;color:#dc2626;text-align:center}
   .vote-msg.show{display:block}
@@ -1581,7 +1587,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   @media(max-width:767px){
     body{padding-bottom:calc(4.05rem + env(safe-area-inset-bottom,0px))}
     .bottom-nav{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:.1rem;
+      display:grid;grid-template-columns:repeat(5,1fr);gap:.1rem;
       position:fixed;left:.7rem;right:.7rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));z-index:45;
       max-width:24rem;margin-inline:auto;
       background:var(--surface);
@@ -1603,12 +1609,17 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .bottom-nav .bn-bad{color:var(--muted)}
     body[data-tab="good"] .bn-good{color:var(--good-ink)}
     body[data-tab="bad"] .bn-bad{color:var(--bad-ink)}
+    .bottom-nav .bn-unknown{color:var(--muted)}
+    body[data-tab="unknown"] .bn-unknown{color:#4b5563}
+    html[data-theme="dark"] body[data-tab="unknown"] .bn-unknown{color:#d1d5db}
     .bottom-nav a:active,.bottom-nav button:active{transform:scale(.96)}
 
     /* Sliding active pill */
     .bottom-nav{--bn-i:0}
-    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.46rem)/4);border-radius:7px;z-index:0;pointer-events:none;background:var(--good-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent);transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .32s ease,opacity .25s ease;will-change:transform}
+    .bottom-nav>.bn-pill{position:absolute;top:.28rem;bottom:.28rem;inset-inline-start:.28rem;width:calc((100% - 1.76rem)/5);border-radius:7px;z-index:0;pointer-events:none;background:var(--good-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent);transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .32s ease,opacity .25s ease;will-change:transform}
     .bottom-nav>.bn-pill.bn-pill-bad{background:var(--bad-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 35%,transparent)}
+    .bottom-nav>.bn-pill.bn-pill-unknown{background:#e5e7eb;box-shadow:inset 0 0 0 1px color-mix(in srgb,#6b7280 40%,transparent)}
+    html[data-theme="dark"] .bottom-nav>.bn-pill.bn-pill-unknown{background:#262c36;box-shadow:inset 0 0 0 1px color-mix(in srgb,#9ca3af 40%,transparent)}
     @media (prefers-reduced-motion: reduce){.bottom-nav>.bn-pill{transition:none}}
     /* Join us hidden on mobile: bottom nav has Channel */
     .join-btn{display:none!important}
@@ -1682,11 +1693,10 @@ try{
       <button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span><span class="nav-latest">latest</span></button>
       <button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good List</span><span class="nav-latest">latest</span></button>
       <button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span><span class="nav-latest">latest</span></button>
-      <button type="button" role="menuitem" id="nav-unknown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span id="nav-unknown-label">Unknown Supply Info</span><span class="nav-latest">new</span></button>
       <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
     </div>
   </div>
-  <h1 dir="ltr"><span class="jubail">Jubail</span> Supply Info</h1>
+  <h1 dir="ltr"><a class="home-link" href="./" aria-label="Jubail Supply Info — main page"><span class="jubail">Jubail</span> Supply Info</a></h1>
   <p class="motto" id="motto">Together, we can help you find jobs.</p>
   <div class="meta">
     <div class="lang-wrap">
@@ -1789,7 +1799,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.43</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.44</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1801,13 +1811,14 @@ try{
 <nav class="bottom-nav" id="bottom-nav" aria-label="Main">
   <button type="button" class="bn-good" id="bn-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="bn-good-label">Good</span></button>
   <button type="button" class="bn-bad" id="bn-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span id="bn-bad-label">Bad</span></button>
+  <button type="button" class="bn-unknown" id="bn-unknown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.7-2.6 2.7"/><path d="M12 17h.01"/></svg><span id="bn-unknown-label">Unknown</span></button>
   <a href="submit/" id="bn-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="bn-submit-label">Submit</span></a>
   <a href="channel/" id="bn-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="bn-channel-label">Channel</span></a>
 </nav>
 <script>(function(){var nav=document.getElementById('bottom-nav');if(!nav)return;var pill=document.createElement('span');pill.className='bn-pill';pill.setAttribute('aria-hidden','true');nav.insertBefore(pill,nav.firstChild);var items=[].slice.call(nav.querySelectorAll('a,button'));var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-function cur(){var a=nav.querySelector('.bn-active');if(a)return items.indexOf(a);var q='';try{q=new URLSearchParams(location.search).get('tab')||''}catch(e){}if(q==='bad'||q==='good')return q==='bad'?1:0;var t=document.body.getAttribute('data-tab');if(t)return t==='bad'?1:0;return -1}
+function cur(){var a=nav.querySelector('.bn-active');if(a)return items.indexOf(a);var q='';try{q=new URLSearchParams(location.search).get('tab')||''}catch(e){}if(q==='unknown')return 2;if(q==='bad'||q==='good')return q==='bad'?1:0;var t=document.body.getAttribute('data-tab');if(t)return t==='unknown'?2:t==='bad'?1:0;return -1}
 function move(i){var rtl=document.documentElement.getAttribute('dir')==='rtl'||document.body.getAttribute('dir')==='rtl';var x=(rtl?-1:1)*i;pill.style.transform='translateX(calc('+(x*100)+'% + '+(x*0.3)+'rem))'}
-function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.getAttribute('data-tab'))}
+function paint(i){pill.classList.toggle('bn-pill-bad',i===1&&!!document.body.getAttribute('data-tab'));pill.classList.toggle('bn-pill-unknown',i===2)}
 function set(i,anim){if(i<0){pill.style.opacity='0';return}pill.style.opacity='1';paint(i);if(!anim||reduced){pill.style.transition='none';move(i);void pill.offsetWidth;pill.style.transition=''}else{move(i)}try{sessionStorage.setItem('jubail-bn-prev',String(i))}catch(e){}}
 var start=cur();set(start,false);
 if(document.body.getAttribute('data-tab')&&window.MutationObserver){new MutationObserver(function(){set(cur(),true)}).observe(document.body,{attributes:true,attributeFilter:['data-tab']})}
@@ -1965,7 +1976,7 @@ var I18N = {
     total:"Total Supplies:", updated:"Updated:", date:"29 Dec 2026",
     good:"Good", bad:"Bad", search:"Search supplier…", searchAria:"Search suppliers",
     clearAria:"Clear search", sortAria:"Sort A to Z", listAria:"Supplier list",
-    goodList:"Good suppliers:", badList:"Bad / fraud suppliers:", unknown:"Unknown", locked:"Locked", unknownList:"Unknown suppliers:", unknownInfo:"Unknown Supply Info",
+    goodList:"Good suppliers:", badList:"Bad / fraud suppliers:", unknown:"Unknown", locked:"Locked", unknownList:"Unknown suppliers:", unknownInfo:"Unknown Supply Info", voteGood:"Vote for Good List", voteBad:"Vote for Bad List",
     shown:function(a,b){ return a + " of " + b + " shown"; },
     reportBtn:"Want to add more suppliers? Click here.", join:"Join us",
     joinAria:"Join us on our WhatsApp channel", bnSubmit:"Submit", bnChannel:"Channel", dontCall:"(Don't Call)",
@@ -2002,7 +2013,7 @@ var I18N = {
     total:"মোট সাপ্লাই:", updated:"আপডেট:", date:"২৯ ডিসে ২০২৬",
     good:"ভালো", bad:"খারাপ", search:"সাপ্লাই খুঁজুন…", searchAria:"সাপ্লাই খুঁজুন",
     clearAria:"খোঁজ মুছুন", sortAria:"A থেকে Z সাজান", listAria:"সাপ্লাই তালিকা",
-    goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:", unknown:"অজানা", locked:"লক করা", unknownList:"অজানা সাপ্লাই:", unknownInfo:"অজানা সাপ্লাই তথ্য",
+    goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:", unknown:"অজানা", locked:"লক করা", unknownList:"অজানা সাপ্লাই:", unknownInfo:"অজানা সাপ্লাই তথ্য", voteGood:"ভালো তালিকার জন্য ভোট", voteBad:"খারাপ তালিকার জন্য ভোট",
     shown:function(a,b){ return fmtNum(b) + "টির মধ্যে " + fmtNum(a) + "টি দেখানো হচ্ছে"; },
     reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", join:"যোগ দিন",
     joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", bnSubmit:"জমা দিন", bnChannel:"চ্যানেল", dontCall:"(কল করবেন না)",
@@ -2039,7 +2050,7 @@ var I18N = {
     total:"कुल सप्लाई:", updated:"अपडेट:", date:"29 दिस 2026",
     good:"अच्छा", bad:"बुरा", search:"सप्लाई खोजें…", searchAria:"सप्लाई खोजें",
     clearAria:"खोज साफ़ करें", sortAria:"A से Z क्रम में लगाएँ", listAria:"सप्लाई सूची",
-    goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:", unknown:"अज्ञात", locked:"लॉक", unknownList:"अज्ञात सप्लाई:", unknownInfo:"अज्ञात सप्लाई जानकारी",
+    goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:", unknown:"अज्ञात", locked:"लॉक", unknownList:"अज्ञात सप्लाई:", unknownInfo:"अज्ञात सप्लाई जानकारी", voteGood:"अच्छी सूची के लिए वोट", voteBad:"बुरी सूची के लिए वोट",
     shown:function(a,b){ return b + " में से " + a + " दिखाए जा रहे हैं"; },
     reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", join:"जुड़ें",
     joinAria:"हमारे WhatsApp चैनल से जुड़ें", bnSubmit:"जमा करें", bnChannel:"चैनल", dontCall:"(कॉल न करें)",
@@ -2076,7 +2087,7 @@ var I18N = {
     total:"کل سپلائی:", updated:"اپڈیٹ:", date:"۲۹ دسمبر ۲۰۲۶",
     good:"اچھا", bad:"برا", search:"سپلائی تلاش کریں…", searchAria:"سپلائی تلاش کریں",
     clearAria:"تلاش صاف کریں", sortAria:"A سے Z ترتیب دیں", listAria:"سپلائی فہرست",
-    goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:", unknown:"نامعلوم", locked:"لاک", unknownList:"نامعلوم سپلائی:", unknownInfo:"نامعلوم سپلائی معلومات",
+    goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:", unknown:"نامعلوم", locked:"لاک", unknownList:"نامعلوم سپلائی:", unknownInfo:"نامعلوم سپلائی معلومات", voteGood:"اچھی فہرست کے لیے ووٹ", voteBad:"بری فہرست کے لیے ووٹ",
     shown:function(a,b){ return fmtNum(b) + " میں سے " + fmtNum(a) + " دکھائے جا رہے ہیں"; },
     reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", join:"شامل ہوں",
     joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", bnSubmit:"جمع کریں", bnChannel:"چینل", dontCall:"(کال نہ کریں)",
@@ -2398,12 +2409,12 @@ function rowHTML(item, index, score){
     + ICON_FLAG + '<span>' + esc(t("reportMistakes")) + '</span></button>';
   /* Like/Dislike bar: expanded only, below the supplier name and
      just above Contact info. Counts load from the Worker on expand. */
-  var voteChip = '<div class="vote-box" data-vote-list="' + state.tab + '" data-vote-name="' + esc(name) + '">'
+  var voteChip = '<div class="vote-box' + (state.tab === "unknown" ? ' vote-box--unknown' : '') + '" data-vote-list="' + state.tab + '" data-vote-name="' + esc(name) + '">'
     + '<div class="vote-bar">'
-    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="like" aria-pressed="false" aria-label="' + esc(t("like")) + '">'
-    + ICON_THUMB + '<span>' + esc(t("like")) + '</span><span class="vote-count" data-count="like">–</span></button>'
-    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="dislike" aria-pressed="false" aria-label="' + esc(t("dislike")) + '">'
-    + ICON_THUMB_DOWN + '<span>' + esc(t("dislike")) + '</span><span class="vote-count" data-count="dislike">–</span></button>'
+    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="like" aria-pressed="false" aria-label="' + esc(state.tab === "unknown" ? t("voteGood") : t("like")) + '">'
+    + ICON_THUMB + '<span>' + esc(state.tab === "unknown" ? t("voteGood") : t("like")) + '</span><span class="vote-count" data-count="like">–</span></button>'
+    + '<button type="button" class="vote-btn" tabindex="-1" data-vote="dislike" aria-pressed="false" aria-label="' + esc(state.tab === "unknown" ? t("voteBad") : t("dislike")) + '">'
+    + ICON_THUMB_DOWN + '<span>' + esc(state.tab === "unknown" ? t("voteBad") : t("dislike")) + '</span><span class="vote-count" data-count="dislike">–</span></button>'
     + '</div><span class="vote-msg" role="status"></span></div>';
   var shareChip = '<button type="button" class="detail-chip share-supplier" tabindex="-1"'
     + ' data-share-name="' + esc(name) + '" data-share-tab="' + state.tab + '" data-share-id="' + esc(item[11]||"") + '">'
@@ -2539,19 +2550,34 @@ function render(){
 
   /* search both lists: matches in the other list get a tappable
      banner even when this list also has results */
-  var other = state.tab === "good" ? "bad" : "good";
-  var otherList = listFor(other);
-  var otherMatches = searching ? otherList.filter(function(it){ return matchScore(state.query, it) >= 0.7; }) : [];
-  /* Unknown suppliers are searchable from Good/Bad too: banner
-     leads to the Unknown section (not on the main switch). */
-  var unknownMatches = (searching && state.tab !== "unknown")
-    ? UNKNOWN.filter(function(it){ return matchScore(state.query, it) >= 0.7; }) : [];
-  if (unknownMatches.length && !otherMatches.length){ other = "unknown"; otherMatches = unknownMatches; }
-  else if (unknownMatches.length) otherMatches = otherMatches.concat(unknownMatches);
+  /* Cross-list suggestion: check every other list (Good/Bad/
+     Unknown) and suggest the list with the BEST match score, so
+     an exact Unknown supplier (e.g. "pi contracting" -> Pi
+     Contracting Company, 100%) beats weak fuzzy Bad matches
+     instead of wrongly saying "Check the Bad list". */
+  var cross = [];
+  if (searching){
+    ["good", "bad", "unknown"].forEach(function(tab){
+      if (tab === state.tab) return;
+      var scored = [];
+      listFor(tab).forEach(function(it){
+        var s = matchScore(state.query, it);
+        if (s >= 0.7) scored.push({ item: it, score: s });
+      });
+      if (scored.length){
+        scored.sort(function(a, b){ return b.score - a.score || a.item[0].length - b.item[0].length; });
+        cross.push({ tab: tab, best: scored[0].score, matches: scored.map(function(r){ return r.item; }) });
+      }
+    });
+    cross.sort(function(a, b){ return b.best - a.best; });
+  }
+  var other = cross.length ? cross[0].tab : (state.tab === "good" ? "bad" : "good");
+  var otherMatches = cross.length ? cross[0].matches : [];
   var banner = document.getElementById("cross-banner");
   if (banner){
     if (searching && rows.length && otherMatches.length){
       banner.textContent = t("foundOther")(fmtNum(otherMatches.length), tabName(other)) + " · " + otherMatches[0][0];
+      banner.classList.toggle("cross-unknown", other === "unknown");
       banner.classList.add("show");
       banner.onclick = function(){ setTab(other); };
     } else banner.classList.remove("show");
@@ -2566,6 +2592,7 @@ function render(){
       : t("emptyNone");
     var btn = document.getElementById("empty-switch");
     btn.textContent = t("checkList")(tabName(other));
+    btn.classList.toggle("switch-unknown", other === "unknown");
     btn.style.display = inOther ? "" : "none";
     btn.onclick = function(){ setTab(other); };
     /* did you mean: closest name in either list */
@@ -2696,11 +2723,11 @@ function setTab(tab){
 }
 
 document.getElementById("pill-good").addEventListener("click", function(){ if(state.tab!=="unknown") setTab("good"); });
-["bn-good","bn-bad"].forEach(function(id){
+["bn-good","bn-bad","bn-unknown"].forEach(function(id){
   var el=document.getElementById(id); if(!el) return;
   el.addEventListener("mousedown", function(e){ e.preventDefault(); });
   el.addEventListener("click", function(){
-    var tab = id === "bn-good" ? "good" : "bad";
+    var tab = id === "bn-good" ? "good" : id === "bn-unknown" ? "unknown" : "bad";
     if (tab === state.tab) window.scrollTo({top:0, behavior:"smooth"});
     else setTab(tab);
   });
@@ -4089,7 +4116,7 @@ function applyLanguage(lang, save){
   setText("privacy-open", t("privacy"));
   setText("terms-open", t("terms"));
   setText("join-label", t("join"));
-  setText("bn-good-label", t("good")); setText("bn-bad-label", t("bad"));
+  setText("bn-good-label", t("good")); setText("bn-bad-label", t("bad")); setText("bn-unknown-label", t("unknown"));
   setText("bn-submit-label", t("bnSubmit")); setText("bn-channel-label", t("bnChannel"));
   setText("popup-p2", t("popup2"));
   renderPrivacyText(document.getElementById("popup-privacy-text"), t(popupMode === "terms" ? "termsText" : "privacyText"));
@@ -4114,7 +4141,6 @@ function applyLanguage(lang, save){
   setText("nav-pdf-label", t("sharePdf"));
   setText("nav-copy-good-label", t("copyGood"));
   setText("nav-copy-bad-label", t("copyBad"));
-  setText("nav-unknown-label", t("unknownInfo"));
   setText("nav-qr-label", t("showQr"));
   document.querySelectorAll(".nav-latest:not(.nav-scan)").forEach(function(el){ el.textContent = t("latestLabel"); });
   setText("qr-credit-label", t("madeBy"));
@@ -4656,7 +4682,6 @@ function sharePdf(){
   document.getElementById("nav-copy-good").addEventListener("click", function(){
     closeMenu(); copyList(GOOD, "Good Suppliers", t("copiedGood"));
   });
-  document.getElementById("nav-unknown").addEventListener("click", function(){ closeMenu(); setTab("unknown"); window.scrollTo({top:0,behavior:"smooth"}); });
   document.getElementById("nav-copy-bad").addEventListener("click", function(){
     closeMenu(); copyList(BAD, "Bad Suppliers", t("copiedBad"));
   });
@@ -4899,6 +4924,25 @@ applyLanguage(currentLang, false);
   background:var(--accent-bg);
   border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 .nav-menu button:active{background:var(--accent-bg)}
+@media print{.views-top,.nav-wrap{display:none!important}}
+</style>
+<style>
+/* v3.0.44 — Top navbar solid accent colour, less rounded (Muaz 29 Dec 2026):
+   hamburger + dropdown in the section accent (green Good / amber Bad /
+   grey Unknown), white icon/text. */
+.nav-btn{border-radius:6px;background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+.nav-btn:hover{background:color-mix(in srgb,var(--accent) 85%,#000);color:#fff}
+.nav-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 78%,#000);color:#fff}
+.nav-menu{border-radius:7px;background:var(--accent);border:1px solid var(--accent);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.nav-menu button{border-radius:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
+.nav-menu button svg{color:#fff}
+.nav-menu button:hover,.nav-menu button:focus-visible{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.55);color:#fff;outline:none}
+.nav-menu button:active{background:rgba(255,255,255,.36);color:#fff}
+.nav-menu button:active svg{color:#fff}
+.nav-latest{background:#fff;border-color:transparent;color:color-mix(in srgb,var(--accent) 72%,#000)}
+.nav-scan{background:#fff;border-color:transparent;color:#b91c1c}
+html[data-theme="dark"] body[data-tab="unknown"] .nav-btn,html[data-theme="dark"] body[data-tab="unknown"] .nav-menu button{color:#1f2937}
+html[data-theme="dark"] body[data-tab="unknown"] .nav-menu button svg{color:#1f2937}
 @media print{.views-top,.nav-wrap{display:none!important}}
 </style>
 </body>
