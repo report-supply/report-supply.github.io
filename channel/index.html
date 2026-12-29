@@ -111,33 +111,6 @@ try{
 <body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap">
-<header class="brand">
-<span class="views views-top" aria-label="Total views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg><b class="views-num" id="views-num" aria-label="Total visits">…</b></span>
-<div class="nav-wrap">
-<button class="nav-btn" id="nav-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="nav-l1" d="M4 6h16"/><path class="nav-l2" d="M4 12h16"/><path class="nav-l3" d="M4 18h16"/></svg></button>
-<div class="nav-menu" id="nav-menu" role="menu" aria-label="Menu" hidden>
-<button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span><span class="nav-latest">latest</span></button>
-<button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good List</span><span class="nav-latest">latest</span></button>
-<button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span><span class="nav-latest">latest</span></button>
-<button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
-</div>
-</div>
-<h1 dir="ltr"><a href="../" style="color:inherit;text-decoration:none"><span class="jubail">Jubail</span> Supply Info</a></h1>
-<p class="motto" id="motto">Together, we can help you find jobs.</p>
-<div class="meta">
-<div class="lang-wrap">
-<button class="lang-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><b id="lang-current">English</b><svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-<div class="lang-menu" id="lang-menu" role="menu" aria-label="Language" hidden>
-<button type="button" role="menuitemradio" aria-checked="true" data-lang="en">English <span class="lang-native">English</span></button>
-<button type="button" role="menuitemradio" aria-checked="false" data-lang="bn">Bangla <span class="lang-native">বাংলা</span></button>
-<button type="button" role="menuitemradio" aria-checked="false" data-lang="hi">Hindi <span class="lang-native">हिन्दी</span></button>
-<button type="button" role="menuitemradio" aria-checked="false" data-lang="ur">Urdu <span class="lang-native">اردو</span></button>
-</div>
-</div>
-<span class="meta-card"><span id="total-label">Total Supplies:</span> <b id="meta-total"></b></span>
-<span class="meta-card meta-updated"><span id="updated-label">Updated:</span> <b id="updated-date">29 Dec 2026</b></span>
-</div>
-</header>
 <main class="card">
 <span class="ch-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-pill-label">WhatsApp Channel</span></span>
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
@@ -371,7 +344,7 @@ footer.site-footer{margin-top:1rem}
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
 <script src="../supplylist/good.js?v=20261229-nav45"></script>
-<script src="../supplylist/bad.js?v=20261229-v401"></script>
+<script src="../supplylist/bad.js?v=20261229-v404"></script>
 <script src="../supplylist/unknown.js?v=20261229-nav45"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
@@ -424,7 +397,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.3";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.4";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -436,11 +409,11 @@ function copyList(list,title,ok){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast(ok);},fail);else fail();
 }
 function closeNav(){var m=document.getElementById("nav-menu");if(m)m.hidden=true;var b=document.getElementById("nav-btn");if(b)b.setAttribute("aria-expanded","false");}
-document.getElementById("nav-pdf").addEventListener("click",function(){closeNav();location.href="../?pdf=1";});
-document.getElementById("nav-copy-good").addEventListener("click",function(){closeNav();copyList(window.GOOD||[],"Good Suppliers",H[cur].copiedGood);});
-document.getElementById("nav-copy-bad").addEventListener("click",function(){closeNav();copyList(window.BAD||[],"Bad Suppliers",H[cur].copiedBad);});
+(document.getElementById("nav-pdf")||{addEventListener:function(){}}).addEventListener("click",function(){closeNav();location.href="../?pdf=1";});
+(document.getElementById("nav-copy-good")||{addEventListener:function(){}}).addEventListener("click",function(){closeNav();copyList(window.GOOD||[],"Good Suppliers",H[cur].copiedGood);});
+(document.getElementById("nav-copy-bad")||{addEventListener:function(){}}).addEventListener("click",function(){closeNav();copyList(window.BAD||[],"Bad Suppliers",H[cur].copiedBad);});
 var qr=document.getElementById("qr-overlay");
-document.getElementById("nav-qr").addEventListener("click",function(){closeNav();if(qr)qr.hidden=false;});
+(document.getElementById("nav-qr")||{addEventListener:function(){}}).addEventListener("click",function(){closeNav();if(qr)qr.hidden=false;});
 if(qr){qr.addEventListener("click",function(e){if(e.target===qr)qr.hidden=true;});
  document.getElementById("qr-close").addEventListener("click",function(){qr.hidden=true;});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")qr.hidden=true;});}
@@ -651,7 +624,7 @@ body.nav-open .lang-wrap{z-index:auto}
 </style>
 
 <style>
-/* v4.0.3 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+/* v4.0.4 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
    WhatsApp-green identity, even gaps, framed QR, one clear Join action.
    Header, bottom nav, 13s redirect + progress behaviour unchanged. */
 .card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
@@ -708,7 +681,7 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 @media(prefers-reduced-motion:reduce){.ch-fill,.join{transition:none}}
 </style>
 <script>
-/* v4.0.3 — channel supplier chart from the code lists (Good/Bad/Unknown
+/* v4.0.4 — channel supplier chart from the code lists (Good/Bad/Unknown
    totals + Trusted/Fraud/Delay label counts). */
 (function(){
  var box=document.getElementById("ch-chart");if(!box)return;
@@ -732,5 +705,44 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
  });});
 })();
 </script>
+<style>
+/* v4.0.4 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
+   Only the container box (chart + WhatsApp channel) + bottom navbar.
+   Mobile fits one screen, no scroll; compact on short screens. */
+body{min-height:100dvh;display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding:14px 12px 18px}
+.card{margin-top:0;min-height:0}
+@media(max-width:767px){
+ body{height:100dvh;overflow:hidden;padding-bottom:calc(4.05rem + env(safe-area-inset-bottom,0px))}
+ .wrap{padding:10px 10px 8px;min-height:0}
+ .card{padding:14px 14px 12px;max-height:100%;overflow:hidden}
+ .ch-pill{font-size:.66rem;padding:.24rem .6rem}
+ .card h2{margin-top:8px;font-size:1.12rem}
+ .lede{margin-top:4px;font-size:.86rem;line-height:1.4}
+ .ch-chart{margin-top:10px;padding:9px 11px 7px}
+ .ch-row{padding:.15rem 0;font-size:.74rem}
+ .ch-track{height:7px}.ch-sep{margin:.3rem 0}
+ .qr-box{margin-top:10px;padding:9px}
+ .qr-box img{width:min(190px,56vw,26dvh)}
+ .scan{margin-top:7px;font-size:.8rem}
+ .ch-or{margin-top:9px}
+ .join{margin-top:9px;padding:11px 14px;font-size:.95rem}
+ .ch-progress{margin-top:8px;height:12px}
+}
+@media(max-width:767px) and (max-height:700px){
+ .card{padding:10px 12px 9px}
+ .lede{display:none}
+ .card h2{font-size:1.02rem;margin-top:6px}
+ .ch-chart{margin-top:8px;padding:7px 10px 5px}
+ .ch-row{padding:.1rem 0;font-size:.7rem}
+ .qr-box{margin-top:8px;padding:7px}
+ .qr-box img{width:min(150px,48vw,21dvh)}
+ .scan{margin-top:5px;font-size:.76rem}
+ .ch-or{display:none}
+ .join{margin-top:8px;padding:10px 12px;font-size:.9rem}
+ .ch-progress{margin-top:7px;height:11px}
+}
+@media(max-width:359px){.wrap{padding:8px 8px 6px}.card{padding:10px 10px 9px}}
+</style>
 </body>
 </html>
