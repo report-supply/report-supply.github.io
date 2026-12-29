@@ -1,13 +1,9 @@
-v3.0.32 | 29-12-2026 08:56 | dc5fd98 | ◆ ANCC note + FRAUD
-v3.0.33 | 29-12-2026 08:58 | ae0dd71 | ◆ Sync admin edits to code
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
 
   https://report-supply.github.io/
 
-v3.0.32 | 29-12-2026 08:56 | dc5fd98 | ◆ ANCC note + FRAUD
-v3.0.33 | 29-12-2026 08:58 | ae0dd71 | ◆ Sync admin edits to code
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
