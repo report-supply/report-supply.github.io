@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jubail Supply Info</title>
+<script>
+(function(){
+  var m = location.pathname.match(/^\/supply\/([A-Za-z0-9]{5})\/?$/);
+  if (m) {
+    try { sessionStorage.setItem("jubail-supply-sid", m[1]); } catch(e) {}
+    location.replace("/supply/");
+  }
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem;color:#123} a{color:#0d7a43;font-weight:700}</style>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a href="/">Jubail Supply Info</a></p>
+</body>
+</html>

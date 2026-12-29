@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v337-20261229';
+var CACHE = 'jubail-supply-v338-20261229';
 var CORE = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ var CORE = [
   './channel/index.html',
   './supply/',
   './supply/index.html',
+  './404.html',
   './channel-qr.svg?v=3011',
   './privacy/',
   './privacy/index.html',
@@ -97,7 +98,7 @@ function networkFirst(req) {
     .catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
         if (hit) return hit;
-        if (req.mode === 'navigate') return caches.match('./index.html');
+        if (req.mode === 'navigate') return caches.match(new URL(req.url).pathname.indexOf('/supply/') !== -1 ? './supply/index.html' : './index.html');
         throw new Error('offline and not cached');
       });
     });
@@ -121,7 +122,10 @@ self.addEventListener('fetch', function (e) {
   if (url.hostname === 'jubail-supply-views.ahsanhabibmuaz.workers.dev' || url.hostname === 'api.web3forms.com') return;
   /* Private pages are never cached. */
   if (url.pathname.indexOf('/admin/') !== -1 || url.pathname.indexOf('/analytics/') !== -1) return;
-  if (req.mode === 'navigate' || url.pathname.indexOf('/supplylist/') !== -1 || url.pathname.endsWith('/changelog.txt')) {
+  if (req.mode === 'navigate' && /^\/supply\/[A-Za-z0-9]{5}\/?$/.test(url.pathname)) {
+    /* Clean SID link /supply/<sid>: serve the supply page, URL stays clean. */
+    e.respondWith(networkFirst(new Request(url.origin + '/supply/index.html')));
+  } else if (req.mode === 'navigate' || url.pathname.indexOf('/supplylist/') !== -1 || url.pathname.endsWith('/changelog.txt')) {
     e.respondWith(networkFirst(req));
   } else if (url.origin === self.location.origin) {
     e.respondWith(staleWhileRevalidate(req));

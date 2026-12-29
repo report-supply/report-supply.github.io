@@ -38,7 +38,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-ali
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);padding:16px;border:1.5px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center"><strong>⚠️ JavaScript is disabled</strong><br>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap"><header class="brand"><h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></header>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
-<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.0.15</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.0.16</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../supplylist/good.js?v=20261229-v415"></script>
 <script src="../supplylist/bad.js?v=20261229-v415"></script>
 <script src="../supplylist/unknown.js?v=20261229-v415"></script>
@@ -53,7 +53,7 @@ document.getElementById("motto").textContent=t.motto;document.getElementById("ye
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var params=new URLSearchParams(location.search);
 var wantTab=params.get("tab")==="bad"?"bad":params.get("tab")==="unknown"?"unknown":"good";
-var wantId=(params.get("id")||"").trim().toLowerCase();
+var pathSid=(location.pathname.match(/\/supply\/([A-Za-z0-9]{5})\/?$/)||[])[1]||""; var storedSid=""; try{storedSid=sessionStorage.getItem("jubail-supply-sid")||"";if(storedSid)sessionStorage.removeItem("jubail-supply-sid");}catch(e){} var rawId=(pathSid||storedSid||params.get("id")||"").trim(); var wantId=rawId.toLowerCase(); if(rawId&&!pathSid){try{history.replaceState(null,"",location.pathname.replace(/supply\/.*$/,"supply/")+encodeURIComponent(rawId));}catch(e){}}
 var wantName=(params.get("name")||params.get("q")||"").trim();
 function findSupply(){
   var lists=wantTab==="bad"?[["bad",BAD],["good",GOOD],["unknown",UNKNOWN]]:wantTab==="unknown"?[["unknown",UNKNOWN],["good",GOOD],["bad",BAD]]:[["good",GOOD],["bad",BAD],["unknown",UNKNOWN]];
@@ -110,9 +110,9 @@ function render(){
   h+='</div><div class="actions"><a class="full" href="../?tab='+tab+'">'+esc(t.full)+'</a><button class="share" id="share-btn" type="button">'+esc(t.share)+'</button></div>';
   card.innerHTML=h;
   document.getElementById("share-btn").addEventListener("click",function(){
-    var btn=this,url=location.origin+location.pathname+"?id="+encodeURIComponent(it[11]||""),text=it[0]+" — "+(tab==="bad"?t.bad:tab==="unknown"?t.unknownSec:t.good)+", Jubail Supply Info";
-    if(navigator.share)navigator.share({title:"Jubail Supply Info",text:text,url:url}).catch(function(){});
-    else if(navigator.clipboard)navigator.clipboard.writeText(text+"\n"+url).then(function(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.share},1800)});
+    var btn=this,url=location.origin+location.pathname.replace(/supply\/.*$/,"supply/")+encodeURIComponent(it[11]||"");
+    if(navigator.share)navigator.share({url:url}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.share},1800)});
   });
   card.querySelectorAll(".vote-btn").forEach(function(b){b.addEventListener("click",function(){castVote(tab,it[0],b)})});
   loadVotes(tab,it[0]);
