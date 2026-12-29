@@ -2783,13 +2783,6 @@ function scheduleSearchLog(){
     if (state.query !== q || lastLoggedSearch === q.toLowerCase()) return;
     lastLoggedSearch = q.toLowerCase();
     saveRecent(q);
-    var found = GOOD.concat(BAD, UNKNOWN).some(function(it){ return matchScore(q, it) >= 0.7; });
-    try {
-      fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/search-log", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: q, found: found }), keepalive: true
-      }).catch(function(){});
-    } catch (e) {}
   }, 1200);
 }
 searchInput.addEventListener("input", function(){
