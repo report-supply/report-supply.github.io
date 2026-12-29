@@ -621,5 +621,5 @@ v3.0.27 | 28-12-2026 22:21 | f61a8dd | ◆ Admin red dot option
 v3.0.28 | 28-12-2026 22:24 | 8df9e44 | ◆ Admin inbox, audit, dup check
 ── ◆ 29-12-2026 ◆ ──────────────────────────
 v3.0.29 | 29-12-2026 04:37 | 8bd8a32 | ◆ Admin login opens faster
-v3.0.30 | 29-12-2026 05:24 | (pending) | ◆ No bounce, progress %
+v3.0.30 | 29-12-2026 05:24 | 791c785 | ◆ No bounce, progress %
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
