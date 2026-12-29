@@ -151,5 +151,5 @@ var GOOD = [
   ["Smart Arabia","","","","","","","delay","","2026-12-28T07:45:11+03:00","","g124"],
   ["Fahad Al Yousuf Contracting Co.","","","","","","","","","2026-12-29T15:06:15.413Z","","g125"],
   ["Nipton Supply","","","","Opposite side of Index Supply, Riyadh Parking","","","trusted","","2026-12-29T16:22:05.957Z","This supplier is one of the oldest suppliers. They have been running their business for a long time. Workers are satisfied with this supply.","g126"],
-  ["Fana Al Jubail","","","","","","","","","2026-12-29T20:22:17+03:00","","b111"]
+  ["Fana Al Jubail","","","","","","","delay","","2026-12-29T20:22:17+03:00","","b111"]
 ];
