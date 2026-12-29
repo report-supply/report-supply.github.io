@@ -659,5 +659,5 @@ v4.0.12  | 29-12-2026 20:22 | fb61ca5 | ◆ Fana Al Jubail moved to Good
 v4.0.13  | 29-12-2026 20:24 | d17de9c | ◆ Fana Al Jubail DELAY mark
 v4.0.14  | 29-12-2026 21:42 | b29803a | ◆ List randomised every 3 hours
 v4.0.15  | 29-12-2026 22:05 | 9094c53 | ◆ SID hash supply id, no section prefix
-v4.0.16  | 29-12-2026 22:19 | (pending) | ◆ Clean SID link, share link only
+v4.0.16  | 29-12-2026 22:19 | 03af53b | ◆ Clean SID link, share link only
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
