@@ -806,7 +806,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .detail-chip .chip-value.chip-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
   [data-theme="dark"] .detail-chip .chip-value.chip-link{color:#60a5fa}
   .detail-chip .chip-value.mono{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
-  .detail-chip.is-placeholder .chip-value{color:var(--faint);font-style:italic}
+  .detail-chip.is-placeholder .chip-value{color:var(--faint);font-style:normal}
   /* Note (Muaz 29 Dec 2026): detailed supplier info, only when a note
      exists (added by Muaz / from admin). Box expands vertically with
      the text; line breaks kept. Sits below Like/Dislike and below
@@ -817,15 +817,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .detail-chip.is-note .chip-value{display:block;margin-top:.15rem;color:var(--ink);
     white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
   .detail-chip.is-placeholder svg{color:var(--faint)}
-  /* Bad rows: single restricted warning, reddish text */
+  /* Bad rows: single restricted warning, text colour like placeholder */
   .detail-chip.is-restricted{
     background:color-mix(in srgb,#dc2626 6%,var(--surface-2));
     border-color:color-mix(in srgb,#dc2626 30%,var(--line));
   }
-  .detail-chip.is-restricted .chip-value{color:#b91c1c;font-weight:700}
+  .detail-chip.is-restricted .chip-value{color:var(--faint);font-weight:700}
   .detail-chip.is-restricted svg{color:#dc2626}
-  [data-theme="dark"] .detail-chip.is-restricted .chip-value{color:#f87171}
-  [data-theme="dark"] .detail-chip.is-restricted svg{color:#f87171}
+    [data-theme="dark"] .detail-chip.is-restricted svg{color:#f87171}
   a.detail-chip:hover{background:var(--accent-bg);border-color:transparent;color:var(--ink)}
   a.detail-chip:active{transform:scale(.99)}
   a.detail-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1785,7 +1784,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.33</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v3.0.34</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1969,7 +1968,7 @@ var I18N = {
     understand:"Agree", done:"Done", termsText:"By using this website\nBy accessing and using Jubail Supply Info, you agree to the following terms:\n\n1. Purpose of the Platform\nJubail Supply Info provides a community-driven platform for sharing experiences and information about suppliers. It is not an employment agency, recruitment service, or official verification authority.\n\n2. User Responsibilities\nUsers must ensure that information they submit is truthful, relevant, and based on genuine experiences or reliable supporting information. Users must not submit: • False, fabricated, or intentionally misleading information. • Threats, harassment, hate speech, or defamatory statements. • Private conversations, confidential documents, or unauthorized personal information. • Personal contact details or sensitive information belonging to others without proper authorization.\n\n3. Content Moderation\nThe website administrator reserves the right to review, reject, edit, restrict, or remove submitted information that violates these terms or raises legitimate concerns.\n\n4. Information Limitations\nInformation is provided for general informational purposes only. The platform does not guarantee the accuracy, completeness, reliability, or continued validity of any listing.\n\n5. Independent Decisions\nUsers are responsible for conducting their own due diligence before entering into employment arrangements, financial transactions, or other agreements with any supplier.\n\n6. Complaints and Corrections\nSuppliers and individuals may contact the administrator to report inaccurate information, request corrections, or raise concerns about published content. Such requests will be reviewed appropriately.\n\n7. Changes to These Terms\nThe administrator may update these terms when necessary. The latest version will be published on this website.\n\n8. Acceptance\nBy using this website, you acknowledge that you have read and agree to these Terms of Use.",
     disclaimer:"By tapping <strong>Agree</strong>, you agree to <a href=\"privacy/\">Privacy Policy</a> & <a href=\"terms/\">Terms of Use</a>.",
     altName:"Alt Name:", note:"Note:", contact:"Contact info:", location:"Location:", channel:"Channel Link:",
-    viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"Not added yet", coming:"Not yet added", restricted:"Contact info & Channel Links are restricted.",
+    viewMaps:"View on Maps", open:"Click to view on WhatsApp", notAdded:"not added yet", coming:"not yet added", restricted:"Contact info & Channel Links are restricted.",
     reportMistakes:"Report mistakes", like:"Like", dislike:"Dislike", voteWait:"Too many votes. Wait a bit and try again.", voteError:"Vote failed. Try again.", trusted:"Trusted", delay:"Delay", fraud:"Fraud", hasContact:"Contact", whatsapp:"WhatsApp", descriptionFilter:"Description", locationFilter:"Location", filterAria:"Filter suppliers",
     trustedAria:"Trusted supplier", newAria:"New supplier", delayAria:"Supplier with salary delay",
     reportAria:function(n){ return "Report a mistake about " + n; },
