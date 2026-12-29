@@ -110,7 +110,7 @@ try{
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.35</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v3.0.36</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */
@@ -172,7 +172,7 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   set("year", String(new Date().getFullYear()));
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
-      navigator.serviceWorker.register("../sw.js").then(function(r) { r.update(); }).catch(function() {});
+      navigator.serviceWorker.register("../sw.js",{updateViaCache:"none"}).then(function(r) { r.update(); }).catch(function() {});
     });
   }
 })();

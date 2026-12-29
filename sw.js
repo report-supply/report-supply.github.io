@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v307-20261229';
+var CACHE = 'jubail-supply-v308-20261229';
 var CORE = [
   './',
   './index.html',
@@ -28,7 +28,11 @@ self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       return Promise.all(CORE.map(function (u) {
-        return c.add(u).catch(function () { /* one miss must not block install */ });
+        /* no-cache: GitHub Pages sends max-age=600, so a plain fetch can
+           precache the previous version for up to 10 minutes. */
+        return fetch(u, { cache: 'no-cache' }).then(function (res) {
+          return res && res.ok ? c.put(u, res) : null;
+        }).catch(function () { /* one miss must not block install */ });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -83,7 +87,10 @@ function trimCache() {
 
 /* Network-first: fresh when online (and cache updated), cache when offline. */
 function networkFirst(req) {
-  return fetch(req).then(function (res) { return put(req, res); })
+  /* no-cache revalidates with the server (ETag) instead of trusting the
+     10-minute HTTP cache GitHub Pages sends, so a new push shows on the
+     next refresh instead of up to 10 minutes later. */
+  return fetch(req, { cache: 'no-cache' }).then(function (res) { return put(req, res); })
     .catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
         if (hit) return hit;
