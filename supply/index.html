@@ -28,7 +28,7 @@ html[lang="bn"] body{font-family:"Kalpurush","Noto Sans Bengali","Manrope",syste
 .is-bad .sec{background:var(--bad-bg);color:var(--bad)}.is-fraud .sec{background:rgba(220,38,38,.13);color:var(--danger)}h2{display:flex;align-items:center;gap:.5rem;margin:.55rem 0 0;font-size:clamp(1.3rem,5.5vw,1.75rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}h2 bdi{min-width:0}.name-icon{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--good-bg);color:var(--good)}.name-icon svg{width:16px;height:16px}.name-icon.is-bad{background:var(--bad-bg);color:var(--bad)}.name-icon.is-trusted{background:transparent;color:var(--trusted)}.name-icon.is-trusted svg{width:27px;height:27px}.name-icon.is-fraud{background:rgba(220,38,38,.13);color:var(--danger)}.name-icon.is-fraud svg{width:19px;height:19px}.name-icon.is-delay{background:rgba(234,179,8,.18);color:#a16207}html[data-theme="dark"] .name-icon.is-delay{color:#facc15}
 .desc{margin:.35rem 0 0;font-size:.94rem;color:var(--muted);font-style:italic;line-height:1.55}.label{display:inline-flex;align-items:center;gap:.32rem;margin-top:.55rem;font-size:.76rem;font-weight:800;letter-spacing:.05em;padding:.26rem .6rem;border-radius:10px}.label svg{width:13px;height:13px;flex:0 0 auto}
 .label.trusted{background:color-mix(in srgb,var(--trusted) 14%,transparent);color:var(--trusted)}.label.delay{background:rgba(234,179,8,.18);color:#a16207}.label.fraud{background:rgba(220,38,38,.13);color:var(--danger)}
-html[data-theme="dark"] .label.delay{color:#facc15}.votes{display:flex;gap:.5rem;margin-top:.8rem}.votes>button{flex:1;font:inherit;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:.42rem .3rem;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:.9rem}.votes svg{width:16px;height:16px;flex:0 0 auto}.votes .like{color:var(--good)}.votes .dislike{color:var(--danger)}.votes>button:disabled{opacity:.55;cursor:wait}.votes>button.selected.like{background:var(--good);border-color:var(--good);color:#fff}.votes>button.selected.dislike{background:var(--danger);border-color:var(--danger);color:#fff}.vote-msg{display:none;margin-top:.45rem;text-align:center;font-size:.84rem;font-weight:700;color:var(--danger)}.vote-msg.show{display:block}
+html[data-theme="dark"] .label.delay{color:#facc15}.votes{display:flex;gap:.5rem;margin-top:.8rem}.votes>button{flex:1;font:inherit;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:.42rem .3rem;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:.9rem}.votes svg{width:16px;height:16px;flex:0 0 auto}.votes .like{color:var(--good)}.votes .dislike{color:var(--danger)}.votes>button:disabled{opacity:.55;cursor:wait}.votes>button.selected.like{background:var(--good);border-color:var(--good);color:#fff}.votes>button.selected.dislike{background:var(--danger);border-color:var(--danger);color:#fff}.vote-msg{display:none;margin-top:.45rem;text-align:center;font-size:.84rem;font-weight:700;color:var(--danger)}.vote-msg.show{display:block}.vote-msg.ok{color:var(--muted)}
 .rows{margin-top:.8rem;display:grid;gap:.45rem}.row{display:flex;gap:.55rem;align-items:flex-start;padding:.58rem .7rem;border:1px solid var(--line);border-radius:10px;line-height:1.45;overflow-wrap:anywhere;font-size:.94rem}
 .row svg{width:18px;height:18px;flex:0 0 auto;margin-top:.15rem;color:var(--muted)}.row b{display:block;font-size:.82rem;color:var(--muted)}.row .val{display:block;margin-top:.1rem;white-space:pre-line}.row a{color:var(--trusted);font-weight:700}
 .row.restricted{color:var(--faint)}.row.restricted svg{color:var(--danger)}.muted{color:var(--faint)}
@@ -38,15 +38,15 @@ footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-ali
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);padding:16px;border:1.5px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center"><strong>⚠️ JavaScript is disabled</strong><br>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap"><header class="brand"><h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></header>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
-<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v3.0.41</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div>
+<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v3.0.42</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div>
 <script src="../supplylist/good.js?v=20261229-compact1"></script>
 <script src="../supplylist/bad.js?v=20261229-compact1"></script>
 <script>
 var T={
-en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",altName:"Alt Name:",note:"Note:",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",full:"View Full Supply List",share:"Share supply",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteError:"Vote failed. Please try again.",notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
-bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",maps:"Google Maps-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",copied:"লিঙ্ক কপি হয়েছে",voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করুন।",voteError:"ভোট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
-hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",maps:"Google Maps पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",copied:"लिंक कॉपी हो गया",voteWait:"बहुत वोट हो गए। थोड़ा इंतज़ार करें।",voteError:"वोट विफल हुआ। फिर कोशिश करें।",notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
-ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",altName:"متبادل نام:",note:"نوٹ:",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",maps:"Google Maps پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",copied:"لنک کاپی ہو گیا",voteWait:"بہت ووٹ ہو گئے۔ تھوڑا انتظار کریں۔",voteError:"ووٹ ناکام ہوا۔ دوبارہ کوشش کریں۔",notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
+en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",altName:"Alt Name:",note:"Note:",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",full:"View Full Supply List",share:"Share supply",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteError:"Vote failed. Please try again.",alreadyVoted:"You already voted for this supply.",voteCooldown:"Wait {s}s before switching your vote.",notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
+bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",maps:"Google Maps-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",copied:"লিঙ্ক কপি হয়েছে",voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করুন।",voteError:"ভোট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",alreadyVoted:"আপনি ইতিমধ্যে এই সাপ্লাইয়ে ভোট দিয়েছেন।",voteCooldown:"ভোট বদলাতে {s} সেকেন্ড অপেক্ষা করুন।",notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
+hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",maps:"Google Maps पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",copied:"लिंक कॉपी हो गया",voteWait:"बहुत वोट हो गए। थोड़ा इंतज़ार करें।",voteError:"वोट विफल हुआ। फिर कोशिश करें।",alreadyVoted:"आप इस सप्लाई के लिए पहले ही वोट दे चुके हैं।",voteCooldown:"वोट बदलने से पहले {s} सेकंड रुकें।",notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
+ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",altName:"متبادل نام:",note:"نوٹ:",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",maps:"Google Maps پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",copied:"لنک کاپی ہو گیا",voteWait:"بہت ووٹ ہو گئے۔ تھوڑا انتظار کریں۔",voteError:"ووٹ ناکام ہوا۔ دوبارہ کوشش کریں۔",alreadyVoted:"آپ اس سپلائی کے لیے پہلے ہی ووٹ دے چکے ہیں۔",voteCooldown:"ووٹ بدلنے سے پہلے {s} سیکنڈ انتظار کریں۔",notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
 var lang=document.documentElement.lang||"en";if(!T[lang])lang="en";var t=T[lang];
 document.getElementById("motto").textContent=t.motto;document.getElementById("year").textContent=new Date().getFullYear();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -116,9 +116,39 @@ function render(){
   loadVotes(tab,it[0]);
 }
 var VOTE_API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
+/* One vote per person per supply across main + share page: both
+   use the same server vote record, so a vote cast on the main
+   page shows here as already voted and the buttons lock — it can
+   never count twice. Switching like<->dislike has a 10-second
+   cooldown, enforced by the server as well as here. */
+var voteState={myVote:null,lastSide:null,locked:false,castHere:false,cooldownUntil:0,timer:null};
+function voteMsg(text,ok){
+  var msg=document.getElementById("vote-msg");if(!msg)return;
+  msg.textContent=text||"";msg.classList.toggle("show",!!text);msg.classList.toggle("ok",!!ok);
+}
+function applyVoteLock(){
+  var now=Date.now(),cooling=now<voteState.cooldownUntil;
+  document.querySelectorAll(".vote-btn").forEach(function(b){
+    var side=b.getAttribute("data-vote");
+    b.disabled=voteState.locked||(cooling&&voteState.lastSide&&side!==voteState.lastSide);
+  });
+  if(voteState.locked)voteMsg(t.alreadyVoted,true);
+  else if(cooling)voteMsg(t.voteCooldown.replace("{s}",Math.ceil((voteState.cooldownUntil-now)/1000)),true);
+  else voteMsg("");
+}
+function startCooldown(seconds){
+  voteState.cooldownUntil=Date.now()+Math.max(0,seconds)*1000;
+  if(voteState.timer)clearInterval(voteState.timer);
+  applyVoteLock();
+  voteState.timer=setInterval(function(){
+    applyVoteLock();
+    if(Date.now()>=voteState.cooldownUntil){clearInterval(voteState.timer);voteState.timer=null;applyVoteLock()}
+  },250);
+}
 function paintVotes(data){
   var l=document.getElementById("like-count"),d=document.getElementById("dislike-count");
   if(l)l.textContent=data.like|0;if(d)d.textContent=data.dislike|0;
+  voteState.myVote=data.myVote||null;
   document.querySelectorAll(".vote-btn").forEach(function(b){
     var on=data.myVote===b.getAttribute("data-vote");
     b.classList.toggle("selected",on);b.setAttribute("aria-pressed",on?"true":"false");
@@ -127,23 +157,37 @@ function paintVotes(data){
 function loadVotes(tab,name){
   fetch(VOTE_API+"/votes?list="+encodeURIComponent(tab)+"&name="+encodeURIComponent(name))
     .then(function(r){return r.ok?r.json():null})
-    .then(function(data){if(data)paintVotes(data)})
+    .then(function(data){
+      if(!data)return;
+      paintVotes(data);
+      /* Already voted (e.g. on the main page): lock, no second vote. */
+      if(data.myVote&&!voteState.castHere)voteState.locked=true;
+      applyVoteLock();
+    })
     .catch(function(){});
 }
 function castVote(tab,name,btn){
-  if(btn.disabled)return;
-  var msg=document.getElementById("vote-msg");
-  if(msg)msg.classList.remove("show");
+  if(btn.disabled||voteState.locked)return;
+  var side=btn.getAttribute("data-vote");
+  if(voteState.lastSide&&side!==voteState.lastSide&&Date.now()<voteState.cooldownUntil){applyVoteLock();return}
+  voteMsg("");
   var btns=document.querySelectorAll(".vote-btn");
   btns.forEach(function(b){b.disabled=true});
   fetch(VOTE_API+"/vote",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({list:tab,name:name,vote:btn.getAttribute("data-vote")})})
+    body:JSON.stringify({list:tab,name:name,vote:side})})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(data){
-      if(r.ok&&data)paintVotes(data);
-      else if(msg){msg.textContent=r.status===429?t.voteWait:t.voteError;msg.classList.add("show")}
+      if(r.ok&&data){
+        voteState.castHere=true;voteState.lastSide=side;
+        paintVotes(data);startCooldown(10);
+      }else if(data&&data.error==="vote_cooldown"){
+        paintVotes(data);voteState.lastSide=data.myVote||voteState.lastSide;
+        startCooldown(data.retryAfter||10);
+      }else{
+        voteMsg(r.status===429?t.voteWait:t.voteError);
+        btns.forEach(function(b){b.disabled=false});applyVoteLock();
+      }
     })})
-    .catch(function(){if(msg){msg.textContent=t.voteError;msg.classList.add("show")}})
-    .then(function(){btns.forEach(function(b){b.disabled=false})});
+    .catch(function(){voteMsg(t.voteError);btns.forEach(function(b){b.disabled=false});applyVoteLock()});
 }
 /* Show the code-list supply immediately (never wait on the
    admin merge); admin-added / overridden suppliers merge live
