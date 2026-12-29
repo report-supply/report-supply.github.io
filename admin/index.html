@@ -13,7 +13,7 @@
 html[data-theme="dark"]{--bg:#0b0e13;--surface:#141a22;--surface-2:#1a212c;--ink:#e8edf3;--muted:#9aa7b6;--faint:#6b7889;--line:#242e3b;--good:#2fbf71;--good-bg:#0e2a1c;--good-ink:#5fd598;--bad:#d97706;--bad-bg:#33270a;--bad-ink:#fbbf24;--critical:#f0564f;--critical-bg:#331514;--trusted-bg:#122c4d;--delay-bg:rgba(250,204,21,.16);--delay-ink:#facc15;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1)}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .brand,main,footer{animation:rise-in .45s ease both}main{animation-delay:.08s}
@@ -27,7 +27,8 @@ main{max-width:var(--shell);margin:0 auto;padding:.5rem .75rem 1rem}
 .sub{color:var(--muted);font-size:.85rem;margin:.3rem 0;line-height:1.45}
 label{font-weight:700;font-size:.82rem;display:block;margin:.65rem 0 .3rem;color:var(--muted)}
 label .thumb{width:15px;height:15px;vertical-align:-2px}
-input,select{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.95rem;min-height:2.6rem}
+input,select,textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.95rem;min-height:2.6rem}
+textarea{resize:vertical;min-height:5.5rem;line-height:1.5}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .btn{width:100%;min-height:2.8rem;margin-top:.8rem;padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink));font-weight:800;font-size:.93rem;box-shadow:var(--shadow)}
 .btn:active{transform:scale(.99)}
@@ -183,7 +184,7 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v3.0.30</a></p></footer>
+<p><a href="../changelog.txt" id="version">v3.0.31</a></p></footer>
 <script src="../supplylist/good.js?v=20261228-fastzone-multifix1"></script>
 <script src="../supplylist/bad.js?v=20261228-fastzone-multifix1"></script>
 <script>
@@ -200,7 +201,7 @@ function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application
 async function api(path,opts){var ctl=("AbortController" in window)?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;try{var o=Object.assign({headers:headers()},opts||{});if(ctl)o.signal=ctl.signal;var r=await fetch(API+path,o);var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}catch(e){if(e&&e.name==="AbortError")throw new Error("timeout");throw e}finally{if(timer)clearTimeout(timer)}}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function altText(a){return Array.isArray(a)?a.join(" | "):(a||"")}
-function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"").toUpperCase()||"",description:it[1]||"",phone:it[2]||"",location:it[4]||"",channel:it[5]||"",altName:altText(it[8]),addedAt:it[9]||""}}
+function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"").toUpperCase()||"",description:it[1]||"",phone:it[2]||"",location:it[4]||"",channel:it[5]||"",altName:altText(it[8]),addedAt:it[9]||"",note:it[10]||""}}
 function merged(){
  var good=(typeof GOOD!=="undefined"?GOOD:[]).map(function(it){return Object.assign(mainEntry(it,"Good"),{src:"main",origSection:"Good",origName:it[0]})});
  var bad=(typeof BAD!=="undefined"?BAD:[]).map(function(it){return Object.assign(mainEntry(it,"Bad"),{src:"main",origSection:"Bad",origName:it[0]})});
@@ -260,6 +261,7 @@ function buildEditor(x){
   +field("Location (optional)",x?x.location:"","location")
   +field("WhatsApp channel link (Good only)",x?x.channel:"","channel")
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
+  +'<label>Note (optional — detailed info for other users, shown below Alt Name)</label><textarea data-f="note" rows="4" placeholder="Write detailed supplier info… longer text expands the box on the website. Leave empty for no Note.">'+esc(x?x.note||"":"")+'</textarea>'
   +'<div class="grid2"><div><label>'+THUMB+' Like count</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
   +'<div><label>'+THUMB_DOWN+' Dislike count</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
   +'<label class="dot-toggle"><input type="checkbox" data-f="redDot"'+(!x||dotOn(x)?" checked":"")+'><span class="dot-ico"></span><span>Red dot (new supply)<small>On: red dot shows on website for 24 hours. Off: no dot.</small></span></label>'
@@ -351,7 +353,7 @@ async function saveFrom(ed,editing){
  function v(f){return ed.querySelector('[data-f="'+f+'"]').value.trim()}
  var redDot=ed.querySelector('[data-f="redDot"]').checked;
  var body={name:v("name"),section:v("section"),label:v("label"),description:v("description"),
-  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),
+  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),note:v("note"),
   addedAt:!redDot?"":(editing&&dotOn(editing)?editing.addedAt:new Date().toISOString())};
  if(!body.name){setMsg(ed,"Name is required.",false);return}
  var mrg=merged(),all=mrg.good.concat(mrg.bad);
