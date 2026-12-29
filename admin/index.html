@@ -187,10 +187,10 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.0.14</a></p></footer>
-<script src="../supplylist/good.js?v=20261229-v413"></script>
-<script src="../supplylist/bad.js?v=20261229-v412"></script>
-<script src="../supplylist/unknown.js?v=20261229-v411"></script>
+<p><a href="../changelog.txt" id="version">v4.0.15</a></p></footer>
+<script src="../supplylist/good.js?v=20261229-v415"></script>
+<script src="../supplylist/bad.js?v=20261229-v415"></script>
+<script src="../supplylist/unknown.js?v=20261229-v415"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -219,7 +219,7 @@ function merged(){
   if(i<0)return;
   var orig=list[i];list.splice(i,1);
   if(o.deleted){deleted.push(Object.assign({},orig,{deleted:true}));return}
-  var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName),uid:(o.entry&&o.entry.uid)||orig.uid||""});
+  var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName),uid:((o.entry&&o.entry.uid&&!/^[gbu]\d{3}$/i.test(o.entry.uid))?o.entry.uid:orig.uid)||""});
   var target=lists[e.section]||good;target.splice(Math.min(i,target.length),0,e);
  });
  extra.forEach(function(x){
