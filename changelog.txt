@@ -1,9 +1,11 @@
+v3.0.41 | 29-12-2026 11:23 | (pending) | ◆ Share page vote, header colour
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
 
   https://report-supply.github.io/
 
+v3.0.41 | 29-12-2026 11:23 | (pending) | ◆ Share page vote, header colour
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
@@ -632,4 +634,5 @@ v3.0.37 | 29-12-2026 10:29 | 05cbad6 | ◆ Single supply share page
 v3.0.38 | 29-12-2026 10:39 | 04b413b | ◆ Share link permanent ID
 v3.0.39 | 29-12-2026 10:48 | 9e83a6c | ◆ Compact supply card, no search %
 v3.0.40 | 29-12-2026 10:50 | 302de2e | ◆ Share vote popup to main page
+v3.0.41 | 29-12-2026 11:23 | (pending) | ◆ Share page vote, header colour
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

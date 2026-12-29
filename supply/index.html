@@ -20,42 +20,35 @@
 html[data-theme="dark"]{--bg:#0b0e13;--surface:#141a22;--ink:#e8edf3;--muted:#9aa7b6;--faint:#6b7889;--line:#242e3b;--good:#2fbf71;--good-bg:#0e2a1c;--bad:#d97706;--bad-bg:#33270a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.34);color-scheme:dark}
 body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 html[lang="bn"] body{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}html[lang="hi"] body{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}html[lang="ur"] body{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Manrope",system-ui,sans-serif;line-height:1.85}
-.wrap{max-width:560px;margin:0 auto;padding:14px 10px 24px}.brand{text-align:center;padding:8px 6px 10px}h1{margin:0;font-size:clamp(1.55rem,6vw,2.1rem);font-weight:800;letter-spacing:-.02em}h1 a{color:inherit;text-decoration:none}.jubail{color:var(--good)}
+.wrap{max-width:560px;margin:0 auto;padding:14px 10px 24px}.brand{text-align:center;padding:8px 6px 10px}h1{margin:0;font-size:clamp(1.55rem,6vw,2.1rem);font-weight:800;letter-spacing:-.02em}h1 a{color:inherit;text-decoration:none}.jubail{color:var(--head,var(--good))}
 .motto{font-family:Caveat,cursive;font-weight:600;font-size:clamp(1.2rem,5vw,1.55rem);color:var(--muted);margin:.1rem auto 0;white-space:nowrap;overflow:hidden;text-align:center}
 .card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--good);border-radius:10px;box-shadow:var(--shadow);padding:clamp(14px,4vw,18px)}
 .card.is-bad{border-top-color:var(--bad)}.card.is-fraud{border-top-color:var(--danger)}.card.is-trusted{border-top-color:var(--trusted)}
 .sec{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.24rem .6rem;border-radius:10px;background:var(--good-bg);color:var(--good)}
-.is-bad .sec{background:var(--bad-bg);color:var(--bad)}h2{display:flex;align-items:center;gap:.5rem;margin:.55rem 0 0;font-size:clamp(1.3rem,5.5vw,1.75rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}h2 bdi{min-width:0}.name-icon{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--good-bg);color:var(--good)}.name-icon svg{width:16px;height:16px}.name-icon.is-bad{background:var(--bad-bg);color:var(--bad)}.name-icon.is-trusted{background:transparent;color:var(--trusted)}.name-icon.is-trusted svg{width:27px;height:27px}.name-icon.is-fraud{background:rgba(220,38,38,.13);color:var(--danger)}.name-icon.is-fraud svg{width:19px;height:19px}.name-icon.is-delay{background:rgba(234,179,8,.18);color:#a16207}html[data-theme="dark"] .name-icon.is-delay{color:#facc15}
+.is-bad .sec{background:var(--bad-bg);color:var(--bad)}.is-fraud .sec{background:rgba(220,38,38,.13);color:var(--danger)}h2{display:flex;align-items:center;gap:.5rem;margin:.55rem 0 0;font-size:clamp(1.3rem,5.5vw,1.75rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}h2 bdi{min-width:0}.name-icon{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--good-bg);color:var(--good)}.name-icon svg{width:16px;height:16px}.name-icon.is-bad{background:var(--bad-bg);color:var(--bad)}.name-icon.is-trusted{background:transparent;color:var(--trusted)}.name-icon.is-trusted svg{width:27px;height:27px}.name-icon.is-fraud{background:rgba(220,38,38,.13);color:var(--danger)}.name-icon.is-fraud svg{width:19px;height:19px}.name-icon.is-delay{background:rgba(234,179,8,.18);color:#a16207}html[data-theme="dark"] .name-icon.is-delay{color:#facc15}
 .desc{margin:.35rem 0 0;font-size:.94rem;color:var(--muted);font-style:italic;line-height:1.55}.label{display:inline-flex;align-items:center;gap:.32rem;margin-top:.55rem;font-size:.76rem;font-weight:800;letter-spacing:.05em;padding:.26rem .6rem;border-radius:10px}.label svg{width:13px;height:13px;flex:0 0 auto}
 .label.trusted{background:color-mix(in srgb,var(--trusted) 14%,transparent);color:var(--trusted)}.label.delay{background:rgba(234,179,8,.18);color:#a16207}.label.fraud{background:rgba(220,38,38,.13);color:var(--danger)}
-html[data-theme="dark"] .label.delay{color:#facc15}.votes{display:flex;gap:.5rem;margin-top:.8rem}.votes>button{flex:1;font:inherit;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:.42rem .3rem;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:.9rem}.votes svg{width:16px;height:16px;flex:0 0 auto}.votes .like{color:var(--good)}.votes .dislike{color:var(--danger)}.vote-backdrop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}.vote-backdrop.show{display:flex}.vote-popup{width:100%;max-width:340px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;text-align:center}.vote-popup p{margin:0 0 14px;line-height:1.55;font-weight:700}.vote-popup .actions{margin-top:0}.vote-popup .cancel{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-family:inherit;cursor:pointer}
+html[data-theme="dark"] .label.delay{color:#facc15}.votes{display:flex;gap:.5rem;margin-top:.8rem}.votes>button{flex:1;font:inherit;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:.42rem .3rem;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:.9rem}.votes svg{width:16px;height:16px;flex:0 0 auto}.votes .like{color:var(--good)}.votes .dislike{color:var(--danger)}.votes>button:disabled{opacity:.55;cursor:wait}.votes>button.selected.like{background:var(--good);border-color:var(--good);color:#fff}.votes>button.selected.dislike{background:var(--danger);border-color:var(--danger);color:#fff}.vote-msg{display:none;margin-top:.45rem;text-align:center;font-size:.84rem;font-weight:700;color:var(--danger)}.vote-msg.show{display:block}
 .rows{margin-top:.8rem;display:grid;gap:.45rem}.row{display:flex;gap:.55rem;align-items:flex-start;padding:.58rem .7rem;border:1px solid var(--line);border-radius:10px;line-height:1.45;overflow-wrap:anywhere;font-size:.94rem}
 .row svg{width:18px;height:18px;flex:0 0 auto;margin-top:.15rem;color:var(--muted)}.row b{display:block;font-size:.82rem;color:var(--muted)}.row .val{display:block;margin-top:.1rem;white-space:pre-line}.row a{color:var(--trusted);font-weight:700}
 .row.restricted{color:var(--faint)}.row.restricted svg{color:var(--danger)}.muted{color:var(--faint)}
-.actions{display:flex;gap:.5rem;margin-top:.85rem}.actions>*{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:8px 8px;border-radius:10px;font-size:clamp(.78rem,3.4vw,.9rem);line-height:1.25;overflow-wrap:anywhere}.full{background:var(--good);color:#fff;text-decoration:none}.is-bad .full{background:var(--bad)}.share{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-family:inherit;cursor:pointer}@media(max-width:360px){.wrap{padding-inline:8px}.card{padding:13px}.actions{gap:.4rem}.actions>*{padding-inline:5px}}
-footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35;margin-top:1.6rem;padding-bottom:2.4rem}footer p{margin:0;white-space:nowrap}footer a{color:var(--trusted);text-decoration:none}.footer-made{color:var(--muted)}@media(min-width:640px){footer{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:.5rem}}
-.bottom-nav{display:none}@media(max-width:767px){body{padding-bottom:calc(4.05rem + env(safe-area-inset-bottom,0px))}.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.1rem;position:fixed;left:.7rem;right:.7rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));z-index:45;max-width:24rem;margin-inline:auto;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--good) 40%,transparent);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:.18rem}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-height:2.35rem;border-radius:7px;color:var(--muted);font-size:.62rem;font-weight:800;text-decoration:none}.bottom-nav svg{width:16px;height:16px}}
+.actions{display:flex;gap:.5rem;margin-top:.85rem}.actions>*{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:8px 8px;border-radius:10px;font-size:clamp(.78rem,3.4vw,.9rem);line-height:1.25;overflow-wrap:anywhere}.full{background:var(--good);color:#fff;text-decoration:none}.is-bad .full{background:var(--bad)}.is-fraud .full{background:var(--danger)}.share{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-family:inherit;cursor:pointer}@media(max-width:360px){.wrap{padding-inline:8px}.card{padding:13px}.actions{gap:.4rem}.actions>*{padding-inline:5px}}
+footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35;margin-top:1.6rem;padding-bottom:.4rem}footer p{margin:0;white-space:nowrap}footer a{color:var(--trusted);text-decoration:none}.footer-made{color:var(--muted)}@media(min-width:640px){footer{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:.5rem}}
 </style></head><body>
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);padding:16px;border:1.5px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center"><strong>⚠️ JavaScript is disabled</strong><br>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap"><header class="brand"><h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></header>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
-<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v3.0.40</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div>
-<nav class="bottom-nav" aria-label="Main">
-<a href="../?tab=good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-bn="good">Good</span></a>
-<a href="../?tab=bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span data-bn="bad">Bad</span></a>
-<a href="../submit/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span data-bn="submit">Submit</span></a>
-<a href="../channel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-bn="channel">Channel</span></a></nav>
+<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v3.0.41</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div>
 <script src="../supplylist/good.js?v=20261229-compact1"></script>
 <script src="../supplylist/bad.js?v=20261229-compact1"></script>
 <script>
 var T={
-en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",altName:"Alt Name:",note:"Note:",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",full:"View Full Supply List",share:"Share supply",copied:"Link copied",votePopup:"To cast your vote, please visit the main page.",goMain:"Go to main page",cancel:"Cancel",notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
-bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",copied:"লিঙ্ক কপি হয়েছে",votePopup:"ভোট দিতে অনুগ্রহ করে মূল পেজে যান।",goMain:"মূল পেজে যান",cancel:"বাতিল",notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
-hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",copied:"लिंक कॉपी हो गया",votePopup:"वोट डालने के लिए कृपया मुख्य पेज पर जाएँ।",goMain:"मुख्य पेज पर जाएँ",cancel:"रद्द करें",notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
-ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",altName:"متبادل نام:",note:"نوٹ:",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",copied:"لنک کاپی ہو گیا",votePopup:"ووٹ ڈالنے کے لیے براہ کرم مرکزی صفحے پر جائیں۔",goMain:"مرکزی صفحے پر جائیں",cancel:"منسوخ کریں",notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
+en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",altName:"Alt Name:",note:"Note:",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",full:"View Full Supply List",share:"Share supply",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteError:"Vote failed. Please try again.",notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
+bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",maps:"Google Maps-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",copied:"লিঙ্ক কপি হয়েছে",voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করুন।",voteError:"ভোট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
+hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",maps:"Google Maps पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",copied:"लिंक कॉपी हो गया",voteWait:"बहुत वोट हो गए। थोड़ा इंतज़ार करें।",voteError:"वोट विफल हुआ। फिर कोशिश करें।",notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
+ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",altName:"متبادل نام:",note:"نوٹ:",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",maps:"Google Maps پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",copied:"لنک کاپی ہو گیا",voteWait:"بہت ووٹ ہو گئے۔ تھوڑا انتظار کریں۔",voteError:"ووٹ ناکام ہوا۔ دوبارہ کوشش کریں۔",notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
 var lang=document.documentElement.lang||"en";if(!T[lang])lang="en";var t=T[lang];
 document.getElementById("motto").textContent=t.motto;document.getElementById("year").textContent=new Date().getFullYear();
-document.querySelectorAll("[data-bn]").forEach(function(e){e.textContent=t[e.getAttribute("data-bn")]});
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var params=new URLSearchParams(location.search);
 var wantTab=params.get("tab")==="bad"?"bad":"good";
@@ -88,53 +81,69 @@ ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 function row(icon,label,value){return '<div class="row">'+icon+'<span><b>'+esc(label)+'</b><span class="val">'+value+'</span></span></div>'}
 function render(){
   var card=document.getElementById("card"),found=findSupply();
-  if(!found){card.className="card";card.innerHTML='<h2>'+esc(t.notFound)+'</h2><p class="desc">'+esc(t.notFoundText)+'</p><a class="full" href="../">'+esc(t.full)+'</a>';document.title=t.notFound+" — Jubail Supply Info";return}
+  if(!found){document.documentElement.style.removeProperty("--head");card.className="card";card.innerHTML='<h2>'+esc(t.notFound)+'</h2><p class="desc">'+esc(t.notFoundText)+'</p><a class="full" href="../">'+esc(t.full)+'</a>';document.title=t.notFound+" — Jubail Supply Info";return}
   var it=found.item,tab=found.tab,label=String(it[7]||"").toLowerCase();
   card.className="card"+(tab==="bad"?" is-bad":"")+(label==="fraud"?" is-fraud":label==="trusted"?" is-trusted":"");
   document.title=it[0]+" — Jubail Supply Info";
+  var dark=document.documentElement.dataset.theme==="dark";
+  document.documentElement.style.setProperty("--head",label==="fraud"?"var(--danger)":tab==="bad"?"var(--bad)":"var(--good)");
   var meta=document.getElementById("theme-color-meta");
-  if(meta)meta.setAttribute("content",tab==="bad"?(document.documentElement.dataset.theme==="dark"?"#5c2e06":"#b45309"):(document.documentElement.dataset.theme==="dark"?"#0a3d24":"#0d7a43"));
+  if(meta)meta.setAttribute("content",label==="fraud"?(dark?"#7f1d1d":"#dc2626"):tab==="bad"?(dark?"#5c2e06":"#b45309"):(dark?"#0a3d24":"#0d7a43"));
   var nameIcon=label==="trusted"?ICON.verified:label==="fraud"?ICON.ban:label==="delay"?ICON.clock:(tab==="bad"?ICON.warn:ICON.tick);
   var h='<span class="sec">'+esc(tab==="bad"?t.badSec:t.goodSec)+'</span><h2><span class="name-icon'+(label?" is-"+label:(tab==="bad"?" is-bad":""))+'" aria-hidden="true">'+nameIcon+'</span><bdi>'+esc(it[0])+'</bdi></h2>';
   if(it[1])h+='<p class="desc"><bdi>'+esc(it[1])+'</bdi></p>';
   if(label&&t[label])h+='<span class="label '+label+'">'+nameIcon+esc(t[label])+'</span>';
-  h+='<div class="votes"><button type="button" class="like vote-btn">'+ICON.like+esc(t.like)+' · <span id="like-count">–</span></button><button type="button" class="dislike vote-btn">'+ICON.dislike+esc(t.dislike)+' · <span id="dislike-count">–</span></button></div><div class="rows">';
+  h+='<div class="votes"><button type="button" class="like vote-btn" data-vote="like" aria-pressed="false">'+ICON.like+esc(t.like)+' · <span id="like-count">–</span></button><button type="button" class="dislike vote-btn" data-vote="dislike" aria-pressed="false">'+ICON.dislike+esc(t.dislike)+' · <span id="dislike-count">–</span></button></div><p class="vote-msg" id="vote-msg" role="alert"></p><div class="rows">';
   var alts=Array.isArray(it[8])?it[8]:(it[8]?[it[8]]:[]);
   alts.forEach(function(a){if(a)h+=row(ICON.tag,t.altName,'<bdi>'+esc(a)+'</bdi>')});
   if(it[10])h+=row(ICON.note,t.note,'<bdi>'+esc(it[10])+'</bdi>');
   if(tab==="good"){
     h+=row(ICON.phone,t.contact,it[2]?esc(it[2]):'<span class="muted">'+esc(t.notAdded)+'</span>');
-    h+=row(ICON.pin,t.location,it[4]?(/^https?:\/\//i.test(it[4])?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener">'+esc(it[4])+'</a>':esc(it[4])):'<span class="muted">'+esc(t.notAdded)+'</span>');
+    h+=row(ICON.pin,t.location,it[4]?(/^https?:\/\//i.test(it[4])?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener">'+esc(t.maps)+'</a>':esc(it[4])):'<span class="muted">'+esc(t.notAdded)+'</span>');
     h+=row(ICON.link,t.channelLink,it[5]?'<a href="'+esc(it[5])+'" target="_blank" rel="noopener">'+esc(t.open)+'</a>':'<span class="muted">'+esc(t.notAdded)+'</span>');
   }else{
-    h+=row(ICON.pin,t.location,it[4]?(/^https?:\/\//i.test(it[4])?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener">'+esc(it[4])+'</a>':esc(it[4])):'<span class="muted">'+esc(t.notAdded)+'</span>');
+    h+=row(ICON.pin,t.location,it[4]?(/^https?:\/\//i.test(it[4])?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener">'+esc(t.maps)+'</a>':esc(it[4])):'<span class="muted">'+esc(t.notAdded)+'</span>');
     h+='<div class="row restricted">'+ICON.ban+'<span class="val">'+esc(t.restricted)+'</span></div>';
   }
-  h+='</div><div class="actions"><a class="full" href="../?tab='+tab+'">'+esc(t.full)+'</a><button class="share" id="share-btn" type="button">'+esc(t.share)+'</button></div><div class="vote-backdrop" id="vote-backdrop" role="dialog" aria-modal="true"><div class="vote-popup"><p>'+esc(t.votePopup)+'</p><div class="actions"><a class="full" href="../?tab='+tab+'&q='+encodeURIComponent(it[0])+'">'+esc(t.goMain)+'</a><button type="button" class="cancel" id="vote-cancel">'+esc(t.cancel)+'</button></div></div></div>';
+  h+='</div><div class="actions"><a class="full" href="../?tab='+tab+'">'+esc(t.full)+'</a><button class="share" id="share-btn" type="button">'+esc(t.share)+'</button></div>';
   card.innerHTML=h;
   document.getElementById("share-btn").addEventListener("click",function(){
     var btn=this,url=location.origin+location.pathname+"?id="+encodeURIComponent(it[11]||""),text=it[0]+" — "+(tab==="bad"?t.bad:t.good)+", Jubail Supply Info";
     if(navigator.share)navigator.share({title:"Jubail Supply Info",text:text,url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(text+"\n"+url).then(function(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.share},1800)});
   });
-  var backdrop=document.getElementById("vote-backdrop");
-  card.querySelectorAll(".vote-btn").forEach(function(b){b.addEventListener("click",function(){backdrop.classList.add("show")})});
-  document.getElementById("vote-cancel").addEventListener("click",function(){backdrop.classList.remove("show")});
-  backdrop.addEventListener("click",function(e){if(e.target===backdrop)backdrop.classList.remove("show")});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")backdrop.classList.remove("show")});
+  card.querySelectorAll(".vote-btn").forEach(function(b){b.addEventListener("click",function(){castVote(tab,it[0],b)})});
   loadVotes(tab,it[0]);
 }
+var VOTE_API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
+function paintVotes(data){
+  var l=document.getElementById("like-count"),d=document.getElementById("dislike-count");
+  if(l)l.textContent=data.like|0;if(d)d.textContent=data.dislike|0;
+  document.querySelectorAll(".vote-btn").forEach(function(b){
+    var on=data.myVote===b.getAttribute("data-vote");
+    b.classList.toggle("selected",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
 function loadVotes(tab,name){
-  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/votes-all").then(function(r){return r.ok?r.json():null}).then(function(data){
-    if(!data||!crypto.subtle)return;
-    var n=String(name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
-    return crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+tab+"|"+n)).then(function(buf){
-      var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
-      var agg=(data.votes||{})[hex]||{};
-      var l=document.getElementById("like-count"),d=document.getElementById("dislike-count");
-      if(l)l.textContent=agg.like|0;if(d)d.textContent=agg.dislike|0;
-    });
-  }).catch(function(){});
+  fetch(VOTE_API+"/votes?list="+encodeURIComponent(tab)+"&name="+encodeURIComponent(name))
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(data){if(data)paintVotes(data)})
+    .catch(function(){});
+}
+function castVote(tab,name,btn){
+  if(btn.disabled)return;
+  var msg=document.getElementById("vote-msg");
+  if(msg)msg.classList.remove("show");
+  var btns=document.querySelectorAll(".vote-btn");
+  btns.forEach(function(b){b.disabled=true});
+  fetch(VOTE_API+"/vote",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({list:tab,name:name,vote:btn.getAttribute("data-vote")})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(data){
+      if(r.ok&&data)paintVotes(data);
+      else if(msg){msg.textContent=r.status===429?t.voteWait:t.voteError;msg.classList.add("show")}
+    })})
+    .catch(function(){if(msg){msg.textContent=t.voteError;msg.classList.add("show")}})
+    .then(function(){btns.forEach(function(b){b.disabled=false})});
 }
 /* Show the code-list supply immediately (never wait on the
    admin merge); admin-added / overridden suppliers merge live
