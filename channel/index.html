@@ -113,6 +113,7 @@ try{
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
 <div class="ch-chart" id="ch-chart" role="img" aria-label="Supplier list chart"></div>
+<div class="ch-section-divider" aria-hidden="true"></div>
 <div class="qr-box"><img src="../channel-qr.svg?v=3011" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
@@ -364,7 +365,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.14";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.15";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -987,7 +988,7 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
 @media(prefers-reduced-motion:reduce){.ch-seg,.ch-fill{transition:none}}
 </style>
 <style>
-/* v4.1.14 — fixed chart geometry: counting numbers grow inside
+/* v4.1.15 — fixed chart geometry: counting numbers grow inside
    reserved columns, donut/legend never move (Muaz screenshot). */
 .ch-chart{width:100%;max-width:26rem}
 .ch-donut-wrap{display:grid;grid-template-columns:132px 11.6rem;justify-content:center;align-items:center;gap:18px}
@@ -1015,6 +1016,15 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
  .ch-legend{width:9.4rem;min-width:9.4rem;max-width:9.4rem}
  .ch-row{grid-template-columns:5rem minmax(0,1fr) 3.4ch}
 }
+</style>
+<style>
+/* v4.1.15 — plain hairline divider between graph and QR sections,
+   same line style as the "- or -" divider (Muaz). */
+.ch-section-divider{height:1px;background:var(--line);width:100%;max-width:26rem;
+ margin:16px auto 0}
+.qr-box{margin-top:16px}
+@media(max-width:767px){.ch-section-divider{margin-top:12px}.qr-box{margin-top:12px}}
+@media(max-width:767px) and (max-height:700px){.ch-section-divider{margin-top:9px}.qr-box{margin-top:9px}}
 </style>
 <script>
 /* v4.1.10 — share the current chart as a PNG image (Muaz).
