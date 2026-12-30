@@ -154,5 +154,5 @@ var BAD = [
   ["Dar Al Sutuw Cont. Company","","","critical","","","","fraud","DSC Supply","2026-12-29T16:10:45.372Z","","w1K81"],
   ["Smart Light Cont. Est","","","","","","","","","2026-12-29T13:14:13.601Z","","c2b85"],
   ["Expert Resources","Blocks workers after work, office missing","","critical","","","","fraud","","2026-12-30T09:14:42+03:00","This supplier's office seems to be missing. They are likely frauds. 5 people worked under this supplier, and the supplier did not even pick up the phone. (He was last seen in the Riyadh Parking.)","it1Cd"],
-  ["Fahad Al Yousuf Contracting Co.","Salary delayed 8 months","","","","","","","","2026-12-30T12:55:20+03:00","","c9A32"],
+  ["Fahad Al Yousuf Contracting Co.","Salary delayed 8 months","","","","","","","","2026-12-30T12:55:20+03:00","","c9A32"]
 ];
