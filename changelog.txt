@@ -670,5 +670,5 @@ v4.1.5   | 30-12-2026 08:58 | ec59029 | ◆ Search + sort by list number
 v4.1.6   | 30-12-2026 09:14 | cb91c0a | ◆ Expert Resources added Bad/Fraud
 v4.1.7   | 30-12-2026 09:16 | 63f3dc6 | ◆ Sort buttons back to old style
 v4.1.8   | 30-12-2026 10:08 | 586e00e | ◆ AMCC Supply added Unknown
-v4.1.9   | 30-12-2026 10:14 | (pending) | ◆ Unknown vote buttons renamed
+v4.1.9   | 30-12-2026 10:14 | 566444c | ◆ Unknown vote buttons renamed
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
