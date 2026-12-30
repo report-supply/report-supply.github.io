@@ -340,4 +340,5 @@ v4.2.6  | 31-12-2026 00:52 | e9ff383 | ◆ Supplier card text, accent line
 v4.2.7  | 31-12-2026 01:03 | 68b68da | ◆ Supplier text inside list, justify
 v4.2.8  | 31-12-2026 01:07 | 535fc9c | ◆ Supplier card script font, plain
 v4.2.9  | 31-12-2026 01:14 | e484b91 | ◆ Note card list style, mobile btn off
+v4.2.10 | 31-12-2026 01:14 | (pending) | ◆ WhatsApp prefill text update
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
