@@ -514,7 +514,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     width:15px;height:15px;color:var(--faint);pointer-events:none;
   }
   .search input{
-    width:100%;height:2.35rem;padding:.35rem 6.1rem .35rem 2.45rem;
+    width:100%;height:2.35rem;padding:.35rem 9.2rem .35rem 2.45rem;
     border:1px solid var(--line);border-radius:999px;
     background:var(--surface);color:var(--ink);font-size:.92rem;box-shadow:0 1px 4px rgba(0,0,0,.05);
   }
@@ -529,23 +529,32 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     box-shadow:0 0 0 3px var(--accent-bg),0 1px 6px rgba(0,0,0,.07);
   }
   .clear-btn{
-    position:absolute;right:3.45rem;top:50%;transform:translateY(-50%);
+    position:absolute;right:6.55rem;top:50%;transform:translateY(-50%);
     width:1.7rem;height:1.7rem;border:0;border-radius:999px;
     background:var(--surface-2);color:var(--muted);
     display:none;align-items:center;justify-content:center;font-size:.9rem;line-height:1;
   }
   .search.has-text .clear-btn{display:flex}
+  /* proper buttons, not just a shadow (Muaz, 2026-12-30):
+     visible border, tinted solid background, accent fill when on */
   .sort-btn{
     position:absolute;right:.28rem;top:50%;transform:translateY(-50%);
-    height:1.8rem;padding:0 .68rem;border:0;border-radius:999px;
-    background:var(--surface-2);color:var(--muted);
-    font-weight:800;font-size:.8rem;letter-spacing:.02em;
-    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .15s ease;
+    height:1.9rem;min-width:2.95rem;padding:0 .6rem;border-radius:999px;
+    border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+    background:var(--accent-bg);color:var(--accent-ink);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.12);
+    font-weight:800;font-size:.8rem;letter-spacing:.02em;cursor:pointer;
+    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),transform .15s ease;
   }
+  .sort-btn:hover{border-color:var(--accent)}
   /* press must keep the -50% centring, or the button jumps down */
-  .sort-btn:active{transform:translateY(-50%) scale(.92)}
-  /* simple toggle: pressed state is just the accent fill, no glow */
-  .sort-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .sort-btn:active{transform:translateY(-50%) scale(.94)}
+  .sort-btn[aria-pressed="true"]{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.18);
+  }
+  /* 0-9 sort (list-number order) sits left of A-Z, same pill */
+  .sort-btn--num{right:3.42rem}
 
   /* filter chips: Good Trusted/Delay/WhatsApp/Contact;
      Bad Fraud/Description/Dislike/Location.
@@ -1560,7 +1569,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .pill{font-size:.9rem;gap:.3rem;padding:.45rem .25rem;min-height:2.45rem}
     .pill svg{width:15px;height:15px}
     .pill .count{font-size:.68rem;padding:.03rem .35rem}
-    .search input{height:2.25rem;font-size:.88rem;padding-left:2.3rem;padding-right:5.7rem}
+    .search input{height:2.25rem;font-size:.88rem;padding-left:2.3rem;padding-right:8.8rem}
     .row-main{gap:.5rem;padding:.55rem .65rem;min-height:2.85rem}
     .badge{width:24px;height:24px;border-radius:50%}
     .badge--trusted svg{width:21px;height:21px}
@@ -1760,6 +1769,7 @@ try{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers" />
       <button class="clear-btn" id="clear" type="button" aria-label="Clear search">✕</button>
+      <button class="sort-btn sort-btn--num" id="sort-num" type="button" aria-pressed="false" aria-label="Sort by list number">0–9</button>
       <button class="sort-btn" id="sort" type="button" aria-pressed="false" aria-label="Sort A to Z">A–Z</button>
     </div>
     <div class="recent-searches" id="recent-searches"></div>
@@ -1826,7 +1836,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.1.4</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.1.5</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1955,7 +1965,7 @@ var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 var ICON_THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 var ICON_THUMB_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 
-var state = { tab: "good", query: "", az: false, filter: null };
+var state = { tab: "good", query: "", az: false, num: false, filter: null };
 
 /* Shareable URL: ?tab=bad&q=name opens that tab already searched,
    and tab/search changes rewrite the URL (replaceState, no history
@@ -2204,7 +2214,7 @@ function normTokens(query){
 }
 /* highlight the matched letters of the supplier name */
 function highlightName(name){
-  if (!state.query) return esc(name);
+  if (!state.query || numberQuery(state.query) !== null) return esc(name);
   var tokens = normTokens(state.query).filter(function(w){ return w.length >= 2; });
   if (!tokens.length) return esc(name);
   var lower = name.toLowerCase(), ranges = [];
@@ -2286,8 +2296,22 @@ function tokenScore(token, words){
   }
   return best;
 }
+/* Search by list number (Muaz, 2026-12-30): a pure number query
+   ("12", "#12", "#01", native numerals too) matches only the
+   supplier whose permanent row number (#12) equals it. Mixed
+   text stays normal name search. */
+function numberQuery(query){
+  var q = String(query || "").trim()
+    .replace(/[০-৯]/g, function(c){ return "০১২৩৪৫৬৭৮৯".indexOf(c); })
+    .replace(/[०-९]/g, function(c){ return "०१२३४५६७८९".indexOf(c); })
+    .replace(/[۰-۹]/g, function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); });
+  var m = q.match(/^#?\s*0*([0-9]+)$/);
+  return m ? parseInt(m[1], 10) : null;
+}
 /* Returns 0.7–1 for a match, -1 for no match. */
-function matchScore(query, item){
+function matchScore(query, item, index){
+  var num = numberQuery(query);
+  if (num !== null) return (typeof index === "number" && index + 1 === num) ? 1 : -1;
   var tokens = normTokens(query);
   if (!tokens.length) return 1;
   var altSearch = Array.isArray(item[8]) ? item[8].join(" ") : (item[8] || "");
@@ -2601,7 +2625,7 @@ function render(){
   var rows = [];
   list.forEach(function(item, i){
     if (state.filter && !matchesFilter(item, state.filter)) return;
-    var score = searching ? matchScore(state.query, item) : null;
+    var score = searching ? matchScore(state.query, item, i) : null;
     if (!searching || score >= 0.7) rows.push({ item: item, i: i, score: score });
   });
   updateFilterChips();
@@ -2618,6 +2642,8 @@ function render(){
   else if (state.az) rows.sort(function(a, b){
     return a.item[0].localeCompare(b.item[0], undefined, { sensitivity: "base" });
   });
+  /* 0-9: permanent list-number order (#01 first, added order) */
+  else if (state.num) rows.sort(function(a, b){ return a.i - b.i; });
   else if (searching) rows.sort(function(a, b){
     return b.score - a.score || a.item[0].length - b.item[0].length;
   });
@@ -2644,8 +2670,8 @@ function render(){
     ["good", "bad", "unknown"].forEach(function(tab){
       if (tab === state.tab) return;
       var scored = [];
-      listFor(tab).forEach(function(it){
-        var s = matchScore(state.query, it);
+      listFor(tab).forEach(function(it, idx){
+        var s = matchScore(state.query, it, idx);
         if (s >= 0.7) scored.push({ item: it, score: s });
       });
       if (scored.length){
@@ -2866,6 +2892,7 @@ function setSearchQuery(q){
 }
 /* closest supplier name by relaxed similarity, for did-you-mean */
 function bestSuggestion(query){
+  if (numberQuery(query) !== null) return null;
   var tokens = normTokens(query);
   if (!tokens.length) return null;
   var best = null;
@@ -2929,17 +2956,33 @@ setInterval(function(){
   var bucket = shuffleBucket();
   if (bucket === lastShuffleBucket) return;
   lastShuffleBucket = bucket;
-  if (!state.query && !state.az && !(state.filter === "dislike" && state.tab === "bad")) render();
+  if (!state.query && !state.az && !state.num && !(state.filter === "dislike" && state.tab === "bad")) render();
 }, 60 * 1000);
 
+/* A-Z and 0-9 sorts are mutually exclusive; tapping the active
+   one again returns to the randomised default order. */
 var sortBtn = document.getElementById("sort");
-sortBtn.addEventListener("click", function(){
-  state.az = !state.az;
+var sortNumBtn = document.getElementById("sort-num");
+function syncSortBtns(){
   sortBtn.setAttribute("aria-pressed", state.az ? "true" : "false");
+  sortNumBtn.setAttribute("aria-pressed", state.num ? "true" : "false");
+}
+function applySort(){
+  syncSortBtns();
   render();
   listEl.classList.remove("list-enter");
   void listEl.offsetWidth;
   listEl.classList.add("list-enter");
+}
+sortBtn.addEventListener("click", function(){
+  state.az = !state.az;
+  if (state.az) state.num = false;
+  applySort();
+});
+sortNumBtn.addEventListener("click", function(){
+  state.num = !state.num;
+  if (state.num) state.az = false;
+  applySort();
 });
 
 
