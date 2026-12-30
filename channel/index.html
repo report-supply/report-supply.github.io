@@ -364,7 +364,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.13";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.14";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -986,6 +986,36 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
 @media(max-width:767px){.join{margin-top:10px;padding:8px 18px;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.ch-seg,.ch-fill{transition:none}}
 </style>
+<style>
+/* v4.1.14 — fixed chart geometry: counting numbers grow inside
+   reserved columns, donut/legend never move (Muaz screenshot). */
+.ch-chart{width:100%;max-width:26rem}
+.ch-donut-wrap{display:grid;grid-template-columns:132px 11.6rem;justify-content:center;align-items:center;gap:18px}
+.ch-donut{flex:none;width:132px;height:132px}
+.ch-donut-centre b{display:block;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.ch-legend{width:11.6rem;min-width:11.6rem;max-width:11.6rem;flex:none}
+.ch-leg{grid-template-columns:.65rem minmax(0,1fr) 3.4ch 4.2ch;gap:.45rem}
+.ch-leg-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-leg b,.ch-leg-pct{font-variant-numeric:tabular-nums;text-align:end}
+.ch-row{grid-template-columns:5.5rem minmax(0,1fr) 3.4ch}
+.ch-row b{font-variant-numeric:tabular-nums;text-align:end}
+@media(max-width:767px){
+ .ch-donut-wrap{grid-template-columns:112px 10.4rem;gap:16px}
+ .ch-donut{width:112px;height:112px}
+ .ch-legend{width:10.4rem;min-width:10.4rem;max-width:10.4rem}
+}
+@media(max-width:767px) and (max-height:700px){
+ .ch-donut-wrap{grid-template-columns:92px 9.8rem;gap:14px}
+ .ch-donut{width:92px;height:92px}
+ .ch-legend{width:9.8rem;min-width:9.8rem;max-width:9.8rem}
+}
+@media(max-width:359px){
+ .ch-donut-wrap{grid-template-columns:104px 9.4rem;gap:12px}
+ .ch-donut{width:104px;height:104px}
+ .ch-legend{width:9.4rem;min-width:9.4rem;max-width:9.4rem}
+ .ch-row{grid-template-columns:5rem minmax(0,1fr) 3.4ch}
+}
+</style>
 <script>
 /* v4.1.10 — share the current chart as a PNG image (Muaz).
    Drawn on canvas from the same live merged data the chart shows
@@ -1020,8 +1050,9 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
  });}
  function draw(imgs){
   var d=chartData(),dark=document.documentElement.getAttribute("data-theme")==="dark";
-  var W=1080,H=1420,c=document.createElement("canvas");c.width=W;c.height=H;
-  var ctx=c.getContext("2d");
+  var W=1080,H=1420,SCALE=2,c=document.createElement("canvas");c.width=W*SCALE;c.height=H*SCALE;
+  var ctx=c.getContext("2d");ctx.scale(SCALE,SCALE);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   var bg=dark?"#10161f":"#fbfdfc",ink=dark?"#eef3f8":"#131a21",
       muted=dark?"#9fb0c1":"#5d6b78",line=dark?"rgba(255,255,255,.10)":"rgba(19,26,33,.09)",
       track=dark?"#232e3d":"#e9eef3";
@@ -1121,16 +1152,16 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
    ctx.fillText("Good, Bad and Unknown supplier updates",282,1272);
   }
   /* generated line, bold URL, image only */
-  ctx.fillStyle=muted;ctx.globalAlpha=.7;
+  ctx.fillStyle=muted;ctx.globalAlpha=.62;
   var genA="Generated from ",genUrl="https://report-supply.github.io",genB=" website";
-  ctx.font="600 28px Manrope,system-ui,sans-serif";
+  ctx.font="600 21px Manrope,system-ui,sans-serif";
   var wA=ctx.measureText(genA).width,wB=ctx.measureText(genB).width;
-  ctx.font="800 28px Manrope,system-ui,sans-serif";
+  ctx.font="800 21px Manrope,system-ui,sans-serif";
   var wUrl=ctx.measureText(genUrl).width;
   var genX=(W-(wA+wUrl+wB))/2;ctx.textAlign="left";
-  ctx.font="600 28px Manrope,system-ui,sans-serif";ctx.fillText(genA,genX,H-46);
-  ctx.font="800 28px Manrope,system-ui,sans-serif";ctx.fillText(genUrl,genX+wA,H-46);
-  ctx.font="600 28px Manrope,system-ui,sans-serif";ctx.fillText(genB,genX+wA+wUrl,H-46);
+  ctx.font="600 21px Manrope,system-ui,sans-serif";ctx.fillText(genA,genX,H-46);
+  ctx.font="800 21px Manrope,system-ui,sans-serif";ctx.fillText(genUrl,genX+wA,H-46);
+  ctx.font="600 21px Manrope,system-ui,sans-serif";ctx.fillText(genB,genX+wA+wUrl,H-46);
   ctx.globalAlpha=1;
   return c;
  }
