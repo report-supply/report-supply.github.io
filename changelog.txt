@@ -686,4 +686,5 @@ v4.1.21  | 30-12-2026 12:55 | a5e9572 | ◆ Fahad Al Yousuf moved to Bad
 v4.1.22  | 30-12-2026 15:38 | f7a39b5 | ◆ Bad list trailing comma fix
 v4.1.23 | 30-12-2026 17:31 | d38794d | ◆ LGC Lafan added Bad, fraud
 v4.1.24 | 30-12-2026 23:16 | 3019be8 | ◆ New Square added Good
+v4.1.25 | 30-12-2026 23:35 | (pending) | ◆ ASGC Supply moved to Good
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

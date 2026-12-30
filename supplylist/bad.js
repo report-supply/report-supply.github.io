@@ -123,7 +123,6 @@ var BAD = [
   ["Zuwa Group","Late payment","","","","","","","","","","M9v04"],
   ["The Choice Supplier","Does not pay","","critical","","","","fraud","","","","b4v54"],
   ["Expert Unity Supplier","","","","","","","","","","","t1p07"],
-  ["ASGC","","","","","","","","","","","D9m96"],
   ["RAMA Gulf Cont. Co.","","","","","","","","RAMA Gulf Contracting Company","","","A1D25"],
   ["Red Allied International","Salary delayed","","","","","","","","","","m7F29"],
   ["Arab Planet Cont. Co. LLC","Many negative reports","","critical","","","","fraud","","","Someone reported: good supply, but majority against it.","w0A45"],

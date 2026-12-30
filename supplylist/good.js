@@ -157,5 +157,6 @@ var GOOD = [
   ["MAC Arabia Gen Cont Est","","","","","","","","","2026-12-30T05:48:11+03:00","","w3qCM"],
   ["FADCO (Fawaz Dahem Al-Otaibi Est)","","","","https://maps.app.goo.gl/zEP5hnwUBM5cbi8MA","","","","","2026-12-30T05:48:11+03:00","","8VS6G"],
   ["Lana Al Arab Contracting","","","","","","","","","2026-12-30T11:06:17+03:00","","Y82kN"],
-  ["New Square General Contracting Est","","","","","","","","Square Arabia","2026-12-30T23:16:19+03:00","","1lwzv"]
+  ["New Square General Contracting Est","","","","","","","","Square Arabia","2026-12-30T23:16:19+03:00","","1lwzv"],
+  ["ASGC Supply","","","","","","","","","2026-12-30T23:35:10+03:00","","D9m96"]
 ];
