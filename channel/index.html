@@ -112,7 +112,7 @@ try{
 <span class="ch-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-pill-label">WhatsApp Channel</span></span>
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
-<div class="ch-chart" id="ch-chart" role="img" aria-label="Supplier list chart"></div>
+<div class="ch-chart" id="ch-chart" role="group" aria-label="Supplier list chart"></div>
 <div class="ch-section-divider" aria-hidden="true"></div>
 <div class="qr-box"><img src="../channel-qr.svg?v=3011" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
@@ -365,7 +365,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.16";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.17";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -698,8 +698,8 @@ html[lang="bn"] .ch-label,html[lang="hi"] .ch-label,html[lang="ur"] .ch-label{fo
   var max=Math.max.apply(null,bars.map(function(r){return r[1];}).concat([1]));
   var clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
   var barHtml=bars.map(function(r,i){
-   var chip='<span class="ch-label'+(r[0]==="trusted"?" ch-label--trusted":r[0]==="delay"?" ch-label--delay":"")+'">'
-     +(r[0]==="delay"?clock:"")+labels[i+3]+'</span>';
+   var chip='<button type="button" class="ch-label'+(r[0]==="trusted"?" ch-label--trusted":r[0]==="delay"?" ch-label--delay":"")+'" data-label-info="'+r[0]+'">'
+     +(r[0]==="delay"?clock:"")+labels[i+3]+'</button>';
    return '<div class="ch-row" data-k="'+r[0]+'">'+chip
         +'<span class="ch-track"><span class="ch-fill" data-w="'+Math.max(3,Math.round(r[1]/max*100))+'"></span></span>'
         +'<b class="ch-count" data-k="bar-'+r[0]+'" data-to="'+r[1]+'">'+r[1]+'</b></div>';
@@ -1197,6 +1197,69 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
     }
    },"image/png");})
   .catch(function(){btn.disabled=false;toast("Could not create image");});
+ });
+})();
+</script>
+<style>
+  /* clickable TRUSTED/FRAUD/DELAY label info card (Muaz 30 Dec 2026):
+     simple one-line meaning, bottom-centre above bottom nav,
+     auto-dismisses after 4 seconds */
+  .ch-label{cursor:pointer;border:0;font-family:"IBM Plex Mono",monospace;-webkit-tap-highlight-color:transparent}
+  .ch-label:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
+  .label-info{
+    position:fixed;left:50%;bottom:calc(5.1rem + env(safe-area-inset-bottom,0px));z-index:85;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:.8rem;
+    width:max-content;max-width:calc(100vw - 2rem);
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;
+    padding:.85rem 1.05rem;box-shadow:0 14px 38px rgba(16,24,40,.22);
+    transition:opacity .28s ease,transform .28s ease;
+  }
+  .label-info.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .label-info[hidden]{display:none}
+  .label-info-icon{flex:none;display:flex;align-items:center;justify-content:center}
+  .label-info-icon svg{width:34px;height:34px;display:block}
+  .label-info--trusted .label-info-icon,.label-info--trusted .label-info-title{color:var(--trusted)}
+  .label-info--fraud .label-info-icon,.label-info--fraud .label-info-title{color:#dc2626}
+  .label-info--delay .label-info-icon,.label-info--delay .label-info-title{color:#b45309}
+  html[data-theme="dark"] .label-info--delay .label-info-icon,
+  html[data-theme="dark"] .label-info--delay .label-info-title{color:#facc15}
+  .label-info-title{font-weight:800;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;line-height:1.2}
+  .label-info-text{margin-top:.18rem;font-size:.94rem;font-weight:600;color:var(--muted);line-height:1.4}
+  @media(min-width:768px){.label-info{bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}}
+  @media(prefers-reduced-motion:reduce){.label-info{transition:none}}
+</style>
+<div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
+<script>
+/* TRUSTED/FRAUD/DELAY label info card (Muaz 30 Dec 2026): existing
+   verification-seal / ban / clock SVGs, simple meaning, 4s dismiss */
+(function(){
+ var SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 0.8 14.4 2.9 17.6 2.3 18.6 5.4 21.7 6.4 21.1 9.6 23.2 12 21.1 14.4 21.7 17.6 18.6 18.6 17.6 21.7 14.4 21.1 12 23.2 9.6 21.1 6.4 21.7 5.4 18.6 2.3 17.6 2.9 14.4 0.8 12 2.9 9.6 2.3 6.4 5.4 5.4 6.4 2.3 9.6 2.9Z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.4 12.3 2.4 2.4 4.8-5.1"/></svg>';
+ var BAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3l13.4 13.4"/></svg>';
+ var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>';
+ var INFO={
+  en:{trusted:["TRUSTED","Good supplier. Salary on time."],fraud:["FRAUD","Danger. People lost salary. Avoid."],delay:["DELAY","Salary comes late."]},
+  bn:{trusted:["বিশ্বস্ত","ভালো সাপ্লাই। বেতন সময়মতো।"],fraud:["প্রতারক","বিপদ। মানুষ বেতন হারিয়েছে। এড়িয়ে চলুন।"],delay:["দেরি","বেতন দেরিতে আসে।"]},
+  hi:{trusted:["भरोसेमंद","अच्छी सप्लाई। वेतन समय पर।"],fraud:["धोखेबाज़","खतरा। लोगों का वेतन डूबा। बचकर रहें।"],delay:["देरी","वेतन देर से आता है।"]},
+  ur:{trusted:["قابلِ اعتماد","اچھی سپلائی۔ تنخواہ وقت پر۔"],fraud:["دھوکے باز","خطرہ۔ لوگوں کی تنخواہ ڈوبی۔ بچ کر رہیں۔"],delay:["تاخیر","تنخواہ دیر سے آتی ہے۔"]}
+ };
+ var lang="en";try{lang=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang")||"en"}catch(e){}
+ var info=INFO[lang]||INFO.en, timer=null;
+ function hide(){var c=document.getElementById("label-info");if(!c)return;c.classList.remove("show");clearTimeout(timer);timer=setTimeout(function(){c.hidden=true},300)}
+ function show(kind){var c=document.getElementById("label-info");if(!c||!info[kind])return;
+  var icon=kind==="trusted"?SEAL:kind==="fraud"?BAN:CLOCK;
+  c.className="label-info label-info--"+kind;
+  c.innerHTML='<span class="label-info-icon" aria-hidden="true">'+icon+'</span><span><span class="label-info-title"></span><span class="label-info-text" style="display:block"></span></span>';
+  c.querySelector(".label-info-title").textContent=info[kind][0];
+  c.querySelector(".label-info-text").textContent=info[kind][1];
+  c.hidden=false;requestAnimationFrame(function(){c.classList.add("show")});
+  clearTimeout(timer);timer=setTimeout(hide,4000)}
+ document.addEventListener("click",function(e){
+  var lab=e.target.closest?e.target.closest("[data-label-info]"):null;
+  if(lab){e.preventDefault();e.stopPropagation();show(lab.getAttribute("data-label-info"));return}
+  var c=document.getElementById("label-info");
+  if(c&&!c.hidden&&!(e.target.closest&&e.target.closest("#label-info")))hide();
  });
 })();
 </script>
