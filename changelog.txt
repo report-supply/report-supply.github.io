@@ -345,5 +345,6 @@ v4.2.11 | 31-12-2026 01:17 | 82ade9a | ◆ Supplier card script font, no icon
 v4.2.12 | 31-12-2026 01:17 | 32ffc82 | ◆ Supplier card text smaller
 v4.2.13 | 31-12-2026 01:23 | 22f56ca | ◆ Supplier card old handwriting font
 v4.2.14 | 31-12-2026 01:24 | b8767f2 | ◆ Supplier card heart after text
-v4.2.15 | 31-12-2026 01:25 | (pending) | ◆ Supplier card text justify
+v4.2.15 | 31-12-2026 01:25 | 402e5a2 | ◆ Supplier card text justify
+v4.2.16 | 31-12-2026 01:26 | (pending) | ◆ Supplier card justify centre
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
