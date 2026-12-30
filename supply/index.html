@@ -34,7 +34,8 @@ html[data-theme="dark"] .label.delay{color:#facc15}.uvp{display:flex;align-items
      auto-dismisses after 4 seconds */
   .label{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
   .label:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
-  .label-info-dim{position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .28s ease}
+  .label-info-dim{position:fixed;top:-25vh;left:-25vw;width:150vw;height:150vh;height:150dvh;z-index:84;background:rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .28s ease;touch-action:none;overscroll-behavior:none}
+  html.label-info-lock,html.label-info-lock body{overflow:hidden;overscroll-behavior:none}
   .label-info-dim.show{opacity:1;pointer-events:auto}
   .label-info-dim[hidden]{display:none}
   .label-info{
@@ -70,7 +71,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-ali
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);padding:16px;border:1.5px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center"><strong>⚠️ JavaScript is disabled</strong><br>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap"><header class="brand"><h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></header>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
-<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.1.19</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
+<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.1.20</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
 <script src="../supplylist/good.js?v=20261230-v4119"></script>
 <script src="../supplylist/bad.js?v=20261230-v4119"></script>
 <script src="../supplylist/unknown.js?v=20261230-v4119"></script>
@@ -116,13 +117,14 @@ ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 
 /* label info card: 4s auto-dismiss, tap elsewhere dismisses */
 var labelInfoTimer=null;
-function hideLabelInfo(){var c=document.getElementById("label-info"),d=document.getElementById("label-info-dim");if(!c)return;c.classList.remove("show");if(d)d.classList.remove("show");clearTimeout(labelInfoTimer);labelInfoTimer=setTimeout(function(){c.hidden=true;if(d)d.hidden=true},300)}
+function hideLabelInfo(){var c=document.getElementById("label-info"),d=document.getElementById("label-info-dim");if(!c)return;c.classList.remove("show");if(d)d.classList.remove("show");clearTimeout(labelInfoTimer);labelInfoTimer=setTimeout(function(){c.hidden=true;if(d)d.hidden=true;document.documentElement.classList.remove("label-info-lock")},300)}
 function showLabelInfo(kind){var c=document.getElementById("label-info");if(!c||["trusted","fraud","delay"].indexOf(kind)===-1)return;
  var icon=kind==="trusted"?ICON.verified:kind==="fraud"?ICON.ban:ICON.clock;
  c.className="label-info label-info--"+kind;
  c.innerHTML='<span class="label-info-icon" aria-hidden="true">'+icon+'</span><span><span class="label-info-title">'+esc(t[kind])+'</span><span class="label-info-text" style="display:block">'+esc(t[kind+"Info"])+'</span></span>';
- var d=document.getElementById("label-info-dim");c.hidden=false;if(d)d.hidden=false;requestAnimationFrame(function(){c.classList.add("show");if(d)d.classList.add("show")});
+ var d=document.getElementById("label-info-dim");c.hidden=false;if(d)d.hidden=false;document.documentElement.classList.add("label-info-lock");requestAnimationFrame(function(){c.classList.add("show");if(d)d.classList.add("show")});
  clearTimeout(labelInfoTimer);labelInfoTimer=setTimeout(hideLabelInfo,4000)}
+document.addEventListener("touchmove",function(e){if(document.documentElement.classList.contains("label-info-lock"))e.preventDefault()},{passive:false});
 document.addEventListener("click",function(e){
  var lab=e.target.closest?e.target.closest("[data-label-info]"):null;
  if(lab){e.preventDefault();e.stopPropagation();showLabelInfo(lab.getAttribute("data-label-info"));return}

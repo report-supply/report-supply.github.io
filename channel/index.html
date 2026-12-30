@@ -365,7 +365,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.19";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.20";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -1206,7 +1206,8 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
      auto-dismisses after 4 seconds */
   .ch-label{cursor:pointer;border:0;font-family:"IBM Plex Mono",monospace;-webkit-tap-highlight-color:transparent}
   .ch-label:focus-visible{outline:2px solid var(--trusted);outline-offset:2px}
-  .label-info-dim{position:fixed;inset:0;z-index:84;background:rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .28s ease}
+  .label-info-dim{position:fixed;top:-25vh;left:-25vw;width:150vw;height:150vh;height:150dvh;z-index:84;background:rgba(0,0,0,.30);opacity:0;pointer-events:none;transition:opacity .28s ease;touch-action:none;overscroll-behavior:none}
+  html.label-info-lock,html.label-info-lock body{overflow:hidden;overscroll-behavior:none}
   .label-info-dim.show{opacity:1;pointer-events:auto}
   .label-info-dim[hidden]{display:none}
   .label-info{
@@ -1249,15 +1250,16 @@ html[data-theme="dark"] .ch-label--delay{background:rgba(250,204,21,.14);color:#
  };
  var lang="en";try{lang=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang")||"en"}catch(e){}
  var info=INFO[lang]||INFO.en, timer=null;
- function hide(){var c=document.getElementById("label-info"),d=document.getElementById("label-info-dim");if(!c)return;c.classList.remove("show");if(d)d.classList.remove("show");clearTimeout(timer);timer=setTimeout(function(){c.hidden=true;if(d)d.hidden=true},300)}
+ function hide(){var c=document.getElementById("label-info"),d=document.getElementById("label-info-dim");if(!c)return;c.classList.remove("show");if(d)d.classList.remove("show");clearTimeout(timer);timer=setTimeout(function(){c.hidden=true;if(d)d.hidden=true;document.documentElement.classList.remove("label-info-lock")},300)}
  function show(kind){var c=document.getElementById("label-info");if(!c||!info[kind])return;
   var icon=kind==="trusted"?SEAL:kind==="fraud"?BAN:CLOCK;
   c.className="label-info label-info--"+kind;
   c.innerHTML='<span class="label-info-icon" aria-hidden="true">'+icon+'</span><span><span class="label-info-title"></span><span class="label-info-text" style="display:block"></span></span>';
   c.querySelector(".label-info-title").textContent=info[kind][0];
   c.querySelector(".label-info-text").textContent=info[kind][1];
-  var d=document.getElementById("label-info-dim");c.hidden=false;if(d)d.hidden=false;requestAnimationFrame(function(){c.classList.add("show");if(d)d.classList.add("show")});
+  var d=document.getElementById("label-info-dim");c.hidden=false;if(d)d.hidden=false;document.documentElement.classList.add("label-info-lock");requestAnimationFrame(function(){c.classList.add("show");if(d)d.classList.add("show")});
   clearTimeout(timer);timer=setTimeout(hide,4000)}
+ document.addEventListener("touchmove",function(e){if(document.documentElement.classList.contains("label-info-lock"))e.preventDefault()},{passive:false});
  document.addEventListener("click",function(e){
   var lab=e.target.closest?e.target.closest("[data-label-info]"):null;
   if(lab){e.preventDefault();e.stopPropagation();show(lab.getAttribute("data-label-info"));return}
