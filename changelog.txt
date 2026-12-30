@@ -689,4 +689,5 @@ v4.1.24 | 30-12-2026 23:16 | 3019be8 | ◆ New Square added Good
 v4.1.25 | 30-12-2026 23:35 | 6d58de6 | ◆ ASGC Supply moved to Good
 ── ◆ 31-12-2026 ◆ ──────────────────────────
 v4.2.0   | 31-12-2026 00:29 | c89b4b1 | ◆ Know a good supplier text
+v4.2.1  | 31-12-2026 00:35 | (pending) | ◆ Supplier card per-section text
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

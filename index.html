@@ -535,8 +535,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     box-shadow:var(--shadow);
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
   }
-  .know-good a{color:var(--accent-ink);font-weight:800;text-decoration:underline;text-underline-offset:2px}
-  .know-good a:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,var(--line));outline-offset:2px;border-radius:3px}
+  .know-good-num{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.55rem;font-weight:800;font-size:1rem;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;user-select:text}
+  .know-good-num svg{width:19px;height:19px;flex:none;color:var(--accent-ink)}
+  .know-good-num .know-good-no-call{color:var(--accent-ink);font-size:.85rem;font-weight:700;white-space:nowrap}
   @media print{.know-good{display:none}}
   /* report label: one line always; slides like a long supplier name
      only when the full text does not fit */
@@ -1844,7 +1845,7 @@ try{
     <button id="empty-switch" type="button"></button><button id="empty-suggest" class="empty-suggest" type="button" hidden></button>
   </div>
 
-  <p class="know-good" id="know-good"><span id="know-good-before">If you know a good supplier from this list, or any supplier not in this list, please </span><a id="know-good-link" href="https://wa.me/966570493263?text=-From%20Jubail%20Supply%20Web%2C%20I%20know%20a%20good%20supplier!" target="_blank" rel="noopener">contact me personally</a><span id="know-good-after"> with the supplier name. Your help can save workers from fraud. Please share only confirmed information. Thank you.</span></p>
+  <p class="know-good" id="know-good"><span id="know-good-text">If you know a bad supplier, whether from this list or one that is not listed here, please contact me personally with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you.</span><span class="know-good-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>+966 57 049 3263</span><span class="know-good-no-call" id="know-good-no-call">(Don't Call)</span></span></p>
 
   <a class="report-btn" href="submit/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
@@ -1879,7 +1880,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.0</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.1</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1979,9 +1980,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4200"></script>
-<script src="supplylist/bad.js?v=20261231-v4200"></script>
-<script src="supplylist/unknown.js?v=20261231-v4200"></script>
+<script src="supplylist/good.js?v=20261231-v4201"></script>
+<script src="supplylist/bad.js?v=20261231-v4201"></script>
+<script src="supplylist/unknown.js?v=20261231-v4201"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2060,7 +2061,7 @@ var I18N = {
     clearAria:"Clear search", sortAria:"Sort A to Z", listAria:"Supplier list",
     goodList:"Good suppliers:", badList:"Bad / fraud suppliers:", unknown:"Unknown", locked:"Locked", unknownList:"Unknown suppliers:", unknownInfo:"Unknown Supply Info", voteGood:"Good Supply", voteBad:"Bad Supply",
     shown:function(a,b){ return a + " of " + b + " shown"; },
-    reportBtn:"Want to add more suppliers? Click here.", knowGoodBefore:"If you know a good supplier from this list, or any supplier not in this list, please ", knowGoodLink:"contact me personally", knowGoodAfter:" with the supplier name. Your help can save workers from fraud. Please share only confirmed information. Thank you.", join:"Join us",
+    reportBtn:"Want to add more suppliers? Click here.", knowGood:"If you know a good supplier, whether from this list or one that is not listed here, please contact me personally with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you.", knowBad:"If you know a bad supplier, whether from this list or one that is not listed here, please contact me personally with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you.", join:"Join us",
     joinAria:"Join us on our WhatsApp channel", bnSubmit:"Submit", bnChannel:"Channel", dontCall:"(Don't Call)",
     madePrefix:"Made with", madeSuffix:"from Bangladesh", rights:"All Rights Reserved",
     privacy:"Privacy Policy", terms:"Terms of Use", notice:"Important Notice:",
@@ -2097,7 +2098,7 @@ var I18N = {
     clearAria:"খোঁজ মুছুন", sortAria:"A থেকে Z সাজান", listAria:"সাপ্লাই তালিকা",
     goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:", unknown:"অজানা", locked:"লক করা", unknownList:"অজানা সাপ্লাই:", unknownInfo:"অজানা সাপ্লাই তথ্য", voteGood:"ভালো সাপ্লাই", voteBad:"খারাপ সাপ্লাই",
     shown:function(a,b){ return fmtNum(b) + "টির মধ্যে " + fmtNum(a) + "টি দেখানো হচ্ছে"; },
-    reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", knowGoodBefore:"আপনি যদি এই তালিকার কোনো ভালো সাপ্লাইয়ারকে চেনেন, অথবা এই তালিকায় নেই এমন কোনো সাপ্লাইয়ারকে চেনেন, তাহলে অনুগ্রহ করে সাপ্লাইয়ারের নামসহ ", knowGoodLink:"আমার সঙ্গে ব্যক্তিগতভাবে যোগাযোগ করুন", knowGoodAfter:"। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ।", join:"যোগ দিন",
+    reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", knowGood:"আপনি যদি কোনো ভালো সাপ্লাইয়ারকে চেনেন — এই তালিকার হোক বা তালিকায় না থাকা — তাহলে অনুগ্রহ করে সাপ্লাইয়ারের নামসহ আমার সঙ্গে ব্যক্তিগতভাবে যোগাযোগ করুন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ।", knowBad:"আপনি যদি কোনো খারাপ সাপ্লাইয়ারকে চেনেন — এই তালিকার হোক বা তালিকায় না থাকা — তাহলে অনুগ্রহ করে সাপ্লাইয়ারের নামসহ আমার সঙ্গে ব্যক্তিগতভাবে যোগাযোগ করুন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ।", join:"যোগ দিন",
     joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", bnSubmit:"জমা দিন", bnChannel:"চ্যানেল", dontCall:"(কল করবেন না)",
     madePrefix:"বাংলাদেশ থেকে", madeSuffix:"দিয়ে তৈরি", rights:"সর্বস্বত্ব সংরক্ষিত",
     privacy:"গোপনীয়তা নীতি", terms:"ব্যবহারের শর্তাবলী", notice:"গুরুত্বপূর্ণ নোটিশ:",
@@ -2134,7 +2135,7 @@ var I18N = {
     clearAria:"खोज साफ़ करें", sortAria:"A से Z क्रम में लगाएँ", listAria:"सप्लाई सूची",
     goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:", unknown:"अज्ञात", locked:"लॉक", unknownList:"अज्ञात सप्लाई:", unknownInfo:"अज्ञात सप्लाई जानकारी", voteGood:"अच्छी सप्लाई", voteBad:"बुरी सप्लाई",
     shown:function(a,b){ return b + " में से " + a + " दिखाए जा रहे हैं"; },
-    reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", knowGoodBefore:"यदि आप इस सूची के किसी अच्छे सप्लायर को जानते हैं, या इस सूची में नहीं है ऐसे किसी सप्लायर को जानते हैं, तो कृपया सप्लायर के नाम के साथ ", knowGoodLink:"मुझसे व्यक्तिगत रूप से संपर्क करें", knowGoodAfter:"। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद।", join:"जुड़ें",
+    reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", knowGood:"यदि आप किसी अच्छे सप्लायर को जानते हैं — चाहे वह इस सूची में हो या सूची में न हो — तो कृपया सप्लायर के नाम के साथ मुझसे व्यक्तिगत रूप से संपर्क करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद।", knowBad:"यदि आप किसी बुरे सप्लायर को जानते हैं — चाहे वह इस सूची में हो या सूची में न हो — तो कृपया सप्लायर के नाम के साथ मुझसे व्यक्तिगत रूप से संपर्क करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद।", join:"जुड़ें",
     joinAria:"हमारे WhatsApp चैनल से जुड़ें", bnSubmit:"जमा करें", bnChannel:"चैनल", dontCall:"(कॉल न करें)",
     madePrefix:"बांग्लादेश से", madeSuffix:"के साथ बनाया गया", rights:"सर्वाधिकार सुरक्षित",
     privacy:"गोपनीयता नीति", terms:"उपयोग की शर्तें", notice:"महत्वपूर्ण सूचना:",
@@ -2171,7 +2172,7 @@ var I18N = {
     clearAria:"تلاش صاف کریں", sortAria:"A سے Z ترتیب دیں", listAria:"سپلائی فہرست",
     goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:", unknown:"نامعلوم", locked:"لاک", unknownList:"نامعلوم سپلائی:", unknownInfo:"نامعلوم سپلائی معلومات", voteGood:"اچھی سپلائی", voteBad:"بری سپلائی",
     shown:function(a,b){ return fmtNum(b) + " میں سے " + fmtNum(a) + " دکھائے جا رہے ہیں"; },
-    reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", knowGoodBefore:"اگر آپ اس فہرست کے کسی اچھے سپلائر کو جانتے ہیں، یا کسی ایسے سپلائر کو جو اس فہرست میں نہیں ہے، تو براہ کرم سپلائر کے نام کے ساتھ ", knowGoodLink:"مجھ سے ذاتی طور پر رابطہ کریں", knowGoodAfter:"۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔", join:"شامل ہوں",
+    reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", knowGood:"اگر آپ کسی اچھے سپلائر کو جانتے ہیں — چاہے وہ اس فہرست میں ہو یا فہرست میں نہ ہو — تو براہ کرم سپلائر کے نام کے ساتھ مجھ سے ذاتی طور پر رابطہ کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔", knowBad:"اگر آپ کسی برے سپلائر کو جانتے ہیں — چاہے وہ اس فہرست میں ہو یا فہرست میں نہ ہو — تو براہ کرم سپلائر کے نام کے ساتھ مجھ سے ذاتی طور پر رابطہ کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔", join:"شامل ہوں",
     joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", bnSubmit:"جمع کریں", bnChannel:"چینل", dontCall:"(کال نہ کریں)",
     madePrefix:"بنگلہ دیش سے", madeSuffix:"کے ساتھ بنایا گیا", rights:"جملہ حقوق محفوظ ہیں",
     privacy:"رازداری کی پالیسی", terms:"استعمال کی شرائط", notice:"اہم اطلاع:",
@@ -2856,6 +2857,7 @@ function setTab(tab){
       (tab === "bad" && ["trusted", "delay", "whatsapp", "contact"].indexOf(state.filter) !== -1)) state.filter = null;
   syncUrl();
   document.body.dataset.tab = tab;
+  syncKnowGood();
   if(window.updateBrowserThemeColor) window.updateBrowserThemeColor(tab);
   syncPills(tab);
   render();
@@ -4360,6 +4362,12 @@ function renderPrivacyText(el, text){
     wrap.appendChild(h); body.split("•").forEach(function(part,i){ part=part.trim(); if(!part) return; if(i===0){ wrap.appendChild(document.createTextNode(part)); } else { var b=document.createElement("span"); b.className="privacy-bullet"; b.textContent="• "+part; wrap.appendChild(b); } }); el.appendChild(wrap);
   });
 }
+/* Supplier card text is section-specific (Muaz 31 Dec 2026, vice versa):
+   Good tab asks about a bad supplier; Bad and Unknown tabs ask about
+   a good supplier. */
+function syncKnowGood(){
+  setText("know-good-text", t(state.tab === "good" ? "knowBad" : "knowGood"));
+}
 function applyLanguage(lang, save){
   if (!I18N[lang]) lang = "en";
   if (window.loadLangFonts) window.loadLangFonts(lang);
@@ -4374,7 +4382,7 @@ function applyLanguage(lang, save){
   setText("updated-date", t("date"));
   syncPills(state.tab);
   setReportBtn(t("reportBtn"));
-  setText("know-good-before", t("knowGoodBefore")); setText("know-good-link", t("knowGoodLink")); setText("know-good-after", t("knowGoodAfter"));
+  syncKnowGood(); setText("know-good-no-call", t("dontCall"));
   setText("dev-no-call", t("dontCall"));
   setText("footer-made-prefix", t("madePrefix"));
   setText("footer-made-suffix", t("madeSuffix"));
