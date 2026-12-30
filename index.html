@@ -535,26 +535,20 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     display:none;align-items:center;justify-content:center;font-size:.9rem;line-height:1;
   }
   .search.has-text .clear-btn{display:flex}
-  /* proper buttons, not just a shadow (Muaz, 2026-12-30):
-     visible border, tinted solid background, accent fill when on */
+  /* sort toggles: original subtle pill inside search (restored
+     2026-12-30, Muaz) — A-Z first, then 0-9, same style both */
   .sort-btn{
     position:absolute;right:.28rem;top:50%;transform:translateY(-50%);
-    height:1.9rem;min-width:2.95rem;padding:0 .6rem;border-radius:999px;
-    border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));
-    background:var(--accent-bg);color:var(--accent-ink);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.12);
+    height:1.8rem;padding:0 .68rem;border:0;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);
     font-weight:800;font-size:.8rem;letter-spacing:.02em;cursor:pointer;
-    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),transform .15s ease;
+    transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),transform .15s ease;
   }
-  .sort-btn:hover{border-color:var(--accent)}
+  .sort-btn--az{right:3.35rem}
   /* press must keep the -50% centring, or the button jumps down */
-  .sort-btn:active{transform:translateY(-50%) scale(.94)}
-  .sort-btn[aria-pressed="true"]{
-    background:var(--accent);border-color:var(--accent);color:#fff;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.18);
-  }
-  /* 0-9 sort (list-number order) sits left of A-Z, same pill */
-  .sort-btn--num{right:3.42rem}
+  .sort-btn:active{transform:translateY(-50%) scale(.92)}
+  /* simple toggle: pressed state is just the accent fill, no glow */
+  .sort-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
 
   /* filter chips: Good Trusted/Delay/WhatsApp/Contact;
      Bad Fraud/Description/Dislike/Location.
@@ -1769,8 +1763,8 @@ try{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Search supplier…" autocomplete="off" aria-label="Search suppliers" />
       <button class="clear-btn" id="clear" type="button" aria-label="Clear search">✕</button>
+      <button class="sort-btn sort-btn--az" id="sort" type="button" aria-pressed="false" aria-label="Sort A to Z">A–Z</button>
       <button class="sort-btn sort-btn--num" id="sort-num" type="button" aria-pressed="false" aria-label="Sort by list number">0–9</button>
-      <button class="sort-btn" id="sort" type="button" aria-pressed="false" aria-label="Sort A to Z">A–Z</button>
     </div>
     <div class="recent-searches" id="recent-searches"></div>
     <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter suppliers">
@@ -1836,7 +1830,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.1.6</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.1.7</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
