@@ -531,11 +531,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     margin:1rem 0 0;padding:.85rem 1rem;
     border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:10px;
     background:color-mix(in srgb,var(--accent-bg) 18%,var(--surface));
-    color:var(--ink);font-size:.92rem;line-height:1.6;text-align:center;
+    color:var(--ink);font-size:.92rem;line-height:1.6;text-align:center;overflow-wrap:break-word;
     box-shadow:var(--shadow);
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
   }
-  .know-good-num{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.55rem;font-weight:800;font-size:1rem;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;user-select:text}
+  .know-good-num{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .45rem;margin-top:.55rem;font-weight:800;font-size:1rem;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;user-select:text}
   .know-good-num svg{width:19px;height:19px;flex:none;color:var(--accent-ink)}
   .know-good-num .know-good-no-call{color:var(--accent-ink);font-size:.85rem;font-weight:700;white-space:nowrap}
   @media print{.know-good{display:none}}
