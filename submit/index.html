@@ -563,9 +563,9 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261230-v413"></script>
-<script src="../supplylist/bad.js?v=20261230-v413"></script>
-<script src="../supplylist/unknown.js?v=20261230-v413"></script>
+<script src="../supplylist/good.js?v=20261230-v416"></script>
+<script src="../supplylist/bad.js?v=20261230-v416"></script>
+<script src="../supplylist/unknown.js?v=20261230-v416"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -617,7 +617,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.5";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.6";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});

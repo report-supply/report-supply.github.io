@@ -152,5 +152,6 @@ var BAD = [
   ["Fanar Al Shamal General Cont. EST","Massive negative reports","","critical","","","","fraud","FGC Supply","2026-12-29T12:39:33.736Z","They collect colour documents and pretend to reject them after 5–6 days. They don't actually have any demands; they're just scamming people.","t9Z10"],
   ["Zahra Arabia Thuimer Contracting Co.","Massive negative reports/Rude behavior","","critical","","","","fraud","","2026-12-29T13:06:25.302Z","Someone didn't receive 2 salaries from this supplier. This supplier will not respond to calls. This supplier blocks anyone who raises salary issues during the job period. This is a fraud company, don't ever join. Someone had 4 pending salaries, but recovered 2 during their job period by going on strike. However, they lost their 2 salaries. It's very painful.","N1w64"],
   ["Dar Al Sutuw Cont. Company","","","critical","","","","fraud","DSC Supply","2026-12-29T16:10:45.372Z","","w1K81"],
-  ["Smart Light Cont. Est","","","","","","","","","2026-12-29T13:14:13.601Z","","c2b85"]
+  ["Smart Light Cont. Est","","","","","","","","","2026-12-29T13:14:13.601Z","","c2b85"],
+  ["Expert Resources","Blocks workers after work, office missing","","critical","","","","fraud","","2026-12-30T09:14:42+03:00","This supplier's office seems to be missing. They are likely frauds. 5 people worked under this supplier, and the supplier did not even pick up the phone. (He was last seen in the Riyadh Parking.)","it1Cd"],
 ];

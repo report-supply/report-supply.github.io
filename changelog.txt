@@ -667,4 +667,5 @@ v4.1.2   | 30-12-2026 07:34 | 0b977e3 | ◆ Arab Planet report note added
 v4.1.3   | 30-12-2026 08:29 | aecc2ac | ◆ Fana Al Jubail note added
 v4.1.4   | 30-12-2026 08:33 | 63d787f | ◆ Info mark for noted supplies
 v4.1.5   | 30-12-2026 08:58 | ec59029 | ◆ Search + sort by list number
+v4.1.6   | 30-12-2026 09:14 | (pending) | ◆ Expert Resources added Bad/Fraud
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
