@@ -662,4 +662,5 @@ v4.0.15  | 29-12-2026 22:05 | 9094c53 | ◆ SID hash supply id, no section prefi
 v4.0.16  | 29-12-2026 22:19 | 03af53b | ◆ Clean SID link, share link only
 ── ◆ 30-12-2026 ◆ ──────────────────────────
 v4.1.0   | 30-12-2026 05:48 | 483b104 | ◆ MAC Arabia, FADCO added Good
+v4.1.1   | 30-12-2026 06:05 | (pending) | ◆ hidden update
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
