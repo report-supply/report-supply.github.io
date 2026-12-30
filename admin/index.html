@@ -187,7 +187,7 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.1.8</a></p></footer>
+<p><a href="../changelog.txt" id="version">v4.1.9</a></p></footer>
 <script src="../supplylist/good.js?v=20261230-v418"></script>
 <script src="../supplylist/bad.js?v=20261230-v418"></script>
 <script src="../supplylist/unknown.js?v=20261230-v418"></script>
@@ -272,8 +272,8 @@ function buildEditor(x){
   +field("WhatsApp channel link (hidden in Bad)",x?x.channel:"","channel")
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
   +'<label>Note (optional — detailed info for other users, shown below Alt Name)</label><textarea data-f="note" rows="4" placeholder="Write detailed supplier info… longer text expands the box on the website. Leave empty for no Note.">'+esc(x?x.note||"":"")+'</textarea>'
-  +'<div class="grid2"><div><label>'+THUMB+' '+((x?x.section:tab)==="Unknown"?"Vote for Good count":"Like count")+'</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
-  +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Vote for Bad count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
+  +'<div class="grid2"><div><label>'+THUMB+' '+((x?x.section:tab)==="Unknown"?"Good Supply count":"Like count")+'</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
+  +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Bad Supply count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
   +'<label class="dot-toggle"><input type="checkbox" data-f="redDot"'+(!x||dotOn(x)?" checked":"")+'><span class="dot-ico"></span><span>Red dot (new supply)<small>On: red dot shows on website for 24 hours. Off: no dot.</small></span></label>'
   +'<p class="form-msg"></p>'
   +'<div class="actions"><button class="btn" data-a="save" type="button">'+(x&&x.src==="report"?"Submit to list":x?"Save changes":"Add supplier")+'</button>'
