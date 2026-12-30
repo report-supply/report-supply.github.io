@@ -126,7 +126,7 @@ var BAD = [
   ["ASGC","","","","","","","","","","","D9m96"],
   ["RAMA Gulf Cont. Co.","","","","","","","","RAMA Gulf Contracting Company","","","A1D25"],
   ["Red Allied International","Salary delayed","","","","","","","","","","m7F29"],
-  ["Arab Planet Cont. Co. LLC","Many negative reports","","critical","","","","fraud","","","","w0A45"],
+  ["Arab Planet Cont. Co. LLC","Many negative reports","","critical","","","","fraud","","","Someone reported: good supply, but majority against it.","w0A45"],
   ["Source Experts Con. Co.","","","","","","","","","","","e9d29"],
   ["Blue Lines","Salary delay","","","","","","","","","","y6d32"],
   ["EYC - ESHRAQA Supply","","","critical","","","","fraud","","","","x3s08"],
