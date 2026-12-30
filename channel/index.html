@@ -108,10 +108,12 @@ try{
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap">
 <main class="card">
+<button type="button" class="ch-share-btn" id="ch-share-btn" aria-label="Share chart" title="Share chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg></button>
 <span class="ch-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-pill-label">WhatsApp Channel</span></span>
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
 <div class="ch-chart" id="ch-chart" role="img" aria-label="Supplier list chart"></div>
+<p class="ch-generated">Generated from "https://report-supply.github.io" website</p>
 <div class="qr-box"><img src="../channel-qr.svg?v=3011" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
@@ -363,7 +365,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.9";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.10";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -679,6 +681,7 @@ html[lang="bn"] .ch-label,html[lang="hi"] .ch-label,html[lang="ur"] .ch-label{fo
   if(sig===lastSig)return;
   lastSig=sig;
   var total=seg.reduce(function(a,r){return a+r[1];},0)||1;
+  window.__chChartData={seg:seg,bars:bars,total:total,labels:labels,totalLabel:window.__chTotalLabel||"Supplies"};
   var R=52,C=2*Math.PI*R,off=0,svg='';
   seg.forEach(function(r){
    var len=r[1]/total*C;
@@ -823,5 +826,163 @@ body{min-height:100dvh;display:flex;flex-direction:column}
 @media(max-width:359px){.ch-donut-wrap{gap:12px}.ch-legend{min-width:6.4rem}}
 @media(prefers-reduced-motion:reduce){.ch-seg{transition:none;opacity:1}}
 </style>
+<style>
+/* v4.1.10 — Generated-from line below chart, share-chart button in the
+   card's top-left corner, flat Join button in site accent style (Muaz). */
+.ch-generated{margin:9px auto 0;text-align:center;font-size:.68rem;font-weight:600;
+ line-height:1.35;color:var(--muted);opacity:.62;overflow-wrap:anywhere}
+.ch-share-btn{position:absolute;top:.7rem;left:.7rem;z-index:3;width:2.15rem;height:2.15rem;
+ display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:9px;
+ background:var(--surface);border:1px solid var(--line);color:var(--good-ink,#0a5c33);
+ box-shadow:0 1px 4px rgba(16,24,40,.08);cursor:pointer;-webkit-tap-highlight-color:transparent;
+ transition:background-color .2s ease,transform .15s ease}
+html[data-theme="dark"] .ch-share-btn{color:#5fd598}
+.ch-share-btn svg{width:17px;height:17px}
+.ch-share-btn:hover{background:var(--good-bg)}
+.ch-share-btn:active{transform:scale(.94)}
+.ch-share-btn:focus-visible{outline:3px solid color-mix(in srgb,#25d366 55%,transparent);outline-offset:2px}
+.ch-share-btn[disabled]{opacity:.55;pointer-events:none}
+.ch-share-toast{position:fixed;left:50%;bottom:5.4rem;transform:translate(-50%,12px);z-index:80;
+ background:var(--ink);color:var(--bg);padding:.55rem .9rem;border-radius:999px;
+ font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+.ch-share-toast.show{opacity:1;transform:translate(-50%,0)}
+/* Flat accent Join button: no gradient, no bevel, no heavy shadow. */
+.join{background:var(--good);border:1px solid var(--good);border-radius:10px;color:#fff;
+ box-shadow:none;transition:background-color .2s ease,transform .15s ease}
+.join:hover{filter:none;background:color-mix(in srgb,var(--good) 88%,#000)}
+.join:active{transform:scale(.985);box-shadow:none}
+@media(max-width:767px){
+ .ch-generated{margin-top:7px;font-size:.64rem}
+ .qr-box{margin-top:8px}
+ .qr-box img{width:min(170px,52vw,22dvh)}
+}
+@media(max-width:767px) and (max-height:700px){
+ .ch-generated{margin-top:5px;font-size:.6rem}
+ .qr-box{margin-top:6px}
+ .qr-box img{width:min(132px,44vw,17dvh)}
+ .ch-share-btn{top:.5rem;left:.5rem;width:1.95rem;height:1.95rem}
+}
+@media(prefers-reduced-motion:reduce){.ch-share-btn,.join,.ch-share-toast{transition:none}}
+</style>
+<script>
+/* v4.1.10 — share the current chart as a PNG image (Muaz).
+   Drawn on canvas from the same live merged data the chart shows
+   (window.__chChartData, refreshed every 60s), no extra dependency,
+   no server/KV cost. Native share with the image file where
+   supported, otherwise the PNG downloads. */
+(function(){
+ var btn=document.getElementById("ch-share-btn");if(!btn)return;
+ var toastEl=document.createElement("div");toastEl.className="ch-share-toast";
+ toastEl.setAttribute("role","status");document.body.appendChild(toastEl);
+ var toastTimer=null;
+ function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2400);}
+ function chartData(){
+  if(window.__chChartData)return window.__chChartData;
+  var G=window.GOOD||[],B=window.BAD||[],U=window.UNKNOWN||[];
+  function lab(list,name){return list.filter(function(e){return String(e[7]||"").toLowerCase()===name;}).length;}
+  return{seg:[["good",G.length,"#0d7a43"],["bad",B.length,"#d97706"],["unknown",U.length,"#8a95a3"]],
+   bars:[["trusted",lab(G,"trusted")],["fraud",lab(B,"fraud")],["delay",lab(G,"delay")]],
+   total:G.length+B.length+U.length,
+   labels:window.__chChartLabels||["Good","Bad","Unknown","Trusted","Fraud","Delay"],
+   totalLabel:window.__chTotalLabel||"Supplies"};
+ }
+ function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+ function draw(){
+  var d=chartData(),dark=document.documentElement.getAttribute("data-theme")==="dark";
+  var W=1080,H=1250,c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  var bg=dark?"#141a22":"#ffffff",ink=dark?"#e8edf3":"#141a21",
+      muted=dark?"#9aa7b6":"#5b6774",line=dark?"#242e3b":"#dde3ea",
+      track=dark?"#242e3b":"#e8edf2";
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#128c7e";ctx.fillRect(0,0,W,10);
+  ctx.textAlign="center";ctx.fillStyle=ink;
+  ctx.font="800 58px Manrope,system-ui,sans-serif";
+  ctx.fillText("JUBAIL SUPPLY INFO [WEB]",W/2,108);
+  ctx.font="700 34px Manrope,system-ui,sans-serif";ctx.fillStyle="#128c7e";
+  ctx.fillText("WhatsApp Channel",W/2,162);
+  var date="";
+  try{date=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",day:"2-digit",month:"short",year:"numeric"}).format(new Date());}catch(e){}
+  ctx.font="600 30px Manrope,system-ui,sans-serif";ctx.fillStyle=muted;
+  if(date)ctx.fillText(date,W/2,208);
+  /* donut */
+  var cx=330,cy=520,R=205,total=d.total||1,start=-Math.PI/2;
+  ctx.lineWidth=62;
+  d.seg.forEach(function(r){
+   var sweep=r[1]/total*Math.PI*2;
+   ctx.beginPath();ctx.strokeStyle=r[2];
+   ctx.arc(cx,cy,R,start+0.012,Math.max(start+0.012,start+sweep-0.012));ctx.stroke();
+   start+=sweep;
+  });
+  ctx.fillStyle=ink;ctx.font="800 92px Manrope,system-ui,sans-serif";
+  ctx.fillText(String(d.total),cx,cy+16);
+  ctx.font="700 28px Manrope,system-ui,sans-serif";ctx.fillStyle=muted;
+  ctx.fillText(String(d.totalLabel||"Supplies").toUpperCase(),cx,cy+62);
+  /* legend */
+  var lx=620,ly=395;
+  ctx.textAlign="left";
+  d.seg.forEach(function(r,i){
+   var y=ly+i*118;
+   ctx.fillStyle=r[2];ctx.beginPath();ctx.arc(lx+14,y-13,14,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=muted;ctx.font="700 38px Manrope,system-ui,sans-serif";
+   ctx.fillText(d.labels[i],lx+48,y);
+   ctx.fillStyle=ink;ctx.font="800 40px Manrope,system-ui,sans-serif";ctx.textAlign="right";
+   ctx.fillText(String(r[1]),950,y);
+   ctx.fillStyle=muted;ctx.font="600 32px Manrope,system-ui,sans-serif";
+   ctx.fillText(Math.round(r[1]/total*100)+"%",1030,y);
+   ctx.textAlign="left";
+  });
+  /* label bars */
+  ctx.strokeStyle=line;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(70,830);ctx.lineTo(W-70,830);ctx.stroke();
+  var chipBg={trusted:"#1d6fe0",fraud:"#c22727",delay:dark?"rgba(250,204,21,.18)":"rgba(234,179,8,.20)"};
+  var chipFg={trusted:"#ffffff",fraud:"#ffffff",delay:dark?"#facc15":"#92400e"};
+  var fill={trusted:"#1d6fe0",fraud:"#dc2626",delay:"#eab308"};
+  var max=Math.max.apply(null,d.bars.map(function(r){return r[1];}).concat([1]));
+  d.bars.forEach(function(r,i){
+   var y=890+i*92;
+   ctx.font="700 30px Manrope,system-ui,sans-serif";
+   var label=String(d.labels[i+3]).toUpperCase(),lw=ctx.measureText(label).width+34;
+   ctx.fillStyle=chipBg[r[0]];rr(ctx,70,y-38,lw,48,8);ctx.fill();
+   ctx.fillStyle=chipFg[r[0]];ctx.fillText(label,87,y-4);
+   var tx=330,tw=560;
+   ctx.fillStyle=track;rr(ctx,tx,y-30,tw,26,13);ctx.fill();
+   ctx.fillStyle=fill[r[0]];
+   rr(ctx,tx,y-30,Math.max(26,tw*r[1]/max),26,13);ctx.fill();
+   ctx.fillStyle=ink;ctx.font="800 38px Manrope,system-ui,sans-serif";ctx.textAlign="right";
+   ctx.fillText(String(r[1]),W-70,y);ctx.textAlign="left";
+  });
+  ctx.textAlign="center";ctx.fillStyle=muted;ctx.globalAlpha=.65;
+  ctx.font="600 27px Manrope,system-ui,sans-serif";
+  ctx.fillText('Generated from "https://report-supply.github.io" website',W/2,H-52);
+  ctx.globalAlpha=1;
+  return c;
+ }
+ btn.addEventListener("click",function(){
+  if(btn.disabled)return;btn.disabled=true;
+  try{
+   draw().toBlob(function(blob){
+    btn.disabled=false;
+    if(!blob){toast("Could not create image");return;}
+    var file=null;
+    try{file=new File([blob],"jubail-supply-chart.png",{type:"image/png"});}catch(e){}
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+     navigator.share({files:[file],title:"Jubail Supply Info"}).catch(function(err){
+      if(!err||err.name!=="AbortError")toast("Share failed");
+     });
+    }else{
+     var a=document.createElement("a");
+     a.href=URL.createObjectURL(blob);a.download="jubail-supply-chart.png";
+     document.body.appendChild(a);a.click();a.remove();
+     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+     toast("Chart image downloaded");
+    }
+   },"image/png");
+  }catch(e){btn.disabled=false;toast("Could not create image");}
+ });
+})();
+</script>
 </body>
 </html>
