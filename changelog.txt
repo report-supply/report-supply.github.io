@@ -674,4 +674,5 @@ v4.1.9   | 30-12-2026 10:14 | 566444c | ◆ Unknown vote buttons renamed
 v4.1.10  | 30-12-2026 10:18 | 0fff3bf | ◆ Channel generated line, share chart
 v4.1.11  | 30-12-2026 10:33 | a67cb12 | ◆ Channel page professional redesign
 v4.1.12  | 30-12-2026 10:34 | fb2aa7f | ◆ Shared chart generated line bold URL
+v4.1.13  | 30-12-2026 10:45 | (pending) | ◆ Channel chart vibrant, premium share
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
