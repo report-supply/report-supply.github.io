@@ -531,7 +531,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     position:relative;overflow:hidden;
     margin:1rem 0 0;padding:.85rem 1rem;
     border:1px solid color-mix(in srgb,#25d366 30%,var(--line));border-radius:10px;
-    background:linear-gradient(135deg,color-mix(in srgb,#25d366 9%,var(--surface)),color-mix(in srgb,#128c7e 5%,var(--surface)) 55%,var(--surface));
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%20fill%3D%22none%22%20stroke%3D%22rgba%2818%2C140%2C126%2C0.13%29%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M28%2022a11%2011%200%201%201-4%208.6L20%2034l3.4-1.2A11%2011%200%200%201%2028%2022Z%22%2F%3E%3Cpath%20d%3D%22M78%2030c-3-5-11-3-11%202%200%204%206%207%2011%2011%205-4%2011-7%2011-11%200-5-8-7-11-2Z%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%2234%22%20r%3D%2211%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2231%22%20r%3D%221%22%20fill%3D%22rgba%2818%2C140%2C126%2C0.13%29%22%2F%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2231%22%20r%3D%221%22%20fill%3D%22rgba%2818%2C140%2C126%2C0.13%29%22%2F%3E%3Cpath%20d%3D%22M127%2038c2%202.4%208%202.4%2010%200%22%2F%3E%3Cpath%20d%3D%22M36%2078l2.2%204.6L43%2085l-4.8%202.4L36%2092l-2.2-4.6L29%2085l4.8-2.4Z%22%2F%3E%3Cpath%20d%3D%22M86%2074l4%204%208-8%22%2F%3E%3Cpath%20d%3D%22M92%2074l4%204%208-8%22%2F%3E%3Cpath%20d%3D%22M140%2070c6%201%2010%205%2011%2011l-6%203c-6-2-11-7-13-13l3-6c2%201%204%203%205%205Z%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22132%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M52%20126v6l4%203%22%2F%3E%3Cpath%20d%3D%22M104%20122a11%2011%200%201%201-4%208.6L96%20134l3.4-1.2A11%2011%200%200%201%20104%20122Z%22%2F%3E%3Cpath%20d%3D%22M150%20128c-2.4-4-9-2.4-9%201.6%200%203.2%204.8%205.6%209%208.8%204.2-3.2%209-5.6%209-8.8%200-4-6.6-5.6-9-1.6Z%22%2F%3E%3Cpath%20d%3D%22M20%20160c4-3%208-3%2012%200%22%2F%3E%3Cpath%20d%3D%22M160%2092l1.6%203.4L165%2097l-3.4%201.6L160%20102l-1.6-3.4L155%2097l3.4-1.6Z%22%2F%3E%3C%2Fsvg%3E") repeat,linear-gradient(135deg,color-mix(in srgb,#ece5dd 34%,var(--surface)),color-mix(in srgb,#25d366 7%,var(--surface)) 60%,var(--surface));background-size:180px 180px,auto;
     color:var(--ink);font-size:.92rem;line-height:1.6;text-align:center;overflow-wrap:break-word;
     box-shadow:var(--shadow);
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
@@ -539,10 +539,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .know-good-num{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .45rem;margin-top:.55rem;font-weight:800;font-size:1rem;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;user-select:text}
   .know-good-num svg{width:19px;height:19px;flex:none;color:var(--accent-ink)}
   .know-good-num .know-good-no-call{color:var(--accent-ink);font-size:.85rem;font-weight:700;white-space:nowrap}
-  .know-good>span:not(.know-good-wa){position:relative;z-index:1}
-  .know-good-wa{position:absolute;inset-inline-end:-14px;bottom:-18px;width:104px;height:104px;color:#25d366;opacity:.10;pointer-events:none;transform:rotate(-8deg)}
-  html[data-theme="dark"] .know-good-wa{opacity:.14}
-  .know-good-wa svg{width:100%;height:100%;display:block}
+  html[data-theme="dark"] .know-good{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%20fill%3D%22none%22%20stroke%3D%22rgba%2837%2C211%2C102%2C0.12%29%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M28%2022a11%2011%200%201%201-4%208.6L20%2034l3.4-1.2A11%2011%200%200%201%2028%2022Z%22%2F%3E%3Cpath%20d%3D%22M78%2030c-3-5-11-3-11%202%200%204%206%207%2011%2011%205-4%2011-7%2011-11%200-5-8-7-11-2Z%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%2234%22%20r%3D%2211%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2231%22%20r%3D%221%22%20fill%3D%22rgba%2837%2C211%2C102%2C0.12%29%22%2F%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2231%22%20r%3D%221%22%20fill%3D%22rgba%2837%2C211%2C102%2C0.12%29%22%2F%3E%3Cpath%20d%3D%22M127%2038c2%202.4%208%202.4%2010%200%22%2F%3E%3Cpath%20d%3D%22M36%2078l2.2%204.6L43%2085l-4.8%202.4L36%2092l-2.2-4.6L29%2085l4.8-2.4Z%22%2F%3E%3Cpath%20d%3D%22M86%2074l4%204%208-8%22%2F%3E%3Cpath%20d%3D%22M92%2074l4%204%208-8%22%2F%3E%3Cpath%20d%3D%22M140%2070c6%201%2010%205%2011%2011l-6%203c-6-2-11-7-13-13l3-6c2%201%204%203%205%205Z%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22132%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M52%20126v6l4%203%22%2F%3E%3Cpath%20d%3D%22M104%20122a11%2011%200%201%201-4%208.6L96%20134l3.4-1.2A11%2011%200%200%201%20104%20122Z%22%2F%3E%3Cpath%20d%3D%22M150%20128c-2.4-4-9-2.4-9%201.6%200%203.2%204.8%205.6%209%208.8%204.2-3.2%209-5.6%209-8.8%200-4-6.6-5.6-9-1.6Z%22%2F%3E%3Cpath%20d%3D%22M20%20160c4-3%208-3%2012%200%22%2F%3E%3Cpath%20d%3D%22M160%2092l1.6%203.4L165%2097l-3.4%201.6L160%20102l-1.6-3.4L155%2097l3.4-1.6Z%22%2F%3E%3C%2Fsvg%3E") repeat,linear-gradient(135deg,color-mix(in srgb,#0b141a 42%,var(--surface)),color-mix(in srgb,#128c7e 8%,var(--surface)) 60%,var(--surface));background-size:180px 180px,auto}
+  .know-good>span{position:relative;z-index:1}
   .know-good-heart{display:inline-block;width:.95em;height:.95em;margin-inline-start:.32rem;vertical-align:-.12em;color:#e0245e;animation:know-heart-beat 1.6s ease-in-out infinite;transform-origin:center}
   .know-good-heart svg{width:100%;height:100%;display:block}
   @keyframes know-heart-beat{0%,100%{transform:scale(1)}18%{transform:scale(1.18)}36%{transform:scale(1)}54%{transform:scale(1.12)}72%{transform:scale(1)}}
@@ -1854,7 +1852,7 @@ try{
     <button id="empty-switch" type="button"></button><button id="empty-suggest" class="empty-suggest" type="button" hidden></button>
   </div>
 
-  <p class="know-good" id="know-good"><span class="know-good-wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.5.2.5.4.5.6v.6c0 .3 0 .6-.5.8-2.9 1.2-7.5-3.4-6.3-6.3.2-.5.5-.5.8-.5Z" fill="currentColor" stroke="none"/></svg></span><span id="know-good-text">If you know a bad supplier, whether from this list or one that is not listed here, please contact me personally with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you.</span><span class="know-good-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></span><span class="know-good-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>+966 57 049 3263</span><span class="know-good-no-call" id="know-good-no-call">(Don't Call)</span></span></p>
+  <p class="know-good" id="know-good"><span id="know-good-text">If you know a bad supplier, whether from this list or one that is not listed here, please contact me personally with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you.</span><span class="know-good-heart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></span><span class="know-good-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>+966 57 049 3263</span><span class="know-good-no-call" id="know-good-no-call">(Don't Call)</span></span></p>
 
   <a class="report-btn" href="submit/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
@@ -1889,7 +1887,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.3</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.4</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -1989,9 +1987,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4203"></script>
-<script src="supplylist/bad.js?v=20261231-v4203"></script>
-<script src="supplylist/unknown.js?v=20261231-v4203"></script>
+<script src="supplylist/good.js?v=20261231-v4204"></script>
+<script src="supplylist/bad.js?v=20261231-v4204"></script>
+<script src="supplylist/unknown.js?v=20261231-v4204"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];

@@ -2,7 +2,8 @@ v3.0.41 | 29-12-2026 11:23 | d3d454b | ◆ Share page vote, header colour
 v3.0.43 | 29-12-2026 12:46 | 72f0f21 | ◆ Unknown Supply Info section
 v4.0.1   | 29-12-2026 13:54 | 6a5270a | ◆ Nav blur exceptions, legal pages
 v4.2.2  | 31-12-2026 00:37 | 530c685 | ◆ Animated heart in supplier card
-v4.2.3  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp background in supplier card
+v4.2.3  | 31-12-2026 00:38 | 48ad495 | ◆ WhatsApp background in supplier card
+v4.2.4  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp doodle card background
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
   ✦ JUBAIL SUPPLY INFO — CHANGELOG ✦
@@ -13,7 +14,8 @@ v3.0.41 | 29-12-2026 11:23 | d3d454b | ◆ Share page vote, header colour
 v3.0.43 | 29-12-2026 12:46 | 72f0f21 | ◆ Unknown Supply Info section
 v4.0.1   | 29-12-2026 13:54 | 6a5270a | ◆ Nav blur exceptions, legal pages
 v4.2.2  | 31-12-2026 00:37 | 530c685 | ◆ Animated heart in supplier card
-v4.2.3  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp background in supplier card
+v4.2.3  | 31-12-2026 00:38 | 48ad495 | ◆ WhatsApp background in supplier card
+v4.2.4  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp doodle card background
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 
 ── ◆ 08-09-2026 ◆ ──────────────────────────
@@ -695,5 +697,6 @@ v4.1.25 | 30-12-2026 23:35 | 6d58de6 | ◆ ASGC Supply moved to Good
 v4.2.0   | 31-12-2026 00:29 | c89b4b1 | ◆ Know a good supplier text
 v4.2.1  | 31-12-2026 00:35 | ce394b7 | ◆ Supplier card per-section text
 v4.2.2  | 31-12-2026 00:37 | 530c685 | ◆ Animated heart in supplier card
-v4.2.3  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp background in supplier card
+v4.2.3  | 31-12-2026 00:38 | 48ad495 | ◆ WhatsApp background in supplier card
+v4.2.4  | 31-12-2026 00:38 | (pending) | ◆ WhatsApp doodle card background
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
