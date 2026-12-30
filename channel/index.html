@@ -90,7 +90,7 @@ try{
     .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
 }catch(e){}
 </script>
-<style>/* v3.0.30 no switch bounce (Muaz 29 Dec 2026): final geometry in head so late style blocks cannot shift the page; no entrance animation on this page. */
+<style>/* v3.0.30 no switch bounce (Muaz 30 Dec 2026): final geometry in head so late style blocks cannot shift the page; no entrance animation on this page. */
 .wrap,.card,.brand,main{animation:none!important}
 .bottom-nav>.bn-pill{transition:none!important}
 .wrap{max-width:560px;padding:0 12px 20px}
@@ -197,7 +197,7 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
   set("ch-scan", t.scan); set("ch-join-label", t.join); set("ch-pill-label", t.pill); set("ch-or-label", t.or); window.__chChartLabels=t.chart; window.__chTotalLabel={en:"Supplies",bn:"সাপ্লাই",hi:"सप्लाई",ur:"سپلائی"}[lang]||"Supplies";
-  /* No auto-forward (Muaz 29 Dec 2026): the channel opens only when
+  /* No auto-forward (Muaz 30 Dec 2026): the channel opens only when
      the visitor taps Join or scans the QR code. */
   document.getElementById("ch-join").addEventListener("click", function(e){
     if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); openChannel(false); }
@@ -309,17 +309,17 @@ footer.site-footer{margin-top:1rem}
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=3011" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261229-v415"></script>
-<script src="../supplylist/bad.js?v=20261229-v415"></script>
-<script src="../supplylist/unknown.js?v=20261229-v415"></script>
+<script src="../supplylist/good.js?v=20261230-v410"></script>
+<script src="../supplylist/bad.js?v=20261230-v410"></script>
+<script src="../supplylist/unknown.js?v=20261230-v410"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
 var H={
- en:{motto:"Together, we can help you find jobs.",name:"English",total:"Total Supplies:",updated:"Updated:",date:"29 Dec 2026",sharePdf:"Share as PDF",copyGood:"Copy Good List",copyBad:"Copy Bad List",showQr:"Show QR Code",latest:"latest",copiedGood:"Good list copied",copiedBad:"Bad list copied",copyFailed:"Copy failed",madeBy:"Made by",privacy:"Privacy Policy",terms:"Terms of Use",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",bn:["Good","Bad","Unknown","Submit","Channel"]},
- bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",name:"বাংলা",total:"মোট সাপ্লাই:",updated:"আপডেট:",date:"২৯ ডিসে ২০২৬",sharePdf:"PDF হিসেবে শেয়ার করুন",copyGood:"ভালো তালিকা কপি করুন",copyBad:"খারাপ তালিকা কপি করুন",showQr:"QR কোড দেখুন",latest:"সর্বশেষ",copiedGood:"ভালো তালিকা কপি হয়েছে",copiedBad:"খারাপ তালিকা কপি হয়েছে",copyFailed:"কপি হয়নি",madeBy:"তৈরি করেছেন",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্তাবলী",madePrefix:"বাংলাদেশ থেকে",madeSuffix:"দিয়ে তৈরি",rights:"সর্বস্বত্ব সংরক্ষিত",bn:["ভালো","খারাপ","অজানা","জমা দিন","চ্যানেল"]},
- hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",name:"हिन्दी",total:"कुल सप्लाई:",updated:"अपडेट:",date:"29 दिस 2026",sharePdf:"PDF के रूप में शेयर करें",copyGood:"अच्छी सूची कॉपी करें",copyBad:"बुरी सूची कॉपी करें",showQr:"QR कोड दिखाएँ",latest:"नवीनतम",copiedGood:"अच्छी सूची कॉपी हो गई",copiedBad:"बुरी सूची कॉपी हो गई",copyFailed:"कॉपी नहीं हुआ",madeBy:"बनाया है",privacy:"गोपनीयता नीति",terms:"उपयोग की शर्तें",madePrefix:"बांग्लादेश से",madeSuffix:"के साथ बनाया गया",rights:"सर्वाधिकार सुरक्षित",bn:["अच्छा","बुरा","अज्ञात","जमा करें","चैनल"]},
- ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",name:"اردو",total:"کل سپلائی:",updated:"اپڈیٹ:",date:"۲۹ دسمبر ۲۰۲۶",sharePdf:"PDF کے طور پر شیئر کریں",copyGood:"اچھی فہرست کاپی کریں",copyBad:"بری فہرست کاپی کریں",showQr:"QR کوڈ دکھائیں",latest:"تازہ ترین",copiedGood:"اچھی فہرست کاپی ہو گئی",copiedBad:"بری فہرست کاپی ہو گئی",copyFailed:"کاپی نہیں ہوئی",madeBy:"بنایا ہے",privacy:"رازداری کی پالیسی",terms:"استعمال کی شرائط",madePrefix:"بنگلہ دیش سے",madeSuffix:"کے ساتھ بنایا گیا",rights:"جملہ حقوق محفوظ ہیں",bn:["اچھا","برا","نامعلوم","جمع کریں","چینل"]}
+ en:{motto:"Together, we can help you find jobs.",name:"English",total:"Total Supplies:",updated:"Updated:",date:"30 Dec 2026",sharePdf:"Share as PDF",copyGood:"Copy Good List",copyBad:"Copy Bad List",showQr:"Show QR Code",latest:"latest",copiedGood:"Good list copied",copiedBad:"Bad list copied",copyFailed:"Copy failed",madeBy:"Made by",privacy:"Privacy Policy",terms:"Terms of Use",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",bn:["Good","Bad","Unknown","Submit","Channel"]},
+ bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",name:"বাংলা",total:"মোট সাপ্লাই:",updated:"আপডেট:",date:"৩০ ডিসে ২০২৬",sharePdf:"PDF হিসেবে শেয়ার করুন",copyGood:"ভালো তালিকা কপি করুন",copyBad:"খারাপ তালিকা কপি করুন",showQr:"QR কোড দেখুন",latest:"সর্বশেষ",copiedGood:"ভালো তালিকা কপি হয়েছে",copiedBad:"খারাপ তালিকা কপি হয়েছে",copyFailed:"কপি হয়নি",madeBy:"তৈরি করেছেন",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্তাবলী",madePrefix:"বাংলাদেশ থেকে",madeSuffix:"দিয়ে তৈরি",rights:"সর্বস্বত্ব সংরক্ষিত",bn:["ভালো","খারাপ","অজানা","জমা দিন","চ্যানেল"]},
+ hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",name:"हिन्दी",total:"कुल सप्लाई:",updated:"अपडेट:",date:"30 दिस 2026",sharePdf:"PDF के रूप में शेयर करें",copyGood:"अच्छी सूची कॉपी करें",copyBad:"बुरी सूची कॉपी करें",showQr:"QR कोड दिखाएँ",latest:"नवीनतम",copiedGood:"अच्छी सूची कॉपी हो गई",copiedBad:"बुरी सूची कॉपी हो गई",copyFailed:"कॉपी नहीं हुआ",madeBy:"बनाया है",privacy:"गोपनीयता नीति",terms:"उपयोग की शर्तें",madePrefix:"बांग्लादेश से",madeSuffix:"के साथ बनाया गया",rights:"सर्वाधिकार सुरक्षित",bn:["अच्छा","बुरा","अज्ञात","जमा करें","चैनल"]},
+ ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",name:"اردو",total:"کل سپلائی:",updated:"اپڈیٹ:",date:"۳۰ دسمبر ۲۰۲۶",sharePdf:"PDF کے طور پر شیئر کریں",copyGood:"اچھی فہرست کاپی کریں",copyBad:"بری فہرست کاپی کریں",showQr:"QR کوڈ دکھائیں",latest:"تازہ ترین",copiedGood:"اچھی فہرست کاپی ہو گئی",copiedBad:"بری فہرست کاپی ہو گئی",copyFailed:"کاپی نہیں ہوئی",madeBy:"بنایا ہے",privacy:"رازداری کی پالیسی",terms:"استعمال کی شرائط",madePrefix:"بنگلہ دیش سے",madeSuffix:"کے ساتھ بنایا گیا",rights:"جملہ حقوق محفوظ ہیں",bn:["اچھا","برا","نامعلوم","جمع کریں","چینل"]}
 };
 var cur="en";
 try{var sv=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(H[sv])cur=sv;}catch(e){}
@@ -363,9 +363,9 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.0.16";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.0";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
- var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 29 Dec 2026",divider];
+ var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
  lines.push(divider);return lines.join("\n");
 }
@@ -488,7 +488,7 @@ html[dir="rtl"] .nav-wrap{right:auto;left:1rem}
 @media print{.views-top,.nav-wrap{display:none!important}}
 </style>
 <style>
-/* v3.0.44 — Top navbar solid accent colour, less rounded (Muaz 29 Dec 2026):
+/* v3.0.44 — Top navbar solid accent colour, less rounded (Muaz 30 Dec 2026):
    hamburger + dropdown in the section accent (green Good / amber Bad /
    grey Unknown), white icon/text. */
 .nav-btn{border-radius:6px;background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 45%,transparent)}
@@ -508,7 +508,7 @@ html[data-theme="dark"] body[data-tab="unknown"] .nav-menu button svg{color:#1f2
 </style>
 
 <style>
-/* v3.0.45 — Modern top navbar + dim/blur backdrop (Muaz 29 Dec 2026):
+/* v3.0.45 — Modern top navbar + dim/blur backdrop (Muaz 30 Dec 2026):
    opening the menu fades the page darker with a soft blur; closing
    returns it to normal. Clean surface card, accent details only. */
 .nav-backdrop{position:fixed;inset:0;z-index:44;background:rgba(8,12,18,.45);
@@ -590,7 +590,7 @@ body.nav-open .lang-wrap{z-index:auto}
 </style>
 
 <style>
-/* v4.0.7 — Channel page genuine redesign + supplier chart (Muaz 29 Dec 2026):
+/* v4.0.7 — Channel page genuine redesign + supplier chart (Muaz 30 Dec 2026):
    WhatsApp-green identity, even gaps, framed QR, one clear Join action.
    Header, bottom nav, 13s redirect + progress behaviour unchanged. */
 .card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 18px;gap:0;
@@ -624,7 +624,7 @@ html[data-theme="dark"] .ch-pill{color:#5fd598}
 .ch-sep{height:1px;margin:.45rem 0;background:var(--line)}
 /* Trusted/Fraud/Delay use the exact same label marks as the home
    list rows: TRUSTED blue chip, FRAUD red chip, DELAY pale-yellow
-   chip with clock icon (Muaz 29 Dec 2026). */
+   chip with clock icon (Muaz 30 Dec 2026). */
 .ch-row{grid-template-columns:5.6rem 1fr 2rem}
 .ch-label{display:inline-flex;align-items:center;gap:.28rem;justify-self:start;
  font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:700;
@@ -755,7 +755,7 @@ html[lang="bn"] .ch-label,html[lang="hi"] .ch-label,html[lang="ur"] .ch-label{fo
 })();
 </script>
 <style>
-/* v4.0.7 — Channel page: header/language/meta removed (Muaz 29 Dec 2026).
+/* v4.0.7 — Channel page: header/language/meta removed (Muaz 30 Dec 2026).
    Only the container box (chart + WhatsApp channel) + bottom navbar.
    Mobile fits one screen, no scroll; compact on short screens. */
 body{min-height:100dvh;display:flex;flex-direction:column}
