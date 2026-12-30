@@ -364,7 +364,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.11";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.1.12";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -1020,9 +1020,16 @@ body{background:
    ctx.fillStyle=ink;ctx.font="800 38px Manrope,system-ui,sans-serif";ctx.textAlign="right";
    ctx.fillText(String(r[1]),W-70,y);ctx.textAlign="left";
   });
-  ctx.textAlign="center";ctx.fillStyle=muted;ctx.globalAlpha=.65;
+  ctx.fillStyle=muted;ctx.globalAlpha=.65;
+  var genA="Generated from ",genUrl="https://report-supply.github.io",genB=" website";
   ctx.font="600 27px Manrope,system-ui,sans-serif";
-  ctx.fillText('Generated from "https://report-supply.github.io" website',W/2,H-52);
+  var wA=ctx.measureText(genA).width,wB=ctx.measureText(genB).width;
+  ctx.font="800 27px Manrope,system-ui,sans-serif";
+  var wUrl=ctx.measureText(genUrl).width;
+  var genX=(W-(wA+wUrl+wB))/2;ctx.textAlign="left";
+  ctx.font="600 27px Manrope,system-ui,sans-serif";ctx.fillText(genA,genX,H-52);
+  ctx.font="800 27px Manrope,system-ui,sans-serif";ctx.fillText(genUrl,genX+wA,H-52);
+  ctx.font="600 27px Manrope,system-ui,sans-serif";ctx.fillText(genB,genX+wA+wUrl,H-52);
   ctx.globalAlpha=1;
   return c;
  }
