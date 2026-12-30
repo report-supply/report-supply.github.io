@@ -680,4 +680,5 @@ v4.1.15  | 30-12-2026 10:57 | 3fc4951 | ◆ Channel graph QR divider
 v4.1.16  | 30-12-2026 11:06 | 0c917aa | ◆ Lana added Good, MAAS fraud, Ihtimal note
 v4.1.17  | 30-12-2026 11:16 | 63f89b1 | ◆ Clickable label info popup
 v4.1.18  | 30-12-2026 11:21 | 2a21493 | ◆ Label popup dim, compact card
+v4.1.19  | 30-12-2026 11:24 | (pending) | ◆ ARD Supply marked fraud
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆

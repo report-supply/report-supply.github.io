@@ -26,7 +26,7 @@
    expanded rows show restricted placeholders instead.
    ============================================================ */
 var BAD = [
-  ["ARD","","","","","","","","","","","E7H56"],
+  ["ARD Supply","","","critical","","","","fraud",["Kazi Maya Company","KMC Supply"],"2026-12-30T11:24:39+03:00","","E7H56"],
   ["Sahara General Cont.","","","","","","","","Sahara General Contracting","","","f1e21"],
   ["Al-Faidi","","","","","","","","","","","w0d78"],
   ["Gulf Globe Cont. (GGC)","","","","","","","","","","","Q1x59"],
