@@ -682,4 +682,5 @@ v4.1.17  | 30-12-2026 11:16 | 63f89b1 | ◆ Clickable label info popup
 v4.1.18  | 30-12-2026 11:21 | 2a21493 | ◆ Label popup dim, compact card
 v4.1.19  | 30-12-2026 11:24 | a3db528 | ◆ ARD Supply marked fraud
 v4.1.20  | 30-12-2026 11:40 | b0263d2 | ◆ Label dim fixed, scroll lock
+v4.1.21  | 30-12-2026 12:55 | (pending) | ◆ Fahad Al Yousuf moved to Bad
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
