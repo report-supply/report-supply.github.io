@@ -1824,7 +1824,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--scroll-accent) 78%,transparent);border:2px solid transparent;background-clip:padding-box}
 *::-webkit-scrollbar-corner{background:transparent}
 </style>
-<style>/* v5.0.1: dark/light switch inside top navbar menu + install app prompt */
+<style>/* v5.0.2: dark/light switch inside top navbar menu + install app prompt */
 .nav-menu .theme-switch-row{justify-content:flex-start}
 .nav-menu .theme-switch-row .theme-ic{position:relative;flex:none;width:27px;height:27px;padding:5px;box-sizing:border-box;border-radius:6px;background:var(--accent-bg);color:var(--accent-ink)}
 .nav-menu .theme-switch-row .theme-ic svg{position:absolute;inset:0;margin:auto;width:17px;height:17px;padding:0;background:transparent;transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.3,.64,1)}
@@ -1847,6 +1847,20 @@ html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20
 .install-card .install-go{flex:none;border:0;border-radius:8px;padding:.5rem .85rem;background:var(--accent);color:#fff;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .install-card .install-x{flex:none;border:0;background:transparent;color:var(--muted);font-size:1rem;line-height:1;padding:.35rem;cursor:pointer}
 @media print{.install-card{display:none!important}}
+</style>
+<style>/* v5.0.2 navbar/install polish (Muaz 31 Dec 2026) */
+.nav-menu .theme-switch-row{display:flex;align-items:center;gap:.6rem;width:100%;text-align:start}
+.nav-menu .theme-switch-row #theme-label{flex:1;min-width:0;line-height:1.2}
+.nav-menu .theme-switch-row .theme-switch{margin-inline-start:auto;align-self:center}
+#nav-pdf svg{background:var(--accent-bg);color:var(--accent-ink)}
+#nav-pdf:active{background:var(--accent-bg);color:var(--accent-ink)}
+#nav-pdf:active svg{background:var(--accent-bg);color:var(--accent-ink)}
+.nav-scan{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--accent-ink)}
+.install-focus-backdrop{position:fixed;inset:0;z-index:55;background:rgba(8,12,18,.42);-webkit-backdrop-filter:blur(7px) saturate(.85);backdrop-filter:blur(7px) saturate(.85);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.install-focus-backdrop.on{opacity:1;pointer-events:auto}
+.install-card.focus-ring{position:relative;z-index:60;outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:3px;box-shadow:0 18px 44px rgba(10,15,22,.28)}
+@media (prefers-reduced-motion:reduce){.install-focus-backdrop{transition:none}}
+@media print{.install-focus-backdrop{display:none!important}}
 </style>
 </head>
 <body data-tab="good">
@@ -1976,7 +1990,7 @@ html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.1</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.2</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2086,10 +2100,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5001"></script>
-<script src="supplylist/bad.js?v=20261231-v5001"></script>
-<script src="supplylist/unknown.js?v=20261231-v5001"></script>
-<script src="supplier-card.js?v=20261231-v5001"></script>
+<script src="supplylist/good.js?v=20261231-v5002"></script>
+<script src="supplylist/bad.js?v=20261231-v5002"></script>
+<script src="supplylist/unknown.js?v=20261231-v5002"></script>
+<script src="supplier-card.js?v=20261231-v5002"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -5603,7 +5617,27 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   if(x) x.addEventListener("click", function(){ hide(true); });
   if(navItem) navItem.addEventListener("click", function(){
     try{ localStorage.removeItem("jubail-install-dismissed"); }catch(e){}
-    card.classList.add("show"); card.scrollIntoView({behavior:"smooth",block:"center"});
+    var menu=document.getElementById("nav-menu"), btn=document.getElementById("nav-btn");
+    if(menu) menu.hidden=true;
+    if(btn) btn.setAttribute("aria-expanded","false");
+    document.body.classList.remove("nav-open");
+    if(deferred){
+      var promptEvent=deferred; deferred=null;
+      promptEvent.prompt();
+      promptEvent.userChoice.then(function(c){
+        if(c && c.outcome==="accepted"){ hide(true); if(navItem) navItem.hidden=true; }
+      });
+      return;
+    }
+    card.classList.add("show","focus-ring");
+    card.setAttribute("tabindex","-1");
+    var bd=document.querySelector(".install-focus-backdrop");
+    if(!bd){ bd=document.createElement("div"); bd.className="install-focus-backdrop"; bd.setAttribute("aria-hidden","true"); document.body.appendChild(bd); }
+    requestAnimationFrame(function(){ bd.classList.add("on"); });
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    setTimeout(function(){ try{ card.focus({preventScroll:true}); }catch(e){ card.focus(); } },350);
+    clearTimeout(window.__installFocusTimer);
+    window.__installFocusTimer=setTimeout(function(){ bd.classList.remove("on"); card.classList.remove("focus-ring"); },2000);
   });
   window.addEventListener("appinstalled", function(){ hide(true); if(navItem) navItem.hidden=true; });
 })();
