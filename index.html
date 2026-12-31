@@ -1869,6 +1869,32 @@ body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;p
 @media (prefers-reduced-motion:reduce){.install-focus-backdrop{transition:none}}
 @media print{.install-focus-backdrop{display:none!important}}
 </style>
+
+<style>/* v5.0.8 install guide: steps 4/5 static, no animation (Muaz 31 Dec 2026) */
+.install-guide-btn{flex:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:8px;padding:.5rem .7rem;background:transparent;color:var(--accent-ink);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.install-guide{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(8,12,18,.52);animation:none!important;transition:none!important}
+.install-guide.open{display:flex}
+.install-guide-panel{width:min(560px,100%);max-height:min(92dvh,760px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(10,15,22,.32);padding:1rem;animation:none!important;transition:none!important}
+.install-guide-panel h2{margin:0;font-size:1.12rem;line-height:1.25}
+.install-guide-sub{margin:.25rem 0 .85rem;color:var(--muted);font-size:.84rem;line-height:1.45}
+.install-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.install-steps li{display:flex;gap:.55rem;align-items:flex-start;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--surface));animation:none!important;transition:none!important}
+.install-steps .ig-num{flex:none;width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:.82rem}
+.install-steps b{display:block;font-size:.86rem;line-height:1.25}
+.install-steps span{display:block;margin-top:.15rem;color:var(--muted);font-size:.76rem;line-height:1.4}
+.install-state{display:none;margin-top:.7rem;padding:.8rem;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));animation:none!important;transition:none!important}
+.install-state.show{display:block}
+.install-state b{display:block;font-size:.95rem}
+.install-state p{margin:.2rem 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+.install-static-bar{height:8px;margin-top:.65rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,var(--surface));overflow:hidden;animation:none!important;transition:none!important}
+.install-static-bar i{display:block;width:55%;height:100%;border-radius:999px;background:var(--accent);animation:none!important;transition:none!important;transform:none!important}
+.install-guide-actions{display:flex;gap:.55rem;justify-content:flex-end;margin-top:.85rem}
+.install-guide-actions button{border-radius:8px;padding:.55rem .9rem;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer;animation:none!important;transition:none!important}
+#ig-install{border:0;background:var(--accent);color:#fff}
+#ig-close{border:1px solid var(--line);background:transparent;color:var(--ink)}
+@media(max-width:520px){.install-steps{grid-template-columns:1fr}.install-card{flex-wrap:wrap}.install-card .install-tx{flex-basis:calc(100% - 3.2rem)}}
+@media print{.install-guide{display:none!important}}
+</style>
 </head>
 <body data-tab="good">
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);box-sizing:border-box;padding:16px 18px;border:1.5px solid #dc2626;border-left:6px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.09);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;line-height:1.55"><strong style="display:block;font-size:1.05rem;color:#b91c1c;margin-bottom:4px">⚠️ JavaScript is disabled</strong>Please enable JavaScript to use this website. The supplier list, search and language options will not work without it.</div></noscript>
@@ -1910,10 +1936,26 @@ body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;p
   <div class="install-card" id="install-card" role="region" aria-label="Install app">
     <span class="install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>
     <span class="install-tx"><b id="install-title">Install Jubail Supply Info</b><span id="install-text">Add it to your home screen for quick access, even offline.</span></span>
-    <button class="install-go" id="install-go" type="button">Install</button>
+    <button class="install-guide-btn" id="install-guide-btn" type="button">Guide</button><button class="install-go" id="install-go" type="button">Install</button>
     <button class="install-x" id="install-x" type="button" aria-label="Close">&#10005;</button>
   </div>
 </header>
+<div class="install-guide" id="install-guide" role="dialog" aria-modal="true" aria-labelledby="ig-title" hidden>
+  <div class="install-guide-panel">
+    <h2 id="ig-title">Install Jubail Supply Info Web App</h2>
+    <p class="install-guide-sub" id="ig-sub">Quick &amp; easy guide — add it to your home screen for quick access, even offline.</p>
+    <ol class="install-steps" id="ig-steps"></ol>
+    <div class="install-state" id="install-state" role="status" aria-live="polite">
+      <b id="install-state-title"></b><p id="install-state-text"></p>
+      <div class="install-static-bar" id="install-static-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="install-guide-actions">
+      <button type="button" id="ig-close">Close</button>
+      <button type="button" id="ig-install">Install</button>
+    </div>
+  </div>
+</div>
+
 
 <div class="controls">
   <div class="controls-in">
@@ -1997,7 +2039,7 @@ body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;p
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.7</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.8</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2107,10 +2149,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5007"></script>
-<script src="supplylist/bad.js?v=20261231-v5007"></script>
-<script src="supplylist/unknown.js?v=20261231-v5007"></script>
-<script src="supplier-card.js?v=20261231-v5007"></script>
+<script src="supplylist/good.js?v=20261231-v5008"></script>
+<script src="supplylist/bad.js?v=20261231-v5008"></script>
+<script src="supplylist/unknown.js?v=20261231-v5008"></script>
+<script src="supplier-card.js?v=20261231-v5008"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2221,7 +2263,7 @@ var I18N = {
     rpDuplicateTitle:"Already submitted", rpDuplicateText:"You already sent this same report. Please wait 24 hours before sending it again.",
     rpRateText:"Too many reports from your connection. Please try again later.", rpLimitTitle:"Report limit reached", rpLimitText:"You can send 1 report per 2 minutes from here. Please try again later.",
     rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},
-    themeDark:"Switch to dark theme", themeLight:"Switch to light theme", darkLabel:"Dark", lightLabel:"Light", darkMode:"Dark mode", installApp:"Install app", installTitle:"Install Jubail Supply Info", installText:"Add it to your home screen for quick access, even offline.", installBtn:"Install", installIos:"Tap Share, then Add to Home Screen.", installDone:"App installed" },
+    themeDark:"Switch to dark theme", themeLight:"Switch to light theme", darkLabel:"Dark", lightLabel:"Light", darkMode:"Dark mode", installApp:"Install app", installTitle:"Install Jubail Supply Info", installText:"Add it to your home screen for quick access, even offline.", installBtn:"Install", installIos:"Tap Share, then Add to Home Screen.", installDone:"App installed", installGuide:"Guide", igTitle:"Install Jubail Supply Info Web App", igSub:"Quick & easy guide — add it to your home screen for quick access, even offline.", igSteps:[["Open the website","Go to report-supply.github.io"],["Open install menu","Tap the menu button (top-right), then select Install app."],["Tap Install","Tap Install. On iPhone/iPad: Share, then Add to Home Screen."],["Wait for installation","Installing… wait a few seconds for the app to install."],["Add to Home Screen","App installed. Tap Open, or find the app on your home screen."],["Enjoy the App!","You are all set."]], igInstalling:"Installing…", igInstallingText:"Wait a few seconds for the app to install.", igInstalledText:"Jubail Supply Info is now available on your home screen. Tap Open, or find the app on your home screen.", igNoPrompt:"Use your browser menu, then Install app / Add to Home Screen.", igClose:"Close" },
   bn: { name:"বাংলা", motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",
     total:"মোট সাপ্লাই:", updated:"আপডেট:", date:"৩১ ডিসে ২০২৬",
     good:"ভালো", bad:"খারাপ", search:"সাপ্লাই খুঁজুন…", searchAria:"সাপ্লাই খুঁজুন",
@@ -2258,7 +2300,7 @@ var I18N = {
     rpDuplicateTitle:"ইতিমধ্যে জমা হয়েছে", rpDuplicateText:"আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।",
     rpRateText:"আপনার সংযোগ থেকে অনেক বেশি রিপোর্ট এসেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।", rpLimitTitle:"রিপোর্টের সীমা শেষ", rpLimitText:"এখান থেকে প্রতি ২ মিনিটে ১টি রিপোর্ট পাঠাতে পারবেন। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
     rpReasons:{"Trusted Supply":"বিশ্বস্ত সাপ্লাই","Payment on-time":"সময়মতো পেমেন্ট","Good Reputation":"ভালো সুনাম","Payment issues":"পেমেন্ট সমস্যা","Salary Delay":"বেতন দেরি","Fake Job Offer":"ভুয়া চাকরির অফার"},
-    themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান", darkLabel:"ডার্ক", lightLabel:"লাইট", darkMode:"ডার্ক মোড", installApp:"অ্যাপ ইনস্টল করুন", installTitle:"Jubail Supply Info ইনস্টল করুন", installText:"দ্রুত অ্যাক্সেসের জন্য হোম স্ক্রিনে যোগ করুন, অফলাইনেও চলবে।", installBtn:"ইনস্টল", installIos:"Share চাপুন, তারপর Add to Home Screen।", installDone:"অ্যাপ ইনস্টল হয়েছে" },
+    themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান", darkLabel:"ডার্ক", lightLabel:"লাইট", darkMode:"ডার্ক মোড", installApp:"অ্যাপ ইনস্টল করুন", installTitle:"Jubail Supply Info ইনস্টল করুন", installText:"দ্রুত অ্যাক্সেসের জন্য হোম স্ক্রিনে যোগ করুন, অফলাইনেও চলবে।", installBtn:"ইনস্টল", installIos:"Share চাপুন, তারপর Add to Home Screen।", installDone:"অ্যাপ ইনস্টল হয়েছে", installGuide:"গাইড", igTitle:"Jubail Supply Info ওয়েব অ্যাপ ইনস্টল করুন", igSub:"সহজ গাইড — দ্রুত অ্যাক্সেসের জন্য হোম স্ক্রিনে যোগ করুন, অফলাইনেও চলবে।", igSteps:[["ওয়েবসাইট খুলুন","report-supply.github.io-তে যান"],["ইনস্টল মেনু খুলুন","উপরে ডানদিকের মেনু চাপুন, তারপর Install app বেছে নিন।"],["Install চাপুন","Install চাপুন। iPhone/iPad-এ: Share, তারপর Add to Home Screen।"],["ইনস্টল হওয়া পর্যন্ত অপেক্ষা করুন","Installing… অ্যাপ ইনস্টল হতে কয়েক সেকেন্ড অপেক্ষা করুন।"],["হোম স্ক্রিনে যোগ করুন","অ্যাপ ইনস্টল হয়েছে। Open চাপুন, অথবা হোম স্ক্রিনে অ্যাপটি খুঁজুন।"],["অ্যাপ উপভোগ করুন!","সব তৈরি।"]], igInstalling:"Installing…", igInstallingText:"অ্যাপ ইনস্টল হতে কয়েক সেকেন্ড অপেক্ষা করুন।", igInstalledText:"Jubail Supply Info এখন আপনার হোম স্ক্রিনে আছে। Open চাপুন, অথবা হোম স্ক্রিনে অ্যাপটি খুঁজুন।", igNoPrompt:"ব্রাউজার মেনু থেকে Install app / Add to Home Screen বেছে নিন।", igClose:"বন্ধ করুন" },
   hi: { name:"हिन्दी", motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",
     total:"कुल सप्लाई:", updated:"अपडेट:", date:"31 दिस 2026",
     good:"अच्छा", bad:"बुरा", search:"सप्लाई खोजें…", searchAria:"सप्लाई खोजें",
@@ -2295,7 +2337,7 @@ var I18N = {
     rpDuplicateTitle:"पहले ही जमा हो चुकी है", rpDuplicateText:"आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।",
     rpRateText:"आपके कनेक्शन से बहुत ज़्यादा रिपोर्ट आई हैं। कृपया बाद में फिर कोशिश करें।", rpLimitTitle:"रिपोर्ट सीमा पूरी हो गई", rpLimitText:"आप यहाँ से प्रति 2 मिनट 1 रिपोर्ट भेज सकते हैं। कृपया बाद में फिर कोशिश करें।",
     rpReasons:{"Trusted Supply":"भरोसेमंद सप्लाई","Payment on-time":"समय पर पेमेंट","Good Reputation":"अच्छी प्रतिष्ठा","Payment issues":"पेमेंट समस्या","Salary Delay":"वेतन में देरी","Fake Job Offer":"फर्जी नौकरी ऑफर"},
-    themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ", darkLabel:"डार্ক", lightLabel:"लाइट", darkMode:"डार्क मोड", installApp:"ऐप इंस्टॉल करें", installTitle:"Jubail Supply Info इंस्टॉल करें", installText:"तेज़ एक्सेस के लिए होम स्क्रीन पर जोड़ें, ऑफ़लाइन भी चलेगा।", installBtn:"इंस्टॉल", installIos:"Share दबाएँ, फिर Add to Home Screen।", installDone:"ऐप इंस्टॉल हो गया" },
+    themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ", darkLabel:"डार্ক", lightLabel:"लाइट", darkMode:"डार्क मोड", installApp:"ऐप इंस्टॉल करें", installTitle:"Jubail Supply Info इंस्टॉल करें", installText:"तेज़ एक्सेस के लिए होम स्क्रीन पर जोड़ें, ऑफ़लाइन भी चलेगा।", installBtn:"इंस्टॉल", installIos:"Share दबाएँ, फिर Add to Home Screen।", installDone:"ऐप इंस्टॉल हो गया", installGuide:"गाइड", igTitle:"Jubail Supply Info वेब ऐप इंस्टॉल करें", igSub:"आसान गाइड — तेज़ एक्सेस के लिए होम स्क्रीन पर जोड़ें, ऑफ़लाइन भी चलेगा।", igSteps:[["वेबसाइट खोलें","report-supply.github.io पर जाएँ"],["इंस्टॉल मेनू खोलें","ऊपर दाएँ मेनू दबाएँ, फिर Install app चुनें।"],["Install दबाएँ","Install दबाएँ। iPhone/iPad पर: Share, फिर Add to Home Screen।"],["इंस्टॉल होने तक प्रतीक्षा करें","Installing… ऐप इंस्टॉल होने में कुछ सेकंड प्रतीक्षा करें।"],["होम स्क्रीन पर जोड़ें","ऐप इंस्टॉल हो गया। Open दबाएँ, या होम स्क्रीन पर ऐप खोजें।"],["ऐप का आनंद लें!","सब तैयार है।"]], igInstalling:"Installing…", igInstallingText:"ऐप इंस्टॉल होने में कुछ सेकंड प्रतीक्षा करें।", igInstalledText:"Jubail Supply Info अब आपकी होम स्क्रीन पर है। Open दबाएँ, या होम स्क्रीन पर ऐप खोजें।", igNoPrompt:"ब्राउज़र मेनू से Install app / Add to Home Screen चुनें।", igClose:"बंद करें" },
   ur: { name:"اردو", motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",
     total:"کل سپلائی:", updated:"اپڈیٹ:", date:"۳۱ دسمبر ۲۰۲۶",
     good:"اچھا", bad:"برا", search:"سپلائی تلاش کریں…", searchAria:"سپلائی تلاش کریں",
@@ -2332,7 +2374,7 @@ var I18N = {
     rpDuplicateTitle:"پہلے ہی جمع ہو چکی ہے", rpDuplicateText:"آپ یہی رپورٹ پہلے بھیج چکے ہیں۔ دوبارہ بھیجنے سے پہلے ۲۴ گھنٹے انتظار کریں۔",
     rpRateText:"آپ کے کنکشن سے بہت زیادہ رپورٹس آئی ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔", rpLimitTitle:"رپورٹ کی حد ختم ہو گئی", rpLimitText:"آپ یہاں سے فی ۲ منٹ ۱ رپورٹ بھیج سکتے ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
     rpReasons:{"Trusted Supply":"قابلِ اعتماد سپلائی","Payment on-time":"وقت پر ادائیگی","Good Reputation":"اچھی شہرت","Payment issues":"ادائیگی کے مسائل","Salary Delay":"تنخواہ میں تاخیر","Fake Job Offer":"جعلی نوکری کی پیشکش"},
-    themeDark:"ڈارک تھیم پر جائیں", themeLight:"لائٹ تھیم پر جائیں", darkLabel:"ڈارک", lightLabel:"لائٹ", darkMode:"ڈارک موڈ", installApp:"ایپ انسٹال کریں", installTitle:"Jubail Supply Info انسٹال کریں", installText:"تیز رسائی کے لیے ہوم اسکرین پر شامل کریں، آف لائن بھی چلے گا۔", installBtn:"انسٹال", installIos:"Share دبائیں، پھر Add to Home Screen۔", installDone:"ایپ انسٹال ہو گئی" }
+    themeDark:"ڈارک تھیم پر جائیں", themeLight:"لائٹ تھیم پر جائیں", darkLabel:"ڈارک", lightLabel:"لائٹ", darkMode:"ڈارک موڈ", installApp:"ایپ انسٹال کریں", installTitle:"Jubail Supply Info انسٹال کریں", installText:"تیز رسائی کے لیے ہوم اسکرین پر شامل کریں، آف لائن بھی چلے گا۔", installBtn:"انسٹال", installIos:"Share دبائیں، پھر Add to Home Screen۔", installDone:"ایپ انسٹال ہو گئی", installGuide:"گائیڈ", igTitle:"Jubail Supply Info ویب ایپ انسٹال کریں", igSub:"آسان گائیڈ — تیز رسائی کے لیے ہوم اسکرین پر شامل کریں، آف لائن بھی چلے گی۔", igSteps:[["ویب سائٹ کھولیں","report-supply.github.io پر جائیں"],["انسٹال مینو کھولیں","اوپر دائیں مینو دبائیں، پھر Install app منتخب کریں۔"],["Install دبائیں","Install دبائیں۔ iPhone/iPad پر: Share، پھر Add to Home Screen۔"],["انسٹال ہونے تک انتظار کریں","Installing… ایپ انسٹال ہونے میں چند سیکنڈ انتظار کریں۔"],["ہوم اسکرین پر شامل کریں","ایپ انسٹال ہو گئی۔ Open دبائیں، یا ہوم اسکرین پر ایپ تلاش کریں۔"],["ایپ سے لطف اٹھائیں!","سب تیار ہے۔"]], igInstalling:"Installing…", igInstallingText:"ایپ انسٹال ہونے میں چند سیکنڈ انتظار کریں۔", igInstalledText:"Jubail Supply Info اب آپ کی ہوم اسکرین پر ہے۔ Open دبائیں، یا ہوم اسکرین پر ایپ تلاش کریں۔", igNoPrompt:"براؤزر مینو سے Install app / Add to Home Screen منتخب کریں۔", igClose:"بند کریں" }
 };
 var currentLang = "en";
 try {
@@ -4711,6 +4753,11 @@ function applyLanguage(lang, save){
   setText("theme-label", t("darkMode"));
   setText("nav-install-label", t("installApp")); setText("install-title", t("installTitle"));
   setText("install-text", window.__installIos ? t("installIos") : t("installText")); setText("install-go", t("installBtn"));
+  setText("install-guide-btn", t("installGuide")); setText("ig-title", t("igTitle")); setText("ig-sub", t("igSub"));
+  setText("ig-close", t("igClose")); setText("ig-install", t("installBtn"));
+  var igSteps=document.getElementById("ig-steps");
+  if(igSteps && t("igSteps")) igSteps.innerHTML=t("igSteps").map(function(st,i){return "<li><span class=\"ig-num\">"+(i+1)+"</span><span><b></b><span></span></span></li>";}).join(""),
+    igSteps.querySelectorAll("li").forEach(function(li,i){ li.querySelector("b").textContent=t("igSteps")[i][0]; li.querySelector("span span").textContent=t("igSteps")[i][1]; });
   updateCounts(); updateYear(); updateViews();
   var opts = document.querySelectorAll("#lang-menu button[data-lang]");
   for (var i = 0; i < opts.length; i++)
@@ -5628,7 +5675,11 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
 (function(){
   var deferred=null, card=document.getElementById("install-card"),
       go=document.getElementById("install-go"), x=document.getElementById("install-x"),
-      navItem=document.getElementById("nav-install");
+      navItem=document.getElementById("nav-install"),
+      guide=document.getElementById("install-guide"), guideBtn=document.getElementById("install-guide-btn"),
+      igInstall=document.getElementById("ig-install"), igClose=document.getElementById("ig-close"),
+      stateBox=document.getElementById("install-state"), stateTitle=document.getElementById("install-state-title"),
+      stateText=document.getElementById("install-state-text"), staticBar=document.getElementById("install-static-bar");
   if(!card||!go) return;
   var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if(standalone) return;
@@ -5638,10 +5689,35 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   function show(){ if(navItem) navItem.hidden=false; if(!snoozed()) card.classList.add("show"); }
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred=e; window.__installIos=false; show(); });
   if(window.__installIos) show();
+
+  function openGuide(){ if(!guide) return; guide.hidden=false; guide.classList.add("open"); document.body.style.overflow="hidden"; if(igClose) igClose.focus(); }
+  function closeGuide(){ if(!guide) return; guide.classList.remove("open"); guide.hidden=true; document.body.style.overflow=""; }
+  /* Steps 4/5 are static by design: no spinner, no animated bar. */
+  function setInstallState(kind){
+    if(!stateBox) return;
+    if(!kind){ stateBox.classList.remove("show"); return; }
+    stateBox.classList.add("show");
+    if(kind==="installing"){ stateTitle.textContent=t("igInstalling"); stateText.textContent=t("igInstallingText"); if(staticBar) staticBar.style.display=""; }
+    else if(kind==="installed"){ stateTitle.textContent=t("installDone"); stateText.textContent=t("igInstalledText"); if(staticBar) staticBar.style.display="none"; if(igInstall) igInstall.hidden=true; }
+    else { stateTitle.textContent=t("installApp"); stateText.textContent=t("igNoPrompt"); if(staticBar) staticBar.style.display="none"; }
+  }
+  function promptInstall(){
+    if(!deferred){ openGuide(); setInstallState(window.__installIos ? null : "noprompt"); return; }
+    var promptEvent=deferred; deferred=null;
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function(c){
+      if(c && c.outcome==="accepted"){ hide(true); if(navItem) navItem.hidden=true; openGuide(); setInstallState("installing"); }
+    });
+  }
+  if(guideBtn) guideBtn.addEventListener("click", function(){ setInstallState(null); openGuide(); });
+  if(igClose) igClose.addEventListener("click", closeGuide);
+  if(guide) guide.addEventListener("click", function(e){ if(e.target===guide) closeGuide(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && guide && guide.classList.contains("open")) closeGuide(); });
+  if(igInstall) igInstall.addEventListener("click", promptInstall);
   function hide(snooze){ card.classList.remove("show"); if(snooze){ try{ localStorage.setItem("jubail-install-dismissed", String(Date.now())); }catch(e){} } }
   go.addEventListener("click", function(){
-    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(c){ if(c && c.outcome==="accepted") hide(true); deferred=null; if(navItem) navItem.hidden=true; }); }
-    else hide(true);
+    if(deferred) promptInstall();
+    else { setInstallState(null); openGuide(); }
   });
   if(x) x.addEventListener("click", function(){ hide(true); });
   if(navItem) navItem.addEventListener("click", function(){
@@ -5650,14 +5726,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
     if(menu) menu.hidden=true;
     if(btn) btn.setAttribute("aria-expanded","false");
     document.body.classList.remove("nav-open");
-    if(deferred){
-      var promptEvent=deferred; deferred=null;
-      promptEvent.prompt();
-      promptEvent.userChoice.then(function(c){
-        if(c && c.outcome==="accepted"){ hide(true); if(navItem) navItem.hidden=true; }
-      });
-      return;
-    }
+    if(deferred){ promptInstall(); return; }
     card.classList.add("show","focus-ring");
     document.body.classList.add("install-focusing");
     card.setAttribute("tabindex","-1");
@@ -5669,7 +5738,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
     clearTimeout(window.__installFocusTimer);
     window.__installFocusTimer=setTimeout(function(){ bd.classList.remove("on"); card.classList.remove("focus-ring"); document.body.classList.remove("install-focusing"); },2000);
   });
-  window.addEventListener("appinstalled", function(){ hide(true); if(navItem) navItem.hidden=true; });
+  window.addEventListener("appinstalled", function(){ hide(true); if(navItem) navItem.hidden=true; openGuide(); setInstallState("installed"); });
 })();
 </script>
 </body>
