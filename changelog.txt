@@ -685,5 +685,5 @@ v4.2.24 | 31-12-2026 08:29 | 39c6aa2 | ◆ Old changelog entries restored
 v4.2.25 | 31-12-2026 08:42 | eee3e0b | ◆ Client underline, circle, delay pulse
 v4.2.26 | 31-12-2026 08:44 | 2539d9b | ◆ Restricted text muted, not bold
 v4.2.27 | 31-12-2026 08:50 | 89cddbe | ◆ Client marker: thin line, dot
-v4.2.28 | 31-12-2026 08:51 | (pending) | ◆ Client tinted box, name normal
+v4.2.28 | 31-12-2026 08:51 | da9597e | ◆ Client tinted box, name normal
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
