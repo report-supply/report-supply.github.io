@@ -705,3 +705,4 @@ v4.2.43 | 31-12-2026 10:47 | a05a74e | ◆ Note contact, name hints, loading bar
 v4.2.44 | 31-12-2026 10:57 | 9587378 | ◆ Note card: all bold, accent links
 v4.2.45 | 31-12-2026 11:01 | 63554fd | ◆ Submit hints: highlight, keyboard fit
 v4.2.46 | 31-12-2026 11:02 | fde3c8a | ◆ Submit hints: tap vs scroll
+v4.2.47 | 31-12-2026 11:13 | (pending) | ◆ Themed scrollbars, softer note card
