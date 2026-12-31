@@ -228,6 +228,9 @@ function buildCard(opts){
     x.save();x.globalAlpha=.14;x.fillStyle="#fff";
     [[980,60,260],[90,1020,300],[1040,760,170]].forEach(function(cir){
       x.beginPath();x.arc(cir[0],cir[1],cir[2],0,Math.PI*2);x.fill();});
+    x.globalAlpha=.10;
+    for(var dx=36;dx<W;dx+=54)for(var dy=36;dy<H;dy+=54){
+      x.beginPath();x.arc(dx,dy,2.4,0,Math.PI*2);x.fill();}
     x.restore();
     /* website header: logo, name, motto, date */
     if(logo){roundRect(x,48,40,92,92,24);x.fillStyle="#fff";x.fill();x.strokeStyle="#dde3ea";x.lineWidth=2;x.stroke();x.drawImage(logo,56,48,76,76);}
@@ -249,7 +252,12 @@ function buildCard(opts){
     var pg=x.createLinearGradient(px,py,px,py+ph);
     pg.addColorStop(0,"#ffffff");pg.addColorStop(1,panelBg);
     x.fillStyle=pg;x.fill();x.restore();
-    roundRect(x,px,py,pw,ph,22);x.strokeStyle=accent;x.globalAlpha=.45;x.lineWidth=2.5;x.stroke();x.globalAlpha=1;
+    roundRect(x,px,py,pw,ph,22);
+    var pb=x.createLinearGradient(px,py,px+pw,py+ph);
+    pb.addColorStop(0,accent);pb.addColorStop(1,gradStops[2]);
+    x.strokeStyle=pb;x.globalAlpha=.65;x.lineWidth=3;x.stroke();x.globalAlpha=1;
+    x.save();roundRect(x,px,py,pw,ph,22);x.clip();x.globalAlpha=.05;
+    drawMark(x,opts.label||opts.tab,px+pw-90,py+ph-90,110,accent);x.restore();
     var ix=px+34,iw=pw-68,y=py+34;
     /* name row: seal/tick, name, info mark, label chip, #number */
     var markKind=opts.label||opts.tab;
@@ -322,7 +330,10 @@ function buildCard(opts){
     x.fillStyle="#15803d";x.fillText(lt,ix+iw/4+14,y+38);
     drawIcon(x,"thumbDown",ix+iw*3/4-x.measureText(dt).width/2-30,y+36,38,"#dc2626");
     x.fillStyle="#dc2626";x.fillText(dt,ix+iw*3/4+14,y+38);
-    y+=92;
+    var likeN=Number(like)||0,disN=Number(dislike)||0,totN=likeN+disN;
+    roundRect(x,ix,y+80,iw,8,4);x.fillStyle="#f3c2c2";x.fill();
+    if(totN>0){roundRect(x,ix,y+80,Math.max(14,iw*likeN/totN),8,4);x.fillStyle="#22c55e";x.fill();}
+    y+=102;
     /* info boxes, website detail-chip style. No Note. */
     var rows=[];
     var alts=Array.isArray(opts.alt)?opts.alt:(opts.alt?[opts.alt]:[]);
@@ -360,7 +371,7 @@ function buildCard(opts){
     x.fillStyle="rgba(255,255,255,.96)";x.fill();x.restore();
     var cell=qrSize/(n+quiet*2),qx=W-78-qrSize,qy=fy+24;
     roundRect(x,qx-7,qy-7,qrSize+14,qrSize+14,14);
-    x.fillStyle="#fff";x.fill();x.strokeStyle="#dde3ea";x.lineWidth=2;x.stroke();
+    x.fillStyle="#fff";x.fill();x.strokeStyle=accent;x.globalAlpha=.55;x.lineWidth=2.5;x.stroke();x.globalAlpha=1;
     x.fillStyle="#111";
     for(var r2=0;r2<n;r2++)for(var col=0;col<n;col++)
       if(mod[r2][col])x.fillRect(qx+(col+quiet)*cell,qy+(r2+quiet)*cell,cell+0.6,cell+0.6);
@@ -374,7 +385,7 @@ function buildCard(opts){
     x.fillStyle="#5b6774";x.font="italic 600 27px Manrope,system-ui,sans-serif";
     wrap(x,hint,textW,1).forEach(function(l){x.fillText(l,tx2,fy+88);});
     x.fillStyle="#5b6774";x.font="700 24px Manrope,system-ui,sans-serif";
-    x.fillText("Verified: "+dateText+(opts.totalText?"  •  "+opts.totalText:""),tx2,fy+128);
+    drawMark(x,"good",tx2+13,fy+128,13,"#0d7a43");x.fillText("Verified: "+dateText+(opts.totalText?"  •  "+opts.totalText:""),tx2+34,fy+128);
     x.fillStyle="#8a95a3";x.font="600 22px Manrope,system-ui,sans-serif";
     x.fillText("Wrong info? Report it on the website.",tx2,fy+160);
     return new Promise(function(res){c.toBlob(res,"image/png");});
