@@ -154,5 +154,6 @@ var BAD = [
   ["Smart Light Cont. Est","","","","","","","","","2026-12-29T13:14:13.601Z","","c2b85"],
   ["Expert Resources","Blocks workers after work, office missing","","critical","","","","fraud","","2026-12-30T09:14:42+03:00","This supplier's office seems to be missing. They are likely frauds. 5 people worked under this supplier, and the supplier did not even pick up the phone. (He was last seen in the Riyadh Parking.)","it1Cd"],
   ["Fahad Al Yousuf Contracting Co.","Salary delayed 8 months","","","","","","","","2026-12-30T12:55:20+03:00","","c9A32"],
-  ["LGC Lafan", "High negative reports", "", "critical", "Near Skywalk Supply", "", "", "fraud", "LGC Manpower", "2026-12-30T17:31:31+03:00", "Do NOT go to work with this supply. They took 5 months' salary from nearly 50 people. (~2,000,00 Riyal)", "0BmVt"]
+  ["LGC Lafan", "High negative reports", "", "critical", "Near Skywalk Supply", "", "", "fraud", "LGC Manpower", "2026-12-30T17:31:31+03:00", "Do NOT go to work with this supply. They took 5 months' salary from nearly 50 people. (~2,000,00 Riyal)", "0BmVt"],
+  ["Expand Arabia","Salary delayed 7-8 months","","","Kobutor Building, Near Jubail Mall","","","","","2026-12-31T06:22:48+03:00","This delay is mainly from ANABEEB Company. The client side is NOT providing salary. Workers tried to contact the supplier, but they blocked them and misbehave with workers.","Nc7k6"]
 ];
