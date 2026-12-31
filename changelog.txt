@@ -682,4 +682,5 @@ v4.2.21 | 31-12-2026 08:20 | 2ce8db6 | ◆ Special Note for client suppliers
 v4.2.22 | 31-12-2026 08:21 | 30f2cac | ◆ Special Note wording update
 v4.2.23 | 31-12-2026 08:26 | a3e3d30 | ◆ Client box style, note position
 v4.2.24 | 31-12-2026 08:29 | 39c6aa2 | ◆ Old changelog entries restored
+v4.2.25 | 31-12-2026 08:42 | (pending) | ◆ Client underline, circle, delay pulse
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
