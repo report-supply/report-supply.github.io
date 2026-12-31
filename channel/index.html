@@ -128,7 +128,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
 <div class="ch-chart" id="ch-chart" role="group" aria-label="Supplier list chart"></div>
 <div class="ch-section-divider" aria-hidden="true"></div>
-<div class="qr-box"><img src="../channel-qr.svg?v=20261231-logo" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
+<div class="qr-box"><img src="../channel-qr.svg?v=20261231-logo2" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
 <p class="scan" id="ch-scan">Scan the QR code to join</p>
 <div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
 <a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
@@ -325,9 +325,9 @@ footer.site-footer{margin-top:1rem}
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261231-v453"></script>
-<script src="../supplylist/bad.js?v=20261231-v453"></script>
-<script src="../supplylist/unknown.js?v=20261231-v453"></script>
+<script src="../supplylist/good.js?v=20261231-v454"></script>
+<script src="../supplylist/bad.js?v=20261231-v454"></script>
+<script src="../supplylist/unknown.js?v=20261231-v454"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -379,7 +379,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.5.3";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.5.4";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 30 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
