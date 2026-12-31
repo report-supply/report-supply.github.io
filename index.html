@@ -1930,7 +1930,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.29</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.30</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2030,9 +2030,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4229"></script>
-<script src="supplylist/bad.js?v=20261231-v4229"></script>
-<script src="supplylist/unknown.js?v=20261231-v4229"></script>
+<script src="supplylist/good.js?v=20261231-v4230"></script>
+<script src="supplylist/bad.js?v=20261231-v4230"></script>
+<script src="supplylist/unknown.js?v=20261231-v4230"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -5371,5 +5371,35 @@ body.nav-open .brand h1,body.nav-open .brand .motto,body.nav-open .brand .meta{f
 body.nav-open .lang-wrap{z-index:auto}
 @media (prefers-reduced-motion:reduce){.brand h1,.brand .motto,.brand .meta{transition:none}}
 </style>
+<style>
+/* v4.2.30 — top navbar open: page scroll locked until menu closes (Muaz). */
+html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscroll-behavior:none}
+</style>
+<script>
+(function(){
+  var menu=document.getElementById("nav-menu");
+  if(!menu)return;
+  var savedY=null;
+  function sync(){
+    var open=!menu.hidden;
+    if(open&&savedY===null)savedY=window.scrollY||window.pageYOffset||0;
+    document.documentElement.classList.toggle("nav-scroll-lock",open);
+    if(!open&&savedY!==null){
+      var y=savedY;savedY=null;
+      if(Math.abs((window.scrollY||0)-y)>1)window.scrollTo(0,y);
+    }
+  }
+  ["touchmove","wheel"].forEach(function(type){
+    document.addEventListener(type,function(e){
+      if(menu.hidden)return;
+      if(e.target&&e.target.closest&&e.target.closest("#nav-menu"))return;
+      e.preventDefault();
+    },{passive:false});
+  });
+  if(window.MutationObserver)
+    new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:["hidden"]});
+  sync();
+})();
+</script>
 </body>
 </html>
