@@ -160,5 +160,6 @@ var GOOD = [
   ["New Square General Contracting Est","","","","","","","","Square Arabia","2026-12-30T23:16:19+03:00","","1lwzv"],
   ["ASGC Supply","","","","","","","","","2026-12-30T23:35:10+03:00","","D9m96"],
   ["Globe Projects Support Contracting Est.", "", "", "", "", "", "", "trusted", "", "2026-12-31T09:21:00+03:00", "They are a very good and reliable supplier, with timely payments and professional, respectful behaviour.", "tmT0z"],
-  ["Azka Najd General Contracting", "", "", "", "", "", "", "delay", "ANGC", "2026-12-31T13:28:10+03:00", "", "H5IRp"]
+  ["Azka Najd General Contracting", "", "", "", "", "", "", "delay", "ANGC", "2026-12-31T13:28:10+03:00", "", "H5IRp"],
+  ["Zahil Supply", "", "", "", "Near Amplitude Supply", "", "", "trusted", "", "2026-12-31T17:35:02+03:00", "", "jNHZ0"]
 ];
