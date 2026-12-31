@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v451-20261231';
+var CACHE = 'jubail-supply-v452-20261231';
 var CORE = [
   './',
   './index.html',
@@ -19,14 +19,14 @@ var CORE = [
   './privacy/index.html',
   './terms/',
   './terms/index.html',
-  './supplylist/good.js?v=20261231-v5015',
-  './supplylist/bad.js?v=20261231-v5015',
-  './supplylist/unknown.js?v=20261231-v5015',
+  './supplylist/good.js?v=20261231-v5016',
+  './supplylist/bad.js?v=20261231-v5016',
+  './supplylist/unknown.js?v=20261231-v5016',
   './changelog.txt',
   './manifest.webmanifest',
   './icon.svg?v=20261231-logo',
   './supply-web-qr.svg?v=20261231-logo',
-  './supplier-card.js?v=20261231-v5015'
+  './supplier-card.js?v=20261231-v5016'
 ];
 var FONT_HOSTS = ['fonts.googleapis.com','fonts.gstatic.com','fonts.maateen.me','cdn.jsdelivr.net','fonts.cdnfonts.com'];
 
@@ -139,7 +139,7 @@ self.addEventListener('fetch', function (e) {
   }
 });
 
-/* v5.0.15 new-supply alerts (Muaz 31 Dec 2026): Periodic Background Sync
+/* v5.0.16 new-supply alerts (Muaz 31 Dec 2026): Periodic Background Sync
    where Chrome allows it + notification click opens the site. No server
    push: true push needs a VAPID backend, not faked here. */
 var ALERT_CACHE = 'jubail-alerts-state';
