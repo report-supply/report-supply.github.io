@@ -825,27 +825,16 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      gets a square-ended #A598FF underline under the name in the
      list (no icon collapsed); details only in the expanded box */
   .row-name.has-client .row-name-text{
-    text-decoration:underline;text-decoration-color:#A598FF;
-    text-decoration-thickness:3px;text-underline-offset:3px;
+    text-decoration:underline;text-decoration-color:#8B7CFF;
+    text-decoration-thickness:5px;text-underline-offset:3px;
   }
-  .detail-chip.is-client{
-    border-color:#A598FF;align-items:center;
-    background:color-mix(in srgb,#A598FF 8%,var(--surface-2));
-  }
-  .row.open .detail-chip.is-client{background:color-mix(in srgb,#A598FF 10%,var(--surface-2))}
-  .client-icon{
-    flex:none;width:34px;height:34px;border-radius:8px;background:#A598FF;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .client-icon svg{width:19px;height:19px;color:#fff}
-  .detail-chip.is-client .chip-text{display:block}
-  .detail-chip.is-client .client-label{
-    display:block;color:#7c6cf0;font-size:.8rem;font-weight:800;line-height:1.25;
-  }
-  [data-theme="dark"] .detail-chip.is-client .client-label{color:#A598FF}
-  .client-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .45rem;margin-top:.05rem}
-  .client-name{color:var(--ink);font-weight:800;font-size:1rem;letter-spacing:.01em}
-  .client-delay{color:#7c6cf0;font-style:italic;font-weight:600;font-size:.82rem;white-space:nowrap}
+  /* client box matches the other expanded fields exactly
+     (same .detail-chip surface/border/radius/padding/label);
+     only the #A598FF accents (icon, dot, delay text) differ */
+  .detail-chip.is-client svg{color:#7c6cf0}
+  [data-theme="dark"] .detail-chip.is-client svg{color:#A598FF}
+  .client-name{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+  .client-delay{color:#7c6cf0;font-style:italic;font-weight:600;white-space:nowrap}
   [data-theme="dark"] .client-delay{color:#A598FF}
   .detail-chip.is-special-note{
     border-color:#A598FF;align-items:flex-start;
@@ -1923,7 +1912,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.22</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.23</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2023,9 +2012,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4222"></script>
-<script src="supplylist/bad.js?v=20261231-v4222"></script>
-<script src="supplylist/unknown.js?v=20261231-v4222"></script>
+<script src="supplylist/good.js?v=20261231-v4223"></script>
+<script src="supplylist/bad.js?v=20261231-v4223"></script>
+<script src="supplylist/unknown.js?v=20261231-v4223"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2514,10 +2503,10 @@ function rowHTML(item, index, score){
       + '<bdi class="chip-value">' + esc(altName) + '</bdi></span></span>';
   }).join("");
   var clientChip = client
-    ? '<span class="detail-chip is-client"><span class="client-icon">' + ICON_BUILDING + '</span>'
-      + '<span class="chip-text"><b class="client-label">' + esc(t("projectClient")) + '</b>'
-      + '<span class="client-line"><bdi class="client-name">' + esc(client) + '</bdi>'
-      + '<span class="client-delay"><span class="client-dot" aria-hidden="true"></span>' + esc(t("paymentDelaying")) + '</span></span></span></span>'
+    ? '<span class="detail-chip is-client">' + ICON_BUILDING
+      + '<span class="chip-text"><b>' + esc(t("projectClient")) + ':</b>'
+      + '<bdi class="client-name">' + esc(client) + '</bdi>'
+      + '<span class="client-delay"><span class="client-dot" aria-hidden="true"></span>' + esc(t("paymentDelaying")) + '</span></span></span>'
     : "";
   /* Note: 11th item field, only shown when a note exists — notes are
      added only when Muaz says so or from the admin panel, never
@@ -2584,17 +2573,16 @@ function rowHTML(item, index, score){
   var shareChip = '<button type="button" class="detail-chip share-supplier" tabindex="-1"'
     + ' data-share-name="' + esc(name) + '" data-share-tab="' + state.tab + '" data-share-id="' + esc(item[11]||"") + '">'
     + ICON_SHARE + '<span>' + esc(t("shareSupplier")) + '</span></button>';
-  /* Special Note (Muaz 31 Dec 2026): auto-appears at the end of
-     the expanded row for any supplier with Project/Client info */
+  /* Special Note (Muaz 31 Dec 2026): auto-appears just below the
+     Project/Client box for any supplier with client info */
   var specialNoteChip = client
     ? '<span class="detail-chip is-special-note">' + ICON_NOTE
       + '<span class="chip-text"><b>' + esc(t("specialNoteLabel")) + '</b> '
       + esc(t("specialNote")) + '</span></span>'
     : "";
   var detail = '<div class="detail-chips">'
-    + voteChip + altNameChip + clientChip + noteChip + contactChip + locationChip + groupChip
+    + voteChip + altNameChip + clientChip + specialNoteChip + noteChip + contactChip + locationChip + groupChip
     + '<div class="report-share-row">' + reportChip + shareChip + '</div>'
-    + specialNoteChip
     + '</div>';
   return '<div class="row' + (critical ? ' critical' : '') + (isTrusted ? ' row--trusted' : (isFraud ? ' row--fraud' : '')) + '"'
     + (isNewSupplier(item) ? ' data-new-dot="' + esc(newDotKey(item, state.tab)) + '"' : '') + '>'
