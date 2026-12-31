@@ -733,3 +733,4 @@ v5.0.0  | 31-12-2026 15:15 | 4455ccd | ◆ Install prompt, weekly summary, theme
 v5.0.1  | 31-12-2026 15:26 | eaddb98 | ◆ Dark/light switch inside top navbar
 v5.0.2  | 31-12-2026 15:42 | 209eb21 | ◆ Navbar install focus, accent polish
 v5.0.3  | 31-12-2026 15:45 | 6273449 | ◆ Views counter cache fix, auto refresh
+v5.0.4  | 31-12-2026 15:47 | (pending) | ◆ Install focus blur except card

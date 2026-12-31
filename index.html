@@ -1859,6 +1859,13 @@ html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20
 .install-focus-backdrop{position:fixed;inset:0;z-index:55;background:rgba(8,12,18,.42);-webkit-backdrop-filter:blur(7px) saturate(.85);backdrop-filter:blur(7px) saturate(.85);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .install-focus-backdrop.on{opacity:1;pointer-events:auto}
 .install-card.focus-ring{position:relative;z-index:60;outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:3px;box-shadow:0 18px 44px rgba(10,15,22,.28)}
+/* v5.0.4: card lives inside .brand (z-index:30 stacking context), so the
+   body-level backdrop (z55) blurred the card too. Raise the brand above
+   the backdrop only while focusing, and blur every brand child except
+   the install card itself: everything blurred, card stays sharp. */
+body.install-focusing .brand{z-index:60}
+body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;pointer-events:none}
+.install-card.focus-ring{filter:none!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.install-focus-backdrop{transition:none}}
 @media print{.install-focus-backdrop{display:none!important}}
 </style>
@@ -1990,7 +1997,7 @@ html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.3</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.4</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2100,10 +2107,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5003"></script>
-<script src="supplylist/bad.js?v=20261231-v5003"></script>
-<script src="supplylist/unknown.js?v=20261231-v5003"></script>
-<script src="supplier-card.js?v=20261231-v5003"></script>
+<script src="supplylist/good.js?v=20261231-v5004"></script>
+<script src="supplylist/bad.js?v=20261231-v5004"></script>
+<script src="supplylist/unknown.js?v=20261231-v5004"></script>
+<script src="supplier-card.js?v=20261231-v5004"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -5651,6 +5658,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
       return;
     }
     card.classList.add("show","focus-ring");
+    document.body.classList.add("install-focusing");
     card.setAttribute("tabindex","-1");
     var bd=document.querySelector(".install-focus-backdrop");
     if(!bd){ bd=document.createElement("div"); bd.className="install-focus-backdrop"; bd.setAttribute("aria-hidden","true"); document.body.appendChild(bd); }
@@ -5658,7 +5666,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
     card.scrollIntoView({behavior:"smooth",block:"center"});
     setTimeout(function(){ try{ card.focus({preventScroll:true}); }catch(e){ card.focus(); } },350);
     clearTimeout(window.__installFocusTimer);
-    window.__installFocusTimer=setTimeout(function(){ bd.classList.remove("on"); card.classList.remove("focus-ring"); },2000);
+    window.__installFocusTimer=setTimeout(function(){ bd.classList.remove("on"); card.classList.remove("focus-ring"); document.body.classList.remove("install-focusing"); },2000);
   });
   window.addEventListener("appinstalled", function(){ hide(true); if(navItem) navItem.hidden=true; });
 })();
