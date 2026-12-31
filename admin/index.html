@@ -187,10 +187,10 @@ try{
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.2.19</a></p></footer>
-<script src="../supplylist/good.js?v=20261231-v4219"></script>
-<script src="../supplylist/bad.js?v=20261231-v4219"></script>
-<script src="../supplylist/unknown.js?v=20261231-v4219"></script>
+<p><a href="../changelog.txt" id="version">v4.2.20</a></p></footer>
+<script src="../supplylist/good.js?v=20261231-v4220"></script>
+<script src="../supplylist/bad.js?v=20261231-v4220"></script>
+<script src="../supplylist/unknown.js?v=20261231-v4220"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -206,7 +206,7 @@ function headers(){return{Authorization:"Bearer "+PW,"Content-Type":"application
 async function api(path,opts){var ctl=("AbortController" in window)?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;try{var o=Object.assign({headers:headers()},opts||{});if(ctl)o.signal=ctl.signal;var r=await fetch(API+path,o);var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||r.status);return d}catch(e){if(e&&e.name==="AbortError")throw new Error("timeout");throw e}finally{if(timer)clearTimeout(timer)}}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function altText(a){return Array.isArray(a)?a.join(" | "):(a||"")}
-function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"").toUpperCase()||"",description:it[1]||"",phone:it[2]||"",location:it[4]||"",channel:it[5]||"",altName:altText(it[8]),addedAt:it[9]||"",note:it[10]||"",uid:it[11]||""}}
+function mainEntry(it,section){return{name:it[0],section:section,label:(it[7]||"").toUpperCase()||"",description:it[1]||"",phone:it[2]||"",location:it[4]||"",channel:it[5]||"",altName:altText(it[8]),addedAt:it[9]||"",note:it[10]||"",uid:it[11]||"",client:it[12]||""}}
 function merged(){
  var good=(typeof GOOD!=="undefined"?GOOD:[]).map(function(it){return Object.assign(mainEntry(it,"Good"),{src:"main",origSection:"Good",origName:it[0]})});
  var bad=(typeof BAD!=="undefined"?BAD:[]).map(function(it){return Object.assign(mainEntry(it,"Bad"),{src:"main",origSection:"Bad",origName:it[0]})});
@@ -219,7 +219,7 @@ function merged(){
   if(i<0)return;
   var orig=list[i];list.splice(i,1);
   if(o.deleted){deleted.push(Object.assign({},orig,{deleted:true}));return}
-  var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName),uid:((o.entry&&o.entry.uid&&!/^[gbu]\d{3}$/i.test(o.entry.uid))?o.entry.uid:orig.uid)||""});
+  var e=Object.assign({},o.entry,{src:"main",origSection:o.origSection,origName:o.origName,edited:true,altName:altText(o.entry.altName),client:o.entry.client||orig.client||"",uid:((o.entry&&o.entry.uid&&!/^[gbu]\d{3}$/i.test(o.entry.uid))?o.entry.uid:orig.uid)||""});
   var target=lists[e.section]||good;target.splice(Math.min(i,target.length),0,e);
  });
  extra.forEach(function(x){
@@ -271,6 +271,7 @@ function buildEditor(x){
   +field("Location (optional)",x?x.location:"","location")
   +field("WhatsApp channel link (hidden in Bad)",x?x.channel:"","channel")
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
+  +field("Project / Client (optional — payment-delaying client, e.g. ANABEEB)",x?x.client||"":"","client")
   +'<label>Note (optional — detailed info for other users, shown below Alt Name)</label><textarea data-f="note" rows="4" placeholder="Write detailed supplier info… longer text expands the box on the website. Leave empty for no Note.">'+esc(x?x.note||"":"")+'</textarea>'
   +'<div class="grid2"><div><label>'+THUMB+' '+((x?x.section:tab)==="Unknown"?"Good Supply count":"Like count")+'</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
   +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Bad Supply count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'
@@ -308,7 +309,7 @@ function renderList(){
  $("count-good").textContent=m.good.length;$("count-bad").textContent=m.bad.length;$("count-unknown").textContent=m.unknown.length;
  $("add-slot").innerHTML="";
  if(addOpen)$("add-slot").appendChild(buildEditor(null));
- var shown=list.filter(function(x){return !q||x.name.toLowerCase().includes(q)||altText(x.altName).toLowerCase().includes(q)});
+ var shown=list.filter(function(x){return !q||x.name.toLowerCase().includes(q)||altText(x.altName).toLowerCase().includes(q)||String(x.client||"").toLowerCase().includes(q)});
  $("list").innerHTML=shown.length?"":'<p class="sub">No supplier found.</p>';
  shown.forEach(function(x){
   var row=document.createElement("div");row.className="row";
@@ -366,7 +367,7 @@ async function saveFrom(ed,editing){
  function v(f){return ed.querySelector('[data-f="'+f+'"]').value.trim()}
  var redDot=ed.querySelector('[data-f="redDot"]').checked;
  var body={name:v("name"),section:v("section"),label:v("label"),description:v("description"),
-  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),note:v("note"),uid:editing?(editing.uid||""):"",
+  phone:v("phone"),location:v("location"),channel:v("channel"),altName:v("altName"),client:v("client"),note:v("note"),uid:editing?(editing.uid||""):"",
   addedAt:!redDot?"":(editing&&dotOn(editing)?editing.addedAt:new Date().toISOString())};
  if(body.section==="Unknown")body.label="";
  if(!body.name){setMsg(ed,"Name is required.",false);return}
@@ -489,7 +490,7 @@ function renderInbox(){
      label:section==="Unknown"?"":defaultLabel(r),description:"",
      phone:"",location:r.location&&r.location!=="Not provided"?r.location:"",
      channel:r.channel&&r.channel!=="Not provided"?r.channel:"",
-     altName:"",note:r.message||"",addedAt:new Date().toISOString(),uid:""}));
+     altName:"",client:"",note:r.message||"",addedAt:new Date().toISOString(),uid:""}));
    }
   }else{
    var act2=document.createElement("div");act2.className="actions";
