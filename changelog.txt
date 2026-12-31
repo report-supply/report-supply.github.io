@@ -747,4 +747,4 @@ v5.0.14 | 31-12-2026 20:50 | c83539e | ◆ Web app install hide, gesture accent
 v5.0.15 | 31-12-2026 20:53 | b7f3623 | ◆ New supply alerts notification
 v5.0.16  | 31-12-2026 21:10 | 90daac2 | ◆ Alerts popup web app only, switch fix
 v5.0.17  | 31-12-2026 21:12 | 85fa34c | ◆ Swipe reset fix, smoother slide
-v5.0.18  | 31-12-2026 22:52 | (pending) | ◆ Supply page name-box design
+v5.0.18  | 31-12-2026 22:52 | a099fc1 | ◆ Supply page name-box design
