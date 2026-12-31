@@ -1990,7 +1990,7 @@ html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.2</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.3</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2100,10 +2100,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5002"></script>
-<script src="supplylist/bad.js?v=20261231-v5002"></script>
-<script src="supplylist/unknown.js?v=20261231-v5002"></script>
-<script src="supplier-card.js?v=20261231-v5002"></script>
+<script src="supplylist/good.js?v=20261231-v5003"></script>
+<script src="supplylist/bad.js?v=20261231-v5003"></script>
+<script src="supplylist/unknown.js?v=20261231-v5003"></script>
+<script src="supplier-card.js?v=20261231-v5003"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -4400,8 +4400,8 @@ updateYear();
 
 /* ---------- total views (Cloudflare Worker, 1 IP = 1 view) ----------
    Worker counts each IP once; refresh does not raise the total.
-   The number is cached on the device and re-checked at most once
-   a day, so most visits make no server request for it and the
+   The number is cached on the device for 5 minutes, so repeat
+   visits make no server request for it and the
    number shows instantly. If the worker is unreachable and no
    cached number exists, show a dash. */
 var viewsAnimated = false;
@@ -4429,34 +4429,55 @@ function updateViews(){
   requestAnimationFrame(step);
 }
 (function(){
-  var cached = null;
-  try { cached = JSON.parse(localStorage.getItem("jubail-views") || "null"); } catch (e) {}
-  if (cached && typeof cached.count === "number" && cached.at &&
-      Date.now() - cached.at < 24 * 60 * 60 * 1000){
-    window.__viewsValue = cached.count;
-    updateViews();
-    return; /* fresh enough: no server request today */
+  /* v5.0.3: old "jubail-views" device cache (24h) could look stuck all
+     day, and a future/bad timestamp could stick far longer. Drop that
+     key, cache the fresh count for 5 minutes only, validate the
+     timestamp, bypass HTTP cache, and re-check when the tab returns.
+     Worker still counts 1 IP once forever, so no view inflation.
+     Quota: one /count check = 2 KV reads, writes only for a new IP. */
+  var KEY = "jubail-views-v2", TTL = 5 * 60 * 1000;
+  var lastFetch = 0, fetching = false;
+  try { localStorage.removeItem("jubail-views"); } catch (e) {}
+  function readCache(){
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (c && typeof c.count === "number" && isFinite(c.count) && c.count >= 0 &&
+          typeof c.at === "number" && c.at <= Date.now() + 60000) return c;
+    } catch (e) {}
+    return null;
   }
-  if (cached && typeof cached.count === "number"){
-    window.__viewsValue = cached.count; /* show last known while re-checking */
-    updateViews();
+  function refresh(){
+    var cached = readCache();
+    if (cached){
+      window.__viewsValue = cached.count; /* show last known instantly */
+      updateViews();
+      if (Date.now() - cached.at < TTL) return; /* fresh: no request */
+    }
+    if (fetching || Date.now() - lastFetch < 30000) return;
+    fetching = true; lastFetch = Date.now();
+    fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/count", { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        if (typeof d.count === "number"){
+          window.__viewsValue = d.count;
+          try {
+            localStorage.setItem(KEY,
+              JSON.stringify({ count: d.count, at: Date.now() }));
+          } catch (e) {}
+        } else if (window.__viewsValue === undefined) window.__viewsValue = null;
+        updateViews();
+      })
+      .catch(function(){
+        if (window.__viewsValue === undefined) window.__viewsValue = null;
+        updateViews();
+      })
+      .then(function(){ fetching = false; });
   }
-  fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/count")
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){
-      if (typeof d.count === "number"){
-        window.__viewsValue = d.count;
-        try {
-          localStorage.setItem("jubail-views",
-            JSON.stringify({ count: d.count, at: Date.now() }));
-        } catch (e) {}
-      } else if (window.__viewsValue === undefined) window.__viewsValue = null;
-      updateViews();
-    })
-    .catch(function(){
-      if (window.__viewsValue === undefined) window.__viewsValue = null;
-      updateViews();
-    });
+  refresh();
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) refresh();
+  });
+  window.addEventListener("focus", refresh);
 })();
 
 var countersAnimated = false;
