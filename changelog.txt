@@ -728,3 +728,4 @@ v4.5.17 | 31-12-2026 13:32 | 1e49258 | ◆ Mainuddin Supply TRUSTED, location
 v4.5.18 | 31-12-2026 13:54 | d7dab0c | ◆ Supply page UI, report button, channel QR
 v4.5.19 | 31-12-2026 13:57 | 0a766a0 | ◆ Bahrain Anvil DELAY, Jama Obaid Unknown
 v4.5.20 | 31-12-2026 14:22 | 6bab587 | ◆ Refined supply page, WhatsApp legend card
+v4.5.21  | 31-12-2026 14:27 | (pending) | ◆ Supply page compact responsive, less rounded
