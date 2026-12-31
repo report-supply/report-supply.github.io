@@ -701,4 +701,4 @@ v4.2.40 | 31-12-2026 10:20 | 0771822 | ◆ Note card: bold first line
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
 v4.2.41 | 31-12-2026 10:26 | e62c896 | ◆ Note card: smaller compact
 v4.2.42 | 31-12-2026 10:31 | 4cea3d7 | ◆ Note card: submit here link
-v4.2.43 | 31-12-2026 10:47 | (pending) | ◆ Note contact, name hints, loading bar
+v4.2.43 | 31-12-2026 10:47 | a05a74e | ◆ Note contact, name hints, loading bar
