@@ -694,5 +694,5 @@ v4.2.33 | 31-12-2026 09:24 | 3d5dc7d | ◆ Globe Projects Note added
 v4.2.34 | 31-12-2026 09:27 | bc2c063 | ◆ Globe Projects location removed
 v4.2.35 | 31-12-2026 09:29 | f97a069 | ◆ Missing info: not added yet
 v4.2.36 | 31-12-2026 09:40 | a49d49d | ◆ New logo, metadata and SEO update
-v4.2.37 | 31-12-2026 09:50 | (pending) | ◆ Share photo: plain QR, clean
+v4.2.37 | 31-12-2026 09:50 | e462712 | ◆ Share photo: plain QR, clean
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
