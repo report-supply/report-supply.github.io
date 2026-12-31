@@ -744,4 +744,4 @@ v5.0.11 | 31-12-2026 19:21 | 22f3210 | ◆ Add Apex Requirements Good
 v5.0.12 | 31-12-2026 19:36 | 075f49b | ◆ Label info centre, search stays
 v5.0.13 | 31-12-2026 20:35 | 158d05b | ◆ Add EHC General Contracting Good
 v5.0.14 | 31-12-2026 20:50 | c83539e | ◆ Web app install hide, gesture accent
-v5.0.15 | 31-12-2026 20:53 | (pending) | ◆ New supply alerts notification
+v5.0.15 | 31-12-2026 20:53 | b7f3623 | ◆ New supply alerts notification
