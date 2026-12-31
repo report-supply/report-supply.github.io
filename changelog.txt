@@ -716,3 +716,4 @@ v4.5.5   | 31-12-2026 11:39 | 5db9788 | ◆ Swipe Good/Bad list only, reason chi
 v4.5.6   | 31-12-2026 11:40 | 4b4e5c2 | ◆ Swipe page slide, snap or cancel
 v4.5.7   | 31-12-2026 11:54 | b27b654 | ◆ Supplier QR card image share
 v4.5.8   | 31-12-2026 11:56 | d764ee5 | ◆ Swipe fix, hold drag, arrow keys
+v4.5.9   | 31-12-2026 12:07 | (pending) | ◆ Supply Card 1:1 redesign
