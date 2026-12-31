@@ -20,5 +20,6 @@ var UNKNOWN = [
 ["Green Wave","","","","Near Riyad Parking","https://whatsapp.com/channel/0029VaTSB365fM5jB65z9M35","","","","2026-12-29T13:17:21.449Z","","K7f52"],
 ["Elevate Arabia Contracting Est.","","","","","","","","","2026-12-29T15:24:03.135Z","","C1E52"],
 ["Al Maha Cities Company","","","","","","","","","2026-12-29T15:25:38.712Z","There Channel has 700 followers, likely they're fraud.","h5K50"],
-["Ali Masoud Falah Zubaid Contracting Co.","","","","","","","","AMCC Supply","2026-12-30T10:08:14+03:00","","vLy8J"]
+["Ali Masoud Falah Zubaid Contracting Co.","","","","","","","","AMCC Supply","2026-12-30T10:08:14+03:00","","vLy8J"],
+["Jama Obaid Construction","","","","","","","","","2026-12-31T13:54:06+03:00","","ZrrU8"]
 ];
