@@ -1947,7 +1947,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.5.2</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.5.3</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2057,9 +2057,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v452"></script>
-<script src="supplylist/bad.js?v=20261231-v452"></script>
-<script src="supplylist/unknown.js?v=20261231-v452"></script>
+<script src="supplylist/good.js?v=20261231-v453"></script>
+<script src="supplylist/bad.js?v=20261231-v453"></script>
+<script src="supplylist/unknown.js?v=20261231-v453"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2941,7 +2941,8 @@ function syncPills(tab){
 }
 function setTab(tab){
   if (tab === state.tab) return;
-  var dir = tab === "bad" ? "switch-to-bad" : "switch-to-good";
+  var order = {good:0, bad:1, unknown:2};
+  var dir = order[tab] > order[state.tab] ? "switch-to-bad" : "switch-to-good";
   /* keep the scroll position exactly where the user left it:
      tapping Good/Bad must never move the page (see the pin above) */
   var keepY = joinScrollTop();
@@ -2990,6 +2991,36 @@ document.getElementById("pill-good").addEventListener("click", function(){ if(st
   });
 });
 document.getElementById("pill-bad").addEventListener("click", function(){ if(state.tab!=="unknown") setTab("bad"); });
+/* Long horizontal swipe changes section (Muaz 31 Dec 2026):
+   swipe left Good -> Bad -> Unknown, swipe right reverse.
+   Threshold is deliberately large (max of 90px / 25% width) so
+   small swipes and vertical scrolling never switch. Touches that
+   start on expanded details, links, buttons or form fields are
+   ignored, so expanded rows keep working normally. */
+(function(){
+  var main = document.querySelector("main.wrap");
+  if(!main) return;
+  var sx=0, sy=0, st=0, tracking=false;
+  main.addEventListener("touchstart", function(e){
+    tracking=false;
+    if(e.touches.length!==1) return;
+    if(e.target.closest(".row-detail,a,button,input,textarea,select,[role='dialog']")) return;
+    var t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); tracking=true;
+  }, {passive:true});
+  main.addEventListener("touchend", function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-sx, dy=t.clientY-sy;
+    var need=Math.max(90, window.innerWidth*0.25);
+    if(Date.now()-st>900) return;
+    if(Math.abs(dx)<need || Math.abs(dx)<Math.abs(dy)*2) return;
+    var order=["good","bad","unknown"];
+    var i=order.indexOf(state.tab);
+    var next=dx<0 ? order[i+1] : order[i-1];
+    if(next) setTab(next);
+  }, {passive:true});
+  main.addEventListener("touchcancel", function(){ tracking=false; }, {passive:true});
+})();
 /* a tap must not focus the pill: the bar is sticky, and browsers
    scroll a newly focused sticky element towards its original,
    unstuck position near the top of the page. Preventing the
