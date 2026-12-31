@@ -722,3 +722,4 @@ v4.5.11 | 31-12-2026 12:29 | 9f25574 | ◆ Supply Card HD gradient, main link
 v4.5.12 | 31-12-2026 12:32 | eb86a18 | ◆ Supply Card status banner, footer
 v4.5.13 | 31-12-2026 12:34 | 44fab66 | ◆ Supply Card cleaner header footer
 v4.5.14 | 31-12-2026 12:35 | f4a0cf9 | ◆ Supply Card subtle pro touches
+v4.5.15 | 31-12-2026 13:09 | (pending) | ◆ Supply Card simple design, bad/fraud colours
