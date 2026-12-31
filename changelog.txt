@@ -352,5 +352,5 @@ v4.2.18 | 31-12-2026 06:04 | 0a24507 | ◆ Supplier note smaller, handwriting
 v4.2.19 | 31-12-2026 06:22 | 8bfe066 | ◆ Expand Arabia added to Bad
 v4.2.20 | 31-12-2026 08:17 | d6ceb50 | ◆ Project/Client: ANABEEB added
 v4.2.21 | 31-12-2026 08:20 | 2ce8db6 | ◆ Special Note for client suppliers
-v4.2.22 | 31-12-2026 08:21 | (pending) | ◆ Special Note wording update
+v4.2.22 | 31-12-2026 08:21 | 30f2cac | ◆ Special Note wording update
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
