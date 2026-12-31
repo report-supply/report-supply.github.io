@@ -730,4 +730,4 @@ v4.5.19 | 31-12-2026 13:57 | 0a766a0 | ◆ Bahrain Anvil DELAY, Jama Obaid Unkno
 v4.5.20 | 31-12-2026 14:22 | 6bab587 | ◆ Refined supply page, WhatsApp legend card
 v4.5.21  | 31-12-2026 14:27 | c11160d | ◆ Supply page compact responsive, less rounded
 v5.0.0  | 31-12-2026 15:15 | 4455ccd | ◆ Install prompt, weekly summary, theme toggle
-v5.0.1  | 31-12-2026 15:26 | (pending) | ◆ Dark/light switch inside top navbar
+v5.0.1  | 31-12-2026 15:26 | eaddb98 | ◆ Dark/light switch inside top navbar
