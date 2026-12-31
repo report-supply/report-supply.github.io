@@ -699,4 +699,4 @@ v4.2.38 | 31-12-2026 10:00 | 863ba7e | ◆ Note card: clean professional font
 v4.2.39 | 31-12-2026 10:05 | cfc844b | ◆ Note card: justified text, filled
 v4.2.40 | 31-12-2026 10:20 | 0771822 | ◆ Note card: bold first line
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
-v4.2.41 | 31-12-2026 10:26 | (pending) | ◆ Note card: smaller compact
+v4.2.41 | 31-12-2026 10:26 | e62c896 | ◆ Note card: smaller compact
