@@ -1810,6 +1810,17 @@ try{
   });
 }catch(e){}
 </script>
+<style>/* v5.0.14 web app: gesture area follows accent (Muaz 31 Dec 2026) */
+:root{--chrome:#0d7a43}
+html[data-theme="dark"]{--chrome:#0a3d24}
+body[data-tab="bad"],body.bad{--chrome:#b45309}
+html[data-theme="dark"] body[data-tab="bad"],html[data-theme="dark"] body.bad{--chrome:#5c2e06}
+body[data-tab="unknown"],body.unknown{--chrome:#6b7280}
+html[data-theme="dark"] body[data-tab="unknown"],html[data-theme="dark"] body.unknown{--chrome:#374151}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:var(--chrome);z-index:44;pointer-events:none;transition:background-color .22s ease}
+@media print{body::after{display:none!important}}
+</style>
+
 <style>/* Themed scrollbars (Muaz 31 Dec 2026): thin rounded thumb in the
    page accent (green Good / amber Bad / grey Unknown), light+dark. */
 html{--scroll-accent:var(--accent,var(--head,var(--good,#0d7a43)))}
@@ -1889,6 +1900,12 @@ body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;p
 .install-status.done .install-status-close{display:block}
 @media (prefers-reduced-motion:reduce){.install-status-card{animation:none}.install-status-bar i{transition:none}}
 @media print{.install-status{display:none!important}}
+</style>
+<style>/* v5.0.14 web app: no Install app inside installed app (Muaz 31 Dec 2026) */
+.nav-menu button[hidden]{display:none!important}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){
+  #nav-install,.install-card{display:none!important}
+}
 </style>
 </head>
 <body data-tab="good">
@@ -2029,7 +2046,7 @@ body.install-focusing .brand>*:not(.install-card){filter:blur(4px);opacity:.55;p
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.13</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.14</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2139,10 +2156,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5013"></script>
-<script src="supplylist/bad.js?v=20261231-v5013"></script>
-<script src="supplylist/unknown.js?v=20261231-v5013"></script>
-<script src="supplier-card.js?v=20261231-v5013"></script>
+<script src="supplylist/good.js?v=20261231-v5014"></script>
+<script src="supplylist/bad.js?v=20261231-v5014"></script>
+<script src="supplylist/unknown.js?v=20261231-v5014"></script>
+<script src="supplier-card.js?v=20261231-v5014"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -5671,8 +5688,8 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
       statusFill=document.getElementById("install-status-fill"),
       statusClose=document.getElementById("install-status-close");
   if(!card||!go) return;
-  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  if(standalone) return;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: minimal-ui)").matches || window.navigator.standalone === true;
+  if(standalone){ if(navItem) navItem.hidden=true; card.classList.remove("show"); return; }
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   window.__installIos = ios && !("BeforeInstallPromptEvent" in window);
   function snoozed(){ try{ var v=+localStorage.getItem("jubail-install-dismissed")||0; return Date.now()-v < 14*24*60*60*1000; }catch(e){ return false; } }

@@ -10,7 +10,7 @@ try{var __navSwitch=sessionStorage.getItem('jubail-nav-switch');if(__navSwitch)s
 var __navType='';try{var __pe=performance.getEntriesByType('navigation')[0];__navType=__pe?__pe.type:(performance.navigation&&performance.navigation.type===1?'reload':'');}catch(e){}
 var __sameSite=false;try{__sameSite=!!document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname;}catch(e){}
 window.__jubailCounterAnim=!__navSwitch&&(__navType==='reload'||!__sameSite);}catch(e){window.__jubailCounterAnim=true}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Report a Supplier — Jubail Supply Info, Al Jubail, Saudi Arabia</title>
 <meta name="description" content="Report a good or bad/fraud manpower supplier in Al Jubail, Dammam, Saudi Arabia, or add missing supplier information to Jubail Supply Info.">
 <meta name="keywords" content="report supplier Jubail, add supplier Al Jubail, fraud supplier report Saudi Arabia, Jubail Supply Info report">
@@ -204,6 +204,17 @@ try{
   });
 }catch(e){}
 </script>
+<style>/* v5.0.14 web app: gesture area follows accent (Muaz 31 Dec 2026) */
+:root{--chrome:#0d7a43}
+html[data-theme="dark"]{--chrome:#0a3d24}
+body[data-tab="bad"],body.bad{--chrome:#b45309}
+html[data-theme="dark"] body[data-tab="bad"],html[data-theme="dark"] body.bad{--chrome:#5c2e06}
+body[data-tab="unknown"],body.unknown{--chrome:#6b7280}
+html[data-theme="dark"] body[data-tab="unknown"],html[data-theme="dark"] body.unknown{--chrome:#374151}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:var(--chrome);z-index:44;pointer-events:none;transition:background-color .22s ease}
+@media print{body::after{display:none!important}}
+</style>
+
 <style>/* v3.0.30 no switch bounce (Muaz 30 Dec 2026): final geometry in head so late style blocks cannot shift the page; no entrance animation on this page. */
 .wrap,.card,.brand,main,.chip{animation:none!important}
 .bottom-nav>.bn-pill{transition:none!important}
@@ -611,9 +622,9 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261231-v5013"></script>
-<script src="../supplylist/bad.js?v=20261231-v5013"></script>
-<script src="../supplylist/unknown.js?v=20261231-v5013"></script>
+<script src="../supplylist/good.js?v=20261231-v5014"></script>
+<script src="../supplylist/bad.js?v=20261231-v5014"></script>
+<script src="../supplylist/unknown.js?v=20261231-v5014"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -665,7 +676,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v5.0.13";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v5.0.14";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 31 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
