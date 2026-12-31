@@ -735,3 +735,4 @@ v5.0.2  | 31-12-2026 15:42 | 209eb21 | ◆ Navbar install focus, accent polish
 v5.0.3  | 31-12-2026 15:45 | 6273449 | ◆ Views counter cache fix, auto refresh
 v5.0.4  | 31-12-2026 15:47 | 15684b6 | ◆ Install focus blur except card
 v5.0.5  | 31-12-2026 17:21 | 965be0f | ◆ Supply Card preparing progress bar
+v5.0.6  | 31-12-2026 17:25 | (pending) | ◆ Navbar labels equal width
