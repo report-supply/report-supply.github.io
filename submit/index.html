@@ -115,6 +115,23 @@ body.bad input:focus,body.bad textarea:focus{border-color:var(--bad);box-shadow:
 body.bad .submit{background:var(--bad)}
 .submit:hover{filter:brightness(1.07)}
 .submit:disabled{opacity:.65;cursor:wait;transform:none}
+.name-wrap{position:relative}
+.name-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);max-height:264px;overflow:auto}
+.name-suggest li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:.9rem;color:var(--ink)}
+.name-suggest li.active,.name-suggest li:hover{background:var(--bg)}
+.name-suggest .ns-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.name-suggest .ns-alt{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name-suggest .ns-sec{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.name-suggest .ns-sec.good{background:var(--good-bg);color:var(--good)}
+.name-suggest .ns-sec.bad{background:var(--bad-bg);color:var(--bad)}
+.name-suggest .ns-sec.unknown{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.submit-loading{margin-top:12px}
+.submit-loading-text{font-size:.86rem;font-weight:700;color:var(--muted);text-align:center;margin-bottom:7px}
+.submit-loading-track{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.submit-loading-bar{height:100%;width:0;border-radius:999px;background:var(--good)}
+body.bad .submit-loading-bar{background:var(--bad)}
+body.unknown .submit-loading-bar{background:#6b7280}
+@media(prefers-reduced-motion:reduce){.submit-loading-bar{transition:none!important}}
 footer{text-align:center;color:var(--muted);margin-top:20px;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.84rem;font-weight:600;line-height:1.35}footer p,footer span,footer button{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit}html[lang="bn"] footer{font-family:"Kalpurush","Noto Sans Bengali","Manrope",system-ui,sans-serif}html[lang="hi"] footer{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari","Manrope",system-ui,sans-serif}html[lang="ur"] footer{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic","Manrope",system-ui,sans-serif}
 footer a{color:var(--trusted);text-decoration:none;font-weight:650}
 .overlay{position:fixed;inset:0;background:rgba(5,10,20,.58);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
@@ -255,14 +272,14 @@ html[data-theme="dark"] body.unknown{--accent:#9ca3af;--accent-bg:#262c36;--acce
 <div class="pills"><button type="button" class="pill good active" data-type="Good" id="pill-good">Good</button><button type="button" class="pill unknown" data-type="Unknown" id="pill-unknown">Unknown</button><button type="button" class="pill bad" data-type="Bad / Fraud" id="pill-bad">Bad / Fraud</button></div>
 <label><span id="label-reason">Reason</span> <span class="optional" id="label-optional">(optional, choose any)</span></label>
 <div class="chips" id="chips"></div>
-<label for="name" id="label-name">Supply name:</label><input id="name" required autocomplete="off" placeholder="ABC Industrial Cont. Co.">
+<label for="name" id="label-name">Supply name:</label><div class="name-wrap"><input id="name" required autocomplete="off" placeholder="ABC Industrial Cont. Co." role="combobox" aria-expanded="false" aria-controls="name-suggest" aria-autocomplete="list"><ul class="name-suggest" id="name-suggest" role="listbox" hidden></ul></div>
 <div class="field-row">
 <div class="field"><label for="location"><span id="label-location">Location:</span> <span class="optional" id="label-location-optional">(optional)</span></label><input id="location" autocomplete="off" placeholder="Map link / Road address"></div>
 <div class="field"><label for="channel-link"><span id="label-channel">Channel link:</span> <span class="optional" id="label-channel-optional">(optional)</span></label><input id="channel-link" type="url" inputmode="url" autocomplete="off" dir="ltr" placeholder="https://whatsapp.com/channel/…"></div>
 </div>
 
 <label for="message" id="label-message">Information / issue details:</label><textarea id="message" rows="5" placeholder="Write your issue in detail. What is the problem or praise? How long you're NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?" required></textarea>
-<button class="submit" id="btn" type="submit">Submit report</button>
+<button class="submit" id="btn" type="submit">Submit report</button><div class="submit-loading" id="submit-loading" hidden role="status" aria-live="polite"><div class="submit-loading-text" id="submit-loading-text">Report submitting...</div><div class="submit-loading-track"><div class="submit-loading-bar" id="submit-loading-bar"></div></div></div>
 </form>
 </main>
 </div>
@@ -281,7 +298,7 @@ var I18N={
   lede:'Report a supply. Share your experience so far.',type:'Supplier type',good:'Good',unknown:'Unknown',bad:'Bad / Fraud',
   reason:'Reason',optional:'(optional, choose any)',name:'Supply name:',message:'Information / issue details:',location:'Location:',channelLink:'Channel link:',optionalShort:'(optional)',locationPh:'Map link / Road address',channelErrorTitle:'Channel link must be a link',channelErrorText:'Please paste a valid channel link starting with https:// — or leave the Channel link box empty.',
   placeholder:'Write your issue in detail. What is the problem or praise? How long you\'re NOT receiving your salary? Is there any rude behavior, is the office closed, or is there another issue?',
-  submit:'Submit report',submitting:'Submitting…',madePrefix:'Made with',madeSuffix:'from Bangladesh',
+  submit:'Submit report',submitting:'Submitting…',submittingBar:'Report submitting...',madePrefix:'Made with',madeSuffix:'from Bangladesh',
   rights:'All Rights Reserved',privacy:'Privacy Policy',terms:'Terms of Use',done:'Done',
   privacyText:'Community reports\nLists are based on workers\' reports and experiences. A listing is not an official or legal finding, and Good does not mean guaranteed.\n\nNot verified\nInformation may be old, incomplete or wrong. We do not verify every report and give no guarantee about payment, jobs or safety.\n\nCheck yourself\nBefore joining, travelling or paying anyone, ask friends and colleagues and check the supplier and contract yourself. Your decision is your responsibility.\n\nAuthor not responsible\nTo the fullest extent permitted by law, the author is not responsible for reports, losses, unpaid salary, fraud, disputes or decisions made using this website.\n\nSend true reports\nOnly send true information. Do not send false or private personal information. If information about you or your company is wrong, contact ksa.official.report@gmail.com with proof. We will review and correct or remove it if justified.\n\nYour data\nNo account is needed. The form sends only what you type to our email and private admin inbox — never send passwords, ID or bank details. Views and report limits store only a hashed IP, never your raw IP. Vote numbers and your own vote are stored on your device (local storage) so the site loads faster; clearing site data removes them. External links are third-party; use them at your own risk. Rules and lists may change anytime.',
   termsText:'By using this website\nBy accessing and using Jubail Supply Info, you agree to the following terms:\n\n1. Purpose of the Platform\nJubail Supply Info provides a community-driven platform for sharing experiences and information about suppliers. It is not an employment agency, recruitment service, or official verification authority.\n\n2. User Responsibilities\nUsers must ensure that information they submit is truthful, relevant, and based on genuine experiences or reliable supporting information. Users must not submit: • False, fabricated, or intentionally misleading information. • Threats, harassment, hate speech, or defamatory statements. • Private conversations, confidential documents, or unauthorized personal information. • Personal contact details or sensitive information belonging to others without proper authorization.\n\n3. Content Moderation\nThe website administrator reserves the right to review, reject, edit, restrict, or remove submitted information that violates these terms or raises legitimate concerns.\n\n4. Information Limitations\nInformation is provided for general informational purposes only. The platform does not guarantee the accuracy, completeness, reliability, or continued validity of any listing.\n\n5. Independent Decisions\nUsers are responsible for conducting their own due diligence before entering into employment arrangements, financial transactions, or other agreements with any supplier.\n\n6. Complaints and Corrections\nSuppliers and individuals may contact the administrator to report inaccurate information, request corrections, or raise concerns about published content. Such requests will be reviewed appropriately.\n\n7. Changes to These Terms\nThe administrator may update these terms when necessary. The latest version will be published on this website.\n\n8. Acceptance\nBy using this website, you acknowledge that you have read and agree to these Terms of Use.',
@@ -294,7 +311,7 @@ var I18N={
   lede:'একটি সাপ্লাই রিপোর্ট করুন। এখন পর্যন্ত আপনার অভিজ্ঞতা শেয়ার করুন।',type:'সাপ্লাইয়ের ধরন',good:'ভালো',unknown:'অজানা',bad:'খারাপ / প্রতারক',
   reason:'কারণ',optional:'(ঐচ্ছিক, যেকোনো বেছে নিন)',name:'সাপ্লাইয়ের নাম:',message:'তথ্য / সমস্যার বিবরণ:',location:'লোকেশন:',channelLink:'চ্যানেল লিংক:',optionalShort:'(ঐচ্ছিক)',locationPh:'ম্যাপ লিংক / রাস্তার ঠিকানা',channelErrorTitle:'চ্যানেল লিংক অবশ্যই লিংক হতে হবে',channelErrorText:'অনুগ্রহ করে https:// দিয়ে শুরু হওয়া সঠিক চ্যানেল লিংক দিন — অথবা চ্যানেল লিংক বক্সটি খালি রাখুন।',
   placeholder:'আপনার সমস্যা বিস্তারিত লিখুন। সমস্যা বা প্রশংসা কী? কতদিন ধরে আপনি বেতন পাচ্ছেন না? কোনো খারাপ আচরণ আছে কি, অফিস বন্ধ কি, নাকি অন্য কোনো সমস্যা আছে?',
-  submit:'রিপোর্ট জমা দিন',submitting:'জমা হচ্ছে…',madePrefix:'বাংলাদেশ থেকে',madeSuffix:'দিয়ে তৈরি',
+  submit:'রিপোর্ট জমা দিন',submitting:'জমা হচ্ছে…',submittingBar:'রিপোর্ট জমা হচ্ছে...',madePrefix:'বাংলাদেশ থেকে',madeSuffix:'দিয়ে তৈরি',
   rights:'সর্বস্বত্ব সংরক্ষিত',privacy:'গোপনীয়তা নীতি',terms:'ব্যবহারের শর্তাবলী',done:'সম্পন্ন',
   privacyText:'কমিউনিটি রিপোর্ট\nতালিকা শ্রমিকদের রিপোর্ট ও অভিজ্ঞতার ভিত্তিতে তৈরি। তালিকায় নাম থাকা সরকারি বা আইনি সিদ্ধান্ত নয়, আর ভালো মানে নিশ্চয়তা নয়।\n\nযাচাই করা নয়\nতথ্য পুরনো, অসম্পূর্ণ বা ভুল হতে পারে। আমরা প্রতিটি রিপোর্ট যাচাই করি না এবং পেমেন্ট, চাকরি বা নিরাপত্তার কোনো নিশ্চয়তা দিই না।\n\nনিজে যাচাই করুন\nযোগ দেওয়ার, যাতায়াতের বা কাউকে টাকা দেওয়ার আগে বন্ধু ও সহকর্মীদের জিজ্ঞেস করুন এবং সাপ্লাই ও চুক্তি নিজে যাচাই করুন। আপনার সিদ্ধান্তের দায়িত্ব আপনারই।\n\nলেখক দায়ী নন\nআইন যতটা অনুমতি দেয়, রিপোর্ট, ক্ষতি, বকেয়া বেতন, প্রতারণা, বিরোধ বা এই ওয়েবসাইট ব্যবহার করে নেওয়া সিদ্ধান্তের জন্য লেখক দায়ী নন।\n\nসত্য রিপোর্ট পাঠান\nশুধু সত্য তথ্য পাঠান। মিথ্যা বা ব্যক্তিগত গোপন তথ্য পাঠাবেন না। আপনার বা আপনার কোম্পানির তথ্য ভুল হলে প্রমাণসহ ksa.official.report@gmail.com-এ যোগাযোগ করুন। যাচাই করে যুক্তিযুক্ত হলে সংশোধন বা অপসারণ করা হবে।\n\nআপনার ডেটা\nঅ্যাকাউন্টের প্রয়োজন নেই। ফর্ম শুধু আপনার লেখা তথ্য আমাদের ইমেইল ও ব্যক্তিগত অ্যাডমিন ইনবক্সে পাঠায় — কখনো পাসওয়ার্ড, পরিচয়পত্র বা ব্যাংকের তথ্য পাঠাবেন না। ভিউ ও রিপোর্ট সীমায় শুধু হ্যাশ করা IP রাখা হয়, আসল IP নয়। ভোটের সংখ্যা ও আপনার নিজের ভোট আপনার ডিভাইসে (লোকাল স্টোরেজ) রাখা হয় যাতে সাইট দ্রুত লোড হয়; সাইট ডেটা মুছলে তা চলে যাবে। বাইরের লিঙ্ক তৃতীয় পক্ষের; নিজের ঝুঁকিতে ব্যবহার করুন। নিয়ম ও তালিকা যেকোনো সময় বদলাতে পারে।',
   termsText:'এই ওয়েবসাইট ব্যবহার করে\nJubail Supply Info ব্যবহার করলে আপনি নিচের শর্তাবলীতে সম্মত হচ্ছেন:\n\n1. প্ল্যাটফর্মের উদ্দেশ্য\nJubail Supply Info সাপ্লাই সম্পর্কে অভিজ্ঞতা ও তথ্য ভাগ করার একটি কমিউনিটি-ভিত্তিক প্ল্যাটফর্ম। এটি কোনো কর্মসংস্থান এজেন্সি, নিয়োগ সেবা বা সরকারি যাচাই কর্তৃপক্ষ নয়।\n\n2. ব্যবহারকারীর দায়িত্ব\nজমা দেওয়া তথ্য সত্য, প্রাসঙ্গিক এবং প্রকৃত অভিজ্ঞতা বা নির্ভরযোগ্য তথ্যের ভিত্তিতে হতে হবে। ব্যবহারকারীরা জমা দিতে পারবেন না: • মিথ্যা, বানানো বা ইচ্ছাকৃতভাবে বিভ্রান্তিকর তথ্য। • হুমকি, হয়রানি, ঘৃণামূলক বক্তব্য বা মানহানিকর মন্তব্য। • ব্যক্তিগত কথোপকথন, গোপন নথি বা অননুমোদিত ব্যক্তিগত তথ্য। • যথাযথ অনুমতি ছাড়া অন্যের ব্যক্তিগত যোগাযোগের তথ্য বা সংবেদনশীল তথ্য।\n\n3. কনটেন্ট মডারেশন\nএই শর্ত লঙ্ঘন করে বা যুক্তিসঙ্গত উদ্বেগ তৈরি করে এমন তথ্য পর্যালোচনা, প্রত্যাখ্যান, সম্পাদনা, সীমাবদ্ধ বা অপসারণের অধিকার ওয়েবসাইট প্রশাসকের রয়েছে।\n\n4. তথ্যের সীমাবদ্ধতা\nতথ্য শুধু সাধারণ তথ্যের জন্য দেওয়া হয়। কোনো তালিকার সঠিকতা, সম্পূর্ণতা, নির্ভরযোগ্যতা বা চলমান বৈধতার নিশ্চয়তা প্ল্যাটফর্ম দেয় না।\n\n5. স্বাধীন সিদ্ধান্ত\nকোনো সাপ্লাইয়ের সঙ্গে কর্মসংস্থান, আর্থিক লেনদেন বা অন্য চুক্তিতে যাওয়ার আগে নিজে যাচাই করা ব্যবহারকারীর দায়িত্ব।\n\n6. অভিযোগ ও সংশোধন\nভুল তথ্য জানাতে, সংশোধনের অনুরোধ করতে বা প্রকাশিত কনটেন্ট নিয়ে উদ্বেগ জানাতে সাপ্লাই ও ব্যক্তিরা প্রশাসকের সঙ্গে যোগাযোগ করতে পারেন। এমন অনুরোধ যথাযথভাবে পর্যালোচনা করা হবে।\n\n7. শর্তাবলীর পরিবর্তন\nপ্রয়োজনে প্রশাসক এই শর্তাবলী আপডেট করতে পারেন। সর্বশেষ সংস্করণ এই ওয়েবসাইটেই প্রকাশ করা হবে।\n\n8. সম্মতি\nএই ওয়েবসাইট ব্যবহার করে আপনি স্বীকার করছেন যে আপনি এই ব্যবহারের শর্তাবলী পড়েছেন এবং এতে সম্মত হচ্ছেন।',
@@ -307,7 +324,7 @@ var I18N={
   lede:'एक सप्लाई रिपोर्ट करें। अब तक का अपना अनुभव साझा करें।',type:'सप्लाई का प्रकार',good:'अच्छा',unknown:'अज्ञात',bad:'बुरा / धोखेबाज़',
   reason:'कारण',optional:'(वैकल्पिक, कोई भी चुनें)',name:'सप्लाई का नाम:',message:'जानकारी / समस्या का विवरण:',location:'लोकेशन:',channelLink:'चैनल लिंक:',optionalShort:'(वैकल्पिक)',locationPh:'मैप लिंक / सड़क का पता',channelErrorTitle:'चैनल लिंक एक लिंक होना चाहिए',channelErrorText:'कृपया https:// से शुरू होने वाला सही चैनल लिंक डालें — या चैनल लिंक बॉक्स खाली छोड़ दें।',
   placeholder:'अपनी समस्या विस्तार से लिखें। समस्या या प्रशंसा क्या है? कितने समय से आपको वेतन नहीं मिल रहा है? क्या कोई बुरा व्यवहार है, क्या ऑफिस बंद है, या कोई और समस्या है?',
-  submit:'रिपोर्ट जमा करें',submitting:'जमा हो रहा है…',madePrefix:'बांग्लादेश से',madeSuffix:'के साथ बनाया गया',
+  submit:'रिपोर्ट जमा करें',submitting:'जमा हो रहा है…',submittingBar:'रिपोर्ट जमा हो रही है...',madePrefix:'बांग्लादेश से',madeSuffix:'के साथ बनाया गया',
   rights:'सर्वाधिकार सुरक्षित',privacy:'गोपनीयता नीति',terms:'उपयोग की शर्तें',done:'हो गया',
   privacyText:'कम्युनिटी रिपोर्ट\nसूचियाँ मज़दूरों की रिपोर्टों और अनुभवों पर आधारित हैं। सूची में नाम होना आधिकारिक या कानूनी निष्कर्ष नहीं है, और अच्छा मतलब गारंटी नहीं है।\n\nसत्यापित नहीं\nजानकारी पुरानी, अधूरी या गलत हो सकती है। हम हर रिपोर्ट की जाँच नहीं करते और पेमेंट, नौकरी या सुरक्षा की कोई गारंटी नहीं देते।\n\nखुद जाँचें\nजुड़ने, यात्रा करने या किसी को पैसे देने से पहले दोस्तों और साथियों से पूछें और सप्लाई व अनुबंध खुद जाँचें। आपका फ़ैसला आपकी ज़िम्मेदारी है।\n\nलेखक ज़िम्मेदार नहीं\nकानून जितनी अनुमति देता है, रिपोर्टों, नुकसान, बकाया वेतन, धोखाधड़ी, विवादों या इस वेबसाइट से लिए गए फ़ैसलों के लिए लेखक ज़िम्मेदार नहीं है।\n\nसच्ची रिपोर्ट भेजें\nकेवल सच्ची जानकारी भेजें। झूठी या निजी व्यक्तिगत जानकारी न भेजें। आपके या आपकी कंपनी के बारे में जानकारी गलत हो तो प्रमाण के साथ ksa.official.report@gmail.com पर संपर्क करें। जाँच के बाद उचित होने पर सुधार या हटाया जाएगा।\n\nआपका डेटा\nखाते की ज़रूरत नहीं है। फ़ॉर्म केवल आपकी लिखी जानकारी हमारे ईमेल और निजी एडमिन इनबॉक्स पर भेजता है — पासवर्ड, पहचान या बैंक विवरण कभी न भेजें। व्यू और रिपोर्ट सीमा में केवल हैश किया IP रखा जाता है, असली IP नहीं। सर्च गिनती में कोई IP नहीं रखा जाता। वोट संख्याएँ और आपका अपना वोट आपके डिवाइस पर (लोकल स्टोरेज) रखा जाता है ताकि साइट तेज़ लोड हो; साइट डेटा साफ़ करने से यह हट जाएगा। बाहरी लिंक तीसरे पक्ष के हैं; अपने जोखिम पर उपयोग करें। नियम और सूचियाँ कभी भी बदल सकती हैं।',
   termsText:'इस वेबसाइट का उपयोग करके\nJubail Supply Info का उपयोग करके आप निम्नलिखित शर्तों से सहमत होते हैं:\n\n1. प्लेटफ़ॉर्म का उद्देश्य\nJubail Supply Info सप्लाई के बारे में अनुभव और जानकारी साझा करने का एक कम्युनिटी-आधारित प्लेटफ़ॉर्म है। यह कोई रोज़गार एजेंसी, भर्ती सेवा या आधिकारिक सत्यापन प्राधिकरण नहीं है।\n\n2. उपयोगकर्ता की ज़िम्मेदारियाँ\nजमा की गई जानकारी सत्य, प्रासंगिक और वास्तविक अनुभव या विश्वसनीय जानकारी पर आधारित होनी चाहिए। उपयोगकर्ता जमा नहीं कर सकते: • झूठी, बनाई हुई या जानबूझकर भ्रामक जानकारी। • धमकी, उत्पीड़न, नफ़रत भरी भाषा या मानहानिकारक बयान। • निजी बातचीत, गोपनीय दस्तावेज़ या अनधिकृत व्यक्तिगत जानकारी। • उचित अनुमति के बिना दूसरों के व्यक्तिगत संपर्क विवरण या संवेदनशील जानकारी।\n\n3. कंटेंट मॉडरेशन\nइन शर्तों का उल्लंघन करने वाली या उचित चिंता पैदा करने वाली जानकारी की समीक्षा, अस्वीकृति, संपादन, प्रतिबंध या हटाने का अधिकार वेबसाइट प्रशासक के पास है।\n\n4. जानकारी की सीमाएँ\nजानकारी केवल सामान्य सूचना के लिए दी जाती है। प्लेटफ़ॉर्म किसी सूची की सटीकता, पूर्णता, विश्वसनीयता या निरंतर वैधता की गारंटी नहीं देता।\n\n5. स्वतंत्र निर्णय\nकिसी सप्लाई के साथ रोज़गार, वित्तीय लेनदेन या अन्य समझौते से पहले स्वयं जाँच करना उपयोगकर्ता की ज़िम्मेदारी है।\n\n6. शिकायतें और सुधार\nगलत जानकारी बताने, सुधार का अनुरोध करने या प्रकाशित कंटेंट पर चिंता जताने के लिए सप्लाई और व्यक्ति प्रशासक से संपर्क कर सकते हैं। ऐसे अनुरोधों की उचित समीक्षा होगी।\n\n7. शर्तों में बदलाव\nआवश्यकता पड़ने पर प्रशासक इन शर्तों को अपडेट कर सकते हैं। नवीनतम संस्करण इसी वेबसाइट पर प्रकाशित होगा।\n\n8. स्वीकृति\nइस वेबसाइट का उपयोग करके आप स्वीकार करते हैं कि आपने ये उपयोग की शर्तें पढ़ी हैं और उनसे सहमत हैं।',
@@ -320,7 +337,7 @@ var I18N={
   lede:'ایک سپلائی رپورٹ کریں۔ اب تک کا اپنا تجربہ شیئر کریں۔',type:'سپلائی کی قسم',good:'اچھا',unknown:'نامعلوم',bad:'برا / دھوکے باز',
   reason:'وجہ',optional:'(اختیاری، کوئی بھی منتخب کریں)',name:'سپلائی کا نام:',message:'معلومات / مسئلے کی تفصیل:',location:'لوکیشن:',channelLink:'چینل لنک:',optionalShort:'(اختیاری)',locationPh:'میپ لنک / سڑک کا پتہ',channelErrorTitle:'چینل لنک لنک ہی ہونا چاہیے',channelErrorText:'براہ کرم https:// سے شروع ہونے والا درست چینل لنک ڈالیں — یا چینل لنک باکس خالی چھوڑ دیں۔',
   placeholder:'اپنا مسئلہ تفصیل سے لکھیں۔ مسئلہ یا تعریف کیا ہے؟ کتنے عرصے سے آپ کو تنخواہ نہیں مل رہی؟ کیا کوئی برا رویہ ہے، کیا دفتر بند ہے، یا کوئی اور مسئلہ ہے؟',
-  submit:'رپورٹ جمع کریں',submitting:'جمع ہو رہا ہے…',madePrefix:'بنگلہ دیش سے',madeSuffix:'کے ساتھ بنایا گیا',
+  submit:'رپورٹ جمع کریں',submitting:'جمع ہو رہا ہے…',submittingBar:'رپورٹ جمع ہو رہی ہے...',madePrefix:'بنگلہ دیش سے',madeSuffix:'کے ساتھ بنایا گیا',
   rights:'جملہ حقوق محفوظ ہیں',privacy:'رازداری کی پالیسی',terms:'استعمال کی شرائط',done:'ہو گیا',
   privacyText:'کمیونٹی رپورٹس\nفہرستیں مزدوروں کی رپورٹس اور تجربات پر مبنی ہیں۔ فہرست میں نام ہونا سرکاری یا قانونی نتیجہ نہیں، اور اچھا مطلب ضمانت نہیں۔\n\nتصدیق شدہ نہیں\nمعلومات پرانی، نامکمل یا غلط ہو سکتی ہیں۔ ہم ہر رپورٹ کی جانچ نہیں کرتے اور ادائیگی، نوکری یا حفاظت کی کوئی ضمانت نہیں دیتے۔\n\nخود جانچیں\nشامل ہونے، سفر کرنے یا کسی کو رقم دینے سے پہلے دوستوں اور ساتھیوں سے پوچھیں اور سپلائی و معاہدہ خود جانچیں۔ آپ کا فیصلہ آپ کی ذمہ داری ہے۔\n\nمصنف ذمہ دار نہیں\nقانون جتنی اجازت دیتا ہے، رپورٹس، نقصان، بقایا تنخواہ، دھوکے، تنازعات یا اس ویب سائٹ سے لیے گئے فیصلوں کے لیے مصنف ذمہ دار نہیں۔\n\nسچی رپورٹ بھیجیں\nصرف سچی معلومات بھیجیں۔ جھوٹی یا نجی ذاتی معلومات نہ بھیجیں۔ آپ یا آپ کی کمپنی کی معلومات غلط ہوں تو ثبوت کے ساتھ ksa.official.report@gmail.com پر رابطہ کریں۔ جانچ کے بعد مناسب ہونے پر اصلاح یا حذف کیا جائے گا۔\n\nآپ کا ڈیٹا\nاکاؤنٹ کی ضرورت نہیں۔ فارم صرف آپ کی لکھی معلومات ہماری ای میل اور نجی ایڈمن ان باکس پر بھیجتا ہے — پاس ورڈ، شناخت یا بینک تفصیلات کبھی نہ بھیجیں۔ ویو اور رپورٹ حد میں صرف ہیش شدہ IP رکھا جاتا ہے، اصل IP نہیں۔ ووٹوں کی تعداد اور آپ کا اپنا ووٹ آپ کے آلے پر (لوکل اسٹوریج) رکھا جاتا ہے تاکہ سائٹ تیزی سے لوڈ ہو؛ سائٹ ڈیٹا صاف کرنے سے یہ ختم ہو جائے گا۔ بیرونی لنکس تیسرے فریق کے ہیں؛ اپنے خطرے پر استعمال کریں۔ قواعد اور فہرستیں کبھی بھی بدل سکتی ہیں۔',
   termsText:'اس ویب سائٹ کے استعمال سے\nJubail Supply Info استعمال کر کے آپ درج ذیل شرائط سے اتفاق کرتے ہیں:\n\n1. پلیٹ فارم کا مقصد\nJubail Supply Info سپلائی کے بارے میں تجربات اور معلومات شیئر کرنے کا کمیونٹی پر مبنی پلیٹ فارم ہے۔ یہ کوئی روزگار ایجنسی، بھرتی سروس یا سرکاری تصدیقی ادارہ نہیں ہے۔\n\n2. صارف کی ذمہ داریاں\nجمع کرائی گئی معلومات سچی، متعلقہ اور حقیقی تجربے یا قابلِ اعتماد معلومات پر مبنی ہونی چاہئیں۔ صارفین جمع نہیں کر سکتے: • جھوٹی، بنائی ہوئی یا جان بوجھ کر گمراہ کن معلومات۔ • دھمکیاں، ہراسانی، نفرت انگیز زبان یا توہین آمیز بیانات۔ • نجی گفتگو، خفیہ دستاویزات یا غیر مجاز ذاتی معلومات۔ • مناسب اجازت کے بغیر دوسروں کے ذاتی رابطے کی تفصیلات یا حساس معلومات۔\n\n3. مواد کی نگرانی\nان شرائط کی خلاف ورزی کرنے والی یا جائز تشویش پیدا کرنے والی معلومات کا جائزہ، مسترد، ترمیم، پابندی یا حذف کرنے کا حق ویب سائٹ منتظم کے پاس ہے۔\n\n4. معلومات کی حدود\nمعلومات صرف عمومی آگاہی کے لیے دی جاتی ہیں۔ پلیٹ فارم کسی فہرست کی درستگی، تکمیل، قابلِ اعتمادی یا مسلسل موزونیت کی ضمانت نہیں دیتا۔\n\n5. آزاد فیصلے\nکسی سپلائی کے ساتھ روزگار، مالی لین دین یا دیگر معاہدوں سے پہلے خود جانچ کرنا صارف کی ذمہ داری ہے۔\n\n6. شکایات اور اصلاحات\nغلط معلومات بتانے، اصلاح کی درخواست کرنے یا شائع شدہ مواد پر تشویش ظاہر کرنے کے لیے سپلائی اور افراد منتظم سے رابطہ کر سکتے ہیں۔ ایسی درخواستوں کا مناسب جائزہ لیا جائے گا۔\n\n7. شرائط میں تبدیلی\nضرورت پڑنے پر منتظم ان شرائط کو اپ ڈیٹ کر سکتے ہیں۔ تازہ ترین نسخہ اسی ویب سائٹ پر شائع ہوگا۔\n\n8. قبولیت\nاس ویب سائٹ کا استعمال کر کے آپ تسلیم کرتے ہیں کہ آپ نے یہ استعمال کی شرائط پڑھی ہیں اور ان سے اتفاق کرتے ہیں۔',
@@ -365,7 +382,7 @@ function applyLanguage(){
  setText('label-location-optional',t('optionalShort'));setText('label-channel-optional',t('optionalShort'));
  document.getElementById('location').placeholder=t('locationPh');
  document.getElementById('message').placeholder=t('placeholder');
- setText('btn',t('submit'));setText('made-prefix',t('madePrefix'));setText('made-suffix',t('madeSuffix'));
+ setText('btn',t('submit'));setText('submit-loading-text',t('submittingBar'));setText('made-prefix',t('madePrefix'));setText('made-suffix',t('madeSuffix'));
  setText('rights',t('rights'));setText('privacy-open',t('privacy'));setText('terms-open',t('terms'));setText('ok',t('done'));
  updateYear();renderChips(true);fitMotto();requestAnimationFrame(fitMotto);
 }
@@ -398,18 +415,24 @@ document.getElementById('form').addEventListener('submit',async function(e){
  if(channelVal&&!/^https?:\/\/[^\s]+\.[^\s]+$/i.test(channelVal)){show(false,t('channelErrorTitle'),t('channelErrorText'));document.getElementById('channel-link').focus();return;}
  if(!nameVal||!messageVal){document.getElementById(!nameVal?'name':'message').focus();return;}
  var btn=document.getElementById('btn');btn.disabled=true;btn.textContent=t('submitting');
+ var loadBox=document.getElementById('submit-loading'),loadBar=document.getElementById('submit-loading-bar');
+ document.getElementById('submit-loading-text').textContent=t('submittingBar');
+ loadBox.hidden=false;loadBar.style.transition='none';loadBar.style.width='0';void loadBar.offsetWidth;
+ loadBar.style.transition='width 3s linear';loadBar.style.width='100%';
+ var loadWait=new Promise(function(res){setTimeout(res,3000);});
+ var outcome=null;
  var data={botcheck:false,access_key:'1005f395-35e8-449a-bfdb-fb4f43a3c2ea',subject:'Supply Report [Web]',from_name:'Sent from supply website',supplier_type:type,reasons:Array.from(selected).join(', ')||'Not selected',name:nameVal,location:locationVal||'Not provided',channel_link:channelVal||'Not provided',message:messageVal};
  try{
   /* duplicate / rate guard (fail-open if worker unreachable) */
   try{
    var chk=await fetch('https://jubail-supply-views.ahsanhabibmuaz.workers.dev/report-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,type:type,reasons:data.reasons,location:locationVal,channel:channelVal,message:data.message,source:'submit'})});
-   if(chk.status===409){show(false,t('duplicateTitle'),t('duplicateText'));btn.disabled=false;btn.textContent=t('submit');return;}
-   if(chk.status===429){show(false,t('errorTitle'),t('rateText'));btn.disabled=false;btn.textContent=t('submit');return;}
+   if(chk.status===409){outcome=[false,t('duplicateTitle'),t('duplicateText')];}
+   else if(chk.status===429){outcome=[false,t('errorTitle'),t('rateText')];}
   }catch(guardErr){}
   /* email auto-retry: a single dropped request must not lose the
      email copy (Nipton report, 30 Dec 2026). 3 attempts total. */
   var j=null;
-  for(var attempt=0;attempt<3;attempt++){
+  if(!outcome)for(var attempt=0;attempt<3;attempt++){
    try{
     var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     j=await r.json().catch(function(){return null});
@@ -417,9 +440,12 @@ document.getElementById('form').addEventListener('submit',async function(e){
    }catch(emailErr){j=null}
    if(attempt<2)await new Promise(function(res){setTimeout(res,attempt?2000:800)});
   }
-  if(j.success){e.target.reset();renderChips();show(true,t('successTitle'),t('successText'));}
-  else show(false,t('errorTitle'),t('errorText'));
- }catch(err){show(false,t('errorTitle'),t('networkText'));}
+  if(!outcome){if(j&&j.success){e.target.reset();renderChips();outcome=[true,t('successTitle'),t('successText')];}
+  else outcome=[false,t('errorTitle'),t('errorText')];}
+ }catch(err){if(!outcome)outcome=[false,t('errorTitle'),t('networkText')];}
+ await loadWait;
+ loadBox.hidden=true;loadBar.style.transition='none';loadBar.style.width='0';
+ if(outcome)show(outcome[0],outcome[1],outcome[2]);
  btn.disabled=false;btn.textContent=t('submit');
 });
 </script>
@@ -564,9 +590,9 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261231-v4242"></script>
-<script src="../supplylist/bad.js?v=20261231-v4242"></script>
-<script src="../supplylist/unknown.js?v=20261231-v4242"></script>
+<script src="../supplylist/good.js?v=20261231-v4243"></script>
+<script src="../supplylist/bad.js?v=20261231-v4243"></script>
+<script src="../supplylist/unknown.js?v=20261231-v4243"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -618,7 +644,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.2.42";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.2.43";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 31 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -895,6 +921,81 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   if(window.MutationObserver)
     new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:["hidden"]});
   sync();
+})();
+</script>
+<script>
+/* Supplier name suggestions from the website lists (Muaz 31 Dec 2026):
+   typing "Moo" hints "Moosa Abdul Kareem Supply"; tap fills the name.
+   Names + alt names, all sections; admin-added names merged in. */
+(function(){
+ var input=document.getElementById('name'),box=document.getElementById('name-suggest');
+ if(!input||!box)return;
+ var entries=[],seen={};
+ function add(name,alt,sec){
+  name=String(name||'').trim();if(!name)return;
+  var key=name.toLowerCase()+'|'+sec;if(seen[key])return;seen[key]=1;
+  var alts=Array.isArray(alt)?alt:(alt?[alt]:[]);
+  entries.push({name:name,alts:alts.map(String),sec:sec});
+ }
+ function load(){
+  (window.GOOD||[]).forEach(function(e){add(e[0],e[8],'good');});
+  (window.BAD||[]).forEach(function(e){add(e[0],e[8],'bad');});
+  (window.UNKNOWN||[]).forEach(function(e){add(e[0],e[8],'unknown');});
+ }
+ load();
+ fetch('https://jubail-supply-views.ahsanhabibmuaz.workers.dev/suppliers-extra')
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(d){if(d&&Array.isArray(d.suppliers))d.suppliers.forEach(function(x){
+    if(x&&x.name)add(x.name,x.altName||x.alt||'',String(x.section||x.type||'unknown').toLowerCase().indexOf('bad')===0?'bad':String(x.section||x.type||'').toLowerCase().indexOf('good')===0?'good':'unknown');
+  });}).catch(function(){});
+ function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+ function subseq(q,s){var i=0;for(var j=0;j<s.length&&i<q.length;j++)if(s[j]===q[i])i++;return i===q.length;}
+ function score(q,e){
+  var best=-1,matchedAlt='';
+  [e.name].concat(e.alts).forEach(function(cand,idx){
+   var c=norm(cand);if(!c)return;var sc=-1;
+   if(c.indexOf(q)===0)sc=100-c.length/100;
+   else if(c.split(' ').some(function(w){return w.indexOf(q)===0;}))sc=80-c.length/100;
+   else if(c.indexOf(q)>=0)sc=60-c.indexOf(q)/10;
+   else if(q.length>=3&&subseq(q.replace(/ /g,''),c.replace(/ /g,'')))sc=30;
+   if(sc>best){best=sc;matchedAlt=idx?cand:'';}
+  });
+  return {sc:best,alt:matchedAlt};
+ }
+ var items=[],active=-1;
+ function hide(){box.hidden=true;box.innerHTML='';items=[];active=-1;input.setAttribute('aria-expanded','false');}
+ function pick(e){input.value=e.name;hide();input.focus();}
+ function render(){
+  var q=norm(input.value);
+  if(q.length<2){hide();return;}
+  items=entries.map(function(e){var r=score(q,e);return {e:e,sc:r.sc,alt:r.alt};})
+   .filter(function(x){return x.sc>=0&&norm(x.e.name)!==q;})
+   .sort(function(a,b){return b.sc-a.sc||a.e.name.localeCompare(b.e.name);}).slice(0,6);
+  if(!items.length){hide();return;}
+  box.innerHTML='';active=-1;
+  items.forEach(function(x,i){
+   var li=document.createElement('li');li.setAttribute('role','option');li.id='name-suggest-'+i;
+   var nm=document.createElement('span');nm.className='ns-name';nm.textContent=x.e.name;li.appendChild(nm);
+   if(x.alt){var al=document.createElement('span');al.className='ns-alt';al.textContent=x.alt;li.appendChild(al);}
+   var sec=document.createElement('span');sec.className='ns-sec '+x.e.sec;sec.textContent=x.e.sec;li.appendChild(sec);
+   li.addEventListener('pointerdown',function(ev){ev.preventDefault();pick(x.e);});
+   box.appendChild(li);
+  });
+  box.hidden=false;input.setAttribute('aria-expanded','true');
+ }
+ input.addEventListener('input',render);
+ input.addEventListener('focus',render);
+ input.addEventListener('blur',function(){setTimeout(hide,150);});
+ input.addEventListener('keydown',function(ev){
+  if(box.hidden)return;
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+   ev.preventDefault();
+   active=ev.key==='ArrowDown'?Math.min(items.length-1,active+1):Math.max(0,active-1);
+   Array.prototype.forEach.call(box.children,function(li,i){li.classList.toggle('active',i===active);});
+   if(items[active])input.setAttribute('aria-activedescendant','name-suggest-'+active);
+  }else if(ev.key==='Enter'&&active>=0&&items[active]){ev.preventDefault();pick(items[active].e);}
+  else if(ev.key==='Escape'){hide();}
+ });
 })();
 </script>
 </body>
