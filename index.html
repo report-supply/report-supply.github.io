@@ -1824,19 +1824,19 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--scroll-accent) 78%,transparent);border:2px solid transparent;background-clip:padding-box}
 *::-webkit-scrollbar-corner{background:transparent}
 </style>
-<style>/* v5.0.0: clear header theme toggle + install app prompt */
-.head-actions{position:absolute;top:1rem;right:1rem;z-index:46;display:flex;align-items:center;gap:.45rem}
-.head-actions .nav-wrap{position:relative;top:auto;right:auto}
-@media(min-width:768px){.head-actions{top:1.25rem;right:1.25rem}}
-@media(max-width:479px){.head-actions{right:.75rem}}
-@media(max-width:400px){.head-actions{top:.65rem;right:.65rem}}
-.theme-head{position:relative;width:auto;display:inline-flex;align-items:center;gap:.38rem;height:2.6rem;padding:0 .72rem;border-radius:7px;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:0 2px 10px rgba(10,15,22,.10),inset 0 1px 0 rgba(255,255,255,.35);color:var(--accent-ink);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),transform .18s ease}
-.theme-head:active{transform:scale(.94)}
-.theme-head svg{width:1.05rem;height:1.05rem;flex:none}
-.theme-head #theme-icon-moon{position:static;margin:0}
-.theme-head #theme-icon-sun{position:absolute;left:.72rem}
-body.nav-open .theme-head{filter:blur(3px);opacity:.55;pointer-events:none}
-@media(max-width:380px){.theme-head{padding:0 .55rem;font-size:.76rem}.theme-head #theme-icon-sun{left:.55rem}}
+<style>/* v5.0.1: dark/light switch inside top navbar menu + install app prompt */
+.nav-menu .theme-switch-row{justify-content:flex-start}
+.nav-menu .theme-switch-row .theme-ic{position:relative;flex:none;width:27px;height:27px;padding:5px;box-sizing:border-box;border-radius:6px;background:var(--accent-bg);color:var(--accent-ink)}
+.nav-menu .theme-switch-row .theme-ic svg{position:absolute;inset:0;margin:auto;width:17px;height:17px;padding:0;background:transparent;transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.3,.64,1)}
+#theme-icon-sun{opacity:0;transform:rotate(-360deg) scale(.4)}
+html[data-theme="dark"] #theme-icon-moon{opacity:0;transform:rotate(360deg) scale(.4)}
+html[data-theme="dark"] #theme-icon-sun{opacity:1;transform:none}
+.theme-switch{margin-inline-start:auto;flex:none;position:relative;width:46px;height:26px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease)}
+.theme-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 4px rgba(10,15,22,.25);transition:transform .25s cubic-bezier(.34,1.3,.64,1),background-color var(--theme-dur) var(--theme-ease)}
+html[data-theme="dark"] .theme-switch{background:var(--accent);border-color:var(--accent)}
+html[data-theme="dark"] .theme-switch::after{transform:translateX(20px);background:#fff;border-color:transparent}
+html[dir="rtl"][data-theme="dark"] .theme-switch::after{transform:translateX(-20px)}
+@media (prefers-reduced-motion:reduce){.theme-switch,.theme-switch::after,.nav-menu .theme-switch-row .theme-ic svg{transition:none}}
 .install-card{display:none;align-items:center;gap:.7rem;margin:.55rem auto 0;max-width:640px;padding:.6rem .7rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:10px;box-shadow:var(--shadow);text-align:left}
 .install-card.show{display:flex}
 .install-card .install-ic{flex:none;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:#fff}
@@ -1846,7 +1846,7 @@ body.nav-open .theme-head{filter:blur(3px);opacity:.55;pointer-events:none}
 .install-card .install-tx span{display:block;font-size:.76rem;color:var(--muted);line-height:1.35}
 .install-card .install-go{flex:none;border:0;border-radius:8px;padding:.5rem .85rem;background:var(--accent);color:#fff;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .install-card .install-x{flex:none;border:0;background:transparent;color:var(--muted);font-size:1rem;line-height:1;padding:.35rem;cursor:pointer}
-@media print{.install-card,.head-actions{display:none!important}}
+@media print{.install-card{display:none!important}}
 </style>
 </head>
 <body data-tab="good">
@@ -1854,20 +1854,18 @@ body.nav-open .theme-head{filter:blur(3px);opacity:.55;pointer-events:none}
 
 <header class="brand">
     <span class="views views-top" aria-label="Total views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg><b class="views-num" id="views-num" aria-label="Total visits">…</b></span>
-  <div class="head-actions">
-    <button class="theme-btn theme-head" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span id="theme-label">Dark</span></button>
-    <div class="nav-wrap">
+  <div class="nav-wrap">
     <button class="nav-btn" id="nav-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="nav-l1" d="M4 6h16"/><path class="nav-l2" d="M4 12h16"/><path class="nav-l3" d="M4 18h16"/></svg>
     </button>
     <div class="nav-menu" id="nav-menu" role="menu" aria-label="Menu" hidden>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" class="theme-switch-row" id="theme-btn" aria-label="Switch to dark theme"><span class="theme-ic" aria-hidden="true"><svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span id="theme-label">Dark mode</span><span class="theme-switch" aria-hidden="true"></span></button>
       <button type="button" role="menuitem" id="nav-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span id="nav-pdf-label">Share as PDF</span><span class="nav-latest">latest</span></button>
       <button type="button" role="menuitem" id="nav-copy-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-good-label">Copy Good List</span><span class="nav-latest">latest</span></button>
       <button type="button" role="menuitem" id="nav-copy-bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="nav-copy-bad-label">Copy Bad List</span><span class="nav-latest">latest</span></button>
       <button type="button" role="menuitem" id="nav-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span id="nav-qr-label">Show QR Code</span><span class="nav-latest nav-scan">scan</span></button>
       <button type="button" role="menuitem" id="nav-install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span id="nav-install-label">Install app</span><span class="nav-latest nav-scan">app</span></button>
     </div>
-  </div>
   </div>
   <h1 dir="ltr"><a class="home-link" href="./" aria-label="Jubail Supply Info — main page"><span class="jubail">Jubail</span> Supply Info</a></h1>
   <p class="motto" id="motto">Together, we can help you find jobs.</p>
@@ -1978,7 +1976,7 @@ body.nav-open .theme-head{filter:blur(3px);opacity:.55;pointer-events:none}
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.0</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v5.0.1</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2088,10 +2086,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v5000"></script>
-<script src="supplylist/bad.js?v=20261231-v5000"></script>
-<script src="supplylist/unknown.js?v=20261231-v5000"></script>
-<script src="supplier-card.js?v=20261231-v5000"></script>
+<script src="supplylist/good.js?v=20261231-v5001"></script>
+<script src="supplylist/bad.js?v=20261231-v5001"></script>
+<script src="supplylist/unknown.js?v=20261231-v5001"></script>
+<script src="supplier-card.js?v=20261231-v5001"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2202,7 +2200,7 @@ var I18N = {
     rpDuplicateTitle:"Already submitted", rpDuplicateText:"You already sent this same report. Please wait 24 hours before sending it again.",
     rpRateText:"Too many reports from your connection. Please try again later.", rpLimitTitle:"Report limit reached", rpLimitText:"You can send 1 report per 2 minutes from here. Please try again later.",
     rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},
-    themeDark:"Switch to dark theme", themeLight:"Switch to light theme", darkLabel:"Dark", lightLabel:"Light", installApp:"Install app", installTitle:"Install Jubail Supply Info", installText:"Add it to your home screen for quick access, even offline.", installBtn:"Install", installIos:"Tap Share, then Add to Home Screen.", installDone:"App installed" },
+    themeDark:"Switch to dark theme", themeLight:"Switch to light theme", darkLabel:"Dark", lightLabel:"Light", darkMode:"Dark mode", installApp:"Install app", installTitle:"Install Jubail Supply Info", installText:"Add it to your home screen for quick access, even offline.", installBtn:"Install", installIos:"Tap Share, then Add to Home Screen.", installDone:"App installed" },
   bn: { name:"বাংলা", motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",
     total:"মোট সাপ্লাই:", updated:"আপডেট:", date:"৩১ ডিসে ২০২৬",
     good:"ভালো", bad:"খারাপ", search:"সাপ্লাই খুঁজুন…", searchAria:"সাপ্লাই খুঁজুন",
@@ -2239,7 +2237,7 @@ var I18N = {
     rpDuplicateTitle:"ইতিমধ্যে জমা হয়েছে", rpDuplicateText:"আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।",
     rpRateText:"আপনার সংযোগ থেকে অনেক বেশি রিপোর্ট এসেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।", rpLimitTitle:"রিপোর্টের সীমা শেষ", rpLimitText:"এখান থেকে প্রতি ২ মিনিটে ১টি রিপোর্ট পাঠাতে পারবেন। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
     rpReasons:{"Trusted Supply":"বিশ্বস্ত সাপ্লাই","Payment on-time":"সময়মতো পেমেন্ট","Good Reputation":"ভালো সুনাম","Payment issues":"পেমেন্ট সমস্যা","Salary Delay":"বেতন দেরি","Fake Job Offer":"ভুয়া চাকরির অফার"},
-    themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান", darkLabel:"ডার্ক", lightLabel:"লাইট", installApp:"অ্যাপ ইনস্টল করুন", installTitle:"Jubail Supply Info ইনস্টল করুন", installText:"দ্রুত অ্যাক্সেসের জন্য হোম স্ক্রিনে যোগ করুন, অফলাইনেও চলবে।", installBtn:"ইনস্টল", installIos:"Share চাপুন, তারপর Add to Home Screen।", installDone:"অ্যাপ ইনস্টল হয়েছে" },
+    themeDark:"ডার্ক থিমে যান", themeLight:"লাইট থিমে যান", darkLabel:"ডার্ক", lightLabel:"লাইট", darkMode:"ডার্ক মোড", installApp:"অ্যাপ ইনস্টল করুন", installTitle:"Jubail Supply Info ইনস্টল করুন", installText:"দ্রুত অ্যাক্সেসের জন্য হোম স্ক্রিনে যোগ করুন, অফলাইনেও চলবে।", installBtn:"ইনস্টল", installIos:"Share চাপুন, তারপর Add to Home Screen।", installDone:"অ্যাপ ইনস্টল হয়েছে" },
   hi: { name:"हिन्दी", motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",
     total:"कुल सप्लाई:", updated:"अपडेट:", date:"31 दिस 2026",
     good:"अच्छा", bad:"बुरा", search:"सप्लाई खोजें…", searchAria:"सप्लाई खोजें",
@@ -2276,7 +2274,7 @@ var I18N = {
     rpDuplicateTitle:"पहले ही जमा हो चुकी है", rpDuplicateText:"आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।",
     rpRateText:"आपके कनेक्शन से बहुत ज़्यादा रिपोर्ट आई हैं। कृपया बाद में फिर कोशिश करें।", rpLimitTitle:"रिपोर्ट सीमा पूरी हो गई", rpLimitText:"आप यहाँ से प्रति 2 मिनट 1 रिपोर्ट भेज सकते हैं। कृपया बाद में फिर कोशिश करें।",
     rpReasons:{"Trusted Supply":"भरोसेमंद सप्लाई","Payment on-time":"समय पर पेमेंट","Good Reputation":"अच्छी प्रतिष्ठा","Payment issues":"पेमेंट समस्या","Salary Delay":"वेतन में देरी","Fake Job Offer":"फर्जी नौकरी ऑफर"},
-    themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ", darkLabel:"डार्क", lightLabel:"लाइट", installApp:"ऐप इंस्टॉल करें", installTitle:"Jubail Supply Info इंस्टॉल करें", installText:"तेज़ एक्सेस के लिए होम स्क्रीन पर जोड़ें, ऑफ़लाइन भी चलेगा।", installBtn:"इंस्टॉल", installIos:"Share दबाएँ, फिर Add to Home Screen।", installDone:"ऐप इंस्टॉल हो गया" },
+    themeDark:"डार्क थीम पर जाएँ", themeLight:"लाइट थीम पर जाएँ", darkLabel:"डार্ক", lightLabel:"लाइट", darkMode:"डार्क मोड", installApp:"ऐप इंस्टॉल करें", installTitle:"Jubail Supply Info इंस्टॉल करें", installText:"तेज़ एक्सेस के लिए होम स्क्रीन पर जोड़ें, ऑफ़लाइन भी चलेगा।", installBtn:"इंस्टॉल", installIos:"Share दबाएँ, फिर Add to Home Screen।", installDone:"ऐप इंस्टॉल हो गया" },
   ur: { name:"اردو", motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",
     total:"کل سپلائی:", updated:"اپڈیٹ:", date:"۳۱ دسمبر ۲۰۲۶",
     good:"اچھا", bad:"برا", search:"سپلائی تلاش کریں…", searchAria:"سپلائی تلاش کریں",
@@ -2313,7 +2311,7 @@ var I18N = {
     rpDuplicateTitle:"پہلے ہی جمع ہو چکی ہے", rpDuplicateText:"آپ یہی رپورٹ پہلے بھیج چکے ہیں۔ دوبارہ بھیجنے سے پہلے ۲۴ گھنٹے انتظار کریں۔",
     rpRateText:"آپ کے کنکشن سے بہت زیادہ رپورٹس آئی ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔", rpLimitTitle:"رپورٹ کی حد ختم ہو گئی", rpLimitText:"آپ یہاں سے فی ۲ منٹ ۱ رپورٹ بھیج سکتے ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
     rpReasons:{"Trusted Supply":"قابلِ اعتماد سپلائی","Payment on-time":"وقت پر ادائیگی","Good Reputation":"اچھی شہرت","Payment issues":"ادائیگی کے مسائل","Salary Delay":"تنخواہ میں تاخیر","Fake Job Offer":"جعلی نوکری کی پیشکش"},
-    themeDark:"ڈارک تھیم پر جائیں", themeLight:"لائٹ تھیم پر جائیں", darkLabel:"ڈارک", lightLabel:"لائٹ", installApp:"ایپ انسٹال کریں", installTitle:"Jubail Supply Info انسٹال کریں", installText:"تیز رسائی کے لیے ہوم اسکرین پر شامل کریں، آف لائن بھی چلے گا۔", installBtn:"انسٹال", installIos:"Share دبائیں، پھر Add to Home Screen۔", installDone:"ایپ انسٹال ہو گئی" }
+    themeDark:"ڈارک تھیم پر جائیں", themeLight:"لائٹ تھیم پر جائیں", darkLabel:"ڈارک", lightLabel:"لائٹ", darkMode:"ڈارک موڈ", installApp:"ایپ انسٹال کریں", installTitle:"Jubail Supply Info انسٹال کریں", installText:"تیز رسائی کے لیے ہوم اسکرین پر شامل کریں، آف لائن بھی چلے گا۔", installBtn:"انسٹال", installIos:"Share دبائیں، پھر Add to Home Screen۔", installDone:"ایپ انسٹال ہو گئی" }
 };
 var currentLang = "en";
 try {
@@ -3656,12 +3654,13 @@ var themeMeta = document.querySelector('meta[name="color-scheme"]');
 function applyTheme(dark, manual){
   themeRoot.dataset.theme = dark ? "dark" : "light";
   if(manual){ try{ sessionStorage.setItem("theme-manual", dark ? "dark" : "light"); }catch(e){} }
-  themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+  themeBtn.setAttribute("aria-checked", dark ? "true" : "false");
   themeBtn.setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
-  var themeLabel=document.getElementById("theme-label"); if(themeLabel) themeLabel.textContent = dark ? t("lightLabel") : t("darkLabel");
+  var themeLabel=document.getElementById("theme-label"); if(themeLabel) themeLabel.textContent = t("darkMode");
   if(themeMeta) themeMeta.setAttribute("content", dark ? "dark" : "light");
   try{ localStorage.setItem("theme", dark ? "dark" : "light"); }catch(e){}
 }
+applyTheme(themeRoot.dataset.theme === "dark");
 themeBtn.addEventListener("click", function(){
   applyTheme(themeRoot.dataset.theme !== "dark", true);
 });
@@ -4666,7 +4665,7 @@ function applyLanguage(lang, save){
   document.getElementById("qr-close").setAttribute("aria-label", t("close"));
   var dark = document.documentElement.dataset.theme === "dark";
   document.getElementById("theme-btn").setAttribute("aria-label", dark ? t("themeLight") : t("themeDark"));
-  setText("theme-label", dark ? t("lightLabel") : t("darkLabel"));
+  setText("theme-label", t("darkMode"));
   setText("nav-install-label", t("installApp")); setText("install-title", t("installTitle"));
   setText("install-text", window.__installIos ? t("installIos") : t("installText")); setText("install-go", t("installBtn"));
   updateCounts(); updateYear(); updateViews();
