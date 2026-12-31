@@ -142,7 +142,7 @@ var GOOD = [
   ["Future Tech","","","","","https://whatsapp.com/channel/0029Vaw5WxaCsU9Tiu8KSs34","","","Sultan Tarif Al Khaldi Contracting Est.","2026-12-25T16:34:00+03:00","","p1q14"],
   ["Fusion Supply","","","","","https://whatsapp.com/channel/0029Vb0i4vs6LwHqANvFqQ0T","","","Fusion Contracting Company","2026-12-25T17:07:00+03:00","","V0r88"],
   ["Shohag Supply","","","","","https://whatsapp.com/channel/0029Vag8G5Z8PgsJ2uzcZg3D","","trusted",["Eastern Diamond Construction Co. LTD","EDC Supply"],"2026-12-25T17:27:00+03:00","","g6J47"],
-  ["Mainuddin Supply","","","","","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O","","","","2026-12-25T17:27:00+03:00","","A1W98"],
+  ["Mainuddin Supply","","","","Near Ladies Market","https://whatsapp.com/channel/0029Vb9OKtC77qVL44ikNb2O","","trusted","","2026-12-25T17:27:00+03:00","","A1W98"],
   ["DHI Altaitir Est","","","","","","","delay","","2026-12-25T17:34:00+03:00","","h4K18"],
   ["FAB Supply","","","","","","","delay","Faisal Abdullah Baker General Cont. Est","2026-12-25T18:14:00+03:00","","V9w33"],
   ["Al Tamer","","","","","https://whatsapp.com/channel/0029VbCATfy6xCSXhVkgG83w","","","","2026-12-25T19:46:00+03:00","","Z8k30"],
