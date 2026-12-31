@@ -725,4 +725,4 @@ v4.5.14 | 31-12-2026 12:35 | f4a0cf9 | ◆ Supply Card subtle pro touches
 v4.5.15 | 31-12-2026 13:09 | 04612ce | ◆ Supply Card simple design, bad/fraud colours
 v4.5.16 | 31-12-2026 13:28 | 1c5b746 | ◆ Add Azka Najd (ANGC) Good DELAY
 v4.5.17 | 31-12-2026 13:32 | 1e49258 | ◆ Mainuddin Supply TRUSTED, location
-v4.5.18 | 31-12-2026 13:54 | (pending) | ◆ Supply page UI, report button, channel QR
+v4.5.18 | 31-12-2026 13:54 | d7dab0c | ◆ Supply page UI, report button, channel QR
