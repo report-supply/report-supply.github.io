@@ -534,14 +534,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     background:var(--surface);border:1px solid var(--line);
     border-radius:10px;box-shadow:var(--shadow);
     color:var(--ink);text-align:center;overflow-wrap:break-word;
-    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.82rem;font-weight:400;line-height:1.45;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.82rem;font-weight:700;line-height:1.45;
     transition:background-color var(--theme-dur) var(--theme-ease),color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
   }
-  .know-card strong{display:block;font-weight:700;margin-bottom:.2rem}
-  .know-card a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-  html[lang="bn"] .know-card{font-family:"Kalpurush","Noto Sans Bengali",sans-serif;font-size:.8rem;font-weight:400;line-height:1.5}
-  html[lang="hi"] .know-card{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari",sans-serif;font-size:.8rem;font-weight:400;line-height:1.5}
-  html[lang="ur"] .know-card{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-size:.88rem;font-weight:400;line-height:1.7}
+  .know-card strong{font-weight:700}
+  .know-card a{color:var(--accent);font-weight:700;text-decoration:none}
+  html[lang="bn"] .know-card{font-family:"Kalpurush","Noto Sans Bengali",sans-serif;font-size:.8rem;font-weight:700;line-height:1.5}
+  html[lang="hi"] .know-card{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari",sans-serif;font-size:.8rem;font-weight:700;line-height:1.5}
+  html[lang="ur"] .know-card{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-size:.88rem;font-weight:700;line-height:1.7}
   /* "Want to add more suppliers?" button hidden on mobile only */
   @media(max-width:767px){.report-btn{display:none}}
   @media print{.know-card{display:none}}
@@ -1898,7 +1898,7 @@ try{
   </div>
 
 
-  <div class="know-card" id="know-good"><span id="know-good-text"><strong>If you know a bad supplier from this list, or any supplier NOT in this list, please <a href="https://wa.me/966570493263?text=Assalamu%20Alaikum%2C%20I%20found%20your%20number%20from%20Jubail%20Supply%20Info%20website.%20I%20want%20to%20share%20supplier%20information." target="_blank" rel="noopener">contact with me</a> or <a href="submit/">submit here</a> with the supplier's name.</strong>Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥</span></div>
+  <div class="know-card" id="know-good"><span id="know-good-text">If you know a bad supplier from this list, or any supplier NOT in this list, please <a href="https://wa.me/966570493263?text=Assalamu%20Alaikum%2C%20I%20found%20your%20number%20from%20Jubail%20Supply%20Info%20website.%20I%20want%20to%20share%20supplier%20information." target="_blank" rel="noopener">contact us</a> or <a href="submit/">submit here</a> with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥</span></div>
 
   <a class="report-btn" href="submit/">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
@@ -1933,7 +1933,7 @@ try{
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.43</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.2.44</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2033,9 +2033,9 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4243"></script>
-<script src="supplylist/bad.js?v=20261231-v4243"></script>
-<script src="supplylist/unknown.js?v=20261231-v4243"></script>
+<script src="supplylist/good.js?v=20261231-v4244"></script>
+<script src="supplylist/bad.js?v=20261231-v4244"></script>
+<script src="supplylist/unknown.js?v=20261231-v4244"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2115,7 +2115,7 @@ var I18N = {
     clearAria:"Clear search", sortAria:"Sort A to Z", listAria:"Supplier list",
     goodList:"Good suppliers:", badList:"Bad / fraud suppliers:", unknown:"Unknown", locked:"Locked", unknownList:"Unknown suppliers:", unknownInfo:"Unknown Supply Info", voteGood:"Good Supply", voteBad:"Bad Supply",
     shown:function(a,b){ return a + " of " + b + " shown"; },
-    reportBtn:"Want to add more suppliers? Click here.", knowGood:"If you know a good supplier from this list, or any supplier NOT in this list, please contact with me or submit here with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥", knowBad:"If you know a bad supplier from this list, or any supplier NOT in this list, please contact with me or submit here with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥", knowSubmit:"submit here", knowContact:"contact with me", join:"Join us",
+    reportBtn:"Want to add more suppliers? Click here.", knowGood:"If you know a good supplier from this list, or any supplier NOT in this list, please contact us or submit here with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥", knowBad:"If you know a bad supplier from this list, or any supplier NOT in this list, please contact us or submit here with the supplier's name. Your help can save workers from fraud. Please share only confirmed information. Thank you. ♥", knowSubmit:"submit here", knowContact:"contact us", join:"Join us",
     joinAria:"Join us on our WhatsApp channel", bnSubmit:"Submit", bnChannel:"Channel", dontCall:"(Don't Call)",
     madePrefix:"Made with", madeSuffix:"from Bangladesh", rights:"All Rights Reserved",
     privacy:"Privacy Policy", terms:"Terms of Use", notice:"Important Notice:",
@@ -2152,7 +2152,7 @@ var I18N = {
     clearAria:"খোঁজ মুছুন", sortAria:"A থেকে Z সাজান", listAria:"সাপ্লাই তালিকা",
     goodList:"ভালো সাপ্লাই:", badList:"খারাপ / প্রতারক সাপ্লাই:", unknown:"অজানা", locked:"লক করা", unknownList:"অজানা সাপ্লাই:", unknownInfo:"অজানা সাপ্লাই তথ্য", voteGood:"ভালো সাপ্লাই", voteBad:"খারাপ সাপ্লাই",
     shown:function(a,b){ return fmtNum(b) + "টির মধ্যে " + fmtNum(a) + "টি দেখানো হচ্ছে"; },
-    reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", knowGood:"আপনি যদি এই তালিকার কোনো ভালো সাপ্লাইয়ারকে চেনেন, অথবা এই তালিকায় নেই এমন কোনো সাপ্লাইয়ারকে চেনেন, তাহলে অনুগ্রহ করে আমার সাথে যোগাযোগ করুন অথবা সাপ্লাইয়ারের নামসহ এখানে জমা দিন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ। ♥", knowBad:"আপনি যদি এই তালিকার কোনো খারাপ সাপ্লাইয়ারকে চেনেন, অথবা এই তালিকায় নেই এমন কোনো সাপ্লাইয়ারকে চেনেন, তাহলে অনুগ্রহ করে আমার সাথে যোগাযোগ করুন অথবা সাপ্লাইয়ারের নামসহ এখানে জমা দিন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ। ♥", knowSubmit:"এখানে জমা দিন", knowContact:"আমার সাথে যোগাযোগ করুন", join:"যোগ দিন",
+    reportBtn:"আরও সাপ্লাই যোগ করতে চান? এখানে ক্লিক করুন।", knowGood:"আপনি যদি এই তালিকার কোনো ভালো সাপ্লাইয়ারকে চেনেন, অথবা এই তালিকায় নেই এমন কোনো সাপ্লাইয়ারকে চেনেন, তাহলে অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন অথবা সাপ্লাইয়ারের নামসহ এখানে জমা দিন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ। ♥", knowBad:"আপনি যদি এই তালিকার কোনো খারাপ সাপ্লাইয়ারকে চেনেন, অথবা এই তালিকায় নেই এমন কোনো সাপ্লাইয়ারকে চেনেন, তাহলে অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন অথবা সাপ্লাইয়ারের নামসহ এখানে জমা দিন। আপনার সাহায্য কর্মীদের প্রতারণা থেকে বাঁচাতে পারে। অনুগ্রহ করে শুধু নিশ্চিত তথ্য শেয়ার করুন। ধন্যবাদ। ♥", knowSubmit:"এখানে জমা দিন", knowContact:"আমাদের সাথে যোগাযোগ করুন", join:"যোগ দিন",
     joinAria:"আমাদের WhatsApp চ্যানেলে যোগ দিন", bnSubmit:"জমা দিন", bnChannel:"চ্যানেল", dontCall:"(কল করবেন না)",
     madePrefix:"বাংলাদেশ থেকে", madeSuffix:"দিয়ে তৈরি", rights:"সর্বস্বত্ব সংরক্ষিত",
     privacy:"গোপনীয়তা নীতি", terms:"ব্যবহারের শর্তাবলী", notice:"গুরুত্বপূর্ণ নোটিশ:",
@@ -2189,7 +2189,7 @@ var I18N = {
     clearAria:"खोज साफ़ करें", sortAria:"A से Z क्रम में लगाएँ", listAria:"सप्लाई सूची",
     goodList:"अच्छी सप्लाई:", badList:"बुरी / धोखेबाज़ सप्लाई:", unknown:"अज्ञात", locked:"लॉक", unknownList:"अज्ञात सप्लाई:", unknownInfo:"अज्ञात सप्लाई जानकारी", voteGood:"अच्छी सप्लाई", voteBad:"बुरी सप्लाई",
     shown:function(a,b){ return b + " में से " + a + " दिखाए जा रहे हैं"; },
-    reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", knowGood:"यदि आप इस सूची के किसी अच्छे सप्लायर को जानते हैं, या इस सूची में नहीं है ऐसा कोई सप्लायर जानते हैं, तो कृपया मुझसे संपर्क करें या सप्लायर के नाम के साथ यहाँ सबमिट करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद। ♥", knowBad:"यदि आप इस सूची के किसी बुरे सप्लायर को जानते हैं, या इस सूची में नहीं है ऐसा कोई सप्लायर जानते हैं, तो कृपया मुझसे संपर्क करें या सप्लायर के नाम के साथ यहाँ सबमिट करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद। ♥", knowSubmit:"यहाँ सबमिट करें", knowContact:"मुझसे संपर्क करें", join:"जुड़ें",
+    reportBtn:"और सप्लाई जोड़ना चाहते हैं? यहाँ क्लिक करें।", knowGood:"यदि आप इस सूची के किसी अच्छे सप्लायर को जानते हैं, या इस सूची में नहीं है ऐसा कोई सप्लायर जानते हैं, तो कृपया हमसे संपर्क करें या सप्लायर के नाम के साथ यहाँ सबमिट करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद। ♥", knowBad:"यदि आप इस सूची के किसी बुरे सप्लायर को जानते हैं, या इस सूची में नहीं है ऐसा कोई सप्लायर जानते हैं, तो कृपया हमसे संपर्क करें या सप्लायर के नाम के साथ यहाँ सबमिट करें। आपकी मदद मजदूरों को धोखाधड़ी से बचा सकती है। कृपया केवल पक्की जानकारी साझा करें। धन्यवाद। ♥", knowSubmit:"यहाँ सबमिट करें", knowContact:"हमसे संपर्क करें", join:"जुड़ें",
     joinAria:"हमारे WhatsApp चैनल से जुड़ें", bnSubmit:"जमा करें", bnChannel:"चैनल", dontCall:"(कॉल न करें)",
     madePrefix:"बांग्लादेश से", madeSuffix:"के साथ बनाया गया", rights:"सर्वाधिकार सुरक्षित",
     privacy:"गोपनीयता नीति", terms:"उपयोग की शर्तें", notice:"महत्वपूर्ण सूचना:",
@@ -2226,7 +2226,7 @@ var I18N = {
     clearAria:"تلاش صاف کریں", sortAria:"A سے Z ترتیب دیں", listAria:"سپلائی فہرست",
     goodList:"اچھی سپلائی:", badList:"بری / دھوکے باز سپلائی:", unknown:"نامعلوم", locked:"لاک", unknownList:"نامعلوم سپلائی:", unknownInfo:"نامعلوم سپلائی معلومات", voteGood:"اچھی سپلائی", voteBad:"بری سپلائی",
     shown:function(a,b){ return fmtNum(b) + " میں سے " + fmtNum(a) + " دکھائے جا رہے ہیں"; },
-    reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", knowGood:"اگر آپ اس فہرست کے کسی اچھے سپلائر کو جانتے ہیں، یا کسی ایسے سپلائر کو جو اس فہرست میں نہیں ہے، تو براہ کرم مجھ سے رابطہ کریں یا سپلائر کے نام کے ساتھ یہاں جمع کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔ ♥", knowBad:"اگر آپ اس فہرست کے کسی برے سپلائر کو جانتے ہیں، یا کسی ایسے سپلائر کو جو اس فہرست میں نہیں ہے، تو براہ کرم مجھ سے رابطہ کریں یا سپلائر کے نام کے ساتھ یہاں جمع کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔ ♥", knowSubmit:"یہاں جمع کریں", knowContact:"مجھ سے رابطہ کریں", join:"شامل ہوں",
+    reportBtn:"مزید سپلائی شامل کرنا چاہتے ہیں؟ یہاں کلک کریں۔", knowGood:"اگر آپ اس فہرست کے کسی اچھے سپلائر کو جانتے ہیں، یا کسی ایسے سپلائر کو جو اس فہرست میں نہیں ہے، تو براہ کرم ہم سے رابطہ کریں یا سپلائر کے نام کے ساتھ یہاں جمع کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔ ♥", knowBad:"اگر آپ اس فہرست کے کسی برے سپلائر کو جانتے ہیں، یا کسی ایسے سپلائر کو جو اس فہرست میں نہیں ہے، تو براہ کرم ہم سے رابطہ کریں یا سپلائر کے نام کے ساتھ یہاں جمع کریں۔ آپ کی مدد مزدوروں کو دھوکے سے بچا سکتی ہے۔ براہ کرم صرف تصدیق شدہ معلومات شیئر کریں۔ شکریہ۔ ♥", knowSubmit:"یہاں جمع کریں", knowContact:"ہم سے رابطہ کریں", join:"شامل ہوں",
     joinAria:"ہمارے WhatsApp چینل میں شامل ہوں", bnSubmit:"جمع کریں", bnChannel:"چینل", dontCall:"(کال نہ کریں)",
     madePrefix:"بنگلہ دیش سے", madeSuffix:"کے ساتھ بنایا گیا", rights:"جملہ حقوق محفوظ ہیں",
     privacy:"رازداری کی پالیسی", terms:"استعمال کی شرائط", notice:"اہم اطلاع:",
@@ -4467,16 +4467,8 @@ function syncKnowGood(){
   var el = document.getElementById("know-good-text");
   if (!el) return;
   var text = t(state.tab === "good" ? "knowBad" : "knowGood");
-  var m = text.match(/^[^.।۔]+[.।۔]\s*/);
   el.textContent = "";
-  if (m) {
-    var strong = document.createElement("strong");
-    appendKnowText(strong, m[0].trim());
-    el.appendChild(strong);
-    appendKnowText(el, text.slice(m[0].length));
-  } else {
-    appendKnowText(el, text);
-  }
+  appendKnowText(el, text);
 }
 function applyLanguage(lang, save){
   if (!I18N[lang]) lang = "en";
