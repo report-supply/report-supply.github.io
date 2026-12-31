@@ -1,8 +1,12 @@
-/* Supply Card image (Muaz, 31 Dec 2026). Professional 1:1 PNG:
-   website header + date, section/label + verification or fraud
-   mark, name, description, alt/client/location/contact/ (note excluded,
-   channel (Bad: restricted line), like/dislike status, plain QR
-   (no logo inside) and the full /supply/<SID> link + hint. Shared by home expanded rows and the
+/* Supply Card image (Muaz, 31 Dec 2026). Professional HD 1:1 PNG
+   (2160x2160, drawn at 2x): vibrant gradient, website header +
+   date, section/label + verification or fraud mark, name,
+   description, alt/client/location, like/dislike status. Note
+   excluded (website only). Contact/channel values are NEVER shown
+   on the card, even for Good — restricted line instead. Plain QR
+   (no logo inside) + text use only the main website link
+   https://report-supply.github.io/ (no per-supplier links).
+   Shared by home expanded rows and the
    single-supply share page. QR encoder: fixed version 4, EC
    level M, byte mode — supplier URLs are short ASCII, so one
    fixed size always fits and no library is needed. */
@@ -208,31 +212,45 @@ function drawIcon(x,kind,cx,cy,s,color){
 function buildCard(opts){
   return loadImg(opts.logoSrc).then(function(logo){
     var W=1080,H=1080,c=document.createElement("canvas");
-    c.width=W;c.height=H;
-    var x=c.getContext("2d");
+    c.width=W*2;c.height=H*2; /* HD 2160x2160 */
+    var x=c.getContext("2d");x.scale(2,2);
     var accent=opts.label==="fraud"?"#dc2626":opts.tab==="bad"?"#b45309":opts.tab==="unknown"?"#6b7280":opts.label==="trusted"?"#1d6fe0":"#0d7a43";
     var panelBg=opts.label==="trusted"?"#f2f7fe":opts.label==="fraud"?"#fdf3f3":opts.tab==="bad"?"#fdf9f2":opts.tab==="unknown"?"#f4f5f7":"#f2f8f4";
     var L=opts.labels||{};
-    x.fillStyle="#eef1f4";x.fillRect(0,0,W,H);
+    var gradStops=opts.label==="fraud"?["#7f1d1d","#dc2626","#f97316"]
+      :opts.tab==="bad"?["#78350f","#b45309","#f59e0b"]
+      :opts.tab==="unknown"?["#334155","#64748b","#8b7cf0"]
+      :opts.label==="trusted"?["#0b3d91","#1d6fe0","#00ad52"]
+      :["#064e2b","#0d7a43","#00b578"];
+    var bg=x.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,gradStops[0]);bg.addColorStop(.55,gradStops[1]);bg.addColorStop(1,gradStops[2]);
+    x.fillStyle=bg;x.fillRect(0,0,W,H);
+    x.save();x.globalAlpha=.14;x.fillStyle="#fff";
+    [[980,60,260],[90,1020,300],[1040,760,170]].forEach(function(cir){
+      x.beginPath();x.arc(cir[0],cir[1],cir[2],0,Math.PI*2);x.fill();});
+    x.restore();
     /* website header: logo, name, motto, date */
     if(logo){roundRect(x,48,40,92,92,24);x.fillStyle="#fff";x.fill();x.strokeStyle="#dde3ea";x.lineWidth=2;x.stroke();x.drawImage(logo,56,48,76,76);}
     x.textAlign="left";x.textBaseline="middle";
     x.font="800 52px Manrope,system-ui,sans-serif";
-    x.fillStyle="#0d7a43";x.fillText("Jubail",164,74);
+    x.fillStyle="#ffffff";x.fillText("Jubail",164,74);
     var jw=x.measureText("Jubail ").width;
-    x.fillStyle="#141a21";x.fillText("Supply Info",164+jw,74);
-    x.fillStyle="#5b6774";x.font="italic 600 29px Manrope,system-ui,sans-serif";
+    x.fillStyle="#d9ffe9";x.fillText("Supply Info",164+jw,74);
+    x.fillStyle="rgba(255,255,255,.88)";x.font="italic 600 29px Manrope,system-ui,sans-serif";
     x.fillText("Together, we can help you find jobs.",166,118);
     var dateText=opts.dateText||todayText();
     x.font="700 25px Manrope,system-ui,sans-serif";
     var dw=x.measureText(dateText).width+44;
-    roundRect(x,W-48-dw,58,dw,48,24);x.fillStyle="#fff";x.fill();
-    x.strokeStyle="#dde3ea";x.lineWidth=2;x.stroke();
-    x.fillStyle="#5b6774";x.textAlign="center";x.fillText(dateText,W-48-dw/2,83);
+    roundRect(x,W-48-dw,58,dw,48,24);x.fillStyle="rgba(255,255,255,.18)";x.fill();
+    x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=2;x.stroke();
+    x.fillStyle="#ffffff";x.textAlign="center";x.fillText(dateText,W-48-dw/2,83);
     /* expanded-row panel, same as website */
     var px=48,py=158,pw=W-96,ph=668;
     x.save();x.shadowColor="rgba(16,24,40,.14)";x.shadowBlur=28;x.shadowOffsetY=8;
-    roundRect(x,px,py,pw,ph,22);x.fillStyle=panelBg;x.fill();x.restore();
+    roundRect(x,px,py,pw,ph,22);
+    var pg=x.createLinearGradient(px,py,px,py+ph);
+    pg.addColorStop(0,"#ffffff");pg.addColorStop(1,panelBg);
+    x.fillStyle=pg;x.fill();x.restore();
     roundRect(x,px,py,pw,ph,22);x.strokeStyle=accent;x.globalAlpha=.45;x.lineWidth=2.5;x.stroke();x.globalAlpha=1;
     var ix=px+34,iw=pw-68,y=py+34;
     /* name row: seal/tick, name, info mark, label chip, #number */
@@ -274,6 +292,17 @@ function buildCard(opts){
       wrap(x,opts.desc,iw,1).forEach(function(l){x.fillText(l,ix,y+16);});
       y+=52;
     }
+    if(opts.tab==="bad"){
+      var statusText=opts.label==="fraud"
+        ?"Danger — salary risk. Avoid this supplier."
+        :"Caution — salary risk reported. Verify before joining.";
+      roundRect(x,ix,y+2,iw,56,14);
+      x.fillStyle=opts.label==="fraud"?"#dc2626":"#b45309";x.fill();
+      drawIcon(x,"ban",ix+40,y+30,36,"#ffffff");
+      x.fillStyle="#ffffff";x.font="800 30px Manrope,system-ui,sans-serif";x.textAlign="left";
+      x.fillText(statusText,ix+78,y+31);
+      y+=70;
+    }
     /* Like / Dislike bar, website style */
     var like=opts.like==null?"–":opts.like,dislike=opts.dislike==null?"–":opts.dislike;
     y+=8;
@@ -292,16 +321,11 @@ function buildCard(opts){
     /* info boxes, website detail-chip style. No Note. */
     var rows=[];
     var alts=Array.isArray(opts.alt)?opts.alt:(opts.alt?[opts.alt]:[]);
-    alts.filter(Boolean).forEach(function(a){rows.push({icon:"tag",k:L.alt||"Alt Name:",v:a});});
+    alts.filter(Boolean).slice(0,1).forEach /* only one Alt Name on card */(function(a){rows.push({icon:"tag",k:L.alt||"Alt Name:",v:a});});
     if(opts.client)rows.push({icon:"building",k:L.client||"Project / Client:",v:opts.client+" (payment delaying)",client:true});
-    if(opts.tab==="bad"){
-      if(opts.location)rows.push({icon:"pin",k:L.location||"Location:",v:opts.location});
-      rows.push({icon:"ban",k:"",v:"Contact info & Channel Links are restricted.",restricted:true});
-    }else{
-      rows.push({icon:"phone",k:L.contact||"Contact info:",v:opts.contact||"",ph:!opts.contact});
-      rows.push({icon:"pin",k:L.location||"Location:",v:opts.location||"",ph:!opts.location});
-      rows.push({icon:"link",k:L.channel||"Channel Link:",v:opts.channel||"",ph:!opts.channel,link:!!opts.channel});
-    }
+    rows.push({icon:"pin",k:L.location||"Location:",v:opts.location||"",ph:!opts.location});
+    /* Contact/channel values never shown on card image, even Good */
+    rows.push({icon:"ban",k:"",v:L.restricted||"Contact info & Channel Links are restricted.",restricted:true});
     var avail=(py+ph-30)-y;
     var bh=Math.min(124,Math.floor((avail-(rows.length-1)*14)/rows.length));
     rows.forEach(function(r){
@@ -323,25 +347,28 @@ function buildCard(opts){
       vlines.forEach(function(l){x.fillText(l,tx,ly+1);ly+=38;});
       y+=bh+14;
     });
-    /* footer: plain QR + scan + full link + hint */
-    var fy=856,qrSize=168,mod=qrMatrix(opts.url),n=mod.length,quiet=2;
-    var cell=qrSize/(n+quiet*2),qx=48,qy=fy;
-    roundRect(x,qx-8,qy-8,qrSize+16,qrSize+16,18);
+    /* footer compact: smaller plain QR + main website link only */
+    var siteUrl="https://report-supply.github.io/";
+    var fy=844,qrSize=118,mod=qrMatrix(siteUrl),n=mod.length,quiet=2;
+    roundRect(x,48,fy-14,W-96,196,22);
+    x.save();x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=24;x.shadowOffsetY=6;
+    x.fillStyle="rgba(255,255,255,.96)";x.fill();x.restore();
+    var cell=qrSize/(n+quiet*2),qx=78,qy=fy+24;
+    roundRect(x,qx-7,qy-7,qrSize+14,qrSize+14,14);
     x.fillStyle="#fff";x.fill();x.strokeStyle="#dde3ea";x.lineWidth=2;x.stroke();
     x.fillStyle="#111";
     for(var r2=0;r2<n;r2++)for(var col=0;col<n;col++)
       if(mod[r2][col])x.fillRect(qx+(col+quiet)*cell,qy+(r2+quiet)*cell,cell+0.6,cell+0.6);
-    var tx2=qx+qrSize+42;
+    var tx2=qx+qrSize+44;
     x.textAlign="left";x.fillStyle="#141a21";x.font="800 34px Manrope,system-ui,sans-serif";
-    x.fillText(opts.scanText||"Scan to view supplier",tx2,fy+24);
-    x.fillStyle="#0d7a43";x.font="700 30px Manrope,system-ui,sans-serif";
-    var ly2=fy+72;
-    wrap(x,opts.url,W-48-tx2,2).forEach(function(l){x.fillText(l,tx2,ly2);ly2+=40;});
+    x.fillText(opts.scanText||"Scan to visit website",tx2,fy+34);
+    x.fillStyle="#0d7a43";x.font="800 33px Manrope,system-ui,sans-serif";
+    x.fillText(siteUrl,tx2,fy+84);
     var hint=opts.hintText||(opts.tab==="bad"
       ?"If you know another bad supplier, please contact us."
       :"If you know another good supplier, please contact us.");
-    x.fillStyle="#5b6774";x.font="italic 600 29px Manrope,system-ui,sans-serif";
-    wrap(x,hint,W-48-tx2,2).forEach(function(l){x.fillText(l,tx2,ly2+6);ly2+=38;});
+    x.fillStyle="#5b6774";x.font="italic 600 28px Manrope,system-ui,sans-serif";
+    wrap(x,hint,W-84-tx2,2).forEach(function(l,i){x.fillText(l,tx2,fy+128+i*36);});
     return new Promise(function(res){c.toBlob(res,"image/png");});
   });
 }

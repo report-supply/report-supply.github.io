@@ -1948,7 +1948,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <footer class="wrap">
   <p class="footer-made"><span id="footer-made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="footer-made-suffix">from Bangladesh</span></p>
   <p class="footer-copyright">© <span id="year">2026</span> <span id="footer-rights">All Rights Reserved</span></p>
-  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.5.10</a></p>
+  <p><button type="button" class="privacy-link" id="privacy-open">Privacy Policy</button><span class="privacy-dot" aria-hidden="true"> • </span><button type="button" class="privacy-link" id="terms-open">Terms of Use</button><span class="privacy-dot" aria-hidden="true"> • </span><a class="privacy-version" id="privacy-version" href="changelog.txt">v4.5.11</a></p>
 </footer>
 
 <a class="join-btn" id="join-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener" aria-label="Join us on our WhatsApp channel" aria-hidden="true" tabindex="-1">
@@ -2058,10 +2058,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20261231-v4510"></script>
-<script src="supplylist/bad.js?v=20261231-v4510"></script>
-<script src="supplylist/unknown.js?v=20261231-v4510"></script>
-<script src="supplier-card.js?v=20261231-v4510"></script>
+<script src="supplylist/good.js?v=20261231-v4511"></script>
+<script src="supplylist/bad.js?v=20261231-v4511"></script>
+<script src="supplylist/unknown.js?v=20261231-v4511"></script>
+<script src="supplier-card.js?v=20261231-v4511"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2160,7 +2160,7 @@ var I18N = {
     emptyOther:function(tab){ return "It does appear in the " + tab + " list — check there before you decide."; },
     emptyNone:"It is not in either list. That does not prove it is safe — verify it yourself first.",
     checkList:function(tab){ return "Check the " + tab + " list"; },
-    foundOther:function(n,tab){ return "Found in the " + tab + " list (" + n + ") — tap to check"; }, didYouMean:"Did you mean", recent:"Recent", clearRecent:"Clear recent searches", shareSupplier:"Share supply", qrCard:"Supply Card", cardHintGood:"If you know another good supplier, please contact us.", cardHintBad:"If you know another bad supplier, please contact us.", scanSupplier:"Scan to view supplier", linkCopied:"Link copied", shareText:function(name,tab){ return name + " — " + tab + " list, Jubail Supply Info"; },
+    foundOther:function(n,tab){ return "Found in the " + tab + " list (" + n + ") — tap to check"; }, didYouMean:"Did you mean", recent:"Recent", clearRecent:"Clear recent searches", shareSupplier:"Share supply", qrCard:"Supply Card", cardHintGood:"If you know another good supplier, please contact us.", cardHintBad:"If you know another bad supplier, please contact us.", scanSupplier:"Scan to visit website", linkCopied:"Link copied", shareText:function(name,tab){ return name + " — " + tab + " list, Jubail Supply Info"; },
     language:"Language", viewsAria:"Total views", menu:"Menu", sharePdf:"Share as PDF", copyGood:"Copy Good List", copyBad:"Copy Bad List", showQr:"Show QR Code", latestLabel:"latest", copiedGood:"Good list copied", copiedBad:"Bad list copied", copyFailed:"Copy failed", madeBy:"Made by", close:"Close",
     rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",
     rpName:"Supplier name", rpLocation:"Location", rpChannel:"Channel link", rpOptionalShort:"(optional)", rpLocationPh:"Map link / Road address", rpMessage:"Information / issue details",
@@ -2197,7 +2197,7 @@ var I18N = {
     emptyOther:function(tab){ return "এটি " + tab + " তালিকায় আছে — সিদ্ধান্ত নেওয়ার আগে সেখানে দেখুন।"; },
     emptyNone:"এটি কোনো তালিকাতেই নেই। তার মানে এটি নিরাপদ, এমন নয় — নিজে যাচাই করুন।",
     checkList:function(tab){ return tab + " তালিকা দেখুন"; },
-    foundOther:function(n,tab){ return tab + " তালিকায় পাওয়া গেছে (" + n + ") — দেখতে ট্যাপ করুন"; }, didYouMean:"আপনি কি বোঝাতে চেয়েছেন", recent:"সাম্প্রতিক", clearRecent:"সাম্প্রতিক অনুসন্ধান মুছুন", shareSupplier:"সাপ্লাই শেয়ার করুন", qrCard:"সাপ্লাই কার্ড", cardHintGood:"আপনি যদি আরেকটি ভালো সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।", cardHintBad:"আপনি যদি আরেকটি খারাপ সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।", scanSupplier:"সাপ্লাই দেখতে স্ক্যান করুন", linkCopied:"লিংক কপি হয়েছে", shareText:function(name,tab){ return name + " — " + tab + " তালিকা, Jubail Supply Info"; },
+    foundOther:function(n,tab){ return tab + " তালিকায় পাওয়া গেছে (" + n + ") — দেখতে ট্যাপ করুন"; }, didYouMean:"আপনি কি বোঝাতে চেয়েছেন", recent:"সাম্প্রতিক", clearRecent:"সাম্প্রতিক অনুসন্ধান মুছুন", shareSupplier:"সাপ্লাই শেয়ার করুন", qrCard:"সাপ্লাই কার্ড", cardHintGood:"আপনি যদি আরেকটি ভালো সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।", cardHintBad:"আপনি যদি আরেকটি খারাপ সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।", scanSupplier:"ওয়েবসাইট দেখতে স্ক্যান করুন", linkCopied:"লিংক কপি হয়েছে", shareText:function(name,tab){ return name + " — " + tab + " তালিকা, Jubail Supply Info"; },
     language:"ভাষা", viewsAria:"মোট ভিউ", menu:"মেনু", sharePdf:"PDF হিসেবে শেয়ার করুন", copyGood:"ভালো তালিকা কপি করুন", copyBad:"খারাপ তালিকা কপি করুন", showQr:"QR কোড দেখুন", latestLabel:"সর্বশেষ", copiedGood:"ভালো তালিকা কপি হয়েছে", copiedBad:"খারাপ তালিকা কপি হয়েছে", copyFailed:"কপি হয়নি", madeBy:"তৈরি করেছেন", close:"বন্ধ করুন",
     rpType:"সাপ্লাইয়ের ধরন", rpBadFraud:"খারাপ / প্রতারক", rpReason:"কারণ", rpOptional:"(ঐচ্ছিক, যেকোনো বেছে নিন)",
     rpName:"সাপ্লাইয়ের নাম", rpLocation:"লোকেশন", rpChannel:"চ্যানেল লিংক", rpOptionalShort:"(ঐচ্ছিক)", rpLocationPh:"ম্যাপ লিংক / রাস্তার ঠিকানা", rpMessage:"তথ্য / সমস্যার বিবরণ",
@@ -2234,7 +2234,7 @@ var I18N = {
     emptyOther:function(tab){ return "यह " + tab + " सूची में है — फ़ैसला करने से पहले वहाँ देखें।"; },
     emptyNone:"यह किसी भी सूची में नहीं है। इसका मतलब यह सुरक्षित है, ऐसा नहीं — पहले खुद जाँचें।",
     checkList:function(tab){ return tab + " सूची देखें"; },
-    foundOther:function(n,tab){ return tab + " सूची में मिला (" + n + ") — देखने के लिए टैप करें"; }, didYouMean:"क्या आपका मतलब था", recent:"हाल की खोजें", clearRecent:"हाल की खोजें हटाएँ", shareSupplier:"सप्लाई साझा करें", qrCard:"सप्लाई कार्ड", cardHintGood:"यदि आप किसी और अच्छे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।", cardHintBad:"यदि आप किसी और बुरे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।", scanSupplier:"सप्लाई देखने के लिए स्कैन करें", linkCopied:"लिंक कॉपी हो गया", shareText:function(name,tab){ return name + " — " + tab + " सूची, Jubail Supply Info"; },
+    foundOther:function(n,tab){ return tab + " सूची में मिला (" + n + ") — देखने के लिए टैप करें"; }, didYouMean:"क्या आपका मतलब था", recent:"हाल की खोजें", clearRecent:"हाल की खोजें हटाएँ", shareSupplier:"सप्लाई साझा करें", qrCard:"सप्लाई कार्ड", cardHintGood:"यदि आप किसी और अच्छे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।", cardHintBad:"यदि आप किसी और बुरे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।", scanSupplier:"वेबसाइट देखने के लिए स्कैन करें", linkCopied:"लिंक कॉपी हो गया", shareText:function(name,tab){ return name + " — " + tab + " सूची, Jubail Supply Info"; },
     language:"भाषा", viewsAria:"कुल व्यू", menu:"मेन्यू", sharePdf:"PDF के रूप में शेयर करें", copyGood:"अच्छी सूची कॉपी करें", copyBad:"बुरी सूची कॉपी करें", showQr:"QR कोड दिखाएँ", latestLabel:"नवीनतम", copiedGood:"अच्छी सूची कॉपी हो गई", copiedBad:"बुरी सूची कॉपी हो गई", copyFailed:"कॉपी नहीं हुआ", madeBy:"बनाया है", close:"बंद करें",
     rpType:"सप्लाई का प्रकार", rpBadFraud:"बुरा / धोखेबाज़", rpReason:"कारण", rpOptional:"(वैकल्पिक, कोई भी चुनें)",
     rpName:"सप्लाई का नाम", rpLocation:"लोकेशन", rpChannel:"चैनल लिंक", rpOptionalShort:"(वैकल्पिक)", rpLocationPh:"मैप लिंक / सड़क का पता", rpMessage:"जानकारी / समस्या का विवरण",
@@ -2271,7 +2271,7 @@ var I18N = {
     emptyOther:function(tab){ return "یہ " + tab + " فہرست میں ہے — فیصلہ کرنے سے پہلے وہاں دیکھیں۔"; },
     emptyNone:"یہ کسی فہرست میں نہیں ہے۔ اس کا مطلب یہ نہیں کہ یہ محفوظ ہے — پہلے خود جانچیں۔",
     checkList:function(tab){ return tab + " فہرست دیکھیں"; },
-    foundOther:function(n,tab){ return tab + " فہرست میں ملا (" + n + ") — دیکھنے کے لیے ٹیپ کریں"; }, didYouMean:"کیا آپ کا مطلب تھا", recent:"حالیہ تلاشیں", clearRecent:"حالیہ تلاشیں حذف کریں", shareSupplier:"سپلائی شیئر کریں", qrCard:"سپلائی کارڈ", cardHintGood:"اگر آپ کسی اور اچھے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔", cardHintBad:"اگر آپ کسی اور برے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔", scanSupplier:"سپلائی دیکھنے کے لیے اسکین کریں", linkCopied:"لنک کاپی ہو گیا", shareText:function(name,tab){ return name + " — " + tab + " فہرست، Jubail Supply Info"; },
+    foundOther:function(n,tab){ return tab + " فہرست میں ملا (" + n + ") — دیکھنے کے لیے ٹیپ کریں"; }, didYouMean:"کیا آپ کا مطلب تھا", recent:"حالیہ تلاشیں", clearRecent:"حالیہ تلاشیں حذف کریں", shareSupplier:"سپلائی شیئر کریں", qrCard:"سپلائی کارڈ", cardHintGood:"اگر آپ کسی اور اچھے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔", cardHintBad:"اگر آپ کسی اور برے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔", scanSupplier:"ویب سائٹ دیکھنے کے لیے اسکین کریں", linkCopied:"لنک کاپی ہو گیا", shareText:function(name,tab){ return name + " — " + tab + " فہرست، Jubail Supply Info"; },
     language:"زبان", viewsAria:"کل ویوز", menu:"مینیو", sharePdf:"PDF کے طور پر شیئر کریں", copyGood:"اچھی فہرست کاپی کریں", copyBad:"بری فہرست کاپی کریں", showQr:"QR کوڈ دکھائیں", latestLabel:"تازہ ترین", copiedGood:"اچھی فہرست کاپی ہو گئی", copiedBad:"بری فہرست کاپی ہو گئی", copyFailed:"کاپی نہیں ہوئی", madeBy:"بنایا ہے", close:"بند کریں",
     rpType:"سپلائی کی قسم", rpBadFraud:"برا / دھوکے باز", rpReason:"وجہ", rpOptional:"(اختیاری، کوئی بھی منتخب کریں)",
     rpName:"سپلائی کا نام", rpLocation:"لوکیشن", rpChannel:"چینل لنک", rpOptionalShort:"(اختیاری)", rpLocationPh:"میپ لنک / سڑک کا پتہ", rpMessage:"معلومات / مسئلے کی تفصیل",
@@ -3549,15 +3549,14 @@ listEl.addEventListener("click", function(e){
         name: qItem[0], tab: qTab, label: qLabel,
         desc: qItem[1] || "", alt: qItem[8] || "", client: qItem[12] || "", hasNote: !!qItem[10], number: qrBtn.getAttribute("data-qr-num") || "",
         location: /^https?:\/\//.test(qItem[4]||"") ? t("viewMaps") : (qItem[4] || ""),
-        contact: qTab === "bad" ? "" : (qItem[2] || ""),
-        channel: qTab === "bad" ? "" : (qItem[5] || ""),
+        
         like: qVotes ? (qVotes.like|0) : null, dislike: qVotes ? (qVotes.dislike|0) : null,
         likeText: qTab === "unknown" ? t("voteGood") : t("like"),
         dislikeText: qTab === "unknown" ? t("voteBad") : t("dislike"),
         hintText: t(qTab === "bad" ? "cardHintBad" : "cardHintGood"),
         labels: { alt: t("altName"), client: t("projectClient") + ":", notAdded: t("notAdded"),
-                  location: t("location"), contact: t("contact"), channel: t("channel") },
-        url: window.location.origin + window.location.pathname.replace(/index\.html$/,"") + "supply/" + encodeURIComponent(qId),
+                  location: t("location"), restricted: t("restricted") },
+        url: "https://report-supply.github.io/",
         logoSrc: "icon.svg?v=20261231-logo",
         scanText: t("scanSupplier"),
         sectionText: tabName(qTab),

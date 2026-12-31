@@ -718,3 +718,4 @@ v4.5.7   | 31-12-2026 11:54 | b27b654 | ◆ Supplier QR card image share
 v4.5.8   | 31-12-2026 11:56 | d764ee5 | ◆ Swipe fix, hold drag, arrow keys
 v4.5.9   | 31-12-2026 12:07 | fc6a155 | ◆ Supply Card 1:1 redesign
 v4.5.10 | 31-12-2026 12:20 | bb89ce1 | ◆ Supply Card expanded style, no note
+v4.5.11 | 31-12-2026 12:29 | (pending) | ◆ Supply Card HD gradient, main link
