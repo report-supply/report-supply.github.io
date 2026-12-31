@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v450-20261231';
+var CACHE = 'jubail-supply-v451-20261231';
 var CORE = [
   './',
   './index.html',
@@ -19,14 +19,14 @@ var CORE = [
   './privacy/index.html',
   './terms/',
   './terms/index.html',
-  './supplylist/good.js?v=20261231-v5014',
-  './supplylist/bad.js?v=20261231-v5014',
-  './supplylist/unknown.js?v=20261231-v5014',
+  './supplylist/good.js?v=20261231-v5015',
+  './supplylist/bad.js?v=20261231-v5015',
+  './supplylist/unknown.js?v=20261231-v5015',
   './changelog.txt',
   './manifest.webmanifest',
   './icon.svg?v=20261231-logo',
   './supply-web-qr.svg?v=20261231-logo',
-  './supplier-card.js?v=20261231-v5014'
+  './supplier-card.js?v=20261231-v5015'
 ];
 var FONT_HOSTS = ['fonts.googleapis.com','fonts.gstatic.com','fonts.maateen.me','cdn.jsdelivr.net','fonts.cdnfonts.com'];
 
@@ -137,4 +137,62 @@ self.addEventListener('fetch', function (e) {
        are opaque no-cors responses; the browser HTTP cache handles them. */
     e.respondWith(staleWhileRevalidate(req));
   }
+});
+
+/* v5.0.15 new-supply alerts (Muaz 31 Dec 2026): Periodic Background Sync
+   where Chrome allows it + notification click opens the site. No server
+   push: true push needs a VAPID backend, not faked here. */
+var ALERT_CACHE = 'jubail-alerts-state';
+function parseList(text){
+  var m = text.match(/=\s*(\[[\s\S]*\])\s*;?\s*$/);
+  if(!m) return [];
+  try { return JSON.parse(m[1]); } catch(e){ return []; }
+}
+function alertState(){
+  return caches.open(ALERT_CACHE).then(function(c){ return c.match('./alerts-state.json'); })
+    .then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; });
+}
+function saveAlertState(names){
+  return caches.open(ALERT_CACHE).then(function(c){
+    return c.put('./alerts-state.json', new Response(JSON.stringify(names), {headers:{'Content-Type':'application/json'}}));
+  }).catch(function(){});
+}
+function checkNewSupplies(){
+  return Promise.all(['good','bad'].map(function(sec){
+    return fetch('./supplylist/' + sec + '.js', {cache:'no-cache'}).then(function(r){ return r.text(); })
+      .then(function(t){ return parseList(t).map(function(e){ return {name:e[0], section:sec, sid:e[11]||''}; }); })
+      .catch(function(){ return []; });
+  })).then(function(parts){
+    var all = parts[0].concat(parts[1]);
+    return alertState().then(function(seen){
+      var names = all.map(function(x){ return x.section + ':' + x.name; });
+      if(!seen){ return saveAlertState(names); }
+      var fresh = all.filter(function(x){ return seen.indexOf(x.section + ':' + x.name) === -1; });
+      return saveAlertState(names).then(function(){
+        return Promise.all(fresh.slice(0,5).map(function(x){
+          return self.registration.showNotification('New supply added', {
+            body: x.name + ' — ' + (x.section === 'good' ? 'Good' : 'Bad') + ' list. Tap to check.',
+            icon: './icon.svg?v=20261231-logo', badge: './icon.svg?v=20261231-logo',
+            tag: 'supply-' + (x.sid || x.name),
+            data: { url: x.sid ? './supply/' + x.sid : './' }
+          });
+        }));
+      });
+    });
+  });
+}
+self.addEventListener('periodicsync', function(e){
+  if(e.tag === 'jubail-new-supply') e.waitUntil(checkNewSupplies());
+});
+self.addEventListener('message', function(e){
+  if(e.data && e.data.type === 'jubail-check-supplies') checkNewSupplies();
+  if(e.data && e.data.type === 'jubail-alert-baseline' && Array.isArray(e.data.names)) saveAlertState(e.data.names);
+});
+self.addEventListener('notificationclick', function(e){
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(clients.matchAll({type:'window', includeUncontrolled:true}).then(function(list){
+    for(var i=0;i<list.length;i++){ if('focus' in list[i]){ list[i].navigate(url); return list[i].focus(); } }
+    return clients.openWindow(url);
+  }));
 });
