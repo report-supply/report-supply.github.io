@@ -162,5 +162,6 @@ var GOOD = [
   ["Globe Projects Support Contracting Est.", "", "", "", "", "", "", "trusted", "", "2026-12-31T09:21:00+03:00", "They are a very good and reliable supplier, with timely payments and professional, respectful behaviour.", "tmT0z"],
   ["Azka Najd General Contracting", "", "", "", "", "", "", "delay", "ANGC", "2026-12-31T13:28:10+03:00", "", "H5IRp"],
   ["Zahil Supply", "", "", "", "Near Amplitude Supply", "", "", "trusted", "", "2026-12-31T17:35:02+03:00", "", "jNHZ0"],
-  ["Apex Requirements", "", "", "", "Behind Enjaj Bank Building, Riyadh Parking", "", "", "", "", "2026-12-31T19:20:42+03:00", "", "2cyPJ"]
+  ["Apex Requirements", "", "", "", "Behind Enjaj Bank Building, Riyadh Parking", "", "", "", "", "2026-12-31T19:20:42+03:00", "", "2cyPJ"],
+  ["EHC General Contracting", "", "", "", "", "", "", "", "", "2026-12-31T20:35:05+03:00", "", "1R2Yy"]
 ];

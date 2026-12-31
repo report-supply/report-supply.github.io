@@ -742,3 +742,4 @@ v5.0.9  | 31-12-2026 18:50 | 9af4014 | ◆ Installing animation card, guide remo
 v5.0.10 | 31-12-2026 18:57 | 151f47e | ◆ App installed hint simpler
 v5.0.11 | 31-12-2026 19:21 | 22f3210 | ◆ Add Apex Requirements Good
 v5.0.12 | 31-12-2026 19:36 | 075f49b | ◆ Label info centre, search stays
+v5.0.13 | 31-12-2026 20:35 | (pending) | ◆ Add EHC General Contracting Good
