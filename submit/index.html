@@ -116,12 +116,16 @@ body.bad .submit{background:var(--bad)}
 .submit:hover{filter:brightness(1.07)}
 .submit:disabled{opacity:.65;cursor:wait;transform:none}
 .name-wrap{position:relative}
-.name-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);max-height:264px;overflow:auto}
-.name-suggest li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;cursor:pointer;font-size:.9rem;color:var(--ink)}
-.name-suggest li.active,.name-suggest li:hover{background:var(--bg)}
-.name-suggest .ns-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
-.name-suggest .ns-alt{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.name-suggest .ns-sec{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.name-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);max-height:min(320px,45vh);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.name-suggest.above{top:auto;bottom:calc(100% + 6px)}
+.name-suggest li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:.92rem;color:var(--ink);min-height:44px}
+.name-suggest li+li{margin-top:2px}
+.name-suggest li.active,.name-suggest li:hover{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.name-suggest .ns-main{flex:1;min-width:0}
+.name-suggest .ns-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.name-suggest .ns-name mark,.name-suggest .ns-alt mark{background:transparent;color:var(--accent);font-weight:900}
+.name-suggest .ns-alt{display:block;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.name-suggest .ns-sec{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
 .name-suggest .ns-sec.good{background:var(--good-bg);color:var(--good)}
 .name-suggest .ns-sec.bad{background:var(--bad-bg);color:var(--bad)}
 .name-suggest .ns-sec.unknown{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
@@ -590,9 +594,9 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261231-v4244"></script>
-<script src="../supplylist/bad.js?v=20261231-v4244"></script>
-<script src="../supplylist/unknown.js?v=20261231-v4244"></script>
+<script src="../supplylist/good.js?v=20261231-v4245"></script>
+<script src="../supplylist/bad.js?v=20261231-v4245"></script>
+<script src="../supplylist/unknown.js?v=20261231-v4245"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -644,7 +648,7 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.2.44";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v4.2.45";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
  var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 31 Dec 2026",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
@@ -935,7 +939,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   name=String(name||'').trim();if(!name)return;
   var key=name.toLowerCase()+'|'+sec;if(seen[key])return;seen[key]=1;
   var alts=Array.isArray(alt)?alt:(alt?[alt]:[]);
-  entries.push({name:name,alts:alts.map(String),sec:sec});
+  var al=alts.map(String);entries.push({name:name,alts:al,sec:sec,norms:[name].concat(al).map(norm)});
  }
  function load(){
   (window.GOOD||[]).forEach(function(e){add(e[0],e[8],'good');});
@@ -953,7 +957,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
  function score(q,e){
   var best=-1,matchedAlt='';
   [e.name].concat(e.alts).forEach(function(cand,idx){
-   var c=norm(cand);if(!c)return;var sc=-1;
+   var c=e.norms[idx];if(!c)return;var sc=-1;
    if(c.indexOf(q)===0)sc=100-c.length/100;
    else if(c.split(' ').some(function(w){return w.indexOf(q)===0;}))sc=80-c.length/100;
    else if(c.indexOf(q)>=0)sc=60-c.indexOf(q)/10;
@@ -963,11 +967,29 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   return {sc:best,alt:matchedAlt};
  }
  var items=[],active=-1;
+ function highlight(el,text,q){
+  var low=text.toLowerCase(),i=low.indexOf(q);
+  if(i<0){el.textContent=text;return;}
+  el.appendChild(document.createTextNode(text.slice(0,i)));
+  var m=document.createElement('mark');m.textContent=text.slice(i,i+q.length);el.appendChild(m);
+  el.appendChild(document.createTextNode(text.slice(i+q.length)));
+ }
+ function place(){
+  if(box.hidden)return;
+  var vv=window.visualViewport;
+  var viewH=vv?vv.height:window.innerHeight;
+  var viewTop=vv?vv.offsetTop:0;
+  var r=input.getBoundingClientRect();
+  var below=viewTop+viewH-r.bottom-12, above=r.top-viewTop-12;
+  var want=Math.min(320,items.length*52+12);
+  if(below<Math.min(want,150)&&above>below){box.classList.add('above');box.style.maxHeight=Math.max(120,Math.min(want,above))+'px';}
+  else{box.classList.remove('above');box.style.maxHeight=Math.max(120,Math.min(want,below))+'px';}
+ }
  function hide(){box.hidden=true;box.innerHTML='';items=[];active=-1;input.setAttribute('aria-expanded','false');}
  function pick(e){input.value=e.name;hide();input.focus();}
  function render(){
   var q=norm(input.value);
-  if(q.length<2){hide();return;}
+  if(q.length<1){hide();return;}
   items=entries.map(function(e){var r=score(q,e);return {e:e,sc:r.sc,alt:r.alt};})
    .filter(function(x){return x.sc>=0&&norm(x.e.name)!==q;})
    .sort(function(a,b){return b.sc-a.sc||a.e.name.localeCompare(b.e.name);}).slice(0,6);
@@ -975,23 +997,27 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   box.innerHTML='';active=-1;
   items.forEach(function(x,i){
    var li=document.createElement('li');li.setAttribute('role','option');li.id='name-suggest-'+i;
-   var nm=document.createElement('span');nm.className='ns-name';nm.textContent=x.e.name;li.appendChild(nm);
-   if(x.alt){var al=document.createElement('span');al.className='ns-alt';al.textContent=x.alt;li.appendChild(al);}
+   var main=document.createElement('span');main.className='ns-main';
+   var nm=document.createElement('span');nm.className='ns-name';highlight(nm,x.e.name,q);main.appendChild(nm);
+   if(x.alt){var al=document.createElement('span');al.className='ns-alt';highlight(al,x.alt,q);main.appendChild(al);}
+   li.appendChild(main);
    var sec=document.createElement('span');sec.className='ns-sec '+x.e.sec;sec.textContent=x.e.sec;li.appendChild(sec);
    li.addEventListener('pointerdown',function(ev){ev.preventDefault();pick(x.e);});
    box.appendChild(li);
   });
-  box.hidden=false;input.setAttribute('aria-expanded','true');
+  box.hidden=false;input.setAttribute('aria-expanded','true');place();
  }
  input.addEventListener('input',render);
- input.addEventListener('focus',render);
+ input.addEventListener('focus',function(){setTimeout(function(){input.scrollIntoView({block:'center',behavior:'smooth'});render();},250);});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',place);window.visualViewport.addEventListener('scroll',place);}
+ window.addEventListener('resize',place);
  input.addEventListener('blur',function(){setTimeout(hide,150);});
  input.addEventListener('keydown',function(ev){
   if(box.hidden)return;
   if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
    ev.preventDefault();
-   active=ev.key==='ArrowDown'?Math.min(items.length-1,active+1):Math.max(0,active-1);
-   Array.prototype.forEach.call(box.children,function(li,i){li.classList.toggle('active',i===active);});
+   active=ev.key==='ArrowDown'?(active+1)%items.length:(active-1+items.length)%items.length;
+   Array.prototype.forEach.call(box.children,function(li,i){li.classList.toggle('active',i===active);if(i===active)li.scrollIntoView({block:'nearest'});});
    if(items[active])input.setAttribute('aria-activedescendant','name-suggest-'+active);
   }else if(ev.key==='Enter'&&active>=0&&items[active]){ev.preventDefault();pick(items[active].e);}
   else if(ev.key==='Escape'){hide();}
