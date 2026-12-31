@@ -406,19 +406,86 @@ function buildCard(opts){
     return new Promise(function(res){c.toBlob(res,"image/png");});
   });
 }
+/* Preparing progress (Muaz, 31 Dec 2026): tapping Supply Card
+   used to look frozen while the HD PNG was drawn/encoded on the
+   phone. Show a progress card immediately; the bar eases over
+   ~3.2s but is capped below 100% until the real blob exists, and
+   only completes (100% + ready text) once generation actually
+   finished — never fake success. Minimum ~3s on screen so the
+   user can see the file is being prepared, longer if the phone
+   is slower. Then the native share sheet / download opens. */
+var cardBusy=false;
 function shareCard(opts){
-  return buildCard(opts).then(function(blob){
-    if(!blob)return;
-    var fileName="supply-card-"+String(opts.name||"card").replace(/[^\w]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()+".png";
-    var file=null;
-    try{file=new File([blob],fileName,{type:"image/png"});}catch(e){}
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-      return navigator.share({files:[file]}).catch(function(){});
-    }
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);a.download=fileName;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  if(cardBusy)return Promise.resolve();
+  cardBusy=true;
+  var kind=opts.label==="trusted"?"#1769c9":opts.label==="fraud"?"#dc2626":
+    opts.tab==="bad"?"#c2410c":opts.label==="delay"?"#b45309":
+    opts.tab==="unknown"?"#5f6b76":"#0d7a43";
+  var dark=document.documentElement.getAttribute("data-theme")==="dark";
+  var ov=document.createElement("div");
+  ov.setAttribute("role","status");ov.setAttribute("aria-live","polite");
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,16,24,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)";
+  ov.innerHTML='<div style="width:min(340px,100%);box-sizing:border-box;border-radius:14px;padding:20px 20px 18px;background:'+(dark?"#1b222c":"#ffffff")+';color:'+(dark?"#eef2f6":"#141a21")+';box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Manrope,system-ui,sans-serif;text-align:center">'
+    +'<div class="sc-prep-text" style="font-weight:800;font-size:16px;line-height:1.35"></div>'
+    +'<div style="margin:16px 0 8px;height:10px;border-radius:99px;overflow:hidden;background:'+(dark?"#2b3542":"#e7edf2")+'">'
+    +'<div class="sc-prep-bar" style="height:100%;width:4%;border-radius:99px;background:'+kind+'"></div></div>'
+    +'<div class="sc-prep-pct" style="font-weight:800;font-size:13px;color:'+kind+'">0%</div></div>';
+  var txt=ov.querySelector(".sc-prep-text"),bar=ov.querySelector(".sc-prep-bar"),pct=ov.querySelector(".sc-prep-pct");
+  txt.textContent=opts.preparingText||"Preparing your Supply Card…";
+  document.body.appendChild(ov);
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var minMs=reduced?600:3000,start=Date.now(),blob=null,failed=false;
+  /* let the overlay paint before the heavy canvas work starts */
+  var gen=new Promise(function(res){requestAnimationFrame(function(){requestAnimationFrame(res);});})
+    .then(function(){return buildCard(opts);})
+    .then(function(b){blob=b;if(!b)failed=true;})
+    .catch(function(){failed=true;});
+  bar.style.transition=reduced?"none":"width 3.2s cubic-bezier(.15,.65,.25,1)";
+  requestAnimationFrame(function(){bar.style.width="88%";});
+  return new Promise(function(resolve){
+    var tick=setInterval(function(){
+      var el=Date.now()-start;
+      if(failed){
+        clearInterval(tick);
+        txt.textContent=opts.failedText||"Could not prepare the card. Please try again.";
+        bar.style.transition="none";bar.style.width="100%";bar.style.background="#dc2626";
+        pct.textContent="";pct.style.color="#dc2626";
+        setTimeout(function(){ov.remove();cardBusy=false;resolve();},1600);
+        return;
+      }
+      if(blob&&el>=minMs){
+        clearInterval(tick);
+        txt.textContent=opts.readyText||"Your Supply Card is ready";
+        bar.style.transition=reduced?"none":"width .3s ease";
+        bar.style.width="100%";pct.textContent="100%";
+        setTimeout(function(){
+          ov.remove();cardBusy=false;
+          var fileName="supply-card-"+String(opts.name||"card").replace(/[^\w]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()+".png";
+          var file=null;
+          try{file=new File([blob],fileName,{type:"image/png"});}catch(e){}
+          function download(){
+            var a=document.createElement("a");
+            a.href=URL.createObjectURL(blob);a.download=fileName;
+            document.body.appendChild(a);a.click();a.remove();
+            setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+          }
+          if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+            navigator.share({files:[file]}).then(resolve,function(err){
+              /* share sheet unavailable/expired activation: still
+                 give the user the file instead of failing silently */
+              if(!err||err.name!=="AbortError")download();
+              resolve();
+            });
+          }else{download();resolve();}
+        },380);
+        return;
+      }
+      /* capped below 100 until the blob really exists */
+      var p=Math.min(blob?96:92,Math.round(el/3200*88)+(el>3200?Math.min(4,(el-3200)/1000):0));
+      pct.textContent=p+"%";
+      if(el>2600&&!blob)txt.textContent=opts.almostText||"Almost ready…";
+    },100);
+    gen.then(function(){});
   });
 }
 window.SupplierCard={share:shareCard,build:buildCard,qrMatrix:qrMatrix};
