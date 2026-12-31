@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" id="theme-color-meta" content="#0d7a43">
 <script>(function(){try{window.__ksaDark=function(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());var h=0,m=0;p.forEach(function(x){if(x.type==="hour")h=+x.value;if(x.type==="minute")m=+x.value});var n=h*60+m;return n>=1350||n<300}catch(e){return false}};var t=null;try{t=sessionStorage.getItem("theme-manual")}catch(e){}document.documentElement.setAttribute("data-theme",(t==="dark"||t==="light")?t:(window.__ksaDark()?"dark":"light"));setInterval(function(){try{if(sessionStorage.getItem("theme-manual"))return}catch(e){}document.documentElement.setAttribute("data-theme",window.__ksaDark()?"dark":"light")},60000);var l=localStorage.getItem('language')||localStorage.getItem('jubail-supply-lang');if(['en','bn','hi','ur'].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==='ur'?'rtl':'ltr')}}catch(e){}})();</script>
-<style>/* v5.0.17 web app: gesture area follows accent (Muaz 31 Dec 2026) */
+<style>/* v5.0.17 web app: gesture area follows accent (Muaz 01 Jan 2027) */
 :root{--chrome:#0d7a43}
 html[data-theme="dark"]{--chrome:#0a3d24}
 body[data-tab="bad"],body.bad{--chrome:#b45309}
@@ -94,7 +94,7 @@ html[data-theme="dark"] .special-note svg{color:#A598FF}
 .actions{display:flex;gap:.5rem;margin-top:.85rem}.actions>*{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:8px 8px;border-radius:10px;font-size:clamp(.78rem,3.4vw,.9rem);line-height:1.25;overflow-wrap:anywhere}.full{background:var(--good);color:#fff;text-decoration:none}.is-bad .full{background:var(--bad)}.is-fraud .full{background:var(--danger)}.qr-card{background:color-mix(in srgb,var(--good) 8%,var(--surface));color:var(--good);border:1.5px solid color-mix(in srgb,var(--good) 35%,var(--line));font-family:inherit;cursor:pointer;gap:.45rem}.qr-card svg{width:16px;height:16px;flex:0 0 auto}.is-bad .qr-card{background:color-mix(in srgb,var(--bad) 8%,var(--surface));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.is-fraud .qr-card{background:color-mix(in srgb,var(--danger) 8%,var(--surface));border-color:color-mix(in srgb,var(--danger) 35%,var(--line));color:var(--danger)}.is-trusted .qr-card{background:color-mix(in srgb,var(--trusted) 8%,var(--surface));border-color:color-mix(in srgb,var(--trusted) 35%,var(--line));color:var(--trusted)}.is-unknown .qr-card{background:color-mix(in srgb,#6b7280 8%,var(--surface));border-color:color-mix(in srgb,#6b7280 35%,var(--line));color:#6b7280}@media(max-width:360px){.wrap{padding-inline:8px}.card{padding:13px}.actions{gap:.4rem}.actions>*{padding-inline:5px}}
 footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35;margin-top:1.6rem;padding-bottom:.4rem}footer p{margin:0;white-space:nowrap}footer a{color:var(--trusted);text-decoration:none}.footer-made{color:var(--muted)}@media(min-width:640px){footer{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:.5rem}}
 
-/* Supply page demo UI (Muaz approved 31 Dec 2026): status banner,
+/* Supply page demo UI (Muaz approved 01 Jan 2027): status banner,
    tinted info boxes, Before joining strip, Report mistakes button,
    WhatsApp channel QR card below. */
 :root{--surface-2:#f6f8fa;--good-ink:#0a5c33;--bad-ink:#92400e;--critical:#c22727;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink)}
@@ -172,7 +172,7 @@ html[dir="rtl"] .rp-pills.is-bad::before{transform:translateX(-100%)}
 .report-popup-card.is-result-success{box-shadow:inset 0 6px 0 var(--good),0 18px 50px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:reduce){.popup,.popup-backdrop{animation:none}.check-result circle,.check-result path{animation:none;stroke-dashoffset:0}}
 
-/* Refined supply page (Muaz approved demo 31 Dec 2026): logo header +
+/* Refined supply page (Muaz approved demo 01 Jan 2027): logo header +
    date pill, totals line, status pill + number, hairline info rows,
    quiet report link, dark-green WhatsApp legend card. */
 .wrap{max-width:560px;padding:16px 12px 20px}
@@ -229,7 +229,7 @@ footer{margin-top:1.1rem;font-size:.86rem}
 footer a{color:var(--muted)}
 @media(max-width:380px){.brand-logo{width:46px;height:46px}.brand-logo img{width:33px;height:33px}.date-pill{font-size:.74rem;padding:.3rem .55rem}.channel-card{gap:.8rem;padding:.95rem}.channel-card .qr img{width:92px;height:92px}.channel-card h3{font-size:1.1rem}.totals{font-size:.86rem;gap:.3rem .6rem}.totals .t-item+.t-item{padding-inline-start:.6rem}}
 
-/* Compact responsive supply page (Muaz 31 Dec 2026): every screen size,
+/* Compact responsive supply page (Muaz 01 Jan 2027): every screen size,
    tighter spacing, less rounded corners. */
 .wrap{width:100%;max-width:560px;margin-inline:auto;padding:12px 10px 16px;box-sizing:border-box}
 .brand{gap:.45rem}.brand-logo{width:40px;height:40px;border-radius:8px}.brand-logo img{width:29px;height:29px}
@@ -257,7 +257,7 @@ footer{margin-top:.8rem;font-size:.82rem}
 @media(min-width:1024px){.wrap{max-width:680px;padding-top:22px}.card h2{font-size:1.9rem}}
 @media(min-width:1440px){.wrap{max-width:720px}}
 </style><style>
-/* Name-box supply page (Muaz approved demo 31 Dec 2026): separate
+/* Name-box supply page (Muaz approved demo 01 Jan 2027): separate
    gradient name box per status, white info box with counts strip,
    compact rounded filled info icons, slim Before joining strip,
    WhatsApp card + footer separate below. */
@@ -352,7 +352,7 @@ footer{margin-top:14px}
 
 @media(max-width:480px){.brand-logo{width:42px;height:42px}.brand-logo img{width:30px;height:30px}.brand h1{font-size:1.02rem}.motto{font-size:.6rem}.date-pill{font-size:.72rem;padding:.34rem .5rem}.channel-card h3{font-size:.98rem;white-space:nowrap}.channel-card p{font-size:.82rem;white-space:nowrap}}
 @media(max-width:380px){.join-channel{inset-inline-end:13px}.channel-card .ch-body{padding-inline-end:82px}.brand h1{font-size:1.08rem}.motto{font-size:.66rem}}
-</style><style>/* Themed scrollbars (Muaz 31 Dec 2026): thin rounded thumb in the
+</style><style>/* Themed scrollbars (Muaz 01 Jan 2027): thin rounded thumb in the
    page accent (green Good / amber Bad / grey Unknown), light+dark. */
 html{--scroll-accent:var(--accent,var(--head,var(--good,#0d7a43)))}
 html:has(body[data-tab="bad"]),html:has(body.bad){--scroll-accent:var(--bad,#b45309)}
@@ -370,7 +370,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <div class="wrap"><header class="brand"><a class="brand-logo" href="../" aria-label="Jubail Supply Info"><img src="../icon.svg?v=20261231-logo" alt=""></a><div class="brand-text"><h1><a href="../">Jubail Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></div><span class="date-pill" id="date-pill"></span></header><p class="totals" id="totals"></p>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
 <section class="channel-card" aria-label="WhatsApp channel"><span class="qr"><img src="../channel-qr-plain.svg?v=20261231-plain" alt="Jubail Supply Info WhatsApp channel QR code" width="112" height="112"></span><span class="ch-body"><p class="ch-kicker" id="join-wa-kicker">Stay updated</p><h3 id="join-wa-title">WhatsApp Channel</h3><p id="join-wa-text">Scan the QR code for new supplier updates and alerts.</p><a class="join-channel" id="join-channel-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg><span id="join-channel-label">Join Channel</span></a></span></section>
-<footer><p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Use</a> · <a href="../changelog.txt">v5.0.21</a></p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
+<footer><p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Use</a> · <a href="../changelog.txt">v5.1.0</a></p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
 <div class="popup-backdrop" id="report-popup" hidden>
   <div class="popup report-popup-card" role="dialog" aria-modal="true" aria-labelledby="rp-title">
     <div id="rp-form-wrap">
@@ -415,10 +415,10 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
     </div>
   </div>
 </div>
-<script src="../supplylist/good.js?v=20261231-v5021"></script>
-<script src="../supplylist/bad.js?v=20261231-v5021"></script>
-<script src="../supplylist/unknown.js?v=20261231-v5021"></script>
-<script src="../supplier-card.js?v=20261231-v5021"></script>
+<script src="../supplylist/good.js?v=20270101-v510"></script>
+<script src="../supplylist/bad.js?v=20270101-v510"></script>
+<script src="../supplylist/unknown.js?v=20270101-v510"></script>
+<script src="../supplier-card.js?v=20270101-v510"></script>
 <script>
 var T={
 en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",unknownSec:"Unknown supplier",altName:"Alt Name:",note:"Note:",hasNote:"Has note",projectClient:"Project / Client",paymentDelaying:"Payment delaying",specialNoteLabel:"Special Note:",specialNote:"Client/Project payment delay is not workers\' fault. If the supplier cannot provide backup salary, they will be treated as bad/fraud.",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",voteGood:"Good Supply",voteBad:"Bad Supply",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",trustedInfo:"Good supplier. Salary on time.",fraudInfo:"Danger. People lost salary. Avoid.",delayInfo:"Salary comes late.",full:"View Full Supply List",share:"Share supply",qrCard:"Supply Card", cardPreparing:"Preparing your Supply Card…", cardAlmost:"Almost ready…", cardReady:"Your Supply Card is ready", cardFailed:"Could not prepare the card. Please try again.",cardHintGood:"If you know another good supplier, please contact us.",cardHintBad:"If you know another bad supplier, please contact us.",scanSupplier:"Scan to visit website",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteBlockedMinute:"Vote limit: 3 per minute. Wait {s}s and try again.",voteBlockedDaily:"Daily vote limit reached (20/day). Try again in about {h}h.",voteError:"Vote failed. Please try again.",alreadyVoted:"You already voted for this supply.",voteCooldown:"Wait {s}s before switching your vote.",secTrusted:"Good / Trusted supplier",secDelay:"Good / Delay supplier",secFraud:"Bad / Fraud supplier",pillTrusted:"TRUSTED SUPPLIER",pillFraud:"FRAUD SUPPLIER",pillDelay:"DELAY SUPPLIER",pillGood:"GOOD SUPPLIER",pillBad:"BAD SUPPLIER",pillUnknown:"UNKNOWN SUPPLIER",listGood:"Good list",listBad:"Bad list",listUnknown:"Unknown list",heroTrusted:"Salary on time reported",heroDelay:"Salary delay reported",heroFraud:"Serious salary risk reported",reportMistakes:"Report mistakes",beforeJoining:"Before joining",bjTrusted:"confirm salary date & office — not 100% guaranteed.",bjGood:"confirm salary date & office — not 100% guaranteed.",bjDelay:"salary delay reported; confirm salary date before joining.",bjBad:"serious salary risk reported; verify office before joining.",bjUnknown:"status not confirmed; ask other workers before joining.",joinWa:"WhatsApp Channel",joinWaKicker:"Stay updated",joinWaText:"New supplier updates",totalWord:"Total",restrictedShort:"Restricted",contactChannel:"Contact / Channel",joinChannel:"Join",fullShort:"View Full List",done:"Done",rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",     rpName:"Supplier name", rpLocation:"Location", rpChannel:"Channel link", rpOptionalShort:"(optional)", rpLocationPh:"Map link / Road address", rpMessage:"Information / issue details",     rpPlaceholder:"Payment status, salary issues, photo link, map location, phone, WhatsApp group…",     rpSubmit:"Submit report", rpSubmitting:"Submitting…", rpCancel:"Cancel",     rpSuccessTitle:"Report submitted!", rpSuccessText:"Thank you. Your report was received and will be reviewed before the list is updated.",     rpErrorTitle:"Could not submit", rpErrorText:"Something went wrong. Please check your details and try again.",     rpNetworkText:"Network problem. Please try again, or report on WhatsApp from the main page.",     rpDuplicateTitle:"Already submitted", rpDuplicateText:"You already sent this same report. Please wait 24 hours before sending it again.",     rpRateText:"Too many reports from your connection. Please try again later.", rpLimitTitle:"Report limit reached", rpLimitText:"You can send 1 report per 2 minutes from here. Please try again later.",     rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},

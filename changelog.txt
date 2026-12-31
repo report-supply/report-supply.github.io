@@ -751,3 +751,6 @@ v5.0.18  | 31-12-2026 22:52 | a099fc1 | ◆ Supply page name-box design
 v5.0.19  | 31-12-2026 23:12 | f5a76e5 | ◆ WhatsApp preview PNG new logo
 v5.0.20 | 31-12-2026 23:42 | 5284fde | ◆ 280+ total, dark preview big logo
 v5.0.21 | 31-12-2026 23:57 | a487dd4 | ◆ Clean preview, no counts in image
+
+── ◆ 01-01-2027 ◆ ──────────────────────────
+v5.1.0  | 01-01-2027 00:29 | (pending) | ◆ Add Taq, Saad, Bright, Prosource

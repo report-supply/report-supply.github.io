@@ -204,7 +204,7 @@ try{
   });
 }catch(e){}
 </script>
-<style>/* v5.0.17 web app: gesture area follows accent (Muaz 31 Dec 2026) */
+<style>/* v5.0.17 web app: gesture area follows accent (Muaz 01 Jan 2027) */
 :root{--chrome:#0d7a43}
 html[data-theme="dark"]{--chrome:#0a3d24}
 body[data-tab="bad"],body.bad{--chrome:#b45309}
@@ -247,7 +247,7 @@ body.unknown{--accent:#6b7280;--accent-bg:#e5e7eb;--accent-ink:#374151}
 html[data-theme="dark"] body.unknown{--accent:#9ca3af;--accent-bg:#262c36;--accent-ink:#d1d5db}
 @media(max-width:359px){.pill{font-size:.76rem}}
 </style>
-<style>/* Themed scrollbars (Muaz 31 Dec 2026): thin rounded thumb in the
+<style>/* Themed scrollbars (Muaz 01 Jan 2027): thin rounded thumb in the
    page accent (green Good / amber Bad / grey Unknown), light+dark. */
 html{--scroll-accent:var(--accent,var(--head,var(--good,#0d7a43)))}
 html:has(body[data-tab="bad"]),html:has(body.bad){--scroll-accent:var(--bad,#b45309)}
@@ -288,7 +288,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 </div>
 </div>
 <span class="meta-card"><span id="total-label">Total Supplies:</span> <b id="meta-total"></b></span>
-<span class="meta-card meta-updated"><span id="updated-label">Updated:</span> <b id="updated-date">31 Dec 2026</b></span>
+<span class="meta-card meta-updated"><span id="updated-label">Updated:</span> <b id="updated-date">01 Jan 2027</b></span>
 </div>
 </header>
 <main class="card">
@@ -608,7 +608,7 @@ html[lang="bn"] .meta .meta-card,html[lang="bn"] .lang-btn,html[lang="hi"] .meta
 .lede{margin:0;font-size:.84rem;line-height:1.4;text-align:center}
 label{font-size:.84rem;margin:11px 0 4px}
 .pill{padding:7px;font-size:.88rem}
-/* reason chips exactly like report-mistakes popup (Muaz 31 Dec 2026) */
+/* reason chips exactly like report-mistakes popup (Muaz 01 Jan 2027) */
 .chips{display:flex;flex-wrap:nowrap;gap:.35rem}
 .chip{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .2rem;font:inherit;font-size:clamp(.54rem,2.6vw,.78rem);border-radius:999px;font-weight:650;cursor:pointer;transition:.2s}
 .chip.selected.good{background:var(--good-bg);border-color:var(--good);color:var(--good-ink,#0a5c33)}
@@ -622,17 +622,17 @@ textarea{resize:vertical;max-width:100%;min-width:0;width:100%;min-height:108px;
 </style>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20261231-v5021"></script>
-<script src="../supplylist/bad.js?v=20261231-v5021"></script>
-<script src="../supplylist/unknown.js?v=20261231-v5021"></script>
+<script src="../supplylist/good.js?v=20270101-v510"></script>
+<script src="../supplylist/bad.js?v=20270101-v510"></script>
+<script src="../supplylist/unknown.js?v=20270101-v510"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
 var H={
- en:{motto:"Together, we can help you find jobs.",name:"English",total:"Total Supplies:",updated:"Updated:",date:"31 Dec 2026",sharePdf:"Share as PDF",copyGood:"Copy Good List",copyBad:"Copy Bad List",showQr:"Show QR Code",latest:"latest",copiedGood:"Good list copied",copiedBad:"Bad list copied",copyFailed:"Copy failed",madeBy:"Made by",privacy:"Privacy Policy",terms:"Terms of Use",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",bn:["Good","Bad","Unknown","Submit","Channel"]},
- bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",name:"বাংলা",total:"মোট সাপ্লাই:",updated:"আপডেট:",date:"৩১ ডিসে ২০২৬",sharePdf:"PDF হিসেবে শেয়ার করুন",copyGood:"ভালো তালিকা কপি করুন",copyBad:"খারাপ তালিকা কপি করুন",showQr:"QR কোড দেখুন",latest:"সর্বশেষ",copiedGood:"ভালো তালিকা কপি হয়েছে",copiedBad:"খারাপ তালিকা কপি হয়েছে",copyFailed:"কপি হয়নি",madeBy:"তৈরি করেছেন",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্তাবলী",madePrefix:"বাংলাদেশ থেকে",madeSuffix:"দিয়ে তৈরি",rights:"সর্বস্বত্ব সংরক্ষিত",bn:["ভালো","খারাপ","অজানা","জমা দিন","চ্যানেল"]},
- hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",name:"हिन्दी",total:"कुल सप्लाई:",updated:"अपडेट:",date:"31 दिस 2026",sharePdf:"PDF के रूप में शेयर करें",copyGood:"अच्छी सूची कॉपी करें",copyBad:"बुरी सूची कॉपी करें",showQr:"QR कोड दिखाएँ",latest:"नवीनतम",copiedGood:"अच्छी सूची कॉपी हो गई",copiedBad:"बुरी सूची कॉपी हो गई",copyFailed:"कॉपी नहीं हुआ",madeBy:"बनाया है",privacy:"गोपनीयता नीति",terms:"उपयोग की शर्तें",madePrefix:"बांग्लादेश से",madeSuffix:"के साथ बनाया गया",rights:"सर्वाधिकार सुरक्षित",bn:["अच्छा","बुरा","अज्ञात","जमा करें","चैनल"]},
- ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",name:"اردو",total:"کل سپلائی:",updated:"اپڈیٹ:",date:"۳۱ دسمبر ۲۰۲۶",sharePdf:"PDF کے طور پر شیئر کریں",copyGood:"اچھی فہرست کاپی کریں",copyBad:"بری فہرست کاپی کریں",showQr:"QR کوڈ دکھائیں",latest:"تازہ ترین",copiedGood:"اچھی فہرست کاپی ہو گئی",copiedBad:"بری فہرست کاپی ہو گئی",copyFailed:"کاپی نہیں ہوئی",madeBy:"بنایا ہے",privacy:"رازداری کی پالیسی",terms:"استعمال کی شرائط",madePrefix:"بنگلہ دیش سے",madeSuffix:"کے ساتھ بنایا گیا",rights:"جملہ حقوق محفوظ ہیں",bn:["اچھا","برا","نامعلوم","جمع کریں","چینل"]}
+ en:{motto:"Together, we can help you find jobs.",name:"English",total:"Total Supplies:",updated:"Updated:",date:"01 Jan 2027",sharePdf:"Share as PDF",copyGood:"Copy Good List",copyBad:"Copy Bad List",showQr:"Show QR Code",latest:"latest",copiedGood:"Good list copied",copiedBad:"Bad list copied",copyFailed:"Copy failed",madeBy:"Made by",privacy:"Privacy Policy",terms:"Terms of Use",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved",bn:["Good","Bad","Unknown","Submit","Channel"]},
+ bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",name:"বাংলা",total:"মোট সাপ্লাই:",updated:"আপডেট:",date:"০১ জানু ২০২৭",sharePdf:"PDF হিসেবে শেয়ার করুন",copyGood:"ভালো তালিকা কপি করুন",copyBad:"খারাপ তালিকা কপি করুন",showQr:"QR কোড দেখুন",latest:"সর্বশেষ",copiedGood:"ভালো তালিকা কপি হয়েছে",copiedBad:"খারাপ তালিকা কপি হয়েছে",copyFailed:"কপি হয়নি",madeBy:"তৈরি করেছেন",privacy:"গোপনীয়তা নীতি",terms:"ব্যবহারের শর্তাবলী",madePrefix:"বাংলাদেশ থেকে",madeSuffix:"দিয়ে তৈরি",rights:"সর্বস্বত্ব সংরক্ষিত",bn:["ভালো","খারাপ","অজানা","জমা দিন","চ্যানেল"]},
+ hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",name:"हिन्दी",total:"कुल सप्लाई:",updated:"अपडेट:",date:"01 जन 2027",sharePdf:"PDF के रूप में शेयर करें",copyGood:"अच्छी सूची कॉपी करें",copyBad:"बुरी सूची कॉपी करें",showQr:"QR कोड दिखाएँ",latest:"नवीनतम",copiedGood:"अच्छी सूची कॉपी हो गई",copiedBad:"बुरी सूची कॉपी हो गई",copyFailed:"कॉपी नहीं हुआ",madeBy:"बनाया है",privacy:"गोपनीयता नीति",terms:"उपयोग की शर्तें",madePrefix:"बांग्लादेश से",madeSuffix:"के साथ बनाया गया",rights:"सर्वाधिकार सुरक्षित",bn:["अच्छा","बुरा","अज्ञात","जमा करें","चैनल"]},
+ ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",name:"اردو",total:"کل سپلائی:",updated:"اپڈیٹ:",date:"۰۱ جنوری ۲۰۲۷",sharePdf:"PDF کے طور پر شیئر کریں",copyGood:"اچھی فہرست کاپی کریں",copyBad:"بری فہرست کاپی کریں",showQr:"QR کوڈ دکھائیں",latest:"تازہ ترین",copiedGood:"اچھی فہرست کاپی ہو گئی",copiedBad:"بری فہرست کاپی ہو گئی",copyFailed:"کاپی نہیں ہوئی",madeBy:"بنایا ہے",privacy:"رازداری کی پالیسی",terms:"استعمال کی شرائط",madePrefix:"بنگلہ دیش سے",madeSuffix:"کے ساتھ بنایا گیا",rights:"جملہ حقوق محفوظ ہیں",bn:["اچھا","برا","نامعلوم","جمع کریں","چینل"]}
 };
 var cur="en";
 try{var sv=localStorage.getItem("language")||localStorage.getItem("jubail-supply-lang");if(H[sv])cur=sv;}catch(e){}
@@ -676,9 +676,9 @@ var toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2200);}
 function labelOf(e){var l=String(e[7]||"").toUpperCase();return l||"";}
 function listText(list,title){
- var ver=(document.getElementById("privacy-version")||{}).textContent||"v5.0.21";
+ var ver=(document.getElementById("privacy-version")||{}).textContent||"v5.1.0";
  var divider=list===window.GOOD?"─────── 👍 ───────":"─────── 👎 ───────";
- var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 31 Dec 2026",divider];
+ var lines=["*"+title+" — Jubail Supply Info*","https://report-supply.github.io/","> "+ver+" · Updated: 01 Jan 2027",divider];
  list.forEach(function(e,i){var lab=labelOf(e);lines.push((i+1)+". "+e[0]+(lab?" — `"+lab+"`":""));});
  lines.push(divider);return lines.join("\n");
 }
@@ -965,7 +965,7 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
 })();
 </script>
 <script>
-/* Supplier name suggestions from the website lists (Muaz 31 Dec 2026):
+/* Supplier name suggestions from the website lists (Muaz 01 Jan 2027):
    typing "Moo" hints "Moosa Abdul Kareem Supply"; tap fills the name.
    Names + alt names, all sections; admin-added names merged in. */
 (function(){

@@ -110,7 +110,7 @@ try{
     .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
 }catch(e){}
 </script>
-<style>/* v5.0.17 web app: gesture area follows accent (Muaz 31 Dec 2026) */
+<style>/* v5.0.17 web app: gesture area follows accent (Muaz 01 Jan 2027) */
 :root{--chrome:#0d7a43}
 html[data-theme="dark"]{--chrome:#0a3d24}
 body[data-tab="bad"],body.bad{--chrome:#b45309}
@@ -121,7 +121,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
 @media print{body::after{display:none!important}}
 </style>
 
-<style>/* Themed scrollbars (Muaz 31 Dec 2026): thin rounded thumb in the
+<style>/* Themed scrollbars (Muaz 01 Jan 2027): thin rounded thumb in the
    page accent (green Good / amber Bad / grey Unknown), light+dark. */
 html{--scroll-accent:var(--accent,var(--head,var(--good,#0d7a43)))}
 html:has(body[data-tab="bad"]),html:has(body.bad){--scroll-accent:var(--bad,#b45309)}
@@ -157,7 +157,7 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <footer class="site-footer">
 <p class="footer-made"><span id="made-prefix">Made with</span> <span class="heart" aria-hidden="true">❤️</span> <span id="made-suffix">from Bangladesh</span></p>
 <p class="footer-copyright">© <span id="year">2026</span> <span id="rights">All Rights Reserved</span></p>
-<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v5.0.21</a></p>
+<p><a href="../privacy/" id="privacy-link">Privacy Policy</a><span aria-hidden="true"> • </span><a href="../terms/" id="terms-link">Terms of Use</a><span aria-hidden="true"> • </span><a href="../changelog.txt">v5.1.0</a></p>
 </footer>
 </div>
 <style>/* floating compact bottom nav (mobile only), same as home */

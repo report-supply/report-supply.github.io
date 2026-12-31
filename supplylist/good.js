@@ -163,5 +163,7 @@ var GOOD = [
   ["Azka Najd General Contracting", "", "", "", "", "", "", "delay", "ANGC", "2026-12-31T13:28:10+03:00", "", "H5IRp"],
   ["Zahil Supply", "", "", "", "Near Amplitude Supply", "", "", "trusted", "", "2026-12-31T17:35:02+03:00", "", "jNHZ0"],
   ["Apex Requirements", "", "", "", "Behind Enjaj Bank Building, Riyadh Parking", "", "", "", "", "2026-12-31T19:20:42+03:00", "", "2cyPJ"],
-  ["EHC General Contracting", "", "", "", "", "", "", "", "", "2026-12-31T20:35:05+03:00", "", "1R2Yy"]
+  ["EHC General Contracting", "", "", "", "", "", "", "", "", "2026-12-31T20:35:05+03:00", "", "1R2Yy"],
+  ["Taq Al Zafarani Gen Cont", "", "", "", "Riyadh Park", "https://whatsapp.com/channel/0029VaXini36GcGL311fiD1v", "", "", "", "2027-01-01T00:29:00+03:00", "", "11Y9Z"],
+  ["Saad Al Mutairi Contracting For Manpower Service", "", "", "", "https://maps.app.goo.gl/Pb4Zm12ynNYpucZe9?g_st=ac", "https://whatsapp.com/channel/0029VbB3urxF1YlOSV9lVJ3H", "", "trusted", "", "2027-01-01T00:29:00+03:00", "", "IpPFQ"]
 ];
