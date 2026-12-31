@@ -194,6 +194,12 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <button id="uptime" class="btn secondary" type="button">Check site now (uptime)</button>
 <p id="health-detail" class="sub"></p></section>
 
+<section class="card" id="weekly-summary"><h2>Weekly channel summary</h2>
+<p class="sub">One tap builds this week\u2019s WhatsApp channel summary from the live lists (totals, trusted/fraud/delay counts, suppliers added in the last 7 days). Copy it and paste it into the channel yourself \u2014 nothing is posted automatically, so it can never spam.</p>
+<button id="weekly-copy" class="btn secondary" type="button">Copy weekly summary</button>
+<p class="form-msg" id="weekly-msg"></p>
+<textarea id="weekly-text" rows="12" readonly style="width:100%;margin-top:.5rem" aria-label="Weekly summary text"></textarea></section>
+
 <section class="card"><h2>More</h2>
 <p class="sub"><a href="../analytics/">Private analytics</a> · <a href="../">Open website</a></p>
 <button id="lock" class="btn secondary" type="button">Lock</button>
@@ -201,10 +207,10 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 </div>
 </main>
 <footer><p>Made with <span class="heart">❤️</span> from Bangladesh</p>
-<p><a href="../changelog.txt" id="version">v4.5.21</a></p></footer>
-<script src="../supplylist/good.js?v=20261231-v4521"></script>
-<script src="../supplylist/bad.js?v=20261231-v4521"></script>
-<script src="../supplylist/unknown.js?v=20261231-v4521"></script>
+<p><a href="../changelog.txt" id="version">v5.0.0</a></p></footer>
+<script src="../supplylist/good.js?v=20261231-v5000"></script>
+<script src="../supplylist/bad.js?v=20261231-v5000"></script>
+<script src="../supplylist/unknown.js?v=20261231-v5000"></script>
 <script>
 var API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 var PW="",tab="Good",extra=[],overrides=[],voteCounts={},openKey=null,addOpen=false;
@@ -707,4 +713,45 @@ $("uptime").onclick=async function(){
  this.textContent="Check site now (uptime)";
 };
 var saved=sessionStorage.getItem("jubail-analytics-pw");if(saved)load(saved);
-</script></body></html>
+</script><script>/* v5.0.0 weekly channel summary: generated locally in admin from the
+   merged lists, copied by Muaz, never auto-posted. */
+(function(){
+  var btn=document.getElementById("weekly-copy"), box=document.getElementById("weekly-text"), msg=document.getElementById("weekly-msg");
+  if(!btn||!box) return;
+  function build(){
+    var m=merged(), week=Date.now()-7*24*60*60*1000;
+    function fresh(list){ return list.filter(function(x){ var t=Date.parse(x.addedAt||""); return !isNaN(t)&&t>=week; }); }
+    function count(list,label){ return list.filter(function(x){ return String(x.label||"").toUpperCase()===label; }).length; }
+    var ng=fresh(m.good), nb=fresh(m.bad), nu=fresh(m.unknown);
+    var total=m.good.length+m.bad.length+m.unknown.length;
+    var date=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",day:"2-digit",month:"short",year:"numeric"}).format(new Date());
+    var lines=["*Jubail Supply Info \u2014 Weekly Summary*","_"+date+"_","",
+      "\u2705 Good suppliers: *"+m.good.length+"*  (TRUSTED "+count(m.good,"TRUSTED")+" \u00b7 DELAY "+count(m.good,"DELAY")+")",
+      "\u26d4 Bad suppliers: *"+m.bad.length+"*  (FRAUD "+count(m.bad,"FRAUD")+")",
+      "\u2753 Unknown: *"+m.unknown.length+"*",
+      "\ud83d\udccb Total listed: *"+total+"*",""];
+    function block(title,list,mark){
+      if(!list.length) return;
+      lines.push(title);
+      list.slice(0,15).forEach(function(x){ lines.push(mark+" "+x.name+(x.label?" ("+String(x.label).toUpperCase()+")":"")); });
+      if(list.length>15) lines.push("\u2026and "+(list.length-15)+" more");
+      lines.push("");
+    }
+    block("*New Good this week:*",ng,"\u2705");
+    block("*New Bad this week:*",nb,"\u26d4");
+    block("*New Unknown this week:*",nu,"\u2753");
+    if(!ng.length&&!nb.length&&!nu.length){ lines.push("No new suppliers added this week.",""); }
+    lines.push("Check before you join \u2014 salary safety first.","Full list: https://report-supply.github.io/");
+    return lines.join("\n");
+  }
+  function refresh(){ try{ box.value=build(); }catch(e){} }
+  btn.addEventListener("click", function(){
+    refresh();
+    function done(){ if(msg) msg.textContent="Copied \u2014 paste it into the WhatsApp channel."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(box.value).then(done,function(){ box.select(); document.execCommand("copy"); done(); }); }
+    else { box.select(); document.execCommand("copy"); done(); }
+  });
+  var iv=setInterval(function(){ if(box.value||document.getElementById("data").classList.contains("hidden")) return; refresh(); if(box.value) clearInterval(iv); },1500);
+})();
+</script>
+</body></html>

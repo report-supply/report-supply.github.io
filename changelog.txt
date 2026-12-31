@@ -729,3 +729,4 @@ v4.5.18 | 31-12-2026 13:54 | d7dab0c | ◆ Supply page UI, report button, channe
 v4.5.19 | 31-12-2026 13:57 | 0a766a0 | ◆ Bahrain Anvil DELAY, Jama Obaid Unknown
 v4.5.20 | 31-12-2026 14:22 | 6bab587 | ◆ Refined supply page, WhatsApp legend card
 v4.5.21  | 31-12-2026 14:27 | c11160d | ◆ Supply page compact responsive, less rounded
+v5.0.0  | 31-12-2026 15:15 | (pending) | ◆ Install prompt, weekly summary, theme toggle
