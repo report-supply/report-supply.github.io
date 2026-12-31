@@ -739,4 +739,4 @@ v5.0.6  | 31-12-2026 17:25 | 9f97cb5 | ◆ Navbar labels equal width
 v5.0.7  | 31-12-2026 17:35 | d4c7b9a | ◆ Add Zahil Supply Good TRUSTED
 v5.0.8  | 31-12-2026 18:42 | e24bca9 | ◆ Install guide, static installing states
 v5.0.9  | 31-12-2026 18:50 | 9af4014 | ◆ Installing animation card, guide removed
-v5.0.10 | 31-12-2026 18:57 | (pending) | ◆ App installed hint simpler
+v5.0.10 | 31-12-2026 18:57 | 151f47e | ◆ App installed hint simpler
