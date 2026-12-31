@@ -347,4 +347,5 @@ v4.2.13 | 31-12-2026 01:23 | 22f56ca | ◆ Supplier card old handwriting font
 v4.2.14 | 31-12-2026 01:24 | b8767f2 | ◆ Supplier card heart after text
 v4.2.15 | 31-12-2026 01:25 | 402e5a2 | ◆ Supplier card text justify
 v4.2.16 | 31-12-2026 01:26 | 40cbe8a | ◆ Supplier card justify centre
+v4.2.17 | 31-12-2026 06:00 | (pending) | ◆ AFCO, Al RWAD marked TRUSTED
 ◆━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆
