@@ -717,4 +717,4 @@ v4.5.6   | 31-12-2026 11:40 | 4b4e5c2 | ◆ Swipe page slide, snap or cancel
 v4.5.7   | 31-12-2026 11:54 | b27b654 | ◆ Supplier QR card image share
 v4.5.8   | 31-12-2026 11:56 | d764ee5 | ◆ Swipe fix, hold drag, arrow keys
 v4.5.9   | 31-12-2026 12:07 | fc6a155 | ◆ Supply Card 1:1 redesign
-v4.5.10 | 31-12-2026 12:20 | (pending) | ◆ Supply Card expanded style, no note
+v4.5.10 | 31-12-2026 12:20 | bb89ce1 | ◆ Supply Card expanded style, no note
