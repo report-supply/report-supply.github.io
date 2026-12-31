@@ -83,6 +83,84 @@ html[data-theme="dark"] .special-note svg{color:#A598FF}
 .row.restricted{color:var(--faint);font-weight:400}.row.restricted .val{font-weight:400}.row.restricted svg{color:var(--faint);opacity:.75}.muted{color:var(--faint)}
 .actions{display:flex;gap:.5rem;margin-top:.85rem}.actions>*{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:8px 8px;border-radius:10px;font-size:clamp(.78rem,3.4vw,.9rem);line-height:1.25;overflow-wrap:anywhere}.full{background:var(--good);color:#fff;text-decoration:none}.is-bad .full{background:var(--bad)}.is-fraud .full{background:var(--danger)}.qr-card{background:color-mix(in srgb,var(--good) 8%,var(--surface));color:var(--good);border:1.5px solid color-mix(in srgb,var(--good) 35%,var(--line));font-family:inherit;cursor:pointer;gap:.45rem}.qr-card svg{width:16px;height:16px;flex:0 0 auto}.is-bad .qr-card{background:color-mix(in srgb,var(--bad) 8%,var(--surface));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.is-fraud .qr-card{background:color-mix(in srgb,var(--danger) 8%,var(--surface));border-color:color-mix(in srgb,var(--danger) 35%,var(--line));color:var(--danger)}.is-trusted .qr-card{background:color-mix(in srgb,var(--trusted) 8%,var(--surface));border-color:color-mix(in srgb,var(--trusted) 35%,var(--line));color:var(--trusted)}.is-unknown .qr-card{background:color-mix(in srgb,#6b7280 8%,var(--surface));border-color:color-mix(in srgb,#6b7280 35%,var(--line));color:#6b7280}@media(max-width:360px){.wrap{padding-inline:8px}.card{padding:13px}.actions{gap:.4rem}.actions>*{padding-inline:5px}}
 footer{display:flex;flex-direction:column;align-items:center;gap:.18rem;text-align:center;color:var(--faint);font-size:.84rem;font-weight:600;line-height:1.35;margin-top:1.6rem;padding-bottom:.4rem}footer p{margin:0;white-space:nowrap}footer a{color:var(--trusted);text-decoration:none}.footer-made{color:var(--muted)}@media(min-width:640px){footer{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:.5rem}}
+
+/* Supply page demo UI (Muaz approved 31 Dec 2026): status banner,
+   tinted info boxes, Before joining strip, Report mistakes button,
+   WhatsApp channel QR card below. */
+:root{--surface-2:#f6f8fa;--good-ink:#0a5c33;--bad-ink:#92400e;--critical:#c22727;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink)}
+html[data-theme="dark"]{--surface-2:#1a212c;--good-ink:#5fd598;--bad-ink:#fbbf24;--critical:#f0564f}
+.card{border-radius:18px;border-top-width:8px;padding:clamp(16px,4.5vw,22px)}
+.sec{border-radius:999px;padding:.34rem .75rem}
+.is-trusted .sec{background:color-mix(in srgb,var(--trusted) 14%,transparent);color:var(--trusted)}
+.is-delay-card .sec{background:rgba(234,179,8,.18);color:#a16207}
+html[data-theme="dark"] .is-delay-card .sec{color:#facc15}
+.row{background:var(--surface-2);border-radius:12px;padding:.65rem .8rem}
+.row>svg{display:none}
+.row b{font-size:.86rem}
+.row.restricted{background:var(--surface-2)}
+.row.restricted .val{font-weight:700;color:var(--muted)}
+.before-joining{margin-top:.55rem;padding:.7rem .8rem;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-bg);line-height:1.5;font-size:.94rem}
+.before-joining b{display:block;color:var(--accent-ink);font-size:.9rem;margin-bottom:.1rem}
+.card.is-trusted{--accent:var(--trusted);--accent-bg:color-mix(in srgb,var(--trusted) 12%,var(--surface));--accent-ink:var(--trusted)}
+.card.is-bad{--accent:var(--bad);--accent-bg:var(--bad-bg);--accent-ink:var(--bad-ink)}
+.card.is-fraud{--accent:var(--danger);--accent-bg:rgba(220,38,38,.1);--accent-ink:var(--danger)}
+.card.is-unknown{--accent:#6b7280;--accent-bg:color-mix(in srgb,#6b7280 12%,var(--surface));--accent-ink:#4b5563}
+html[data-theme="dark"] .card.is-unknown{--accent-ink:#d1d5db}
+.is-trusted .full{background:var(--trusted)}
+.actions{margin-top:.7rem}
+.report-btn{width:100%;margin-top:.55rem;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.45rem}
+.report-btn svg{width:16px;height:16px;flex:0 0 auto;color:var(--muted)}
+.report-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.channel-card{margin-top:1rem;background:linear-gradient(135deg,#075e54,#0b7a6b);color:#fff;border-radius:18px;padding:1.1rem;display:flex;gap:1rem;align-items:center;box-shadow:var(--shadow)}
+.channel-card .qr{background:#fff;padding:6px;border-radius:10px;flex:0 0 auto;line-height:0}
+.channel-card .qr img{width:118px;height:118px;display:block}
+.channel-card h3{margin:0 0 .35rem;font-size:1.12rem;font-weight:800;line-height:1.25}
+.channel-card p{margin:0 0 .7rem;font-size:.9rem;line-height:1.5;color:#d9f2e7}
+.join-channel{display:inline-block;background:#25d366;color:#06351f;font-weight:800;text-decoration:none;padding:.45rem 1rem;border-radius:999px;font-size:.9rem}
+@media(max-width:380px){.channel-card{gap:.75rem;padding:.9rem}.channel-card .qr img{width:96px;height:96px}.channel-card h3{font-size:1rem}}
+body.popup-open{overflow:hidden}
+.popup-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(10,15,20,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:backdrop-in .25s ease both}
+.popup-backdrop[hidden]{display:none}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+.popup{width:100%;max-width:460px;max-height:calc(100dvh - 2rem);overflow:auto;background:var(--surface);color:var(--ink);border:0;border-radius:18px;box-shadow:inset 0 6px 0 var(--accent),0 18px 50px rgba(0,0,0,.3);padding:1.4rem 1.35rem 1.25rem;animation:popup-in .35s cubic-bezier(.2,.9,.3,1.15) both;--accent:var(--good);--accent-bg:var(--good-bg);--accent-ink:var(--good-ink)}
+@keyframes popup-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.report-popup-card.is-bad{--accent:var(--bad);--accent-bg:var(--bad-bg);--accent-ink:var(--bad-ink)}
+.popup-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.55rem}
+.popup-icon{flex:none;width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent-ink)}
+.popup-icon svg{width:24px;height:24px}
+.popup h2{margin:0;font-size:1.25rem;font-weight:800}
+.popup-btn{width:100%;min-height:2.8rem;margin-top:1.35rem;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:.97rem;cursor:pointer}
+.rp-label{display:block;font-weight:700;font-size:.84rem;margin:.8rem 0 .4rem}
+.rp-label .rp-optional{color:var(--muted);font-weight:500;font-size:.78rem}
+.rp-pills{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative;overflow:hidden}
+.rp-pills::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--good);transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .35s}
+.rp-pills.is-bad::before{transform:translateX(100%);background:var(--bad)}
+html[dir="rtl"] .rp-pills::before{left:auto;right:4px}
+html[dir="rtl"] .rp-pills.is-bad::before{transform:translateX(-100%)}
+.rp-pill{flex:1;position:relative;z-index:1;border:0;background:transparent;color:var(--muted);padding:.5rem .4rem;font:inherit;font-size:.86rem;border-radius:999px;font-weight:800;cursor:pointer}
+.rp-pill.active-good,.rp-pill.active-bad{color:#fff}
+.rp-chips{display:flex;flex-wrap:nowrap;gap:.35rem}
+.rp-chip{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.32rem .2rem;font:inherit;font-size:clamp(.54rem,2.6vw,.78rem);border-radius:999px;font-weight:650;cursor:pointer}
+.rp-chip.selected-good{background:var(--good-bg);border-color:var(--good);color:var(--good-ink)}
+.rp-chip.selected-bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
+.rp-field-row{display:flex;gap:.55rem}.rp-field{flex:1 1 0;min-width:0}.rp-field[hidden]{display:none}
+.rp-input,.rp-textarea{width:100%;padding:.6rem .7rem;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
+.rp-input{direction:ltr;text-align:left}.rp-textarea{direction:auto;resize:vertical}
+.rp-input:focus,.rp-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.rp-actions{display:flex;gap:.55rem;margin-top:1.05rem}.rp-actions .popup-btn{margin-top:0;flex:1}
+#rp-submit.is-bad{background:var(--bad)}
+.rp-cancel{flex:0 0 34%;min-height:2.8rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.rp-result{text-align:center;padding:.4rem 0 .2rem}.rp-result[hidden],#rp-form-wrap[hidden]{display:none}
+.rp-result .check-result{width:82px;height:82px;margin:.2rem auto .4rem;display:block}
+.check-result circle{fill:none;stroke:var(--good);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:check-draw .7s .1s ease forwards}
+.check-result path{fill:none;stroke:var(--good);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:check-draw .45s .65s ease forwards}
+@keyframes check-draw{to{stroke-dashoffset:0}}
+.rp-result.is-error .check-result circle,.rp-result.is-error .check-result path{stroke:var(--critical)}
+.rp-result h3{font-size:1.12rem;margin:.35rem 0 .45rem}.rp-result p{color:var(--muted);line-height:1.55}
+.rp-result.is-error .popup-btn{background:var(--critical)}
+.report-popup-card.is-result-error{box-shadow:inset 0 6px 0 var(--critical),0 18px 50px rgba(0,0,0,.3)}
+.report-popup-card.is-result-success{box-shadow:inset 0 6px 0 var(--good),0 18px 50px rgba(0,0,0,.3)}
+@media(prefers-reduced-motion:reduce){.popup,.popup-backdrop{animation:none}.check-result circle,.check-result path{animation:none;stroke-dashoffset:0}}
 </style><style>/* Themed scrollbars (Muaz 31 Dec 2026): thin rounded thumb in the
    page accent (green Good / amber Bad / grey Unknown), light+dark. */
 html{--scroll-accent:var(--accent,var(--head,var(--good,#0d7a43)))}
@@ -100,19 +178,64 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <noscript><div role="alert" style="margin:12px auto;max-width:640px;width:calc(100% - 24px);padding:16px;border:1.5px solid #dc2626;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-family:system-ui,sans-serif;text-align:center"><strong>⚠️ JavaScript is disabled</strong><br>Please enable JavaScript to use this website.</div></noscript>
 <div class="wrap"><header class="brand"><h1><a href="../"><span class="jubail">Jubail</span> Supply Info</a></h1><p class="motto" id="motto">Together, we can help you find jobs.</p></header>
 <main class="card" id="card"><p class="muted" id="loading">Loading…</p></main>
-<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.5.17</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
-<script src="../supplylist/good.js?v=20261231-v4517"></script>
-<script src="../supplylist/bad.js?v=20261231-v4517"></script>
-<script src="../supplylist/unknown.js?v=20261231-v4517"></script>
-<script src="../supplier-card.js?v=20261231-v4517"></script>
+<section class="channel-card" aria-label="WhatsApp channel"><span class="qr"><img src="../channel-qr-plain.svg?v=20261231-plain" alt="Jubail Supply Info WhatsApp channel QR code" width="118" height="118"></span><span><h3 id="join-wa-title">Join WhatsApp Channel</h3><p id="join-wa-text">New good &amp; bad suppliers, straight to your WhatsApp. Scan the QR code to join.</p><a class="join-channel" id="join-channel-btn" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" target="_blank" rel="noopener">Join Channel</a></span></section>
+<footer><p class="footer-made">Made with ❤️ from Bangladesh</p><p><a href="../privacy/">Privacy Policy</a> • <a href="../terms/">Terms of Use</a> • <a href="../changelog.txt">v4.5.18</a></p><p>© <span id="year">2026</span> All Rights Reserved</p></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="label-info-dim" id="label-info-dim" hidden></div><div class="label-info" id="label-info" role="status" aria-live="polite" hidden></div>
+<div class="popup-backdrop" id="report-popup" hidden>
+  <div class="popup report-popup-card" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+    <div id="rp-form-wrap">
+      <div class="popup-head">
+        <span class="popup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+        <h2 id="rp-title">Report mistakes</h2>
+      </div>
+      <form id="rp-form">
+        <input type="text" id="rp-honeypot" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <span class="rp-label" id="rp-label-type">Supplier type</span>
+        <div class="rp-pills">
+          <button type="button" class="rp-pill" id="rp-pill-good" data-type="Good">Good</button>
+          <button type="button" class="rp-pill" id="rp-pill-bad" data-type="Bad / Fraud">Bad / Fraud</button>
+        </div>
+        <span class="rp-label"><span id="rp-label-reason">Reason</span> <span class="rp-optional" id="rp-label-optional">(optional, choose any)</span></span>
+        <div class="rp-chips" id="rp-chips"></div>
+        <label class="rp-label" for="rp-name" id="rp-label-name">Supplier name</label>
+        <input class="rp-input" id="rp-name" required autocomplete="off">
+        <div class="rp-field-row">
+          <div class="rp-field">
+            <label class="rp-label" for="rp-location"><span id="rp-label-location">Location</span> <span class="rp-optional" id="rp-label-location-optional">(optional)</span></label>
+            <input class="rp-input" id="rp-location" autocomplete="off" placeholder="Map link / Road address">
+          </div>
+          <div class="rp-field" id="rp-channel-field" hidden>
+            <label class="rp-label" for="rp-channel"><span id="rp-label-channel">Channel link</span> <span class="rp-optional" id="rp-label-channel-optional">(optional)</span></label>
+            <input class="rp-input" id="rp-channel" type="url" inputmode="url" autocomplete="off" dir="ltr" placeholder="https://whatsapp.com/channel/…">
+          </div>
+        </div>
+        <label class="rp-label" for="rp-message" id="rp-label-message">Information / issue details</label>
+        <textarea class="rp-textarea" id="rp-message" rows="4" required></textarea>
+        <div class="rp-actions">
+          <button class="rp-cancel" id="rp-cancel" type="button">Cancel</button>
+          <button class="popup-btn" id="rp-submit" type="submit">Submit report</button>
+        </div>
+      </form>
+    </div>
+    <div class="rp-result" id="rp-result" hidden>
+      <svg class="check-result" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40"/><path id="rp-check-path" d="M28 46 L40 58 L64 32"/></svg>
+      <h3 id="rp-result-title"></h3>
+      <p id="rp-result-text"></p>
+      <button class="popup-btn" id="rp-result-ok" type="button">Done</button>
+    </div>
+  </div>
+</div>
+<script src="../supplylist/good.js?v=20261231-v4518"></script>
+<script src="../supplylist/bad.js?v=20261231-v4518"></script>
+<script src="../supplylist/unknown.js?v=20261231-v4518"></script>
+<script src="../supplier-card.js?v=20261231-v4518"></script>
 <script>
 var T={
-en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",unknownSec:"Unknown supplier",altName:"Alt Name:",note:"Note:",hasNote:"Has note",projectClient:"Project / Client",paymentDelaying:"Payment delaying",specialNoteLabel:"Special Note:",specialNote:"Client/Project payment delay is not workers\' fault. If the supplier cannot provide backup salary, they will be treated as bad/fraud.",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",voteGood:"Good Supply",voteBad:"Bad Supply",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",trustedInfo:"Good supplier. Salary on time.",fraudInfo:"Danger. People lost salary. Avoid.",delayInfo:"Salary comes late.",full:"View Full Supply List",share:"Share supply",qrCard:"Supply Card",cardHintGood:"If you know another good supplier, please contact us.",cardHintBad:"If you know another bad supplier, please contact us.",scanSupplier:"Scan to visit website",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteBlockedMinute:"Vote limit: 3 per minute. Wait {s}s and try again.",voteBlockedDaily:"Daily vote limit reached (20/day). Try again in about {h}h.",voteError:"Vote failed. Please try again.",alreadyVoted:"You already voted for this supply.",voteCooldown:"Wait {s}s before switching your vote.",notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
-bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",unknownSec:"অজানা সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",hasNote:"নোট আছে",projectClient:"প্রকল্প / ক্লায়েন্ট",paymentDelaying:"পেমেন্ট দেরি হচ্ছে",specialNoteLabel:"বিশেষ নোট:",specialNote:"ক্লায়েন্ট/প্রকল্পের পেমেন্ট দেরি শ্রমিকদের দোষ নয়। সাপ্লাইয়ার ব্যাকআপ বেতন দিতে না পারলে তাকে খারাপ/প্রতারক হিসেবে গণ্য করা হবে।",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",maps:"Google Maps-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",voteGood:"ভালো সাপ্লাই",voteBad:"খারাপ সাপ্লাই",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",trustedInfo:"ভালো সাপ্লাই। বেতন সময়মতো।",fraudInfo:"বিপদ। মানুষ বেতন হারিয়েছে। এড়িয়ে চলুন।",delayInfo:"বেতন দেরিতে আসে।",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",qrCard:"সাপ্লাই কার্ড",cardHintGood:"আপনি যদি আরেকটি ভালো সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",cardHintBad:"আপনি যদি আরেকটি খারাপ সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",scanSupplier:"ওয়েবসাইট দেখতে স্ক্যান করুন",copied:"লিঙ্ক কপি হয়েছে",voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করুন।",voteBlockedMinute:"ভোটের সীমা: প্রতি মিনিটে ৩টি। {s} সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।",voteBlockedDaily:"দৈনিক ভোটের সীমা শেষ (দিনে ২০টি)। প্রায় {h} ঘণ্টা পর আবার চেষ্টা করুন।",voteError:"ভোট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",alreadyVoted:"আপনি ইতিমধ্যে এই সাপ্লাইয়ে ভোট দিয়েছেন।",voteCooldown:"ভোট বদলাতে {s} সেকেন্ড অপেক্ষা করুন।",notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
-hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",unknownSec:"अज्ञात सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",hasNote:"नोट है",projectClient:"प्रोजेक्ट / क्लाइंट",paymentDelaying:"भुगतान में देरी",specialNoteLabel:"विशेष नोट:",specialNote:"क्लाइंट/प्रोजेक्ट के भुगतान में देरी मज़दूरों की गलती नहीं है। यदि सप्लायर बैकअप वेतन नहीं दे सकता, तो उसे बुरा/धोखेबाज़ माना जाएगा।",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",maps:"Google Maps पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",voteGood:"अच्छी सप्लाई",voteBad:"बुरी सप्लाई",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",trustedInfo:"अच्छी सप्लाई। वेतन समय पर।",fraudInfo:"खतरा। लोगों का वेतन डूबा। बचकर रहें।",delayInfo:"वेतन देर से आता है।",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",qrCard:"सप्लाई कार्ड",cardHintGood:"यदि आप किसी और अच्छे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।",cardHintBad:"यदि आप किसी और बुरे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।",scanSupplier:"वेबसाइट देखने के लिए स्कैन करें",copied:"लिंक कॉपी हो गया",voteWait:"बहुत वोट हो गए। थोड़ा इंतज़ार करें।",voteBlockedMinute:"वोट सीमा: प्रति मिनट 3। {s} सेकंड रुककर फिर कोशिश करें।",voteBlockedDaily:"रोज़ की वोट सीमा पूरी (20/दिन)। करीब {h} घंटे बाद फिर कोशिश करें।",voteError:"वोट विफल हुआ। फिर कोशिश करें।",alreadyVoted:"आप इस सप्लाई के लिए पहले ही वोट दे चुके हैं।",voteCooldown:"वोट बदलने से पहले {s} सेकंड रुकें।",notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
-ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",unknownSec:"نامعلوم سپلائی",altName:"متبادل نام:",note:"نوٹ:",hasNote:"نوٹ ہے",projectClient:"منصوبہ / کلائنٹ",paymentDelaying:"ادائیگی میں تاخیر",specialNoteLabel:"خصوصی نوٹ:",specialNote:"کلائنٹ/منصوبے کی ادائیگی میں تاخیر مزدوروں کی غلطی نہیں ہے۔ اگر سپلائر بیک اپ تنخواہ نہیں دے سکتا تو اسے برا/دھوکے باز سمجھا جائے گا۔",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",maps:"Google Maps پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",voteGood:"اچھی سپلائی",voteBad:"بری سپلائی",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",trustedInfo:"اچھی سپلائی۔ تنخواہ وقت پر۔",fraudInfo:"خطرہ۔ لوگوں کی تنخواہ ڈوبی۔ بچ کر رہیں۔",delayInfo:"تنخواہ دیر سے آتی ہے۔",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",qrCard:"سپلائی کارڈ",cardHintGood:"اگر آپ کسی اور اچھے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔",cardHintBad:"اگر آپ کسی اور برے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔",scanSupplier:"ویب سائٹ دیکھنے کے لیے اسکین کریں",copied:"لنک کاپی ہو گیا",voteWait:"بہت ووٹ ہو گئے۔ تھوڑا انتظار کریں۔",voteBlockedMinute:"ووٹ کی حد: فی منٹ ۳۔ {s} سیکنڈ انتظار کر کے دوبارہ کوشش کریں۔",voteBlockedDaily:"روزانہ ووٹ کی حد پوری (۲۰/دن)۔ تقریباً {h} گھنٹے بعد دوبارہ کوشش کریں۔",voteError:"ووٹ ناکام ہوا۔ دوبارہ کوشش کریں۔",alreadyVoted:"آپ اس سپلائی کے لیے پہلے ہی ووٹ دے چکے ہیں۔",voteCooldown:"ووٹ بدلنے سے پہلے {s} سیکنڈ انتظار کریں۔",notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
+en:{motto:"Together, we can help you find jobs.",good:"Good",bad:"Bad",submit:"Submit",channel:"Channel",goodSec:"Good supplier",badSec:"Bad / fraud supplier",unknownSec:"Unknown supplier",altName:"Alt Name:",note:"Note:",hasNote:"Has note",projectClient:"Project / Client",paymentDelaying:"Payment delaying",specialNoteLabel:"Special Note:",specialNote:"Client/Project payment delay is not workers\' fault. If the supplier cannot provide backup salary, they will be treated as bad/fraud.",contact:"Contact info:",location:"Location:",channelLink:"Channel Link:",open:"Click to view on WhatsApp",maps:"Click to view on Google Maps",notAdded:"not added yet",restricted:"Contact info & Channel Links are restricted.",like:"Like",dislike:"Dislike",voteGood:"Good Supply",voteBad:"Bad Supply",trusted:"TRUSTED",delay:"DELAY",fraud:"FRAUD",trustedInfo:"Good supplier. Salary on time.",fraudInfo:"Danger. People lost salary. Avoid.",delayInfo:"Salary comes late.",full:"View Full Supply List",share:"Share supply",qrCard:"Supply Card",cardHintGood:"If you know another good supplier, please contact us.",cardHintBad:"If you know another bad supplier, please contact us.",scanSupplier:"Scan to visit website",copied:"Link copied",voteWait:"Too many votes. Please wait a little.",voteBlockedMinute:"Vote limit: 3 per minute. Wait {s}s and try again.",voteBlockedDaily:"Daily vote limit reached (20/day). Try again in about {h}h.",voteError:"Vote failed. Please try again.",alreadyVoted:"You already voted for this supply.",voteCooldown:"Wait {s}s before switching your vote.",secTrusted:"Good / Trusted supplier",secDelay:"Good / Delay supplier",secFraud:"Bad / Fraud supplier",reportMistakes:"Report mistakes",beforeJoining:"Before joining",bjTrusted:"Salary on time reported; this is not a 100% declaration.",bjGood:"Good supplier reported; this is not a 100% declaration.",bjDelay:"Salary delay reported; confirm salary date before joining.",bjBad:"Serious salary risk reported; verify office before joining.",bjUnknown:"Status is not confirmed yet. Ask other workers or your friends to confirm.",joinWa:"Join WhatsApp Channel",joinWaText:"New good & bad suppliers, straight to your WhatsApp. Scan the QR code to join.",joinChannel:"Join Channel",fullShort:"View Full List",done:"Done",rpType:"Supplier type", rpBadFraud:"Bad / Fraud", rpReason:"Reason", rpOptional:"(optional, choose any)",     rpName:"Supplier name", rpLocation:"Location", rpChannel:"Channel link", rpOptionalShort:"(optional)", rpLocationPh:"Map link / Road address", rpMessage:"Information / issue details",     rpPlaceholder:"Payment status, salary issues, photo link, map location, phone, WhatsApp group…",     rpSubmit:"Submit report", rpSubmitting:"Submitting…", rpCancel:"Cancel",     rpSuccessTitle:"Report submitted!", rpSuccessText:"Thank you. Your report was received and will be reviewed before the list is updated.",     rpErrorTitle:"Could not submit", rpErrorText:"Something went wrong. Please check your details and try again.",     rpNetworkText:"Network problem. Please try again, or report on WhatsApp from the main page.",     rpDuplicateTitle:"Already submitted", rpDuplicateText:"You already sent this same report. Please wait 24 hours before sending it again.",     rpRateText:"Too many reports from your connection. Please try again later.", rpLimitTitle:"Report limit reached", rpLimitText:"You can send 1 report per 2 minutes from here. Please try again later.",     rpReasons:{"Trusted Supply":"Trusted Supply","Payment on-time":"Payment on-time","Good Reputation":"Good Reputation","Payment issues":"Payment issues","Salary Delay":"Salary Delay","Fake Job Offer":"Fake Job Offer"},notFound:"Supply not found",notFoundText:"This supply may have been renamed or removed from the list."},
+bn:{motto:"একসাথে, আমরা আপনাকে চাকরি খুঁজতে সাহায্য করতে পারি।",good:"ভালো",bad:"খারাপ",submit:"জমা দিন",channel:"চ্যানেল",goodSec:"ভালো সাপ্লাই",badSec:"খারাপ / প্রতারক সাপ্লাই",unknownSec:"অজানা সাপ্লাই",altName:"বিকল্প নাম:",note:"নোট:",hasNote:"নোট আছে",projectClient:"প্রকল্প / ক্লায়েন্ট",paymentDelaying:"পেমেন্ট দেরি হচ্ছে",specialNoteLabel:"বিশেষ নোট:",specialNote:"ক্লায়েন্ট/প্রকল্পের পেমেন্ট দেরি শ্রমিকদের দোষ নয়। সাপ্লাইয়ার ব্যাকআপ বেতন দিতে না পারলে তাকে খারাপ/প্রতারক হিসেবে গণ্য করা হবে।",contact:"যোগাযোগ:",location:"অবস্থান:",channelLink:"চ্যানেল লিঙ্ক:",open:"WhatsApp-এ দেখতে ক্লিক করুন",maps:"Google Maps-এ দেখতে ক্লিক করুন",notAdded:"এখনো যোগ হয়নি",restricted:"যোগাযোগের তথ্য ও চ্যানেল লিঙ্ক সীমাবদ্ধ।",like:"পছন্দ",dislike:"অপছন্দ",voteGood:"ভালো সাপ্লাই",voteBad:"খারাপ সাপ্লাই",trusted:"বিশ্বস্ত",delay:"দেরি",fraud:"প্রতারক",trustedInfo:"ভালো সাপ্লাই। বেতন সময়মতো।",fraudInfo:"বিপদ। মানুষ বেতন হারিয়েছে। এড়িয়ে চলুন।",delayInfo:"বেতন দেরিতে আসে।",full:"সম্পূর্ণ সাপ্লাই তালিকা দেখুন",share:"সাপ্লাই শেয়ার করুন",qrCard:"সাপ্লাই কার্ড",cardHintGood:"আপনি যদি আরেকটি ভালো সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",cardHintBad:"আপনি যদি আরেকটি খারাপ সাপ্লাইয়ার জানেন, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",scanSupplier:"ওয়েবসাইট দেখতে স্ক্যান করুন",copied:"লিঙ্ক কপি হয়েছে",voteWait:"অনেক ভোট হয়েছে। একটু অপেক্ষা করুন।",voteBlockedMinute:"ভোটের সীমা: প্রতি মিনিটে ৩টি। {s} সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।",voteBlockedDaily:"দৈনিক ভোটের সীমা শেষ (দিনে ২০টি)। প্রায় {h} ঘণ্টা পর আবার চেষ্টা করুন।",voteError:"ভোট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",alreadyVoted:"আপনি ইতিমধ্যে এই সাপ্লাইয়ে ভোট দিয়েছেন।",voteCooldown:"ভোট বদলাতে {s} সেকেন্ড অপেক্ষা করুন।",secTrusted:"ভালো / বিশ্বস্ত সাপ্লাই",secDelay:"ভালো / দেরি সাপ্লাই",secFraud:"খারাপ / প্রতারক সাপ্লাই",reportMistakes:"ভুল রিপোর্ট করুন",beforeJoining:"যোগ দেওয়ার আগে",bjTrusted:"সময়মতো বেতনের রিপোর্ট আছে; এটি ১০০% ঘোষণা নয়।",bjGood:"ভালো সাপ্লাইয়ের রিপোর্ট আছে; এটি ১০০% ঘোষণা নয়।",bjDelay:"বেতন দেরির রিপোর্ট আছে; যোগ দেওয়ার আগে বেতনের তারিখ নিশ্চিত করুন।",bjBad:"গুরুতর বেতন ঝুঁকির রিপোর্ট আছে; যোগ দেওয়ার আগে অফিস যাচাই করুন।",bjUnknown:"অবস্থা এখনো নিশ্চিত নয়। অন্য শ্রমিক বা বন্ধুদের জিজ্ঞেস করে নিশ্চিত হোন।",joinWa:"WhatsApp চ্যানেলে যোগ দিন",joinWaText:"নতুন ভালো ও খারাপ সাপ্লাই সরাসরি আপনার WhatsApp-এ। যোগ দিতে QR কোড স্ক্যান করুন।",joinChannel:"চ্যানেলে যোগ দিন",fullShort:"সম্পূর্ণ তালিকা দেখুন",done:"সম্পন্ন",rpType:"সাপ্লাইয়ের ধরন", rpBadFraud:"খারাপ / প্রতারক", rpReason:"কারণ", rpOptional:"(ঐচ্ছিক, যেকোনো বেছে নিন)",     rpName:"সাপ্লাইয়ের নাম", rpLocation:"লোকেশন", rpChannel:"চ্যানেল লিংক", rpOptionalShort:"(ঐচ্ছিক)", rpLocationPh:"ম্যাপ লিংক / রাস্তার ঠিকানা", rpMessage:"তথ্য / সমস্যার বিবরণ",     rpPlaceholder:"পেমেন্টের অবস্থা, বেতনের সমস্যা, ছবির লিঙ্ক, ম্যাপের অবস্থান, ফোন, WhatsApp গ্রুপ…",     rpSubmit:"রিপোর্ট জমা দিন", rpSubmitting:"জমা হচ্ছে…", rpCancel:"বাতিল",     rpSuccessTitle:"রিপোর্ট জমা হয়েছে!", rpSuccessText:"ধন্যবাদ। আপনার রিপোর্ট পাওয়া গেছে এবং তালিকা আপডেটের আগে যাচাই করা হবে।",     rpErrorTitle:"জমা দেওয়া যায়নি", rpErrorText:"কিছু ভুল হয়েছে। অনুগ্রহ করে আপনার তথ্য যাচাই করে আবার চেষ্টা করুন।",     rpNetworkText:"নেটওয়ার্ক সমস্যা। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা মূল পেজ থেকে WhatsApp-এ রিপোর্ট করুন।",     rpDuplicateTitle:"ইতিমধ্যে জমা হয়েছে", rpDuplicateText:"আপনি ইতিমধ্যে একই রিপোর্ট পাঠিয়েছেন। আবার পাঠানোর আগে ২৪ ঘণ্টা অপেক্ষা করুন।",     rpRateText:"আপনার সংযোগ থেকে অনেক বেশি রিপোর্ট এসেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।", rpLimitTitle:"রিপোর্টের সীমা শেষ", rpLimitText:"এখান থেকে প্রতি ২ মিনিটে ১টি রিপোর্ট পাঠাতে পারবেন। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",     rpReasons:{"Trusted Supply":"বিশ্বস্ত সাপ্লাই","Payment on-time":"সময়মতো পেমেন্ট","Good Reputation":"ভালো সুনাম","Payment issues":"পেমেন্ট সমস্যা","Salary Delay":"বেতন দেরি","Fake Job Offer":"ভুয়া চাকরির অফার"},notFound:"সাপ্লাই পাওয়া যায়নি",notFoundText:"এই সাপ্লাইয়ের নাম বদলানো বা তালিকা থেকে সরানো হয়ে থাকতে পারে।"},
+hi:{motto:"मिलकर, हम आपको नौकरी खोजने में मदद कर सकते हैं।",good:"अच्छा",bad:"बुरा",submit:"जमा करें",channel:"चैनल",goodSec:"अच्छी सप्लाई",badSec:"बुरी / धोखेबाज़ सप्लाई",unknownSec:"अज्ञात सप्लाई",altName:"वैकल्पिक नाम:",note:"नोट:",hasNote:"नोट है",projectClient:"प्रोजेक्ट / क्लाइंट",paymentDelaying:"भुगतान में देरी",specialNoteLabel:"विशेष नोट:",specialNote:"क्लाइंट/प्रोजेक्ट के भुगतान में देरी मज़दूरों की गलती नहीं है। यदि सप्लायर बैकअप वेतन नहीं दे सकता, तो उसे बुरा/धोखेबाज़ माना जाएगा।",contact:"संपर्क जानकारी:",location:"स्थान:",channelLink:"चैनल लिंक:",open:"WhatsApp पर देखने के लिए क्लिक करें",maps:"Google Maps पर देखने के लिए क्लिक करें",notAdded:"अभी नहीं जोड़ा गया",restricted:"संपर्क जानकारी और चैनल लिंक प्रतिबंधित हैं।",like:"पसंद",dislike:"नापसंद",voteGood:"अच्छी सप्लाई",voteBad:"बुरी सप्लाई",trusted:"भरोसेमंद",delay:"देरी",fraud:"धोखेबाज़",trustedInfo:"अच्छी सप्लाई। वेतन समय पर।",fraudInfo:"खतरा। लोगों का वेतन डूबा। बचकर रहें।",delayInfo:"वेतन देर से आता है।",full:"पूरी सप्लाई सूची देखें",share:"सप्लाई साझा करें",qrCard:"सप्लाई कार्ड",cardHintGood:"यदि आप किसी और अच्छे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।",cardHintBad:"यदि आप किसी और बुरे सप्लायर को जानते हैं, तो कृपया हमसे संपर्क करें।",scanSupplier:"वेबसाइट देखने के लिए स्कैन करें",copied:"लिंक कॉपी हो गया",voteWait:"बहुत वोट हो गए। थोड़ा इंतज़ार करें।",voteBlockedMinute:"वोट सीमा: प्रति मिनट 3। {s} सेकंड रुककर फिर कोशिश करें।",voteBlockedDaily:"रोज़ की वोट सीमा पूरी (20/दिन)। करीब {h} घंटे बाद फिर कोशिश करें।",voteError:"वोट विफल हुआ। फिर कोशिश करें।",alreadyVoted:"आप इस सप्लाई के लिए पहले ही वोट दे चुके हैं।",voteCooldown:"वोट बदलने से पहले {s} सेकंड रुकें।",secTrusted:"अच्छी / भरोसेमंद सप्लाई",secDelay:"अच्छी / देरी सप्लाई",secFraud:"बुरी / धोखेबाज़ सप्लाई",reportMistakes:"गलती रिपोर्ट करें",beforeJoining:"जुड़ने से पहले",bjTrusted:"समय पर वेतन की रिपोर्ट है; यह 100% घोषणा नहीं है।",bjGood:"अच्छी सप्लाई की रिपोर्ट है; यह 100% घोषणा नहीं है।",bjDelay:"वेतन देरी की रिपोर्ट है; जुड़ने से पहले वेतन तारीख़ पक्की करें।",bjBad:"गंभीर वेतन जोखिम की रिपोर्ट है; जुड़ने से पहले ऑफिस जाँचें।",bjUnknown:"स्थिति अभी पक्की नहीं है। दूसरे मज़दूरों या दोस्तों से पूछकर पक्का करें।",joinWa:"WhatsApp चैनल से जुड़ें",joinWaText:"नई अच्छी और बुरी सप्लाई सीधे आपके WhatsApp पर। जुड़ने के लिए QR कोड स्कैन करें।",joinChannel:"चैनल से जुड़ें",fullShort:"पूरी सूची देखें",done:"हो गया",rpType:"सप्लाई का प्रकार", rpBadFraud:"बुरा / धोखेबाज़", rpReason:"कारण", rpOptional:"(वैकल्पिक, कोई भी चुनें)",     rpName:"सप्लाई का नाम", rpLocation:"लोकेशन", rpChannel:"चैनल लिंक", rpOptionalShort:"(वैकल्पिक)", rpLocationPh:"मैप लिंक / सड़क का पता", rpMessage:"जानकारी / समस्या का विवरण",     rpPlaceholder:"पेमेंट स्थिति, वेतन समस्या, फोटो लिंक, मैप स्थान, फोन, WhatsApp ग्रुप…",     rpSubmit:"रिपोर्ट जमा करें", rpSubmitting:"जमा हो रहा है…", rpCancel:"रद्द करें",     rpSuccessTitle:"रिपोर्ट जमा हो गई!", rpSuccessText:"धन्यवाद। आपकी रिपोर्ट मिल गई है और सूची अपडेट होने से पहले जाँच होगी।",     rpErrorTitle:"जमा नहीं हो सका", rpErrorText:"कुछ गलत हो गया। कृपया अपनी जानकारी जाँचकर फिर कोशिश करें।",     rpNetworkText:"नेटवर्क समस्या। कृपया फिर कोशिश करें, या मुख्य पेज से WhatsApp पर रिपोर्ट करें।",     rpDuplicateTitle:"पहले ही जमा हो चुकी है", rpDuplicateText:"आप यही रिपोर्ट पहले भेज चुके हैं। दोबारा भेजने से पहले 24 घंटे प्रतीक्षा करें।",     rpRateText:"आपके कनेक्शन से बहुत ज़्यादा रिपोर्ट आई हैं। कृपया बाद में फिर कोशिश करें।", rpLimitTitle:"रिपोर्ट सीमा पूरी हो गई", rpLimitText:"आप यहाँ से प्रति 2 मिनट 1 रिपोर्ट भेज सकते हैं। कृपया बाद में फिर कोशिश करें।",     rpReasons:{"Trusted Supply":"भरोसेमंद सप्लाई","Payment on-time":"समय पर पेमेंट","Good Reputation":"अच्छी प्रतिष्ठा","Payment issues":"पेमेंट समस्या","Salary Delay":"वेतन में देरी","Fake Job Offer":"फर्जी नौकरी ऑफर"},notFound:"सप्लाई नहीं मिली",notFoundText:"इस सप्लाई का नाम बदला गया या सूची से हटाया गया हो सकता है।"},
+ur:{motto:"مل کر، ہم آپ کو نوکری تلاش کرنے میں مدد کر سکتے ہیں۔",good:"اچھا",bad:"برا",submit:"جمع کریں",channel:"چینل",goodSec:"اچھی سپلائی",badSec:"بری / دھوکے باز سپلائی",unknownSec:"نامعلوم سپلائی",altName:"متبادل نام:",note:"نوٹ:",hasNote:"نوٹ ہے",projectClient:"منصوبہ / کلائنٹ",paymentDelaying:"ادائیگی میں تاخیر",specialNoteLabel:"خصوصی نوٹ:",specialNote:"کلائنٹ/منصوبے کی ادائیگی میں تاخیر مزدوروں کی غلطی نہیں ہے۔ اگر سپلائر بیک اپ تنخواہ نہیں دے سکتا تو اسے برا/دھوکے باز سمجھا جائے گا۔",contact:"رابطہ معلومات:",location:"مقام:",channelLink:"چینل لنک:",open:"WhatsApp پر دیکھنے کے لیے کلک کریں",maps:"Google Maps پر دیکھنے کے لیے کلک کریں",notAdded:"ابھی شامل نہیں",restricted:"رابطہ معلومات اور چینل لنکس محدود ہیں۔",like:"پسند",dislike:"ناپسند",voteGood:"اچھی سپلائی",voteBad:"بری سپلائی",trusted:"قابلِ اعتماد",delay:"تاخیر",fraud:"دھوکے باز",trustedInfo:"اچھی سپلائی۔ تنخواہ وقت پر۔",fraudInfo:"خطرہ۔ لوگوں کی تنخواہ ڈوبی۔ بچ کر رہیں۔",delayInfo:"تنخواہ دیر سے آتی ہے۔",full:"مکمل سپلائی فہرست دیکھیں",share:"سپلائی شیئر کریں",qrCard:"سپلائی کارڈ",cardHintGood:"اگر آپ کسی اور اچھے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔",cardHintBad:"اگر آپ کسی اور برے سپلائر کو جانتے ہیں تو براہ کرم ہم سے رابطہ کریں۔",scanSupplier:"ویب سائٹ دیکھنے کے لیے اسکین کریں",copied:"لنک کاپی ہو گیا",voteWait:"بہت ووٹ ہو گئے۔ تھوڑا انتظار کریں۔",voteBlockedMinute:"ووٹ کی حد: فی منٹ ۳۔ {s} سیکنڈ انتظار کر کے دوبارہ کوشش کریں۔",voteBlockedDaily:"روزانہ ووٹ کی حد پوری (۲۰/دن)۔ تقریباً {h} گھنٹے بعد دوبارہ کوشش کریں۔",voteError:"ووٹ ناکام ہوا۔ دوبارہ کوشش کریں۔",alreadyVoted:"آپ اس سپلائی کے لیے پہلے ہی ووٹ دے چکے ہیں۔",voteCooldown:"ووٹ بدلنے سے پہلے {s} سیکنڈ انتظار کریں۔",secTrusted:"اچھی / قابلِ اعتماد سپلائی",secDelay:"اچھی / تاخیر سپلائی",secFraud:"بری / دھوکے باز سپلائی",reportMistakes:"غلطی رپورٹ کریں",beforeJoining:"شامل ہونے سے پہلے",bjTrusted:"وقت پر تنخواہ کی رپورٹ ہے؛ یہ ۱۰۰٪ اعلان نہیں ہے۔",bjGood:"اچھی سپلائی کی رپورٹ ہے؛ یہ ۱۰۰٪ اعلان نہیں ہے۔",bjDelay:"تنخواہ میں تاخیر کی رپورٹ ہے؛ شامل ہونے سے پہلے تنخواہ کی تاریخ پکی کریں۔",bjBad:"سنگین تنخواہ خطرے کی رپورٹ ہے؛ شامل ہونے سے پہلے دفتر جانچیں۔",bjUnknown:"حالت ابھی پکی نہیں ہے۔ دوسرے مزدوروں یا دوستوں سے پوچھ کر پکا کریں۔",joinWa:"WhatsApp چینل میں شامل ہوں",joinWaText:"نئی اچھی اور بری سپلائی سیدھا آپ کے WhatsApp پر۔ شامل ہونے کے لیے QR کوڈ اسکین کریں۔",joinChannel:"چینل میں شامل ہوں",fullShort:"مکمل فہرست دیکھیں",done:"ہو گیا",rpType:"سپلائی کی قسم", rpBadFraud:"برا / دھوکے باز", rpReason:"وجہ", rpOptional:"(اختیاری، کوئی بھی منتخب کریں)",     rpName:"سپلائی کا نام", rpLocation:"لوکیشن", rpChannel:"چینل لنک", rpOptionalShort:"(اختیاری)", rpLocationPh:"میپ لنک / سڑک کا پتہ", rpMessage:"معلومات / مسئلے کی تفصیل",     rpPlaceholder:"ادائیگی کی صورتحال، تنخواہ کے مسائل، تصویر کا لنک، نقشے کا مقام، فون، WhatsApp گروپ…",     rpSubmit:"رپورٹ جمع کریں", rpSubmitting:"جمع ہو رہا ہے…", rpCancel:"منسوخ کریں",     rpSuccessTitle:"رپورٹ جمع ہو گئی!", rpSuccessText:"شکریہ۔ آپ کی رپورٹ مل گئی ہے اور فہرست اپڈیٹ ہونے سے پہلے جانچ ہوگی۔",     rpErrorTitle:"جمع نہیں ہو سکا", rpErrorText:"کچھ غلط ہو گیا۔ براہ کرم اپنی معلومات جانچ کر دوبارہ کوشش کریں۔",     rpNetworkText:"نیٹ ورک مسئلہ۔ براہ کرم دوبارہ کوشش کریں، یا مرکزی صفحے سے WhatsApp پر رپورٹ کریں۔",     rpDuplicateTitle:"پہلے ہی جمع ہو چکی ہے", rpDuplicateText:"آپ یہی رپورٹ پہلے بھیج چکے ہیں۔ دوبارہ بھیجنے سے پہلے ۲۴ گھنٹے انتظار کریں۔",     rpRateText:"آپ کے کنکشن سے بہت زیادہ رپورٹس آئی ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔", rpLimitTitle:"رپورٹ کی حد ختم ہو گئی", rpLimitText:"آپ یہاں سے فی ۲ منٹ ۱ رپورٹ بھیج سکتے ہیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",     rpReasons:{"Trusted Supply":"قابلِ اعتماد سپلائی","Payment on-time":"وقت پر ادائیگی","Good Reputation":"اچھی شہرت","Payment issues":"ادائیگی کے مسائل","Salary Delay":"تنخواہ میں تاخیر","Fake Job Offer":"جعلی نوکری کی پیشکش"},notFound:"سپلائی نہیں ملی",notFoundText:"اس سپلائی کا نام تبدیل یا فہرست سے ہٹایا گیا ہو سکتا ہے۔"}};
 var lang=document.documentElement.lang||"en";if(!T[lang])lang="en";var t=T[lang];
-document.getElementById("motto").textContent=t.motto;document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("motto").textContent=t.motto;document.getElementById("join-wa-title").textContent=t.joinWa;document.getElementById("join-wa-text").textContent=t.joinWaText;document.getElementById("join-channel-btn").textContent=t.joinChannel;document.getElementById("year").textContent=new Date().getFullYear();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var params=new URLSearchParams(location.search);
 var wantTab=params.get("tab")==="bad"?"bad":params.get("tab")==="unknown"?"unknown":"good";
@@ -167,14 +290,15 @@ function render(){
   var card=document.getElementById("card"),found=findSupply();
   if(!found){document.documentElement.style.removeProperty("--head");card.className="card";card.innerHTML='<h2>'+esc(t.notFound)+'</h2><p class="desc">'+esc(t.notFoundText)+'</p><a class="full" href="../">'+esc(t.full)+'</a>';document.title=t.notFound+" — Jubail Supply Info";return}
   var it=found.item,tab=found.tab,label=String(it[7]||"").toLowerCase();
-  card.className="card"+(tab==="bad"?" is-bad":tab==="unknown"?" is-unknown":"")+(label==="fraud"?" is-fraud":label==="trusted"?" is-trusted":"");
+  card.className="card"+(tab==="bad"?" is-bad":tab==="unknown"?" is-unknown":"")+(label==="fraud"?" is-fraud":label==="trusted"?" is-trusted":label==="delay"?" is-delay-card":"");
   document.title=it[0]+" — Jubail Supply Info";
   var dark=document.documentElement.dataset.theme==="dark";
-  document.documentElement.style.setProperty("--head",label==="fraud"?"var(--danger)":tab==="bad"?"var(--bad)":tab==="unknown"?"#6b7280":"var(--good)");
+  document.documentElement.style.setProperty("--head",label==="trusted"?"var(--trusted)":label==="fraud"?"var(--danger)":tab==="bad"?"var(--bad)":tab==="unknown"?"#6b7280":"var(--good)");
   var meta=document.getElementById("theme-color-meta");
   if(meta)meta.setAttribute("content",label==="fraud"?(dark?"#7f1d1d":"#dc2626"):tab==="bad"?(dark?"#5c2e06":"#b45309"):tab==="unknown"?(dark?"#374151":"#6b7280"):(dark?"#0a3d24":"#0d7a43"));
   var nameIcon=label==="trusted"?ICON.verified:label==="fraud"?ICON.ban:label==="delay"?ICON.clock:(tab==="bad"?ICON.warn:tab==="unknown"?ICON.unknown:ICON.tick);
-  var h='<span class="sec">'+esc(tab==="bad"?t.badSec:tab==="unknown"?t.unknownSec:t.goodSec)+'</span><h2><span class="name-icon'+(label?" is-"+label:(tab==="bad"?" is-bad":tab==="unknown"?" is-unknown":""))+'" aria-hidden="true">'+nameIcon+(it[12]?'<span class="client-badge-dot"></span>':"")+'</span><bdi'+(it[12]?' class="has-client-name"':'')+'>'+esc(it[0])+'</bdi>'+(it[10]&&String(it[10]).trim()?'<span class="note-mark" role="img" title="'+esc(t.hasNote)+'" aria-label="'+esc(t.hasNote)+'">'+ICON.info+'</span>':"")+'</h2>';
+  var secText=label==="trusted"?t.secTrusted:label==="delay"?t.secDelay:label==="fraud"?t.secFraud:tab==="bad"?t.badSec:tab==="unknown"?t.unknownSec:t.goodSec;
+  var h='<span class="sec">'+esc(secText)+'</span><h2><span class="name-icon'+(label?" is-"+label:(tab==="bad"?" is-bad":tab==="unknown"?" is-unknown":""))+'" aria-hidden="true">'+nameIcon+(it[12]?'<span class="client-badge-dot"></span>':"")+'</span><bdi'+(it[12]?' class="has-client-name"':'')+'>'+esc(it[0])+'</bdi>'+(it[10]&&String(it[10]).trim()?'<span class="note-mark" role="img" title="'+esc(t.hasNote)+'" aria-label="'+esc(t.hasNote)+'">'+ICON.info+'</span>':"")+'</h2>';
   if(it[1])h+='<p class="desc"><bdi>'+esc(it[1])+'</bdi></p>';
   if(label&&t[label])h+='<button type="button" class="label '+label+'" data-label-info="'+label+'" aria-label="'+esc(t[label]+" — "+t[label+"Info"])+'">'+nameIcon+esc(t[label])+'</button>';
   if(tab==="unknown")h+='<div class="uvp" role="img" aria-label="'+esc(t.voteGood)+' / '+esc(t.voteBad)+'"><span class="uvp-pill uvp-pill--good" id="uvp-good">'+ICON.like+'<b id="like-count">–</b></span><span class="uvp-bar" aria-hidden="true"><span class="uvp-bar-good" id="uvp-bar-good" style="width:0%"></span><span class="uvp-bar-bad" id="uvp-bar-bad" style="width:0%"></span></span><span class="uvp-pill uvp-pill--bad" id="uvp-bad">'+ICON.dislike+'<b id="dislike-count">–</b></span></div>';
@@ -190,10 +314,12 @@ function render(){
     h+=row(ICON.link,t.channelLink,it[5]?'<a href="'+esc(it[5])+'" target="_blank" rel="noopener">'+esc(t.open)+'</a>':'<span class="muted">'+esc(t.notAdded)+'</span>');
   }else{
     if(it[4])h+=row(ICON.pin,t.location,/^https?:\/\//i.test(it[4])?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener">'+esc(t.maps)+'</a>':esc(it[4]));
-    h+='<div class="row restricted">'+ICON.ban+'<span class="val">'+esc(t.restricted)+'</span></div>';
+    h+='<div class="row restricted"><span><b>'+esc(t.restricted)+'</b></span></div>';
   }
   h+='</div>';
-  h+='<div class="actions"><a class="full" href="../?tab='+tab+'">'+esc(t.full)+'</a><button class="qr-card" id="qr-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="8" cy="11" r="2"/><path d="M5.5 17c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 10h5M14 14h5"/></svg>'+esc(t.qrCard)+'</button></div>';
+  var bjText=label==="trusted"?t.bjTrusted:label==="delay"?t.bjDelay:tab==="bad"?t.bjBad:tab==="unknown"?t.bjUnknown:t.bjGood;
+  h+='<div class="before-joining"><b>'+esc(t.beforeJoining)+'</b>'+esc(bjText)+'</div>';
+  h+='<div class="actions"><a class="full" href="../?tab='+tab+'">'+esc(t.fullShort)+'</a><button class="qr-card" id="qr-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="8" cy="11" r="2"/><path d="M5.5 17c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 10h5M14 14h5"/></svg>'+esc(t.qrCard)+'</button></div><button class="report-btn" id="report-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>'+esc(t.reportMistakes)+'</button>';
   card.innerHTML=h;
   document.getElementById("qr-btn").addEventListener("click",function(){
     if(!window.SupplierCard)return;
@@ -213,9 +339,114 @@ function render(){
       labelText:label&&t[label]?t[label]:""
     });
   });
+  document.getElementById("report-btn").addEventListener("click",function(){openReportPopup(it[0],tab)});
   card.querySelectorAll(".vote-btn").forEach(function(b){b.addEventListener("click",function(){castVote(tab,it[0],b)})});
   loadVotes(tab,it[0]);
 }
+
+/* Report mistakes popup: same as home, prefilled with this
+   supplier name + section type. */
+var rpBackdrop=document.getElementById("report-popup");
+var rpType="Bad / Fraud",rpSelected=new Set();
+var RP_REASONS={"Good":["Trusted Supply","Payment on-time","Good Reputation"],"Bad / Fraud":["Payment issues","Salary Delay","Fake Job Offer"]};
+function rpRenderChips(){
+  var box=document.getElementById("rp-chips");box.innerHTML="";
+  RP_REASONS[rpType].forEach(function(r){
+    var b=document.createElement("button");b.type="button";
+    b.className="rp-chip"+(rpSelected.has(r)?(rpType==="Good"?" selected-good":" selected-bad"):"");
+    b.textContent=(t.rpReasons&&t.rpReasons[r])||r;
+    b.onclick=function(){rpSelected.has(r)?rpSelected.delete(r):rpSelected.add(r);rpRenderChips()};
+    box.appendChild(b);
+  });
+  document.getElementById("rp-pill-good").className="rp-pill"+(rpType==="Good"?" active-good":"");
+  document.getElementById("rp-pill-bad").className="rp-pill"+(rpType!=="Good"?" active-bad":"");
+  document.querySelector(".rp-pills").classList.toggle("is-bad",rpType!=="Good");
+  document.querySelector(".report-popup-card").classList.toggle("is-bad",rpType!=="Good");
+  document.getElementById("rp-submit").classList.toggle("is-bad",rpType!=="Good");
+  document.getElementById("rp-channel-field").hidden=rpType!=="Good";
+}
+function rpApplyLabels(){
+  document.getElementById("rp-title").textContent=t.reportMistakes;
+  document.getElementById("rp-label-type").textContent=t.rpType;
+  document.getElementById("rp-pill-good").textContent=t.good;
+  document.getElementById("rp-pill-bad").textContent=t.rpBadFraud;
+  document.getElementById("rp-label-reason").textContent=t.rpReason;
+  document.getElementById("rp-label-optional").textContent=t.rpOptional;
+  document.getElementById("rp-label-name").textContent=t.rpName;
+  document.getElementById("rp-label-location").textContent=t.rpLocation;
+  document.getElementById("rp-label-channel").textContent=t.rpChannel;
+  document.getElementById("rp-label-location-optional").textContent=t.rpOptionalShort;
+  document.getElementById("rp-label-channel-optional").textContent=t.rpOptionalShort;
+  document.getElementById("rp-location").placeholder=t.rpLocationPh;
+  document.getElementById("rp-label-message").textContent=t.rpMessage;
+  document.getElementById("rp-message").placeholder=t.rpPlaceholder;
+  document.getElementById("rp-cancel").textContent=t.rpCancel;
+  document.getElementById("rp-submit").textContent=t.rpSubmit;
+  document.getElementById("rp-result-ok").textContent=t.done;
+}
+function openReportPopup(name,reportType){
+  rpType=reportType==="good"?"Good":"Bad / Fraud";
+  rpSelected.clear();rpApplyLabels();rpRenderChips();
+  document.getElementById("rp-name").value=name;
+  document.getElementById("rp-message").value="";
+  document.getElementById("rp-location").value="";
+  document.getElementById("rp-channel").value="";
+  document.getElementById("rp-form-wrap").hidden=false;
+  document.getElementById("rp-result").hidden=true;
+  document.querySelector(".report-popup-card").classList.remove("is-result-error","is-result-success");
+  rpBackdrop.hidden=false;document.body.classList.add("popup-open");
+}
+function closeReportPopup(){rpBackdrop.hidden=true;document.body.classList.remove("popup-open")}
+function rpShowResult(ok,title,text){
+  document.getElementById("rp-form-wrap").hidden=true;
+  var res=document.getElementById("rp-result");res.hidden=false;res.classList.toggle("is-error",!ok);
+  var rpCard=document.querySelector(".report-popup-card");
+  rpCard.classList.toggle("is-result-error",!ok);rpCard.classList.toggle("is-result-success",!!ok);
+  var svg=res.querySelector(".check-result");var clone=svg.cloneNode(true);
+  clone.querySelector("path").setAttribute("d",ok?"M28 46 L40 58 L64 32":"M32 32 L58 58 M58 32 L32 58");
+  clone.querySelector("path").id="rp-check-path";svg.replaceWith(clone);
+  document.getElementById("rp-result-title").textContent=title;
+  document.getElementById("rp-result-text").textContent=text;
+  document.getElementById("rp-result-ok").textContent=t.done;
+  document.getElementById("rp-result-ok").focus();
+}
+document.getElementById("rp-pill-good").onclick=function(){rpType="Good";rpSelected.clear();rpRenderChips()};
+document.getElementById("rp-pill-bad").onclick=function(){rpType="Bad / Fraud";rpSelected.clear();rpRenderChips()};
+document.getElementById("rp-cancel").onclick=closeReportPopup;
+document.getElementById("rp-result-ok").onclick=closeReportPopup;
+rpBackdrop.addEventListener("click",function(e){if(e.target===rpBackdrop)closeReportPopup()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!rpBackdrop.hidden)closeReportPopup()});
+document.getElementById("rp-form").addEventListener("submit",async function(e){
+  e.preventDefault();
+  if(document.getElementById("rp-honeypot").value)return;
+  var btn=document.getElementById("rp-submit");
+  var name=document.getElementById("rp-name").value.trim();
+  var message=document.getElementById("rp-message").value.trim();
+  var rpLocation=document.getElementById("rp-location").value.trim();
+  var rpChannel=rpType==="Good"?document.getElementById("rp-channel").value.trim():"";
+  if(!name||!message){document.getElementById(!name?"rp-name":"rp-message").focus();return}
+  btn.disabled=true;btn.textContent=t.rpSubmitting;
+  try{
+    try{
+      var chk=await fetch("https://jubail-supply-views.ahsanhabibmuaz.workers.dev/report-check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,type:rpType,reasons:Array.from(rpSelected).join(", "),location:rpLocation,channel:rpChannel,message:message,source:"popup"})});
+      if(chk.status===409){rpShowResult(false,t.rpDuplicateTitle,t.rpDuplicateText);return}
+      if(chk.status===429){rpShowResult(false,t.rpLimitTitle,t.rpLimitText);return}
+    }catch(guardErr){}
+    var data={botcheck:false,access_key:"1005f395-35e8-449a-bfdb-fb4f43a3c2ea",subject:"Corrections from supply list",from_name:"Sent from supply website",supplier_type:rpType,reasons:Array.from(rpSelected).join(", ")||"Not selected",name:name,location:rpLocation||"Not provided",channel_link:rpChannel||"Not provided",message:message};
+    var j=null;
+    for(var attempt=0;attempt<3;attempt++){
+      try{
+        var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+        j=await r.json().catch(function(){return null});
+        if(j&&j.success)break;
+      }catch(emailErr){j=null}
+      if(attempt<2)await new Promise(function(res){setTimeout(res,attempt?2000:800)});
+    }
+    if(j&&j.success)rpShowResult(true,t.rpSuccessTitle,t.rpSuccessText);
+    else rpShowResult(false,t.rpErrorTitle,t.rpErrorText);
+  }catch(err){rpShowResult(false,t.rpErrorTitle,t.rpNetworkText)}
+  finally{btn.disabled=false;btn.textContent=t.rpSubmit}
+});
 var VOTE_API="https://jubail-supply-views.ahsanhabibmuaz.workers.dev";
 /* One vote per person per supply across main + share page: both
    use the same server vote record, so a vote cast on the main
