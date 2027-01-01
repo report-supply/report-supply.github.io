@@ -268,9 +268,14 @@ async function loadVotes(){
   var m=merged(),all=m.good.concat(m.bad,m.unknown);
   await Promise.all(all.map(async function(x){
    var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
-   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+x.section.toLowerCase()+"|"+name));
-   var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
-   voteCounts[voteKey(x)]=d.votes[hex]||{like:0,dislike:0};
+   /* votes follow supplier across moves: canonical + legacy section keys summed */
+   var agg={like:0,dislike:0};
+   for(var sec of ["","good","bad","unknown"]){
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+sec+"|"+name));
+    var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
+    var a=d.votes[hex]||{};agg.like+=a.like|0;agg.dislike+=a.dislike|0;
+   }
+   voteCounts[voteKey(x)]=agg;
   }));
  }catch(e){}
 }
@@ -546,12 +551,14 @@ $("inbox-clear").onclick=function(){inboxAction({action:"clear-decided"},"Approv
 
 /* --- Vote suspicious activity --- */
 async function supplierHashMap(){
- var m=merged(),all=m.good.concat(m.bad),map={};
+ var m=merged(),all=m.good.concat(m.bad,m.unknown),map={};
  await Promise.all(all.map(async function(x){
   var name=String(x.name).normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ").slice(0,120);
-  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+x.section.toLowerCase()+"|"+name));
-  var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
-  map[hex]=x;
+  for(var sec of ["","good","bad","unknown"]){
+   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vote:"+sec+"|"+name));
+   var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("");
+   map[hex]=x;
+  }
  }));
  return map;
 }

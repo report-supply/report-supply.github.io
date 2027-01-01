@@ -2315,10 +2315,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5126"></script>
-<script src="supplylist/bad.js?v=20270101-v5126"></script>
-<script src="supplylist/unknown.js?v=20270101-v5126"></script>
-<script src="supplier-card.js?v=20270101-v5126"></script>
+<script src="supplylist/good.js?v=20270101-v5127"></script>
+<script src="supplylist/bad.js?v=20270101-v5127"></script>
+<script src="supplylist/unknown.js?v=20270101-v5127"></script>
+<script src="supplier-card.js?v=20270101-v5127"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -3594,7 +3594,7 @@ function writeVoteStore(){
     if (!d.myKnown) return "0";
     return d.myVote === "like" ? "2" : (d.myVote === "dislike" ? "3" : "1");
   }).join("");
-  var value = ["v1", Math.floor(voteCacheAt / 1000).toString(36),
+  var value = ["v2", Math.floor(voteCacheAt / 1000).toString(36),
     VOTE_FINGERPRINT, counts, mine].join(".");
   try { localStorage.setItem(VOTE_STORE, value); } catch (err) {}
   voteStoreBlocked = readVoteStoreRaw() !== value;
@@ -3603,7 +3603,7 @@ function readVoteStore(){
   var raw = readVoteStoreRaw();
   if (!raw) return false;
   var parts = raw.split(".");
-  if (parts.length !== 5 || parts[0] !== "v1" || parts[2] !== VOTE_FINGERPRINT)
+  if (parts.length !== 5 || parts[0] !== "v2" || parts[2] !== VOTE_FINGERPRINT)
     return false;
   var counts = parts[3].split("_");
   if (counts.length !== VOTE_ENTRIES.length || parts[4].length !== VOTE_ENTRIES.length)
@@ -3653,13 +3653,23 @@ function fetchVoteCounts(){
       var jobs = VOTE_ENTRIES.map(function(e){
         var name = String(e.name).normalize("NFKC").toLowerCase().trim()
           .replace(/\s+/g, " ").slice(0, 120);
-        return crypto.subtle.digest("SHA-256",
-          new TextEncoder().encode("vote:" + e.list + "|" + name))
-          .then(function(buf){
-            var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
-              return b.toString(16).padStart(2, "0");
-            }).join("");
-            var agg = votes[hex] || {};
+        /* Votes follow the supplier across section moves: sum the
+           section-independent key ("vote:|name") plus legacy
+           per-section keys, matching the Worker's summed read. */
+        return Promise.all(["", "good", "bad", "unknown"].map(function(sec){
+          return crypto.subtle.digest("SHA-256",
+            new TextEncoder().encode("vote:" + sec + "|" + name))
+            .then(function(buf){
+              return Array.prototype.map.call(new Uint8Array(buf), function(b){
+                return b.toString(16).padStart(2, "0");
+              }).join("");
+            });
+        })).then(function(hexes){
+            var agg = { like: 0, dislike: 0 };
+            hexes.forEach(function(hex){
+              var a = votes[hex] || {};
+              agg.like += a.like | 0; agg.dislike += a.dislike | 0;
+            });
             var key = e.list + "|" + e.name;
             var prev = voteCache[key] || {};
             voteCache[key] = {

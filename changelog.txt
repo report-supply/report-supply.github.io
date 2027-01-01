@@ -780,3 +780,4 @@ v5.1.23 | 01-01-2027 19:54 | b351ab8 | ◆ Add Mega Dot Bad FRAUD
 v5.1.24 | 01-01-2027 20:36 | ba0ec68 | ◆ Move Just Brilliant to Unknown
 v5.1.25 | 01-01-2027 21:42 | 7cdd9b7 | ◆ Move Skywalk to Bad
 v5.1.26 | 01-01-2027 21:48 | 2ab9cfd | ◆ Compact supply info font
+v5.1.27 | 01-01-2027 21:59 | 0000000 | ◆ Votes follow supplier moves
