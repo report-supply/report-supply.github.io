@@ -788,3 +788,4 @@ v5.1.29 | 01-01-2027 22:11 | 18a2ad4 | ◆ Add Al Majd Bad, TKB Good
 v5.1.30 | 01-01-2027 22:20 | f5fc68f | ◆ Lock filter chips while searching
 v5.1.31 | 01-01-2027 22:28 | 340d9e2 | ◆ Clear filter chip on search
 v5.1.32 | 01-01-2027 22:32 | 79f06cc | ◆ Client violet fix, client names
+v5.1.33 | 01-01-2027 23:07 | 0000000 | ◆ Revert client names

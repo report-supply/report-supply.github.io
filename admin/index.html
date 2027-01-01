@@ -307,7 +307,7 @@ function buildEditor(x){
   +field("Location (optional)",x?x.location:"","location")
   +field("WhatsApp channel link (hidden in Bad)",x?x.channel:"","channel")
   +field("Alt Name (optional, | for multiple)",x?altText(x.altName):"","altName")
-  +field("Project / Client (optional — payment-delaying client, e.g. ANABEEB Company)",x?x.client||"":"","client")
+  +field("Project / Client (optional — payment-delaying client, e.g. ANABEEB)",x?x.client||"":"","client")
   +'<label>Note (optional — detailed info for other users, shown below Alt Name)</label><textarea data-f="note" rows="4" placeholder="Write detailed supplier info… longer text expands the box on the website. Leave empty for no Note.">'+esc(x?x.note||"":"")+'</textarea>'
   +'<div class="grid2"><div><label>'+THUMB+' '+((x?x.section:tab)==="Unknown"?"Good Supply count":"Like count")+'</label><input data-f="like" type="number" min="0" step="1" value="'+vc.like+'"></div>'
   +'<div><label>'+THUMB_DOWN+' '+((x?x.section:tab)==="Unknown"?"Bad Supply count":"Dislike count")+'</label><input data-f="dislike" type="number" min="0" step="1" value="'+vc.dislike+'"></div></div>'

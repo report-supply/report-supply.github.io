@@ -155,12 +155,12 @@ var BAD = [
   ["Expert Resources","Blocks workers after work, office missing","","critical","","","","fraud","","2026-12-30T09:14:42+03:00","This supplier's office seems to be missing. They are likely frauds. 5 people worked under this supplier, and the supplier did not even pick up the phone. (He was last seen in the Riyadh Parking.)","it1Cd"],
   ["Fahad Al Yousuf Contracting Co.","Salary delayed 8 months","","","","","","","","2026-12-30T12:55:20+03:00","","c9A32"],
   ["LGC Lafan", "High negative reports", "", "critical", "Near Skywalk Supply", "", "", "fraud", "LGC Manpower", "2026-12-30T17:31:31+03:00", "Do NOT go to work with this supply. They took 5 months' salary from nearly 50 people. (~2,000,00 Riyal)", "0BmVt"],
-  ["Expand Arabia","Salary delayed 7-8 months","","","Kobutor Building, Near Jubail Mall","","","","","2026-12-31T06:22:48+03:00","Workers tried to contact the supplier, but they blocked them and misbehaved with workers.","Nc7k6","ANABEEB Company"],
+  ["Expand Arabia","Salary delayed 7-8 months","","","Kobutor Building, Near Jubail Mall","","","","","2026-12-31T06:22:48+03:00","Workers tried to contact the supplier, but they blocked them and misbehaved with workers.","Nc7k6","ANABEEB"],
   ["Bright Electro", "Salary delayed 5 months", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "Wa0ow"],
   ["Prosource Requirements", "Rude behaviour, salary issue", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "1NhqF"],
   ["Digital Sky Marketing", "High negative reports", "", "critical", "", "", "", "fraud", "", "2027-01-01T13:56:00+03:00", "", "lJDZ8"],
   ["Ahmed Mohammed Al-Dubaisi Cont. Est.", "Salary delay, unnecessary payment cut", "", "", "", "", "", "", "AMDC Supply", "2027-01-01T19:39:00+03:00", "", "ZuhU7"],
   ["Mega Dot International Company", "Salary delay, unpaid salary", "+966 53 823 3744 / +966 57 181 1329", "critical", "", "", "", "fraud", "", "2027-01-01T19:54:00+03:00", "", "E7oCW"],
-  ["Skywalk", "Salary delayed 6 months", "+966 53 936 2275 / +966 53 916 9879", "", "", "https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V", "", "", ["Sky East United General Cont. LTD", "Vision Time Cont. Est."], "2026-12-28T17:16:54.782Z", "", "J7R13", "ANABEEB Company"],
-  ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB Company"]
+  ["Skywalk", "Salary delayed 6 months", "+966 53 936 2275 / +966 53 916 9879", "", "", "https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V", "", "", ["Sky East United General Cont. LTD", "Vision Time Cont. Est."], "2026-12-28T17:16:54.782Z", "", "J7R13", "ANABEEB"],
+  ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB"]
 ];
