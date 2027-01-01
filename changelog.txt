@@ -777,4 +777,4 @@ v5.1.20 | 01-01-2027 18:22 | 2dea62b | ◆ Add SMDC Supply Good DELAY
 v5.1.21 | 01-01-2027 19:23 | 3d62c04 | ◆ Supplier profile page redesign
 v5.1.22 | 01-01-2027 19:39 | 7c3d062 | ◆ Add AMDC Supply Bad
 v5.1.23 | 01-01-2027 19:54 | b351ab8 | ◆ Add Mega Dot Bad FRAUD
-v5.1.24 | 01-01-2027 20:36 | 0000000 | ◆ Move Just Brilliant to Unknown
+v5.1.24 | 01-01-2027 20:36 | ba0ec68 | ◆ Move Just Brilliant to Unknown
