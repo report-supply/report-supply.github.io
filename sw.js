@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v495-20270102';
+var CACHE = 'jubail-supply-v496-20270102';
 var CORE = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ var CORE = [
   './channel/index.html',
   './supply/',
   './supply/index.html',
-  './supply/header-bg.css?v=20270102-v521',
+  './supply/header-bg.css?v=20270102-v522',
   './404.html',
   './channel-qr.svg?v=20261231-logo',
   './channel-qr-plain.svg?v=20261231-plain',
@@ -20,16 +20,16 @@ var CORE = [
   './privacy/index.html',
   './terms/',
   './terms/index.html',
-  './supplylist/good.js?v=20270102-v521',
-  './supplylist/bad.js?v=20270102-v521',
-  './supplylist/unknown.js?v=20270102-v521',
+  './supplylist/good.js?v=20270102-v522',
+  './supplylist/bad.js?v=20270102-v522',
+  './supplylist/unknown.js?v=20270102-v522',
   './changelog/',
   './changelog/index.html',
   './changelog.txt',
   './manifest.webmanifest',
   './icon.svg?v=20261231-logo',
   './supply-web-qr.svg?v=20261231-logo',
-  './supplier-card.js?v=20270102-v521'
+  './supplier-card.js?v=20270102-v522'
 ];
 var FONT_HOSTS = ['fonts.googleapis.com','fonts.gstatic.com','fonts.maateen.me','cdn.jsdelivr.net','fonts.cdnfonts.com'];
 

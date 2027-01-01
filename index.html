@@ -828,6 +828,24 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     font-size:.74rem;font-weight:600;line-height:1.35;font-style:italic;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
+  /* description too long for one line: slide like a long supplier
+     name (same 12s loop, 3s hold, duplicate track); JS adds
+     .is-scrolling only when the text overflows its container */
+  .row-desc-track{display:inline-flex;white-space:nowrap}
+  .row-desc-text{white-space:nowrap}
+  .row-desc-track .row-desc-text:last-child{display:none}
+  .row-desc.is-scrolling{
+    text-overflow:clip;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+  }
+  .row-desc.is-scrolling .row-desc-track{
+    animation:name-slide 12s linear infinite;will-change:transform;
+  }
+  .row-desc.is-scrolling .row-desc-text{padding-right:2.75rem}
+  .row-desc.is-scrolling .row-desc-text:last-child{display:block}
+  .row-main:hover .row-desc-track,
+  .row-main:focus-visible .row-desc-track{animation-play-state:paused}
   /* trusted supplier description: highlight follows the trusted
      blue accent, same 10% tint/opacity as other descriptions */
   .row-desc--trusted{background:color-mix(in srgb,var(--trusted) 10%,transparent)}
@@ -1844,7 +1862,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,
-    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,#report-btn-label.is-scrolling .report-btn-track,
+    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,.row-desc.is-scrolling .row-desc-track,#report-btn-label.is-scrolling .report-btn-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
@@ -1853,6 +1871,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-name-track{display:block}
     .row-name-text{display:block;overflow:hidden;text-overflow:ellipsis}
     .row-name-track .row-name-text:last-child{display:none !important}
+    .row-desc-track{display:block}
+    .row-desc-text{display:block;overflow:hidden;text-overflow:ellipsis}
+    .row-desc-track .row-desc-text:last-child{display:none !important}
   }
 
 
@@ -2319,10 +2340,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v521"></script>
-<script src="supplylist/bad.js?v=20270102-v521"></script>
-<script src="supplylist/unknown.js?v=20270102-v521"></script>
-<script src="supplier-card.js?v=20270102-v521"></script>
+<script src="supplylist/good.js?v=20270102-v522"></script>
+<script src="supplylist/bad.js?v=20270102-v522"></script>
+<script src="supplylist/unknown.js?v=20270102-v522"></script>
+<script src="supplier-card.js?v=20270102-v522"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2795,7 +2816,7 @@ function rowHTML(item, index, score){
     + noteMark
     + labelHTML
     + '</span>'
-    + (desc ? '<span class="row-desc' + (isTrusted ? ' row-desc--trusted' : '') + '">' + esc(desc) + '</span>' : '')
+    + (desc ? '<span class="row-desc' + (isTrusted ? ' row-desc--trusted' : '') + '"><span class="row-desc-track"><span class="row-desc-text">' + esc(desc) + '</span><span class="row-desc-text" aria-hidden="true">' + esc(desc) + '</span></span></span>' : '')
     + (state.tab === "unknown"
       ? '<span class="unknown-vote-preview" data-preview-name="' + esc(name) + '" role="img" aria-label="' + esc(t("voteGood")) + ' / ' + esc(t("voteBad")) + '">'
         + '<span class="uvp-pill uvp-pill--good">' + ICON_THUMB + '<b data-preview-like>–</b></span>'
@@ -3934,6 +3955,20 @@ function updateNameMarquees(){
     range.selectNodeContents(text);
     var textWidth = range.getBoundingClientRect().width;
     names[i].classList.toggle("is-scrolling", textWidth > names[i].clientWidth + 1);
+  }
+  /* descriptions slide the same way when too long for one line;
+     container is inline-block capped at the row width, so compare
+     text width with the inner (padding-free) container width */
+  var descs = listEl.querySelectorAll(".row-desc");
+  for (var d = 0; d < descs.length; d++){
+    var dText = descs[d].querySelector(".row-desc-text");
+    if (!dText) continue;
+    var dRange = document.createRange();
+    dRange.selectNodeContents(dText);
+    var dWidth = dRange.getBoundingClientRect().width;
+    var cs = getComputedStyle(descs[d]);
+    var inner = descs[d].clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    descs[d].classList.toggle("is-scrolling", dWidth > inner + 1);
   }
 }
 window.addEventListener("resize", updateNameMarquees);
