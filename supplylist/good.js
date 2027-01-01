@@ -166,5 +166,6 @@ var GOOD = [
   ["EHC General Contracting", "", "", "", "", "", "", "", "", "2026-12-31T20:35:05+03:00", "", "1R2Yy"],
   ["Taq Al Zafarani Gen Cont", "", "", "", "Riyadh Park", "https://whatsapp.com/channel/0029VaXini36GcGL311fiD1v", "", "", "", "2027-01-01T00:29:00+03:00", "", "11Y9Z"],
   ["Saad Al Mutairi Contracting For Manpower Service", "", "", "", "https://maps.app.goo.gl/Pb4Zm12ynNYpucZe9?g_st=ac", "https://whatsapp.com/channel/0029VbB3urxF1YlOSV9lVJ3H", "", "trusted", "", "2027-01-01T00:29:00+03:00", "", "IpPFQ"],
-  ["DFC Contracting Company", "", "", "", "https://maps.app.goo.gl/ZJytTjZL8dzwRCG17", "", "", "", "", "2027-01-01T17:12:00+03:00", "", "oKs46"]
+  ["DFC Contracting Company", "", "", "", "https://maps.app.goo.gl/ZJytTjZL8dzwRCG17", "", "", "", "", "2027-01-01T17:12:00+03:00", "", "oKs46"],
+  ["SMDC Supply", "", "", "", "Near Green Asia, Saudi Ishara", "", "", "delay", "", "2027-01-01T18:22:00+03:00", "", "7blRg"]
 ];
