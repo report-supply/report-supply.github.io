@@ -767,3 +767,4 @@ v5.1.10 | 01-01-2027 14:10 | c0d686a | ◆ Revert Like/Dislike, keep Unknown
 v5.1.11 | 01-01-2027 14:16 | 3272aca | ◆ Unknown contact/channel restricted
 v5.1.12 | 01-01-2027 14:18 | b8a8a4e | ◆ Compact Unknown vote buttons
 v5.1.13 | 01-01-2027 14:25 | 0669a53 | ◆ Compact Like/Dislike all lists
+v5.1.14 | 01-01-2027 14:51 | ------- | ◆ Extended menu 4A theme headers
