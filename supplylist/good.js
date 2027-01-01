@@ -51,7 +51,7 @@ var GOOD = [
   ["Green Network","","","","","","","","","","","A3t56"],
   ["Gulfams","","","","","","","","","","","J9b46"],
   ["ITC Kashmiri Naeem","","","","","","","","","","","X9S14"],
-  ["Kalma Contacting Est.","Good reputation","","","","https://whatsapp.com/channel/0029Vb6exLM72WToJGD15V3O","","","","","","P7q82"],
+  ["Kalma Contacting Est.","","","","","https://whatsapp.com/channel/0029Vb6exLM72WToJGD15V3O","","","","","","P7q82"],
   ["KCC","","","","","","","","","","","z8Y99"],
   ["Ascent","","","","","","","","","","","v6h48"],
   ["Magco","","","","","","","","","","","g3L78"],
@@ -109,7 +109,7 @@ var GOOD = [
   ["Actron Global","","","","","","","trusted","","","","y8n74"],
   ["Safwan Supply","","","","","","","trusted","","","","w4J82"],
   ["Sunrise Supply","","","","","","","","","","","G8M72"],
-  ["Five Star","Pays on time","","","","","","","","","","Y4M41"],
+  ["Five Star","","","","","","","","","","","Y4M41"],
   ["HASSCOM Supply","","","","","","","","","","","d8x43"],
   ["Zak Cont. Co.","","","","","","","","","","","M5u83"],
   ["MBC Industrial Support","","","","","","","","","","","h4U16"],
@@ -171,5 +171,5 @@ var GOOD = [
   ["JSTC", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "Ru7iD"],
   ["Arcane Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "QAzv3"],
   ["Influx Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "v6fS1"],
-  ["Green Mark Gen. Cont. Est.", "Salary delay", "", "", "Riyadh Parking, Red Colour Building", "", "", "delay", "", "2027-01-01T23:52:00+03:00", "", "og6LC"]
+  ["Green Mark Gen. Cont. Est.", "", "", "", "Riyadh Parking, Red Colour Building", "", "", "delay", "", "2027-01-01T23:52:00+03:00", "", "og6LC"]
 ];
