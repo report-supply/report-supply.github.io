@@ -980,8 +980,9 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      body, theme per variant. Trusted/Delay/Bad/Fraud headers
      lightened to accent colour (Muaz: too dark); Bad keeps the
      Mix 1 hue (amber with a bit more red), lighter. Good header
-     unchanged. Unknown has no header colour (reverted below). */
-  .row{--ext-head:#0a502d}
+     also accent green (Muaz forgot Good, 01 Jan 2027). Unknown
+     has no header colour (reverted below). */
+  .row{--ext-head:#0d7a43}
   .row--trusted{--ext-head:#2563eb}
   .row--delay{--ext-head:#c96a06}
   body[data-tab="bad"] .row{--ext-head:#c2511f}
@@ -991,19 +992,17 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   html[data-theme="dark"] .row.open{background:color-mix(in srgb,var(--ext-head) 24%,var(--surface))}
   .row.open .row-main{background:var(--ext-head);color:#fff}
   .row.open .row-main:hover,.row.open .row-main:active{background:var(--ext-head)}
-  .row.open .badge{background:rgba(255,255,255,.22);color:#fff;transform:scale(1.08)}
-  /* expanded Trusted seal: solid white disc + original blue seal
-     with white tick, like the collapsed row (white-on-white blob
-     fix, Muaz 01 Jan 2027) */
-  .row.open .badge--trusted{background:#fff;color:var(--trusted);
-    box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  /* expanded header icon, same style for all variants (Muaz
+     01 Jan 2027): solid white disc + coloured icon inside —
+     Good green tick, Trusted blue seal, Delay amber tick,
+     Bad amber-red triangle, Fraud red ban. Unknown keeps its
+     previous grey badge (override below). */
+  .row.open .badge{background:#fff;color:var(--ext-head);
+    box-shadow:0 0 0 2px rgba(255,255,255,.35);transform:scale(1.08)}
+  .row.open .badge svg{width:16px;height:16px}
+  .row.open .badge--trusted{color:var(--trusted)}
   .row.open .badge--trusted svg{width:21px;height:21px}
-  /* expanded Bad (non-FRAUD) logo: solid white disc + Mix 1
-     amber-red warning triangle, clearly visible on the dark
-     header; Fraud icon unchanged (Muaz 01 Jan 2027) */
-  body[data-tab="bad"] .row.open:not(.row--fraud) .badge{background:#fff;color:#c2511f;
-    box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-  body[data-tab="bad"] .row.open:not(.row--fraud) .badge svg{width:16px;height:16px}
+  .row.open .badge--fraud svg{width:17px;height:17px}
   .row.open .row-name{color:#fff;white-space:normal;overflow:visible}
   .row.open .row-name-track{animation:none;white-space:normal}
   .row.open .row-name-text{white-space:normal;overflow-wrap:anywhere}
@@ -1052,6 +1051,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   body[data-tab="unknown"] .row.open .row-main:hover,
   body[data-tab="unknown"] .row.open .row-main:active{background:transparent;color:inherit}
   body[data-tab="unknown"] .row.open .badge{background:#e5e7eb;color:#4b5563;box-shadow:none}
+  body[data-tab="unknown"] .row.open .badge svg{width:14px;height:14px}
   html[data-theme="dark"] body[data-tab="unknown"] .row.open .badge{background:#262c36;color:#d1d5db}
   body[data-tab="unknown"] .row.open .row-name{color:inherit;white-space:nowrap;overflow:hidden}
   body[data-tab="unknown"] .row.open .row-name-track{white-space:nowrap}
@@ -2315,10 +2315,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5116"></script>
-<script src="supplylist/bad.js?v=20270101-v5116"></script>
-<script src="supplylist/unknown.js?v=20270101-v5116"></script>
-<script src="supplier-card.js?v=20270101-v5116"></script>
+<script src="supplylist/good.js?v=20270101-v5117"></script>
+<script src="supplylist/bad.js?v=20270101-v5117"></script>
+<script src="supplylist/unknown.js?v=20270101-v5117"></script>
+<script src="supplier-card.js?v=20270101-v5117"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
