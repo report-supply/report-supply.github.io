@@ -824,7 +824,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-desc{
     display:inline-block;max-width:calc(100% + .6rem);vertical-align:top;
     margin-top:0;margin-inline-start:-.3rem;padding:.01rem .3rem .02rem;border-radius:2px;
-    background:transparent;color:var(--muted);
+    background:transparent;color:var(--desc-color,var(--muted));
     font-size:.68rem;font-weight:600;line-height:1.25;font-style:italic;
     animation:desc-pulse 2.4s ease-in-out infinite;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -1011,6 +1011,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row--delay{--ext-head:#c96a06}
   body[data-tab="bad"] .row{--ext-head:#c2511f}
   body[data-tab="bad"] .row--fraud{--ext-head:#dc2626}
+  /* description text colour matches label accent (Muaz 02 Jan
+     2027): TRUSTED blue, DELAY amber, FRAUD red; default section
+     accent (Good green, Bad amber-red, Unknown grey) via
+     --accent-ink, which already has readable dark variants */
+  .row{--desc-color:var(--accent-ink)}
+  .row--trusted{--desc-color:var(--trusted-ink)}
+  .row--delay{--desc-color:var(--delay-ink)}
+  .row--fraud{--desc-color:var(--critical)}
   .row.open{background:color-mix(in srgb,var(--ext-head) 7%,#fff);
     box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ext-head) 55%,transparent)}
   html[data-theme="dark"] .row.open{background:color-mix(in srgb,var(--ext-head) 24%,var(--surface))}
@@ -1037,7 +1045,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .row-label{background:rgba(255,255,255,.24);color:#fff}
   .row.open .num,body[data-tab] .row.open .num{color:#fff;opacity:.92}
   .row.open .row-main:hover .num{color:#fff}
-  .row.open .row-desc{background:transparent;color:rgba(255,255,255,.86)}
+  .row.open .row-desc{background:transparent;color:color-mix(in srgb,var(--ext-head) 16%,#fff)}
   .row.open .unknown-vote-preview{display:none}
   .row.open mark.hl{background:rgba(255,235,120,.45);color:#fff}
   .row.open .new-dot{border-color:#fff}
@@ -1090,7 +1098,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   body[data-tab="unknown"] .row.open .num{color:var(--accent-ink);opacity:.6}
   body[data-tab="unknown"] .row.open .row-main:hover .num{color:var(--accent-ink)}
   body[data-tab="unknown"] .row.open .row-desc{
-    background:transparent;color:var(--muted)}
+    background:transparent;color:var(--desc-color,var(--muted))}
   body[data-tab="unknown"] .row.open mark.hl{background:rgba(250,204,21,.45);color:inherit}
   body[data-tab="unknown"] .row.open .new-dot,
   body[data-tab="unknown"] .row.open .client-badge-dot{border-color:var(--surface)}
@@ -1180,8 +1188,10 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      description pill share ONE line — numbers tiny at the left,
      description pushed right into the remaining space, sliding
      when too long; keeps the collapsed row compact */
+  /* tiny gap between name (incl. client violet underline) and
+     description subline (Muaz 02 Jan 2027) */
   .row-subline{display:flex;align-items:baseline;gap:.38rem;flex-wrap:nowrap;
-    min-width:0;margin-top:.02rem}
+    min-width:0;margin-top:.22rem}
   /* description rows a bit more compact (Muaz 02 Jan 2027):
      tighter row padding only when a description is present */
   .row--has-desc .row-main{padding-top:.48rem;padding-bottom:.48rem;min-height:2.85rem}
@@ -2374,10 +2384,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v529"></script>
-<script src="supplylist/bad.js?v=20270102-v529"></script>
-<script src="supplylist/unknown.js?v=20270102-v529"></script>
-<script src="supplier-card.js?v=20270102-v529"></script>
+<script src="supplylist/good.js?v=20270102-v5210"></script>
+<script src="supplylist/bad.js?v=20270102-v5210"></script>
+<script src="supplylist/unknown.js?v=20270102-v5210"></script>
+<script src="supplier-card.js?v=20270102-v5210"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
