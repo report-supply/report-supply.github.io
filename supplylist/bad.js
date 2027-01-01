@@ -161,5 +161,6 @@ var BAD = [
   ["Digital Sky Marketing", "High negative reports", "", "critical", "", "", "", "fraud", "", "2027-01-01T13:56:00+03:00", "", "lJDZ8"],
   ["Ahmed Mohammed Al-Dubaisi Cont. Est.", "Salary delay, unnecessary payment cut", "", "", "", "", "", "", "AMDC Supply", "2027-01-01T19:39:00+03:00", "", "ZuhU7"],
   ["Mega Dot International Company", "Salary delay, unpaid salary", "+966 53 823 3744 / +966 57 181 1329", "critical", "", "", "", "fraud", "", "2027-01-01T19:54:00+03:00", "", "E7oCW"],
-  ["Skywalk", "Salary delayed 6 months", "+966 53 936 2275 / +966 53 916 9879", "", "", "https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V", "", "", ["Sky East United General Cont. LTD", "Vision Time Cont. Est."], "2026-12-28T17:16:54.782Z", "", "J7R13", "ANABEEB"]
+  ["Skywalk", "Salary delayed 6 months", "+966 53 936 2275 / +966 53 916 9879", "", "", "https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V", "", "", ["Sky East United General Cont. LTD", "Vision Time Cont. Est."], "2026-12-28T17:16:54.782Z", "", "J7R13", "ANABEEB"],
+  ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB"]
 ];
