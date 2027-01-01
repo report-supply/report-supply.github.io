@@ -998,20 +998,20 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .vote-btn[aria-pressed="true"][data-vote="like"],.vote-btn[aria-pressed="true"][data-vote="like"]:hover{background:#22c55e;color:#fff}
   .vote-btn[aria-pressed="true"][data-vote="dislike"],.vote-btn[aria-pressed="true"][data-vote="dislike"]:hover{background:#ef4444;color:#fff}
   .vote-btn:disabled{opacity:.65;cursor:wait}
-  /* Unknown list only (Muaz 01 Jan 2027): keep Demo 4 white outline
-     Good/Bad Supply buttons there; Good/Bad reverted to pastel split. */
-  .vote-box--unknown .vote-bar{gap:.45rem;border:0;background:transparent;overflow:visible;min-height:0}
+  /* All lists (Muaz 01 Jan 2027): compact white outline vote buttons,
+     same shape as Unknown extended; no ratio bar. */
+  .vote-box .vote-bar{gap:.45rem;border:0;background:transparent;overflow:visible;min-height:0}
   /* compact like Report mistakes / Supply Card chips (Muaz 2027-01-01) */
-  .vote-box--unknown .vote-btn{background:var(--surface);border:1px solid var(--line);
+  .vote-box .vote-btn{background:var(--surface);border:1px solid var(--line);
     border-radius:7px;padding:.42rem .65rem;min-height:2.15rem;font-size:.82rem;gap:.5rem}
-  .vote-box--unknown .vote-btn svg{width:15px;height:15px}
-  .vote-box--unknown .vote-btn[data-vote="like"]{border-color:color-mix(in srgb,#16a34a 55%,var(--line));background:var(--surface)}
-  .vote-box--unknown .vote-btn[data-vote="dislike"]{border-color:color-mix(in srgb,#ef4444 45%,var(--line));background:var(--surface)}
-  .vote-box--unknown .vote-btn[data-vote="like"]:hover{background:color-mix(in srgb,#22c55e 14%,var(--surface))}
-  .vote-box--unknown .vote-btn[data-vote="dislike"]:hover{background:color-mix(in srgb,#ef4444 14%,var(--surface))}
-  .vote-box--unknown .vote-btn[aria-pressed="true"][data-vote="like"],.vote-box--unknown .vote-btn[aria-pressed="true"][data-vote="like"]:hover{background:#16a34a;border-color:#16a34a;color:#fff}
-  .vote-box--unknown .vote-btn[aria-pressed="true"][data-vote="dislike"],.vote-box--unknown .vote-btn[aria-pressed="true"][data-vote="dislike"]:hover{background:#dc2626;border-color:#dc2626;color:#fff}
-  .vote-box--unknown .vote-btn{line-height:1.35;text-align:center}
+  .vote-box .vote-btn svg{width:15px;height:15px}
+  .vote-box .vote-btn[data-vote="like"]{border-color:color-mix(in srgb,#16a34a 55%,var(--line));background:var(--surface)}
+  .vote-box .vote-btn[data-vote="dislike"]{border-color:color-mix(in srgb,#ef4444 45%,var(--line));background:var(--surface)}
+  .vote-box .vote-btn[data-vote="like"]:hover{background:color-mix(in srgb,#22c55e 14%,var(--surface))}
+  .vote-box .vote-btn[data-vote="dislike"]:hover{background:color-mix(in srgb,#ef4444 14%,var(--surface))}
+  .vote-box .vote-btn[aria-pressed="true"][data-vote="like"],.vote-box .vote-btn[aria-pressed="true"][data-vote="like"]:hover{background:#16a34a;border-color:#16a34a;color:#fff}
+  .vote-box .vote-btn[aria-pressed="true"][data-vote="dislike"],.vote-box .vote-btn[aria-pressed="true"][data-vote="dislike"]:hover{background:#dc2626;border-color:#dc2626;color:#fff}
+  .vote-box .vote-btn{line-height:1.35;text-align:center}
   /* Unknown list only (Muaz 30 Dec 2026): like/dislike preview on the
      collapsed row, like admin panel but clearer — Good/Bad vote pills
      plus a ratio bar, so the lean is visible without expanding. */
@@ -1037,7 +1037,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .vote-msg.show{display:block}
   @media (max-width:420px){
     .detail-chip{font-size:.78rem;padding:.38rem .55rem}
-    .vote-box--unknown .vote-btn{font-size:.78rem;padding:.38rem .55rem}
+    .vote-box .vote-btn{font-size:.78rem;padding:.38rem .55rem}
   }
 
   .empty{
@@ -1617,7 +1617,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-desc{font-size:.78rem}
     .detail-content{padding:.6rem 1rem 1rem}
     .detail-chip{min-height:2.35rem;font-size:.86rem}
-    .vote-box--unknown .vote-btn{min-height:2.35rem;font-size:.86rem}
+    .vote-box .vote-btn{min-height:2.35rem;font-size:.86rem}
     .report-btn{min-height:3.3rem;font-size:1rem}
     .popup{max-width:500px;padding:1.6rem 1.55rem 1.4rem}
     .join-btn{--join-h:3.2rem;right:1.25rem;
@@ -1707,7 +1707,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .num{font-size:.62rem;min-width:2.05rem;height:1.55rem}
     .detail-content{padding:.45rem .65rem .75rem}
     .detail-chip{font-size:.76rem;padding:.36rem .5rem}
-    .vote-box--unknown .vote-btn{font-size:.76rem;padding:.36rem .5rem}
+    .vote-box .vote-btn{font-size:.76rem;padding:.36rem .5rem}
     .report-btn{font-size:.86rem;padding:.6rem .7rem;min-height:3rem}
     .popup{padding:1.1rem 1rem 1rem}
     .popup h2{font-size:1.12rem}
@@ -2208,10 +2208,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5112"></script>
-<script src="supplylist/bad.js?v=20270101-v5112"></script>
-<script src="supplylist/unknown.js?v=20270101-v5112"></script>
-<script src="supplier-card.js?v=20270101-v5112"></script>
+<script src="supplylist/good.js?v=20270101-v5113"></script>
+<script src="supplylist/bad.js?v=20270101-v5113"></script>
+<script src="supplylist/unknown.js?v=20270101-v5113"></script>
+<script src="supplier-card.js?v=20270101-v5113"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
