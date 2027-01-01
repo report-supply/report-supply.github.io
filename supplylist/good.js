@@ -44,7 +44,7 @@ var GOOD = [
   ["Blue Glitz","","","","","","","","","","","y9e47"],
   ["Desert Solutions","","","","","","","","","","","r5n31"],
   ["Al-EMAAR Gen. Cont. Co.","","","","","","","","","","","f0k54"],
-  ["EGT","","+966 56 838 6044","","","","","trusted","Eid H. Rashid Contracting Co. Ltd","","","u8U90"],
+  ["EGT","","+966 56 838 6044","","","","","","Eid H. Rashid Contracting Co. Ltd","","","u8U90"],
   ["EWGC","","","","","","","","","","","w2J31"],
   ["Golden Zone","","","","","","","trusted","","","","K6h27"],
   ["Grabi Al Jubail","","+966 59 064 2864","","","","","trusted","","","Usually they have a lower demand rate.","a8d19"],
