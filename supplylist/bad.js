@@ -141,7 +141,7 @@ var BAD = [
   ["Acho Supply","They deduct 15% salary from workers.","","","Near SNB Bank (Riyadh Parking)","","","","","2026-12-26T14:06:00+03:00","","r4w65"],
   ["Al Quraish Supply","12 people didn't get 4 months' payment","","critical","","","","fraud","","2026-12-26T14:06:00+03:00","","x9Q35"],
   ["Asia Allied Industrial Services","10 people didn't get salary - june 2026","","critical","","","","fraud","","2026-12-26T16:45:00+03:00","","Z8U72"],
-  ["Unique Innovations","Many negative reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00","","X6r11"],
+  ["Unique Innovations Company","Some negatives reports","","critical","","","","fraud","","2026-12-26T22:10:00+03:00","","X6r11"],
   ["Green Dots","Salary delay • Has alt name.","","","","","","","Green Point Contracting Co.","","They also has an allegations about rude behaviour","A6c07"],
   ["Fastzone General Contracting Est","Salary delayed 5 months","","","Near Shula Petrol Pump","","","","","2026-12-28T17:11:25.878Z","","E6e96"],
   ["Multifix Industrial Supply","Too much payment delay and bad service","","critical","101 Building","","","fraud","","2026-12-28T19:55:09+03:00","","X1m31"],
