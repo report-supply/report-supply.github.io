@@ -991,8 +991,18 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .row-main{background:var(--ext-head);color:#fff}
   .row.open .row-main:hover,.row.open .row-main:active{background:var(--ext-head)}
   .row.open .badge{background:rgba(255,255,255,.22);color:#fff;transform:scale(1.08)}
-  .row.open .badge--trusted{background:rgba(255,255,255,.22);color:#fff}
-  .row.open .badge--trusted svg{width:17px;height:17px}
+  /* expanded Trusted seal: solid white disc + original blue seal
+     with white tick, like the collapsed row (white-on-white blob
+     fix, Muaz 01 Jan 2027) */
+  .row.open .badge--trusted{background:#fff;color:var(--trusted);
+    box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  .row.open .badge--trusted svg{width:21px;height:21px}
+  /* expanded Bad (non-FRAUD) logo: solid white disc + Mix 1
+     amber-red warning triangle, clearly visible on the dark
+     header; Fraud icon unchanged (Muaz 01 Jan 2027) */
+  body[data-tab="bad"] .row.open:not(.row--fraud) .badge{background:#fff;color:#af4619;
+    box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  body[data-tab="bad"] .row.open:not(.row--fraud) .badge svg{width:16px;height:16px}
   .row.open .row-name{color:#fff;white-space:normal;overflow:visible}
   .row.open .row-name-track{animation:none;white-space:normal}
   .row.open .row-name-text{white-space:normal;overflow-wrap:anywhere}
@@ -2260,10 +2270,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5114"></script>
-<script src="supplylist/bad.js?v=20270101-v5114"></script>
-<script src="supplylist/unknown.js?v=20270101-v5114"></script>
-<script src="supplier-card.js?v=20270101-v5114"></script>
+<script src="supplylist/good.js?v=20270101-v5115"></script>
+<script src="supplylist/bad.js?v=20270101-v5115"></script>
+<script src="supplylist/unknown.js?v=20270101-v5115"></script>
+<script src="supplier-card.js?v=20270101-v5115"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];

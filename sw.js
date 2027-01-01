@@ -2,7 +2,7 @@
    First online visit caches the pages + supplier lists; later visits
    work offline. When online, pages and lists are network-first so the
    cache is refreshed with the newest version automatically. */
-var CACHE = 'jubail-supply-v472-20270101';
+var CACHE = 'jubail-supply-v473-20270101';
 var CORE = [
   './',
   './index.html',
@@ -19,14 +19,14 @@ var CORE = [
   './privacy/index.html',
   './terms/',
   './terms/index.html',
-  './supplylist/good.js?v=20270101-v510',
-  './supplylist/bad.js?v=20270101-v510',
-  './supplylist/unknown.js?v=20270101-v510',
+  './supplylist/good.js?v=20270101-v5115',
+  './supplylist/bad.js?v=20270101-v5115',
+  './supplylist/unknown.js?v=20270101-v5115',
   './changelog.txt',
   './manifest.webmanifest',
   './icon.svg?v=20261231-logo',
   './supply-web-qr.svg?v=20261231-logo',
-  './supplier-card.js?v=20270101-v510'
+  './supplier-card.js?v=20270101-v5115'
 ];
 var FONT_HOSTS = ['fonts.googleapis.com','fonts.gstatic.com','fonts.maateen.me','cdn.jsdelivr.net','fonts.cdnfonts.com'];
 
