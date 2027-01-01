@@ -976,15 +976,16 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   }
   .row.open .detail-chip.report-mistake:hover,.row.open .detail-chip.share-supplier:hover,.row.open .detail-chip.qr-supplier:hover{background:var(--accent-bg)}
 
-  /* Extended menu 4A (Muaz 01 Jan 2027): dark header strip +
-     tinted body, theme per variant. Bad = Mix 1 (amber with a
-     bit more red), Fraud = original dark red. */
+  /* Extended menu 4A (Muaz 01 Jan 2027): header strip + tinted
+     body, theme per variant. Trusted/Delay/Bad/Fraud headers
+     lightened to accent colour (Muaz: too dark); Bad keeps the
+     Mix 1 hue (amber with a bit more red), lighter. Good header
+     unchanged. Unknown has no header colour (reverted below). */
   .row{--ext-head:#0a502d}
-  .row--trusted{--ext-head:#1446a0}
-  .row--delay{--ext-head:#965f0a}
-  body[data-tab="bad"] .row{--ext-head:#af4619}
-  body[data-tab="bad"] .row--fraud{--ext-head:#a51e1e}
-  body[data-tab="unknown"] .row{--ext-head:#4b5563}
+  .row--trusted{--ext-head:#2563eb}
+  .row--delay{--ext-head:#c96a06}
+  body[data-tab="bad"] .row{--ext-head:#c2511f}
+  body[data-tab="bad"] .row--fraud{--ext-head:#dc2626}
   .row.open{background:color-mix(in srgb,var(--ext-head) 7%,#fff);
     box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ext-head) 55%,transparent)}
   html[data-theme="dark"] .row.open{background:color-mix(in srgb,var(--ext-head) 24%,var(--surface))}
@@ -1000,7 +1001,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* expanded Bad (non-FRAUD) logo: solid white disc + Mix 1
      amber-red warning triangle, clearly visible on the dark
      header; Fraud icon unchanged (Muaz 01 Jan 2027) */
-  body[data-tab="bad"] .row.open:not(.row--fraud) .badge{background:#fff;color:#af4619;
+  body[data-tab="bad"] .row.open:not(.row--fraud) .badge{background:#fff;color:#c2511f;
     box-shadow:0 0 0 2px rgba(255,255,255,.35)}
   body[data-tab="bad"] .row.open:not(.row--fraud) .badge svg{width:16px;height:16px}
   .row.open .row-name{color:#fff;white-space:normal;overflow:visible}
@@ -1037,6 +1038,50 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     background:color-mix(in srgb,var(--ext-head) 28%,var(--surface-2));color:var(--ink)}
   .row.open .detail-chip.report-mistake:hover,.row.open .detail-chip.qr-supplier:hover{
     background:color-mix(in srgb,var(--ext-head) 18%,var(--surface))}
+
+  /* Unknown expanded: previous style, no header colour/strip
+     (Muaz 01 Jan 2027) — light grey tinted panel, dark name,
+     grey badge/#number; restricted contact/channel and compact
+     Good/Bad Supply buttons stay. */
+  body[data-tab="unknown"] .row.open{
+    background:color-mix(in srgb,var(--accent-bg) 38%,var(--surface));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 42%,transparent)}
+  html[data-theme="dark"] body[data-tab="unknown"] .row.open{
+    background:color-mix(in srgb,var(--accent-bg) 38%,var(--surface))}
+  body[data-tab="unknown"] .row.open .row-main,
+  body[data-tab="unknown"] .row.open .row-main:hover,
+  body[data-tab="unknown"] .row.open .row-main:active{background:transparent;color:inherit}
+  body[data-tab="unknown"] .row.open .badge{background:#e5e7eb;color:#4b5563;box-shadow:none}
+  html[data-theme="dark"] body[data-tab="unknown"] .row.open .badge{background:#262c36;color:#d1d5db}
+  body[data-tab="unknown"] .row.open .row-name{color:inherit;white-space:nowrap;overflow:hidden}
+  body[data-tab="unknown"] .row.open .row-name-track{white-space:nowrap}
+  body[data-tab="unknown"] .row.open .row-name-text{white-space:nowrap;overflow-wrap:normal}
+  body[data-tab="unknown"] .row.open .row-name.is-scrolling .row-name-track{animation:name-slide 12s linear infinite}
+  body[data-tab="unknown"] .row.open .row-name.is-scrolling .row-name-track .row-name-text:last-child{display:block}
+  body[data-tab="unknown"] .row.open .row-name.is-scrolling{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+  body[data-tab="unknown"] .row.open .row-name-line{flex-wrap:nowrap}
+  body[data-tab="unknown"] .row.open .note-mark{color:var(--accent)}
+  body[data-tab="unknown"] .row.open .num{color:var(--accent-ink);opacity:.6}
+  body[data-tab="unknown"] .row.open .row-main:hover .num{color:var(--accent-ink)}
+  body[data-tab="unknown"] .row.open .row-desc{
+    background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--muted)}
+  body[data-tab="unknown"] .row.open mark.hl{background:rgba(250,204,21,.45);color:inherit}
+  body[data-tab="unknown"] .row.open .new-dot,
+  body[data-tab="unknown"] .row.open .client-badge-dot{border-color:var(--surface)}
+  body[data-tab="unknown"] .row.open .detail-chip{background:var(--surface-2);border-color:var(--line)}
+  body[data-tab="unknown"] .row.open .detail-chip.is-client,
+  body[data-tab="unknown"] .row.open .detail-chip.is-special-note{
+    background:color-mix(in srgb,#A598FF 10%,var(--surface-2));border-color:#A598FF}
+  body[data-tab="unknown"] .row.open .detail-chip.report-mistake,
+  body[data-tab="unknown"] .row.open .detail-chip.share-supplier,
+  body[data-tab="unknown"] .row.open .detail-chip.qr-supplier{
+    background:color-mix(in srgb,var(--accent-bg) 30%,var(--surface));
+    border-color:color-mix(in srgb,var(--accent) 28%,var(--line));
+    color:color-mix(in srgb,var(--accent-ink) 45%,var(--ink))}
+  body[data-tab="unknown"] .row.open .detail-chip.report-mistake:hover,
+  body[data-tab="unknown"] .row.open .detail-chip.qr-supplier:hover{background:var(--accent-bg)}
 
   /* Like/Dislike: only inside the expanded row, above Alt Name.
      Two equal faint halves for a new IP; only your own vote turns solid. */
@@ -2270,10 +2315,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5115"></script>
-<script src="supplylist/bad.js?v=20270101-v5115"></script>
-<script src="supplylist/unknown.js?v=20270101-v5115"></script>
-<script src="supplier-card.js?v=20270101-v5115"></script>
+<script src="supplylist/good.js?v=20270101-v5116"></script>
+<script src="supplylist/bad.js?v=20270101-v5116"></script>
+<script src="supplylist/unknown.js?v=20270101-v5116"></script>
+<script src="supplier-card.js?v=20270101-v5116"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
