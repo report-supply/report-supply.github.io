@@ -682,7 +682,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .list.switch-to-bad .row:nth-child(9),.list.switch-to-good .row:nth-child(9){animation-delay:.24s}
   .list.switch-to-bad .row:nth-child(10),.list.switch-to-good .row:nth-child(10){animation-delay:.27s}
   .list.switch-to-bad .row:nth-child(n+11),.list.switch-to-good .row:nth-child(n+11){animation-delay:.3s}
-  .row{border-top:1px solid var(--line);transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease);
+  .row{border-top:1px solid var(--line);transition:background-color var(--theme-dur) var(--theme-ease),border-color var(--theme-dur) var(--theme-ease),box-shadow .28s cubic-bezier(.22,1,.36,1);
     /* off-screen rows skip rendering entirely, so a theme flip
        only repaints what is visible; auto remembers real height */
     content-visibility:auto;contain-intrinsic-size:auto 56px}
@@ -730,7 +730,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     flex:none;width:26px;height:26px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     background:var(--accent-bg);color:var(--accent-ink);
+    transition:transform .28s cubic-bezier(.22,1,.36,1);
   }
+  /* list row expand only (Muaz 01 Jan 2027): badge settles
+     slightly larger while the detail panel opens below */
+  .row.open .badge{transform:scale(1.08)}
   .badge svg{width:14px;height:14px}
   /* red dot at the top-left of the list icon for a supplier
      added within the last 24 hours (10th item field, addedAt);
@@ -886,21 +890,34 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .num{color:var(--accent-ink)}
   body[data-tab="bad"] .row.open .num{color:var(--accent-ink)}
 
+  /* list row expand/collapse animation only (Muaz 01 Jan 2027):
+     height opens via grid rows, content fades/slides in, chips
+     stagger slightly. Runs only when .open toggles on tap —
+     initial render, search, filter and tab switch never animate
+     rows in. Reduced-motion kills it via the global rule below. */
   .row-detail{
     display:grid;grid-template-rows:0fr;visibility:hidden;
-    transition:grid-template-rows .3s ease,visibility 0s linear .3s;
+    transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s;
   }
   .row.open .row-detail{
     grid-template-rows:1fr;visibility:visible;
-    transition:grid-template-rows .3s ease,visibility 0s;
+    transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1),visibility 0s;
   }
   .row-detail-inner{overflow:hidden;min-height:0}
   .detail-content{
     padding:.5rem .85rem .9rem;
-    opacity:0;transform:translateY(-4px);
-    transition:opacity .25s ease,transform .25s ease;
+    opacity:0;transform:translateY(-6px);
+    transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1);
   }
   .row.open .detail-content{opacity:1;transform:none}
+  .row.open .detail-chips>*{animation:row-chip-in .28s cubic-bezier(.22,1,.36,1) both}
+  .row.open .detail-chips>*:nth-child(2){animation-delay:.03s}
+  .row.open .detail-chips>*:nth-child(3){animation-delay:.06s}
+  .row.open .detail-chips>*:nth-child(4){animation-delay:.09s}
+  .row.open .detail-chips>*:nth-child(5){animation-delay:.12s}
+  .row.open .detail-chips>*:nth-child(n+6){animation-delay:.15s}
+  @keyframes row-chip-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.row.open .detail-chips>*{animation:none}.row.open .badge{transform:none}}
   /* expanded layout: chip tabs stacked full width —
      Like/Dislike first, then Alt Name (only when present), Contact info, Location, Channel Link,
      with the Report mistakes button last */
@@ -2175,10 +2192,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v516"></script>
-<script src="supplylist/bad.js?v=20270101-v516"></script>
-<script src="supplylist/unknown.js?v=20270101-v516"></script>
-<script src="supplier-card.js?v=20270101-v516"></script>
+<script src="supplylist/good.js?v=20270101-v517"></script>
+<script src="supplylist/bad.js?v=20270101-v517"></script>
+<script src="supplylist/unknown.js?v=20270101-v517"></script>
+<script src="supplier-card.js?v=20270101-v517"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
