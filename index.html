@@ -816,7 +816,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     100%{transform:translateX(-50%)}
   }
   /* description under the name: tight under the name line, a
-     little smaller, with a faint highlighted-text-box behind it.
+     little smaller, no background highlight (Muaz 02 Jan 2027).
      The highlight padding is offset by a negative left margin and
      extra max-width, so the text itself does not move or shrink;
      the blank highlighted space in front and the right padding
@@ -824,8 +824,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-desc{
     display:inline-block;max-width:calc(100% + .6rem);vertical-align:top;
     margin-top:.02rem;margin-inline-start:-.3rem;padding:.04rem .3rem .06rem;border-radius:2px;
-    background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--muted);
-    font-size:.74rem;font-weight:600;line-height:1.35;font-style:italic;
+    background:transparent;color:var(--muted);
+    font-size:.74rem;font-weight:600;line-height:1.35;font-style:normal;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   /* description too long for one line: slide like a long supplier
@@ -848,7 +848,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-main:focus-visible .row-desc-track{animation-play-state:paused}
   /* trusted supplier description: highlight follows the trusted
      blue accent, same 10% tint/opacity as other descriptions */
-  .row-desc--trusted{background:color-mix(in srgb,var(--trusted) 10%,transparent)}
+  .row-desc--trusted{background:transparent}
   /* Project / Client (Muaz 01 Jan 2027): supplier with client info
      gets a square-ended #A598FF underline under the name in the
      list (no icon collapsed); details only in the expanded box */
@@ -1088,7 +1088,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   body[data-tab="unknown"] .row.open .num{color:var(--accent-ink);opacity:.6}
   body[data-tab="unknown"] .row.open .row-main:hover .num{color:var(--accent-ink)}
   body[data-tab="unknown"] .row.open .row-desc{
-    background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--muted)}
+    background:transparent;color:var(--muted)}
   body[data-tab="unknown"] .row.open mark.hl{background:rgba(250,204,21,.45);color:inherit}
   body[data-tab="unknown"] .row.open .new-dot,
   body[data-tab="unknown"] .row.open .client-badge-dot{border-color:var(--surface)}
@@ -2362,10 +2362,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v525"></script>
-<script src="supplylist/bad.js?v=20270102-v525"></script>
-<script src="supplylist/unknown.js?v=20270102-v525"></script>
-<script src="supplier-card.js?v=20270102-v525"></script>
+<script src="supplylist/good.js?v=20270102-v526"></script>
+<script src="supplylist/bad.js?v=20270102-v526"></script>
+<script src="supplylist/unknown.js?v=20270102-v526"></script>
+<script src="supplier-card.js?v=20270102-v526"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
