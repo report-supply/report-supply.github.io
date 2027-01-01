@@ -272,7 +272,9 @@ function buildCard(opts){
     notAdded=notAdded.charAt(0).toUpperCase()+notAdded.slice(1);
     rows.push({k:String(L.location||"Location").replace(/:\s*$/,""),
       v:opts.location||notAdded,ph:!opts.location});
-    var restricted=(L.restricted&&!/^Contact info/i.test(L.restricted))?L.restricted
+    var restricted=(opts.tab==="bad"||opts.tab==="unknown")
+      ?(L.restricted||"Contact info & Channel Links are restricted.")
+      :(L.restricted&&!/^Contact info/i.test(L.restricted))?L.restricted
       :"Restricted in image — see website";
     rows.push({k:"Contact / Channel",v:restricted});
     /* layout metrics, compact when more rows / desc / long name */

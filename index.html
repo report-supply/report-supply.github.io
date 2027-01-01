@@ -2203,10 +2203,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5110"></script>
-<script src="supplylist/bad.js?v=20270101-v5110"></script>
-<script src="supplylist/unknown.js?v=20270101-v5110"></script>
-<script src="supplier-card.js?v=20270101-v5110"></script>
+<script src="supplylist/good.js?v=20270101-v5111"></script>
+<script src="supplylist/bad.js?v=20270101-v5111"></script>
+<script src="supplylist/unknown.js?v=20270101-v5111"></script>
+<script src="supplier-card.js?v=20270101-v5111"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2580,13 +2580,14 @@ function numberQuery(query){
   return m ? parseInt(m[1], 10) : null;
 }
 /* Returns 0.7–1 for a match, -1 for no match. */
-function matchScore(query, item, index){
+function matchScore(query, item, index, tab){
   var num = numberQuery(query);
   if (num !== null) return (typeof index === "number" && index + 1 === num) ? 1 : -1;
   var tokens = normTokens(query);
   if (!tokens.length) return 1;
   var altSearch = Array.isArray(item[8]) ? item[8].join(" ") : (item[8] || "");
-  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (item[2] || "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + altSearch + " " + (item[12] || ""));
+  /* phone is searchable for Good only — Bad/Unknown contact is restricted */
+  var words = wordsOf(item[0] + " " + (item[1] || "") + " " + (tab === "good" ? (item[2] || "") : "") + " " + (item[4] || "") + " " + (item[7] || "") + " " + altSearch + " " + (item[12] || ""));
   var joined = words.join("");
   var total = 0;
   for (var i = 0; i < tokens.length; i++){
@@ -2740,11 +2741,11 @@ function rowHTML(item, index, score){
     : '<span class="detail-chip is-placeholder">' + ICON_LINK
       + '<span class="chip-text"><b>' + esc(t("channel")) + '</b>'
       + '<span class="chip-value">' + esc(t("notAdded")) + '</span></span></span>';
-  /* Bad list: no contact/channel status at all — one red
-     restricted warning below Location instead */
-  if (state.tab === "bad") {
+  /* Bad + Unknown lists: no contact/channel status at all — one
+     restricted warning below Location instead (Muaz, 2027-01-01) */
+  if (state.tab === "bad" || state.tab === "unknown") {
     contactChip = "";
-    if (!location) locationChip = ""; /* Bad: no "not added yet" for missing location (Muaz) */
+    if (state.tab === "bad" && !location) locationChip = ""; /* Bad: no "not added yet" for missing location (Muaz); Unknown keeps it */
     groupChip = '<span class="detail-chip is-restricted">' + ICON_BAN
       + '<span class="chip-text">'
       + '<span class="chip-value">' + esc(t("restricted")) + '</span></span></span>';
@@ -2917,7 +2918,7 @@ function render(){
   var rows = [];
   list.forEach(function(item, i){
     if (state.filter && !matchesFilter(item, state.filter)) return;
-    var score = searching ? matchScore(state.query, item, i) : null;
+    var score = searching ? matchScore(state.query, item, i, state.tab) : null;
     if (!searching || score >= 0.7) rows.push({ item: item, i: i, score: score });
   });
   updateFilterChips();
@@ -2965,7 +2966,7 @@ function render(){
       if (tab === state.tab) return;
       var scored = [];
       listFor(tab).forEach(function(it, idx){
-        var s = matchScore(state.query, it, idx);
+        var s = matchScore(state.query, it, idx, tab);
         if (s >= 0.7) scored.push({ item: it, score: s });
       });
       if (scored.length){
@@ -4674,9 +4675,9 @@ updateCounts();
       if(!extra.length&&!overrides.length)return;
       function toRow(x){
         var label=x.label?String(x.label).toLowerCase():"";
-        return [x.name,x.description||"",x.section==="Bad"?"":(x.phone||""),
+        return [x.name,x.description||"",x.section==="Good"?(x.phone||""):"",
           label==="fraud"?"critical":"",x.location||"",
-          x.section==="Bad"?"":(x.channel||""),"",label,x.altName||"",x.addedAt||"",x.note||"",x.uid||x.id||"",x.client||""];
+          x.section==="Good"?(x.channel||""):"","",label,x.altName||"",x.addedAt||"",x.note||"",x.uid||x.id||"",x.client||""];
       }
       var changed=false;
       overrides.forEach(function(o){
