@@ -1161,6 +1161,19 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     display:flex;background:color-mix(in srgb,var(--muted) 22%,transparent)}
   .uvp-bar-good{background:#22c55e;height:100%;transition:width .35s ease}
   .uvp-bar-bad{background:#ef4444;height:100%;transition:width .35s ease}
+  /* Good/Bad collapsed rows (Muaz demo 4I, 02 Jan 2027): tiny
+     vote numbers only under the name, no words/%/bar. Good shows
+     like first (green) then dislike (red); Bad reversed, dislike
+     first. Hidden when expanded (vote buttons show counts). */
+  .row-votes{display:block;margin-top:.1rem;font-family:"IBM Plex Mono",monospace;
+    font-size:.64rem;font-weight:700;line-height:1.15;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+  .row-votes .rv-like{color:#15803d}
+  .row-votes .rv-dislike{color:#dc2626}
+  .row-votes .rv-dot{color:var(--muted);font-weight:400;margin:0 .18rem}
+  [data-theme="dark"] .row-votes .rv-like{color:#4ade80}
+  [data-theme="dark"] .row-votes .rv-dislike{color:#f87171}
+  .row.open .row-votes{display:none}
   .vote-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .vote-msg{display:none;font-size:.75rem;color:#dc2626;text-align:center}
   .vote-msg.show{display:block}
@@ -2340,10 +2353,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v523"></script>
-<script src="supplylist/bad.js?v=20270102-v523"></script>
-<script src="supplylist/unknown.js?v=20270102-v523"></script>
-<script src="supplier-card.js?v=20270102-v523"></script>
+<script src="supplylist/good.js?v=20270102-v524"></script>
+<script src="supplylist/bad.js?v=20270102-v524"></script>
+<script src="supplylist/unknown.js?v=20270102-v524"></script>
+<script src="supplier-card.js?v=20270102-v524"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2817,13 +2830,19 @@ function rowHTML(item, index, score){
     + labelHTML
     + '</span>'
     + (desc ? '<span class="row-desc' + (isTrusted ? ' row-desc--trusted' : '') + '"><span class="row-desc-track"><span class="row-desc-text">' + esc(desc) + '</span><span class="row-desc-text" aria-hidden="true">' + esc(desc) + '</span></span></span>' : '')
-    + (state.tab === "unknown"
+    + (state.tab !== "unknown"
+      ? '<span class="row-votes" data-row-votes="' + state.tab + '|' + esc(name) + '" role="img" aria-label="' + esc(t("like")) + ' / ' + esc(t("dislike")) + '">'
+        + (state.tab === "bad"
+          ? '<span class="rv-dislike" data-rv-dislike>–</span><span class="rv-dot">·</span><span class="rv-like" data-rv-like>–</span>'
+          : '<span class="rv-like" data-rv-like>–</span><span class="rv-dot">·</span><span class="rv-dislike" data-rv-dislike>–</span>')
+        + '</span>'
+      : (state.tab === "unknown"
       ? '<span class="unknown-vote-preview" data-preview-name="' + esc(name) + '" role="img" aria-label="' + esc(t("voteGood")) + ' / ' + esc(t("voteBad")) + '">'
         + '<span class="uvp-pill uvp-pill--good">' + ICON_THUMB + '<b data-preview-like>–</b></span>'
         + '<span class="uvp-bar" aria-hidden="true"><span class="uvp-bar-good" style="width:0%"></span><span class="uvp-bar-bad" style="width:0%"></span></span>'
         + '<span class="uvp-pill uvp-pill--bad">' + ICON_THUMB_DOWN + '<b data-preview-dislike>–</b></span>'
         + '</span>'
-      : '')
+      : ''))
     + '</span>';
 
   /* altName may be one name or an array — each name gets its
@@ -3095,7 +3114,7 @@ function render(){
   else rows.sort(function(a, b){ return a.i - b.i; });
 
   listEl.innerHTML = rows.map(function(r){ return rowHTML(r.item, r.i, r.score); }).join("");
-  if (typeof voteCache !== "undefined" && typeof paintUnknownPreviews === "function") paintUnknownPreviews();
+  if (typeof voteCache !== "undefined" && typeof paintUnknownPreviews === "function") paintUnknownPreviews(); paintCollapsedVotes();
   listEl.style.display = rows.length ? "" : "none";
 
   document.getElementById("list-title").textContent =
@@ -3618,6 +3637,17 @@ function paintUnknownPreviews(){
       t("voteGood") + ": " + like + ", " + t("voteBad") + ": " + dislike);
   }
 }
+function paintCollapsedVotes(){
+  var els = document.querySelectorAll(".row-votes[data-row-votes]");
+  for (var i = 0; i < els.length; i++){
+    var d = voteCache[els[i].getAttribute("data-row-votes")];
+    if (!d) continue;
+    var like = d.like || 0, dislike = d.dislike || 0;
+    els[i].querySelector("[data-rv-like]").textContent = fmtNum(like);
+    els[i].querySelector("[data-rv-dislike]").textContent = fmtNum(dislike);
+    els[i].setAttribute("aria-label", t("like") + ": " + like + ", " + t("dislike") + ": " + dislike);
+  }
+}
 function readVoteStoreRaw(){
   try { return localStorage.getItem(VOTE_STORE); } catch (e) { return null; }
 }
@@ -3725,7 +3755,7 @@ function fetchVoteCounts(){
       writeVoteStore();
       syncDislikeCounts();
       repaintOpenVote();
-      paintUnknownPreviews();
+      paintUnknownPreviews(); paintCollapsedVotes();
       
       if (state.filter === "dislike" && state.tab === "bad") render();
       else updateFilterChips();
@@ -3770,7 +3800,7 @@ function loadVotes(row){
       voteCache[key] = { like: data.like | 0, dislike: data.dislike | 0,
         myVote: data.myVote || null, myKnown: true };
       paintVote(box, voteCache[key]);
-      paintUnknownPreviews();
+      paintUnknownPreviews(); paintCollapsedVotes();
       writeVoteStore();
     })
     .catch(function(){ /* counts stay as-is offline */ });
@@ -3795,7 +3825,7 @@ function castVote(btn){
         voteCache[voteKeyOf(box)] = { like: data.like | 0, dislike: data.dislike | 0,
           myVote: data.myVote || null, myKnown: true };
         paintVote(box, voteCache[voteKeyOf(box)]);
-        paintUnknownPreviews();
+        paintUnknownPreviews(); paintCollapsedVotes();
         writeVoteStore(); /* own vote + new numbers remembered at once */
         syncDislikeCounts();
       }
@@ -3827,7 +3857,7 @@ function castVote(btn){
 (function initVoteCache(){
   try { document.cookie = "jubail-votes=; path=/; max-age=0; SameSite=Lax"; } catch (e) {}
   var had = readVoteStore();
-  if (had){ syncDislikeCounts(); paintUnknownPreviews(); }
+  if (had){ syncDislikeCounts(); paintUnknownPreviews(); paintCollapsedVotes(); }
   checkVoteCache();
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) checkVoteCache();
