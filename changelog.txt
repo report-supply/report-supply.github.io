@@ -797,4 +797,4 @@ v5.2.1   | 02-01-2027 00:17 | 9c183f1 | ◆ Link preview banner 300+
 v5.2.1   | 02-01-2027 00:17 | 9c183f1 | ◆ hidden update
 v5.2.2   | 02-01-2027 01:05 | 468c039 | ◆ Description grammar, long desc slides
 v5.2.3   | 02-01-2027 01:20 | 793a9f6 | ◆ Update 4 descriptions
-v5.2.4   | 02-01-2027 01:45 | 0000000 | ◆ Collapsed vote numbers
+v5.2.4   | 02-01-2027 01:45 | fb01e8b | ◆ Collapsed vote numbers
