@@ -825,12 +825,14 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     display:inline-block;max-width:calc(100% + .6rem);vertical-align:top;
     margin-top:0;margin-inline-start:-.3rem;padding:.01rem .3rem .02rem;border-radius:2px;
     background:transparent;color:var(--muted);
-    font-size:.68rem;font-weight:600;line-height:1.25;font-style:normal;
+    font-size:.68rem;font-weight:600;line-height:1.25;font-style:italic;
+    animation:desc-pulse 2.4s ease-in-out infinite;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   /* description too long for one line: slide like a long supplier
      name (same 12s loop, 3s hold, duplicate track); JS adds
      .is-scrolling only when the text overflows its container */
+  @keyframes desc-pulse{0%,100%{opacity:.62}50%{opacity:1}}
   .row-desc-track{display:inline-flex;white-space:nowrap}
   .row-desc-text{white-space:nowrap}
   .row-desc-track .row-desc-text:last-child{display:none}
@@ -1025,12 +1027,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .badge--trusted{color:var(--trusted)}
   .row.open .badge--trusted svg{width:21px;height:21px}
   .row.open .badge--fraud svg{width:17px;height:17px}
-  .row.open .row-name{color:#fff;white-space:normal;overflow:visible}
-  .row.open .row-name-track{animation:none;white-space:normal}
-  .row.open .row-name-text{white-space:normal;overflow-wrap:anywhere}
-  .row.open .row-name-track .row-name-text:last-child{display:none}
-  .row.open .row-name.is-scrolling{-webkit-mask-image:none;mask-image:none}
-  .row.open .row-name-line{flex-wrap:wrap}
+  /* expanded: label stays in its collapsed position (Muaz 02 Jan
+     2027) — name line never wraps, long name slides/truncates,
+     label + number fixed at the right */
+  .row.open .row-name{color:#fff;white-space:nowrap;overflow:hidden}
+  .row.open .row-name-line{flex-wrap:nowrap}
+  .row.open .row-label{flex:none;white-space:nowrap}
   .row.open .note-mark{color:#fff}
   .row.open .row-label{background:rgba(255,255,255,.24);color:#fff}
   .row.open .num,body[data-tab] .row.open .num{color:#fff;opacity:.92}
@@ -1178,7 +1180,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      description pill share ONE line — numbers tiny at the left,
      description pushed right into the remaining space, sliding
      when too long; keeps the collapsed row compact */
-  .row-subline{display:flex;align-items:center;gap:.38rem;flex-wrap:nowrap;
+  .row-subline{display:flex;align-items:baseline;gap:.38rem;flex-wrap:nowrap;
     min-width:0;margin-top:.02rem}
   /* description rows a bit more compact (Muaz 02 Jan 2027):
      tighter row padding only when a description is present */
@@ -1186,7 +1188,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row--has-desc .row-name-line{min-height:24px}
   .row-subline .row-votes{flex:none;margin-top:0}
   .row-subline .row-desc{flex:0 1 auto;min-width:0;margin-top:0;
-    margin-inline-start:0;max-width:100%}
+    margin-inline-start:0;max-width:100%;padding-top:0;padding-bottom:0;
+    padding-inline-start:0;line-height:1.1}
+  /* expanded: votes hidden, description left edge aligns with
+     the supplier name text left edge (Muaz 02 Jan 2027) */
+  .row.open .row-subline{gap:0}
   .vote-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .vote-msg{display:none;font-size:.75rem;color:#dc2626;text-align:center}
   .vote-msg.show{display:block}
@@ -1890,7 +1896,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     html{scroll-behavior:auto}
     *{transition:none !important}
     .brand,.controls,main,footer,.list-enter,.heart,.join-btn.show.collapsed,
-    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,.row-desc.is-scrolling .row-desc-track,#report-btn-label.is-scrolling .report-btn-track,
+    .popup-backdrop,.popup,.dev,.dev-halo,.dev-ring,.dev img,.dev .label::before,.row-name.is-scrolling .row-name-track,.row-desc,.row-desc.is-scrolling .row-desc-track,#report-btn-label.is-scrolling .report-btn-track,
     .list.switch-to-bad .row,.list.switch-to-good .row,
     .result-line.switch-to-bad,.result-line.switch-to-good,
     .empty.switch-to-bad,.empty.switch-to-good{animation:none}
@@ -2368,10 +2374,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v527"></script>
-<script src="supplylist/bad.js?v=20270102-v527"></script>
-<script src="supplylist/unknown.js?v=20270102-v527"></script>
-<script src="supplier-card.js?v=20270102-v527"></script>
+<script src="supplylist/good.js?v=20270102-v528"></script>
+<script src="supplylist/bad.js?v=20270102-v528"></script>
+<script src="supplylist/unknown.js?v=20270102-v528"></script>
+<script src="supplier-card.js?v=20270102-v528"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
