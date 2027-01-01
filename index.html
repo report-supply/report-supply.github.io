@@ -2319,10 +2319,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5131"></script>
-<script src="supplylist/bad.js?v=20270101-v5131"></script>
-<script src="supplylist/unknown.js?v=20270101-v5131"></script>
-<script src="supplier-card.js?v=20270101-v5131"></script>
+<script src="supplylist/good.js?v=20270101-v5132"></script>
+<script src="supplylist/bad.js?v=20270101-v5132"></script>
+<script src="supplylist/unknown.js?v=20270101-v5132"></script>
+<script src="supplier-card.js?v=20270101-v5132"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -6009,6 +6009,35 @@ html[dir="rtl"][data-theme="dark"] .nav-menu #theme-btn .theme-switch::after{tra
 #nav-pdf-sub{font-size:.69rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nav-pdf .nav-latest{align-self:center;width:58px}
 @media print{.nav-menu{display:none!important}}
+</style>
+<style>
+/* Client violet, light + dark (Muaz 01 Jan 2027): one palette,
+   soft tint + dark violet text in light, deeper tint + light
+   violet text in dark; underline/dot vivid in both. */
+:root{--client:#6d28d9;--client-ink:#4c1d95;--client-bg:#f1ebfe;--client-soft:#ede9fe;--client-border:#c4b5fd}
+html[data-theme="dark"]{--client:#a78bfa;--client-ink:#ddd6fe;--client-bg:#241a3d;--client-soft:#2e2150;--client-border:#6d5bb5}
+
+.row-name.has-client .row-name-text{background:linear-gradient(var(--client),var(--client)) left 100%/100% 2px no-repeat}
+.client-badge-dot{background:var(--client)}
+/* expanded accent header: white name, so underline/dot go light
+   violet to stay visible on green/amber/red/blue headers */
+.row.open .row-name.has-client .row-name-text{background:linear-gradient(#c4b5fd,#c4b5fd) left 100%/100% 2px no-repeat}
+.row.open .client-badge-dot{background:#8b5cf6}
+body[data-tab="unknown"] .row.open .row-name.has-client .row-name-text{background:linear-gradient(var(--client),var(--client)) left 100%/100% 2px no-repeat}
+body[data-tab="unknown"] .row.open .client-badge-dot{background:var(--client)}
+.detail-chip.is-client,.detail-chip.is-special-note,
+.row.open .detail-chip.is-client,.row.open .detail-chip.is-special-note,
+body[data-tab="unknown"] .row.open .detail-chip.is-client,
+body[data-tab="unknown"] .row.open .detail-chip.is-special-note{
+  background:var(--client-bg);border-color:var(--client-border);color:var(--client-ink)}
+.detail-chip.is-client svg,.detail-chip.is-special-note svg,
+html[data-theme="dark"] .detail-chip.is-client svg,
+html[data-theme="dark"] .detail-chip.is-special-note svg{color:var(--client)}
+.detail-chip.is-client b,.detail-chip.is-special-note b{color:var(--client-ink)}
+.client-name{color:var(--client-ink);font-weight:700}
+.detail-chip.is-special-note .chip-text{color:var(--client-ink)}
+.client-delay,html[data-theme="dark"] .client-delay{color:var(--client)}
+.client-dot{background:var(--client)}
 </style>
 <script>/* v5.1.3 install app: menu row ALWAYS visible in a browser tab,
    hidden only inside the installed web app (standalone). Home card

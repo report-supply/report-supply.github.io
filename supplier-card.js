@@ -267,7 +267,7 @@ function buildCard(opts){
     alts.filter(Boolean).slice(0,1).forEach(function(a){
       rows.push({k:String(L.alt||"Alt Name").replace(/:\s*$/,""),v:a});});
     if(opts.client)rows.push({k:String(L.client||"Project / Client").replace(/:\s*$/,""),
-      v:opts.client+" (payment delaying)"});
+      v:opts.client+" (payment delaying)",client:true});
     var notAdded=String(L.notAdded||"not added yet");
     notAdded=notAdded.charAt(0).toUpperCase()+notAdded.slice(1);
     rows.push({k:String(L.location||"Location").replace(/:\s*$/,""),
@@ -339,15 +339,17 @@ function buildCard(opts){
     /* info rows: label left, value right */
     rows.forEach(function(r){
       roundRect(x,cx,y,cw,m.rowH,14);
-      x.fillStyle="#fbfcfd";x.fill();x.strokeStyle="#dfe4ea";x.lineWidth=2;x.stroke();
-      x.font="800 27px Manrope,system-ui,sans-serif";x.fillStyle="#3c4652";x.textAlign="left";
+      x.fillStyle=r.client?"#f1ebfe":"#fbfcfd";x.fill();
+      x.strokeStyle=r.client?"#c4b5fd":"#dfe4ea";x.lineWidth=2;x.stroke();
+      x.font="800 27px Manrope,system-ui,sans-serif";
+      x.fillStyle=r.client?"#6d28d9":"#3c4652";x.textAlign="left";
       x.fillText(r.k,cx+24,y+m.rowH/2+1);
       var kw=x.measureText(r.k).width;
       x.font="600 27px Manrope,system-ui,sans-serif";
       var val=String(r.v),maxVW=cw-kw-72;
       while(val.length>4&&x.measureText(val).width>maxVW)val=val.slice(0,-1);
       if(val!==String(r.v))val=val.replace(/\s+$/,"")+"…";
-      x.fillStyle=r.ph?"#8a95a3":"#222a33";x.textAlign="right";
+      x.fillStyle=r.client?"#4c1d95":r.ph?"#8a95a3":"#222a33";x.textAlign="right";
       x.fillText(val,cx+cw-24,y+m.rowH/2+1);
       y+=m.rowH+m.rowGap;
     });
