@@ -51,7 +51,6 @@ var GOOD = [
   ["Green Network","","","","","","","","","","","A3t56"],
   ["Gulfams","","","","","","","","","","","J9b46"],
   ["ITC Kashmiri Naeem","","","","","","","","","","","X9S14"],
-  ["Just Brilliant Co Ltd","","","","","","","","","","","b9s87"],
   ["Kalma Contacting Est.","Good reputation","","","","https://whatsapp.com/channel/0029Vb6exLM72WToJGD15V3O","","","","","","P7q82"],
   ["KCC","","","","","","","","","","","z8Y99"],
   ["Ascent","","","","","","","","","","","v6h48"],
