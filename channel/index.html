@@ -138,11 +138,17 @@ html[data-theme="dark"]:has(body[data-tab="unknown"]),html[data-theme="dark"]:ha
 <h2 id="ch-title">JUBAIL SUPPLY INFO [WEB]</h2>
 <p class="lede" id="ch-lede">More information about suppliers? Join us.</p>
 <div class="ch-chart" id="ch-chart" role="group" aria-label="Supplier list chart"></div>
-<div class="ch-section-divider" aria-hidden="true"></div>
+<section class="ch-join-panel" aria-label="WhatsApp Channel">
+<div class="ch-join-head"><span id="ch-panel-label">WhatsApp Channel</span><span id="ch-panel-scan">Scan QR</span></div>
+<div class="ch-join-card">
 <div class="qr-box"><img src="../channel-qr.svg?v=20261231-logo2" alt="Jubail Supply Info WhatsApp channel QR code" width="260" height="260"></div>
-<p class="scan" id="ch-scan">Scan the QR code to join</p>
-<div class="ch-or" aria-hidden="true"><span id="ch-or-label">or</span></div>
-<a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join WhatsApp Channel</span></a>
+<div class="ch-join-info">
+<p class="ch-join-title" id="ch-scan-title">Scan to Join</p>
+<p class="ch-join-sub" id="ch-join-sub">WhatsApp Channel</p>
+<a class="join" id="ch-join" href="https://whatsapp.com/channel/0029VbEKst82v1Iu2MTBKW2X" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span id="ch-join-label">Join Channel</span></a>
+</div>
+</div>
+</section>
 </main>
 </div>
 
@@ -213,17 +219,17 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
     }
   }
   var I18N = {
-    en:{motto:"Together, we can help you find jobs.",title:"JUBAIL SUPPLY INFO [WEB]",lede:"More information about suppliers? Join us.",scan:"Scan the QR code to join",pill:"WhatsApp Channel",or:"or",chart:["Good","Bad","Unknown","Trusted","Fraud","Delay"],join:"Join WhatsApp Channel",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
-    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"সাপ্লায়ার সম্পর্কে আরও তথ্য চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",pill:"WhatsApp চ্যানেল",or:"অথবা",chart:["ভালো","খারাপ","অজানা","বিশ্বস্ত","প্রতারণা","বিলম্ব"],join:"WhatsApp চ্যানেলে যোগ দিন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
-    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"सप्लायर के बारे में और जानकारी चाहिए? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",pill:"WhatsApp चैनल",or:"या",chart:["अच्छा","बुरा","अज्ञात","भरोसेमंद","धोखा","देरी"],join:"WhatsApp चैनल से जुड़ें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
-    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"JUBAIL SUPPLY INFO [WEB]",lede:"سپلائر کے بارے میں مزید معلومات چاہیے؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",pill:"WhatsApp چینل",or:"یا",chart:["اچھا","برا","نامعلوم","قابلِ اعتماد","دھوکا","تاخیر"],join:"WhatsApp چینل میں شامل ہوں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
+    en:{motto:"Together, we can help you find jobs.",title:"JUBAIL SUPPLY INFO [WEB]",lede:"More information about suppliers? Join us.",scan:"Scan the QR code to join",pill:"WhatsApp Channel",or:"or",chart:["Good","Bad","Unknown","Trusted","Fraud","Delay"],join:"Join WhatsApp Channel",scanTitle:"Scan to Join",scanQr:"Scan QR",joinShort:"Join Channel",madePrefix:"Made with",madeSuffix:"from Bangladesh",rights:"All Rights Reserved"},
+    bn:{motto:"একসাথে, আমরা আপনাকে চাকরি পেতে সাহায্য করতে পারি।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"সাপ্লায়ার সম্পর্কে আরও তথ্য চান? আমাদের সাথে যোগ দিন।",scan:"যোগ দিতে QR কোড স্ক্যান করুন",pill:"WhatsApp চ্যানেল",or:"অথবা",chart:["ভালো","খারাপ","অজানা","বিশ্বস্ত","প্রতারণা","বিলম্ব"],join:"WhatsApp চ্যানেলে যোগ দিন",scanTitle:"যোগ দিতে স্ক্যান করুন",scanQr:"QR স্ক্যান",joinShort:"চ্যানেলে যোগ দিন",madePrefix:"তৈরি করা হয়েছে",madeSuffix:"বাংলাদেশ থেকে",rights:"সর্বস্বত্ব সংরক্ষিত"},
+    hi:{motto:"मिलकर, हम आपको नौकरी पाने में मदद कर सकते हैं।",title:"JUBAIL SUPPLY INFO [WEB]",lede:"सप्लायर के बारे में और जानकारी चाहिए? हमसे जुड़ें।",scan:"जुड़ने के लिए QR कोड स्कैन करें",pill:"WhatsApp चैनल",or:"या",chart:["अच्छा","बुरा","अज्ञात","भरोसेमंद","धोखा","देरी"],join:"WhatsApp चैनल से जुड़ें",scanTitle:"जुड़ने के लिए स्कैन करें",scanQr:"QR स्कैन",joinShort:"चैनल से जुड़ें",madePrefix:"बनाया गया",madeSuffix:"बांग्लादेश से",rights:"सर्वाधिकार सुरक्षित"},
+    ur:{motto:"مل کر، ہم آپ کو نوکری حاصل کرنے میں مدد کر سکتے ہیں۔",title:"JUBAIL SUPPLY INFO [WEB]",lede:"سپلائر کے بارے میں مزید معلومات چاہیے؟ ہمارے ساتھ شامل ہوں۔",scan:"شامل ہونے کے لیے QR کوڈ اسکین کریں",pill:"WhatsApp چینل",or:"یا",chart:["اچھا","برا","نامعلوم","قابلِ اعتماد","دھوکا","تاخیر"],join:"WhatsApp چینل میں شامل ہوں",scanTitle:"شامل ہونے کے لیے اسکین کریں",scanQr:"QR اسکین",joinShort:"چینل میں شامل ہوں",madePrefix:"بنایا گیا",madeSuffix:"بنگلہ دیش سے",rights:"جملہ حقوق محفوظ ہیں"}
   };
   var lang = "en";
   try { lang = localStorage.getItem("language") || localStorage.getItem("jubail-supply-lang") || "en"; } catch(e) {}
   var t = I18N[lang] || I18N.en;
   function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
   set("ch-title", t.title); set("ch-lede", t.lede);
-  set("ch-scan", t.scan); set("ch-join-label", t.join); set("ch-pill-label", t.pill); set("ch-or-label", t.or); window.__chChartLabels=t.chart; window.__chTotalLabel={en:"Supplies",bn:"সাপ্লাই",hi:"सप्लाई",ur:"سپلائی"}[lang]||"Supplies";
+  set("ch-scan-title", t.scanTitle); set("ch-panel-scan", t.scanQr); set("ch-panel-label", t.pill); set("ch-join-sub", t.pill); set("ch-join-label", t.joinShort); set("ch-pill-label", t.pill); window.__chChartLabels=t.chart; window.__chTotalLabel={en:"Supplies",bn:"সাপ্লাই",hi:"सप्लाई",ur:"سپلائی"}[lang]||"Supplies";
   /* No auto-forward (Muaz 30 Dec 2026): the channel opens only when
      the visitor taps Join or scans the QR code. */
   document.getElementById("ch-join").addEventListener("click", function(e){
@@ -336,9 +342,9 @@ footer.site-footer{margin-top:1rem}
 <script>var __y=document.getElementById("year");if(__y)__y.textContent=new Date().getFullYear();(function(){fetch("../changelog.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){var lines=txt.split(/\r?\n/),latest="";for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(v\d+\.\d+\.\d+)\s*\|/);if(m)latest=m[1];}var __pv=document.getElementById("privacy-version");if(latest&&__pv)__pv.textContent=latest;}).catch(function(){});})();</script>
 <div class="qr-overlay" id="qr-overlay" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="QR Code"><button class="qr-close" id="qr-close" type="button" aria-label="Close">✕</button><h2>Jubail Supply Info</h2><img src="../supply-web-qr.svg?v=20261231-logo" alt="Jubail Supply Info QR code"><p id="qr-madeby">Made by Habibullah Muaz</p></div></div>
 
-<script src="../supplylist/good.js?v=20270101-v510"></script>
-<script src="../supplylist/bad.js?v=20270101-v510"></script>
-<script src="../supplylist/unknown.js?v=20270101-v510"></script>
+<script src="../supplylist/good.js?v=20270101-v511"></script>
+<script src="../supplylist/bad.js?v=20270101-v511"></script>
+<script src="../supplylist/unknown.js?v=20270101-v511"></script>
 <script>
 /* Identical main-page header behaviour: views, total, top navbar, language */
 (function(){
@@ -1320,5 +1326,58 @@ html.nav-scroll-lock,html.nav-scroll-lock body{overflow:hidden!important;overscr
   sync();
 })();
 </script>
+<style>
+/* v5.1.1 — two-section channel page (Muaz 01 Jan 2027): graphs section
+   unchanged above; inset soft-mint Join panel below with a wide inner
+   card at 55% white, smaller QR left, compact Join button. */
+.ch-join-panel{width:100%;max-width:26rem;margin:16px auto 0;padding:14px 14px 16px;
+ background:#def6eb;border:1px solid #bfe8d2;border-radius:20px;text-align:start}
+html[data-theme="dark"] .ch-join-panel{background:rgba(13,122,67,.16);border-color:rgba(95,213,152,.28)}
+.ch-join-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+ margin:0 2px 10px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+html[lang="bn"] .ch-join-head,html[lang="hi"] .ch-join-head,html[lang="ur"] .ch-join-head{letter-spacing:0;text-transform:none}
+.ch-join-head #ch-panel-label{color:var(--good-ink,#0a5c33)}
+html[data-theme="dark"] .ch-join-head #ch-panel-label{color:#5fd598}
+.ch-join-head #ch-panel-scan{color:var(--faint)}
+.ch-join-card{display:flex;align-items:center;gap:16px;padding:16px;
+ background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:16px;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-theme="dark"] .ch-join-card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.ch-join-card .qr-box{flex:none;margin:0;padding:7px;border-radius:10px;border:0;background:#fff;box-shadow:none}
+.ch-join-card .qr-box img{width:min(128px,34vw)}
+.ch-join-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ch-join-title{margin:0;font-size:1.28rem;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.2}
+.ch-join-sub{margin:0;font-size:.95rem;font-weight:700;color:var(--good-ink,#0a5c33)}
+html[data-theme="dark"] .ch-join-sub{color:#5fd598}
+.ch-join-card .join{width:auto;max-width:none;margin:14px 0 0;padding:8px 18px;
+ background:color-mix(in srgb,var(--good) 24%,transparent);
+ border:1px solid color-mix(in srgb,var(--good) 34%,transparent);
+ border-radius:10px;color:var(--good-ink,#0a5c33);font-size:.9rem;box-shadow:none}
+html[data-theme="dark"] .ch-join-card .join{color:#5fd598}
+.ch-join-card .join:hover{background:color-mix(in srgb,var(--good) 34%,transparent)}
+.ch-join-card .join svg{width:16px;height:16px}
+@media(max-width:767px){
+ .ch-join-panel{margin-top:12px;padding:12px 12px 14px}
+ .ch-join-card{gap:13px;padding:13px}
+ .ch-join-card .qr-box img{width:min(118px,32vw,17dvh)}
+ .ch-join-title{font-size:1.14rem}
+ .ch-join-sub{font-size:.88rem}
+ .ch-join-card .join{margin-top:11px;padding:7px 15px;font-size:.86rem}
+}
+@media(max-width:767px) and (max-height:700px){
+ .ch-join-panel{margin-top:9px;padding:10px 11px 12px}
+ .ch-join-head{margin-bottom:8px}
+ .ch-join-card{padding:10px;gap:11px}
+ .ch-join-card .qr-box{padding:5px}
+ .ch-join-card .qr-box img{width:min(96px,28vw,14dvh)}
+ .ch-join-title{font-size:1.02rem}
+ .ch-join-card .join{margin-top:8px;padding:6px 13px;font-size:.82rem}
+}
+@media(max-width:359px){
+ .ch-join-card{gap:10px;padding:11px}
+ .ch-join-card .qr-box img{width:min(100px,30vw)}
+ .ch-join-title{font-size:1.02rem}
+}
+</style>
 </body>
 </html>
