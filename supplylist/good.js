@@ -44,7 +44,7 @@ var GOOD = [
   ["Blue Glitz","","","","","","","","","","","y9e47"],
   ["Desert Solutions","","","","","","","","","","","r5n31"],
   ["Al-EMAAR Gen. Cont. Co.","","","","","","","","","","","f0k54"],
-  ["EGT","","+966 56 838 6044","","","","","","Eid H. Rashid Contracting Co. Ltd","","","u8U90"],
+  ["EGT", "", "+966 56 838 6044", "", "", "", "", "", "Eid H. Rashid Contracting Co. Ltd", "", "Someone reported: their coordinator took the salary and went to India on final exit, and the office said it is not responsible.", "u8U90"],
   ["EWGC","","","","","","","","","","","w2J31"],
   ["Golden Zone","","","","","","","trusted","","","","K6h27"],
   ["Grabi Al Jubail","","+966 59 064 2864","","","","","trusted","","","Usually they have a lower demand rate.","a8d19"],
@@ -88,7 +88,7 @@ var GOOD = [
   ["Eid Al Arabia","","+966 57 488 9297","","","https://whatsapp.com/channel/0029Vb7J9RMFMqrY3KyOmi15","","trusted","Eid Al Arabia Manpower Salutation","","","t0m81"],
   ["JAK Supply","","","","","","","","","","","b2G15"],
   ["Deematech","","","","","","","","","","","P8z38"],
-  ["Falcom United","","","","","","","trusted","","","","s2x43"],
+  ["Falcom United", "", "", "", "", "", "", "delay", "", "", "Someone reported: February 2026 salary is still pending.", "s2x43"],
   ["Accel Service","","","","","","","","","","","K0N74"],
   ["MIS Supply","","","","","","","delay","Manal Industrial Service","","","M3B36"],
   ["Hassan Al Aithan Cont. Ltd","","+966 13 362 7147","","","https://whatsapp.com/channel/0029Vaojwsa7j6g7no2yqK3n","","delay","","","","C9F26"],
@@ -150,7 +150,7 @@ var GOOD = [
   ["APC Arabia","","","","","","","trusted","","2026-12-27T09:34:00+03:00","","r8q03"],
   ["Reem Al Harbi Gen. Cont. Co.","","","","","","","","","2026-12-27T10:44:00+03:00","","P8Q00"],
   ["Smart Arabia","","","","","","","delay","","2026-12-28T07:45:11+03:00","","x9T62"],
-  ["Nipton Supply","","","","Opposite side of Index Supply, Riyadh Parking","","","trusted","","2026-12-29T16:22:05.957Z","This supplier is one of the oldest suppliers. They have been running their business for a long time. Workers are satisfied with this supply.","g0k60"],
+  ["Nipton Supply", "", "", "", "Opposite side of Index Supply, Riyadh Parking", "", "", "", "", "2026-12-29T16:22:05.957Z", "This supplier is one of the oldest suppliers. They have been running their business for a long time. Workers are satisfied with this supply. Some workers has to sell their June 2026' salary by 2 Riyal Cut.", "g0k60"],
   ["Fana Al Jubail","","","","","","","delay","","2026-12-29T20:22:17+03:00","This supply was in Bad section before, now moved to Good with DELAY.","x1H03"],
   ["MAC Arabia Gen Cont Est","","","","","","","","","2026-12-30T05:48:11+03:00","","w3qCM"],
   ["FADCO (Fawaz Dahem Al-Otaibi Est)","","","","https://maps.app.goo.gl/zEP5hnwUBM5cbi8MA","","","","","2026-12-30T05:48:11+03:00","","8VS6G"],
@@ -166,5 +166,10 @@ var GOOD = [
   ["Saad Al Mutairi Contracting For Manpower Service", "", "", "", "https://maps.app.goo.gl/Pb4Zm12ynNYpucZe9?g_st=ac", "https://whatsapp.com/channel/0029VbB3urxF1YlOSV9lVJ3H", "", "trusted", "", "2027-01-01T00:29:00+03:00", "", "IpPFQ"],
   ["DFC Contracting Company", "", "", "", "https://maps.app.goo.gl/ZJytTjZL8dzwRCG17", "", "", "", "", "2027-01-01T17:12:00+03:00", "", "oKs46"],
   ["SMDC Supply", "", "", "", "Near Green Asia, Saudi Ishara", "", "", "delay", "", "2027-01-01T18:22:00+03:00", "", "7blRg"],
-  ["TKB General Contracting Est.", "", "", "", "", "", "", "", "", "2027-01-01T22:11:00+03:00", "", "BpbC0"]
+  ["TKB General Contracting Est.", "", "", "", "", "", "", "", "", "2027-01-01T22:11:00+03:00", "", "BpbC0"],
+  ["Linker General Contracting", "", "", "", "https://g.co/kgs/gGSQP7X", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "6x1fM"],
+  ["JSTC", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "Ru7iD"],
+  ["Arcane Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "QAzv3"],
+  ["Influx Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "v6fS1"],
+  ["Green Mark Gen. Cont. Est.", "Salary delay", "", "", "Riyadh Parking, Red Colour Building", "", "", "delay", "", "2027-01-01T23:52:00+03:00", "", "og6LC"]
 ];

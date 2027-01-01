@@ -131,7 +131,7 @@ var BAD = [
   ["EYC - ESHRAQA Supply","","","critical","","","","fraud","","","","x3s08"],
   ["SUMOUO Supply","Many negative reports","","critical","","","","fraud","Al-Tanfeethe Cont. Co.","","","U9B58"],
   ["Moana Al Arabia","Salary delayed · Payment issues","","","","","","","","","","P9r31"],
-  ["SCC Supply","","","","","","","","Salda Contracting Company","2026-12-24T18:51:00+03:00","","S0C80"],
+  ["SCC Supply", "Serious salary Issues", "", "critical", "", "", "", "fraud", "Salda Contracting Company", "2026-12-24T18:51:00+03:00", "", "S0C80"],
   ["Mawaz Al Arabia Gen. Cont.","Office closed · Salary pending","","critical","","","","fraud","","2026-12-25T09:01:00+03:00","","Y5y20"],
   ["Petropan Manpower Requirement","","","","","","","","","2026-12-25T09:01:00+03:00","","x2x97"],
   ["Skyme","","","","","","","","","2026-12-25T15:36:00+03:00","","t1C98"],
@@ -162,5 +162,8 @@ var BAD = [
   ["Ahmed Mohammed Al-Dubaisi Cont. Est.", "Salary delay, unnecessary payment cut", "", "", "", "", "", "", "AMDC Supply", "2027-01-01T19:39:00+03:00", "", "ZuhU7"],
   ["Mega Dot International Company", "Salary delay, unpaid salary", "+966 53 823 3744 / +966 57 181 1329", "critical", "", "", "", "fraud", "", "2027-01-01T19:54:00+03:00", "", "E7oCW"],
   ["Skywalk", "Salary delayed 6 months", "+966 53 936 2275 / +966 53 916 9879", "", "", "https://whatsapp.com/channel/0029VbBiMa260eBWJ3vbVN3V", "", "", ["Sky East United General Cont. LTD", "Vision Time Cont. Est."], "2026-12-28T17:16:54.782Z", "", "J7R13", "ANABEEB"],
-  ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB"]
+  ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB"],
+  ["Barq Al Asad", "Jan–Mar 2026 payment pending, ~1 year", "", "critical", "Near Sony Mosque", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "iDC9n"],
+  ["Ahmed Ali Al Qaisim Cont. Co.", "Salary delay", "", "critical", "https://maps.app.goo.gl/F3aTLCVD2k7KgmpE8?g_st=ipc", "https://whatsapp.com/channel/0029VbBa0CsCcW4tsnJYQa1B", "", "fraud", "AAQC", "2027-01-01T23:52:00+03:00", "", "0au0t"],
+  ["Nine East Trading Khobar", "Salary delay", "", "critical", "", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "9dxU6"]
 ];
