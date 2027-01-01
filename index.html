@@ -2319,10 +2319,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5130"></script>
-<script src="supplylist/bad.js?v=20270101-v5130"></script>
-<script src="supplylist/unknown.js?v=20270101-v5130"></script>
-<script src="supplier-card.js?v=20270101-v5130"></script>
+<script src="supplylist/good.js?v=20270101-v5131"></script>
+<script src="supplylist/bad.js?v=20270101-v5131"></script>
+<script src="supplylist/unknown.js?v=20270101-v5131"></script>
+<script src="supplier-card.js?v=20270101-v5131"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2973,8 +2973,8 @@ function updateFilterChips(){
   var searching = !!(state.query && state.query.trim());
   [["trusted", trustedChip], ["delay", delayChip], ["fraud", fraudChip], ["whatsapp", whatsappChip], ["contact", contactChip], ["description", descriptionChip], ["dislike", dislikeChip], ["location", locationChip]].forEach(function(pair){
     pair[1].setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
-    /* locked while searching; an already-active filter stays
-       visible/pressed, clearing the search re-enables the chips */
+    /* locked while searching; render() clears any active filter
+       first, so no chip stays pressed during a search */
     pair[1].disabled = searching;
     pair[1].setAttribute("aria-disabled", searching ? "true" : "false");
   });
@@ -3037,6 +3037,13 @@ function render(){
   document.querySelector(".result-line").classList.remove("switch-to-bad", "switch-to-good");
   var list = listFor(state.tab);
   var searching = state.query.length > 0;
+  /* Searching always checks the full list: undo any filter chip
+     tapped before the search began (Muaz bug 01 Jan 2027 — Delay
+     stayed active and hid Al Mirza Supply). Chips stay locked
+     while searching; clearing search re-enables them unfiltered.
+     Central here so typed, URL, recent, did-you-mean and
+     cross-list searches all behave the same. */
+  if (searching) state.filter = null;
   var rows = [];
   list.forEach(function(item, i){
     if (state.filter && !matchesFilter(item, state.filter)) return;
