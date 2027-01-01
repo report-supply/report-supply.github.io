@@ -800,3 +800,4 @@ v5.2.3   | 02-01-2027 01:20 | 793a9f6 | ◆ Update 4 descriptions
 v5.2.4   | 02-01-2027 01:45 | fb01e8b | ◆ Collapsed vote numbers
 v5.2.5   | 02-01-2027 01:51 | 412bb2c | ◆ Vote numbers beside description
 v5.2.6  | 02-01-2027 02:01 | b804563 | ◆ Description no bg, no italic
+v5.2.7  | 02-01-2027 02:06 | 0000000 | ◆ Smaller description, compact rows
