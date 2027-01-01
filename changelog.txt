@@ -761,4 +761,4 @@ v5.1.4  | 01-01-2027 11:43 | 7b3ea71 | ◆ Top menu 9C, red Share list PDF
 v5.1.5  | 01-01-2027 11:48 | 06a4b67 | ◆ Top menu smaller, compact mobile
 v5.1.6  | 01-01-2027 12:37 | 999c197 | ◆ PDF progress popup, channel gap
 v5.1.7  | 01-01-2027 13:38 | 6735960 | ◆ List row expand animation
-v5.1.8  | 01-01-2027 13:56 | ------- | ◆ Add Digital Sky Marketing FRAUD
+v5.1.8  | 01-01-2027 13:56 | b0242f2 | ◆ Add Digital Sky Marketing FRAUD
