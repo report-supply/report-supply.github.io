@@ -629,6 +629,10 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .filter-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .filter-chip[aria-pressed="true"] .chip-count{color:rgba(255,255,255,.85)}
   .filter-chip[hidden]{display:none}
+  /* while searching, chips are locked so an accidental tap cannot
+     hide the result being looked for (Muaz, 2027-01-01) */
+  .filter-chip:disabled{opacity:.45;cursor:default}
+  .filter-chip:disabled:active{transform:none}
   /* recent searches: device-only chips under the search box */
   .recent-searches{display:none;gap:.35rem;margin-top:.4rem;overflow-x:auto;scrollbar-width:none;align-items:center}
   .recent-searches.show{display:flex}
@@ -2315,10 +2319,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270101-v5129"></script>
-<script src="supplylist/bad.js?v=20270101-v5129"></script>
-<script src="supplylist/unknown.js?v=20270101-v5129"></script>
-<script src="supplier-card.js?v=20270101-v5129"></script>
+<script src="supplylist/good.js?v=20270101-v5130"></script>
+<script src="supplylist/bad.js?v=20270101-v5130"></script>
+<script src="supplylist/unknown.js?v=20270101-v5130"></script>
+<script src="supplier-card.js?v=20270101-v5130"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -2966,12 +2970,18 @@ function updateFilterChips(){
     ? fmtNum(BAD.filter(function(item){ return (dislikeCounts[item[0]] || 0) > 0; }).length)
     : "–";
   document.getElementById("filter-chips").setAttribute("aria-label", t("filterAria"));
+  var searching = !!(state.query && state.query.trim());
   [["trusted", trustedChip], ["delay", delayChip], ["fraud", fraudChip], ["whatsapp", whatsappChip], ["contact", contactChip], ["description", descriptionChip], ["dislike", dislikeChip], ["location", locationChip]].forEach(function(pair){
     pair[1].setAttribute("aria-pressed", state.filter === pair[0] ? "true" : "false");
+    /* locked while searching; an already-active filter stays
+       visible/pressed, clearing the search re-enables the chips */
+    pair[1].disabled = searching;
+    pair[1].setAttribute("aria-disabled", searching ? "true" : "false");
   });
 }
 ["trusted", "delay", "fraud", "whatsapp", "contact", "description", "dislike", "location"].forEach(function(filter){
   document.getElementById("chip-" + filter).addEventListener("click", function(){
+    if (state.query && state.query.trim()) return; /* locked while searching */
     state.filter = state.filter === filter ? null : filter;
     if (state.filter === "dislike") loadDislikeCounts();
     render();
