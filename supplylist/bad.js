@@ -157,5 +157,6 @@ var BAD = [
   ["LGC Lafan", "High negative reports", "", "critical", "Near Skywalk Supply", "", "", "fraud", "LGC Manpower", "2026-12-30T17:31:31+03:00", "Do NOT go to work with this supply. They took 5 months' salary from nearly 50 people. (~2,000,00 Riyal)", "0BmVt"],
   ["Expand Arabia","Salary delayed 7-8 months","","","Kobutor Building, Near Jubail Mall","","","","","2026-12-31T06:22:48+03:00","Workers tried to contact the supplier, but they blocked them and misbehaved with workers.","Nc7k6","ANABEEB"],
   ["Bright Electro", "Salary delayed 5 months", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "Wa0ow"],
-  ["Prosource Requirements", "Rude behaviour, salary issue", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "1NhqF"]
+  ["Prosource Requirements", "Rude behaviour, salary issue", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "1NhqF"],
+  ["Digital Sky Marketing", "High negative reports", "", "critical", "", "", "", "fraud", "", "2027-01-01T13:56:00+03:00", "", "lJDZ8"]
 ];
