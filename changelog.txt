@@ -785,4 +785,4 @@ v5.1.27 | 01-01-2027 21:59 | 25ef3d5 | ◆ hidden update
 v5.1.28 | 01-01-2027 22:06 | 29bdf1c | ◆ Restore moved supplier votes
 v5.1.28 | 01-01-2027 22:06 | 29bdf1c | ◆ hidden update
 v5.1.29 | 01-01-2027 22:11 | 18a2ad4 | ◆ Add Al Majd Bad, TKB Good
-v5.1.30 | 01-01-2027 22:20 | 0000000 | ◆ Lock filter chips while searching
+v5.1.30 | 01-01-2027 22:20 | f5fc68f | ◆ Lock filter chips while searching
