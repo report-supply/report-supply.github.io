@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ChangeLog — Jubail Supply Info</title>
+<meta name="description" content="Update history of Jubail Supply Info — every version, change and fix, newest first."/>
+<link rel="canonical" href="https://report-supply.github.io/changelog/"/>
+<meta name="theme-color" content="#050a07"/>
+<link rel="icon" href="../icon.svg?v=20261231-logo" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#00c853; --green-dim:#00c85326; --green-mid:#00c85388;
+  --bg:#050a07; --surface:#0a120d; --surface2:#0f1a13; --border:#1c3325;
+  --text:#cfe8d8; --muted:#5a7a66;
+  --mono:'Space Mono',monospace; --sans:'Syne',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:40px 40px}
+.blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+.blob-1{width:500px;height:500px;background:#00c85318;top:-100px;left:-100px}
+.blob-2{width:400px;height:400px;background:#0d7a4318;bottom:-100px;right:-100px}
+.wrapper{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:64px 24px 100px}
+header{margin-bottom:56px;animation:fadeUp .7s ease both}
+.header-tag{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.header-tag::before{content:'';display:inline-block;width:28px;height:1px;background:var(--green)}
+h1{font-family:var(--sans);font-size:clamp(38px,7vw,58px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;color:#fff;margin-bottom:8px}
+h1 span{color:var(--green);text-shadow:0 0 40px #00c85366}
+.header-sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1px}
+.header-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta-pill{font-family:var(--mono);font-size:11px;padding:5px 12px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);letter-spacing:1px}
+.meta-pill.active{border-color:var(--green-mid);color:var(--green);background:var(--green-dim)}
+.search-bar{position:relative;margin-bottom:40px;animation:fadeUp .7s .1s ease both}
+.search-bar input{width:100%;padding:14px 18px 14px 44px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-bar input:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px var(--green-dim)}
+.search-bar input::placeholder{color:var(--muted)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:98px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--border) 5%,var(--border) 95%,transparent)}
+.day-divider{display:flex;align-items:center;gap:12px;margin:34px 0 16px 118px;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--green);text-transform:uppercase}
+.day-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.day-divider:first-child{margin-top:0}
+.entry{display:flex;gap:0;margin-bottom:8px;animation:fadeUp .5s ease both;opacity:0}
+.entry.visible{opacity:1}
+.entry-version{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);min-width:88px;padding-top:13px;text-align:right;padding-right:20px;transition:color .2s;flex-shrink:0}
+.entry-dot{position:relative;flex-shrink:0;width:20px;display:flex;flex-direction:column;align-items:center;padding-top:17px}
+.entry-dot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--border);border:1px solid var(--muted);flex-shrink:0;transition:background .2s,box-shadow .2s,border-color .2s}
+.entry-body{flex:1;min-width:0;padding:10px 14px 10px 16px;border-radius:8px;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s;cursor:default;margin-left:10px}
+.entry:hover .entry-version{color:var(--green)}
+.entry:hover .entry-dot::before{background:var(--green);border-color:var(--green);box-shadow:0 0 10px var(--green)}
+.entry:hover .entry-body{background:var(--surface);border-color:var(--border)}
+.entry-text{font-size:13.5px;color:var(--text);line-height:1.5;overflow-wrap:anywhere}
+.entry-meta{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.5px}
+.entry.major .entry-version{color:var(--green)}
+.entry.major .entry-dot::before{width:9px;height:9px;background:var(--green-dim);border-color:var(--green);box-shadow:0 0 8px var(--green-mid)}
+.entry.major .entry-body{background:var(--surface);border-color:var(--border)}
+.entry.major .entry-text{color:#fff;font-weight:600}
+.entry.latest .entry-dot::before{width:9px;height:9px;background:var(--green);border-color:var(--green);
+  box-shadow:0 0 14px var(--green),0 0 28px var(--green-mid);animation:pulse 2s ease-in-out infinite}
+.entry.latest .entry-version{color:var(--green)}
+.entry.latest .entry-body{background:var(--green-dim);border-color:var(--green-mid)}
+.entry.latest .entry-text{color:#fff;font-weight:600}
+@keyframes pulse{0%,100%{box-shadow:0 0 14px var(--green),0 0 28px var(--green-mid)}50%{box-shadow:0 0 20px var(--green),0 0 40px var(--green-mid)}}
+mark{background:#00c85333;color:var(--green);border-radius:3px;padding:0 2px}
+.no-results{text-align:center;padding:60px 0;color:var(--muted);font-family:var(--mono);font-size:13px;display:none}
+.loading{text-align:center;padding:60px 0;color:var(--muted);font-family:var(--mono);font-size:13px;letter-spacing:2px}
+footer{margin-top:72px;padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;animation:fadeUp .7s .2s ease both}
+.footer-brand{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px}
+.footer-link{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:4px;transition:color .2s,border-color .2s}
+.footer-link:hover{color:var(--green);border-color:var(--green-mid)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--green-mid)}
+@media (max-width:520px){
+  .wrapper{padding:44px 16px 80px}
+  header{margin-bottom:40px}
+  .timeline::before{left:74px}
+  .entry-version{min-width:64px;font-size:10px;padding-right:14px}
+  .day-divider{margin-left:94px}
+  .entry-body{margin-left:6px;padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .entry{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="wrapper">
+  <header>
+    <div class="header-tag">Jubail Supply Info · Update History</div>
+    <h1>Change<span>Log</span></h1>
+    <p class="header-sub">report-supply.github.io</p>
+    <div class="header-meta">
+      <span class="meta-pill active" id="current-version">Current: —</span>
+      <span class="meta-pill">Site: Jubail Supply Info</span>
+      <span class="meta-pill" id="entry-count">— entries</span>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Search versions, changes or dates..." autocomplete="off" spellcheck="false" aria-label="Search changelog"/>
+  </div>
+
+  <div class="timeline" id="timeline"><p class="loading">LOADING…</p></div>
+  <p class="no-results" id="no-results">No matching entries found.</p>
+
+  <footer>
+    <span class="footer-brand">MUAZ · JUBAIL SUPPLY INFO · CHANGELOG</span>
+    <a class="footer-link" href="../">← Back to site</a>
+  </footer>
+</div>
+
+<script>
+var entries = [];
+var timeline = document.getElementById('timeline');
+var searchInput = document.getElementById('search');
+var noResults = document.getElementById('no-results');
+var entryCount = document.getElementById('entry-count');
+var currentVersionPill = document.getElementById('current-version');
+
+function isMajor(v){ return /^\d+\.\d+\.0$/.test(v.replace(/^v/,'')); }
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function highlight(text, query){
+  if(!query) return escapeHTML(text);
+  var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return escapeHTML(text).replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+}
+function dayLabel(dateStr){
+  var p = dateStr.split('-');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return parseInt(p[0],10) + ' ' + months[parseInt(p[1],10)-1] + ' ' + p[2];
+}
+
+function render(query){
+  query = query || '';
+  var q = query.trim().toLowerCase();
+  var filtered = entries.filter(function(e){
+    return !q || e.v.toLowerCase().indexOf(q) !== -1 ||
+      e.text.toLowerCase().indexOf(q) !== -1 ||
+      e.date.indexOf(q) !== -1 ||
+      dayLabel(e.date).toLowerCase().indexOf(q) !== -1 ||
+      e.commit.toLowerCase().indexOf(q) !== -1;
+  });
+  timeline.innerHTML = '';
+  noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+  var lastDay = '';
+  filtered.forEach(function(e, i){
+    if(e.date !== lastDay){
+      lastDay = e.date;
+      var day = document.createElement('div');
+      day.className = 'day-divider';
+      day.textContent = dayLabel(e.date);
+      timeline.appendChild(day);
+    }
+    var div = document.createElement('div');
+    div.className = 'entry' + (isMajor(e.v) ? ' major' : '') + (e.latest && !q ? ' latest' : '');
+    div.style.animationDelay = Math.min(i * 24, 600) + 'ms';
+    div.innerHTML =
+      '<div class="entry-version">' + highlight(e.v, q) + '</div>' +
+      '<div class="entry-dot"></div>' +
+      '<div class="entry-body"><span class="entry-text">' + highlight(e.text, q) + '</span>' +
+      '<span class="entry-meta">' + highlight(e.date + ' ' + e.time, q) + ' · ' + highlight(e.commit, q) + '</span></div>';
+    timeline.appendChild(div);
+    requestAnimationFrame(function(){ div.classList.add('visible'); });
+  });
+}
+
+searchInput.addEventListener('input', function(){ render(searchInput.value); });
+
+fetch('../changelog.txt', {cache:'no-store'})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function(txt){
+    var re = /^(v\d+\.\d+\.\d+)\s*\|\s*(\d{2}-\d{2}-\d{4})\s+(\d{2}:\d{2})\s*\|\s*([0-9a-fA-F]+)\s*\|\s*◆\s*(.*)$/;
+    txt.split(/\r?\n/).forEach(function(line){
+      var m = line.match(re);
+      if(m) entries.push({v:m[1], date:m[2], time:m[3], commit:m[4], text:m[5].trim()});
+    });
+    entries.reverse(); /* newest first */
+    if(entries.length){
+      entries[0].latest = true;
+      currentVersionPill.textContent = 'Current: ' + entries[0].v;
+    }
+    entryCount.textContent = entries.length + ' entries';
+    render();
+  })
+  .catch(function(){
+    timeline.innerHTML = '';
+    noResults.textContent = 'Could not load changelog. Check connection and refresh.';
+    noResults.style.display = 'block';
+  });
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('../sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
