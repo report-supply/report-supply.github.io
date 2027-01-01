@@ -158,5 +158,6 @@ var BAD = [
   ["Expand Arabia","Salary delayed 7-8 months","","","Kobutor Building, Near Jubail Mall","","","","","2026-12-31T06:22:48+03:00","Workers tried to contact the supplier, but they blocked them and misbehaved with workers.","Nc7k6","ANABEEB"],
   ["Bright Electro", "Salary delayed 5 months", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "Wa0ow"],
   ["Prosource Requirements", "Rude behaviour, salary issue", "", "", "", "", "", "", "", "2027-01-01T00:29:00+03:00", "", "1NhqF"],
-  ["Digital Sky Marketing", "High negative reports", "", "critical", "", "", "", "fraud", "", "2027-01-01T13:56:00+03:00", "", "lJDZ8"]
+  ["Digital Sky Marketing", "High negative reports", "", "critical", "", "", "", "fraud", "", "2027-01-01T13:56:00+03:00", "", "lJDZ8"],
+  ["Ahmed Mohammed Al-Dubaisi Cont. Est.", "Salary delay, unnecessary payment cut", "", "", "", "", "", "", "AMDC Supply", "2027-01-01T19:39:00+03:00", "", "ZuhU7"]
 ];
