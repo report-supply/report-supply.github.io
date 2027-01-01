@@ -770,4 +770,4 @@ v5.1.13 | 01-01-2027 14:25 | 0669a53 | ◆ Compact Like/Dislike all lists
 v5.1.14 | 01-01-2027 14:51 | 893a82a | ◆ Extended menu 4A theme headers
 v5.1.15 | 01-01-2027 14:57 | 507ed24 | ◆ Fix expanded Trusted/Bad logo
 v5.1.16 | 01-01-2027 15:11 | dfd887c | ◆ Accent headers, Unknown revert
-v5.1.17 | 01-01-2027 15:19 | (pending) | ◆ Good accent header, same icon style
+v5.1.17 | 01-01-2027 15:19 | 84e4593 | ◆ Good accent header, same icon style
