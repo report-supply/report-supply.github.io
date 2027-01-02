@@ -72,7 +72,7 @@ var GOOD = [
   ["SAMCO Group Of Companies","","","","","","","","","","","Z8M52"],
   ["SHAMLAL","","","","","","","","","","","g2r20"],
   ["SR Engineering","","","","","","","","","","","f3Z59"],
-  ["Taj Engineering","","","","","","","trusted","","","","A8a92"],
+  ["Taj Engineering","","+966 53 912 5489 / +966 50 567 6884","","https://maps.app.goo.gl/2oHxYdJxA355sMhD6?g_st=ac","https://whatsapp.com/channel/0029VaSeWr95K3zP86E6aW3A","","trusted","","","","A8a92"],
   ["Technicon Industrial Support","","","","","","","","","","","J0M28"],
   ["United Ark","","","","","","","","","","","U8H81"],
   ["United Jubail","","","","","","","","","","","W5Z05"],
