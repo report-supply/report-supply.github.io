@@ -815,4 +815,4 @@ v5.2.21 | 02-01-2027 10:04 | dad52e7 | ◆ SKC note, compact animation fix
 v5.2.22 | 02-01-2027 10:06 | 60b4880 | ◆ SKC Supply description added
 v5.2.23 | 02-01-2027 10:29 | 46612c2 | ◆ Add HAACO, Gulf Star Good
 
-v5.2.24 | 02-01-2027 10:47 | 0000000 | ◆ Taj Engineering info added
+v5.2.24 | 02-01-2027 10:47 | b7f1a48 | ◆ Taj Engineering info added
