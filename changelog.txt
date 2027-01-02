@@ -820,3 +820,4 @@ v5.2.25 | 02-01-2027 11:17 | 69fbd21 | ◆ Add Ammar Suleiman Bad, AHCO Good
 v5.2.26 | 02-01-2027 11:24 | 998d2df | ◆ Fix AHCO Supply note typo
 v5.2.27 | 02-01-2027 11:34 | 654f283 | ◆ Ammar Suleiman ASC to Unknown
 v5.2.28 | 02-01-2027 11:38 | 2fdd7d1 | ◆ Ammar special note box added
+v5.2.29 | 02-01-2027 11:52 | 0000000 | ◆ Compact supply page, smaller text
