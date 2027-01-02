@@ -723,7 +723,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     width:100%;display:flex;align-items:flex-start;gap:.4rem;
     padding:.6rem .85rem;min-height:3rem;
     background:transparent;border:0;text-align:left;color:var(--ink);
-    transition:background-color .42s cubic-bezier(.22,1,.36,1),color .42s cubic-bezier(.22,1,.36,1),min-height .42s cubic-bezier(.22,1,.36,1);
+    transition:background-color .42s cubic-bezier(.22,1,.36,1),color .42s cubic-bezier(.22,1,.36,1),min-height .42s cubic-bezier(.22,1,.36,1),padding .42s cubic-bezier(.22,1,.36,1);
   }
   .row-main:hover{background:var(--surface-2)}
   .row-main:active{background:var(--surface-2)}
@@ -734,12 +734,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     flex:none;width:26px;height:26px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     background:var(--accent-bg);color:var(--accent-ink);
-    transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .42s ease,color .42s ease,box-shadow .42s ease;
+    transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .42s ease,color .42s ease,box-shadow .42s ease;
   }
   /* list row expand only (Muaz 01 Jan 2027): badge settles
      slightly larger while the detail panel opens below */
   .row.open .badge{transform:scale(1.08)}
-  .badge svg{width:14px;height:14px;transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1)}
+  .badge svg{width:14px;height:14px;transition:width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
   /* red dot at the top-left of the list icon for a supplier
      added within the last 24 hours (10th item field, addedAt);
      it disappears automatically once 24 hours have passed */
@@ -794,7 +794,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row-name{
     display:block;font-weight:700;font-size:.96rem;line-height:1.3;
     white-space:nowrap;overflow:hidden;
-    transition:font-size .42s cubic-bezier(.22,1,.36,1),color .42s ease;
+    transition:font-size .42s cubic-bezier(.22,1,.36,1),font-weight .42s cubic-bezier(.22,1,.36,1),color .42s ease;
   }
   @keyframes expanded-name-in{
     from{transform:translateY(1px);opacity:.85}
@@ -841,7 +841,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      dot before description pulses, text itself stays still */
   .row-desc::before{content:"";position:absolute;inset-inline-start:.08rem;top:50%;width:.34rem;height:.34rem;margin-top:-.17rem;border-radius:50%;background:currentColor;animation:desc-dot-blink 1.6s ease-in-out infinite;pointer-events:none;z-index:1}
   @keyframes desc-dot-blink{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
-  @keyframes expanded-desc-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes expanded-desc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
   .row-desc-track{display:inline-flex;white-space:nowrap}
   .row-desc-text{white-space:nowrap}
   .row-desc-track .row-desc-text:last-child{display:none}
@@ -950,7 +950,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .detail-chips>*:nth-child(5){animation-delay:.12s}
   .row.open .detail-chips>*:nth-child(n+6){animation-delay:.15s}
   @keyframes row-chip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.row,.row-main,.badge,.badge svg,.row-name,.row-desc,.row-detail,.detail-content{transition:none}.row.open .detail-chips>*,.row.open .row-name,.row.open .row-desc{animation:none}.row.open .badge{transform:none}}
+  @media(prefers-reduced-motion:reduce){.row,.row-main,.badge,.badge svg,.row-name,.row-desc,.row-votes,.row-subline,.row-detail,.detail-content{transition:none}.row.open .detail-chips>*,.row.open .row-name,.row.open .row-desc{animation:none}.row.open .badge{transform:none}}
   /* expanded layout: chip tabs stacked full width —
      Like/Dislike first, then Alt Name (only when present), Contact info, Location, Channel Link,
      with the Report mistakes button last */
@@ -1036,7 +1036,12 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      (Muaz option 1, 02 Jan 2027): fixed min-height matching the
      name+description header, content vertically centred */
   .row.open .row-main{background:var(--ext-head);color:#fff;
-    min-height:3.45rem;align-items:center}
+    min-height:3.45rem;padding-top:.92rem;padding-bottom:.92rem}
+  /* has-desc open header keeps collapsed .48rem padding (rule
+     below wins): name/icon stay exactly in place, no jump.
+     No-desc padding grows/shrinks with the .42s transition, so
+     name+icon glide to centre and back instead of jumping when
+     align-items used to flip instantly (Muaz 02 Jan 2027) */
   .row.open .row-main:hover,.row.open .row-main:active{background:var(--ext-head)}
   /* expanded header icon, same style for all variants (Muaz
      01 Jan 2027): solid white disc + coloured icon inside —
@@ -1202,13 +1207,15 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
      first. Hidden when expanded (vote buttons show counts). */
   .row-votes{display:block;margin-top:.1rem;font-family:"IBM Plex Mono",monospace;
     font-size:.56rem;font-weight:700;line-height:1.1;letter-spacing:0;
-    font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+    font-variant-numeric:tabular-nums;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;
+    max-width:4.5rem;max-height:1rem;opacity:1;
+    transition:opacity .3s ease,max-width .42s cubic-bezier(.22,1,.36,1),max-height .42s cubic-bezier(.22,1,.36,1),margin .42s cubic-bezier(.22,1,.36,1)}
   .row-votes .rv-like{color:#15803d}
   .row-votes .rv-dislike{color:#dc2626}
   .row-votes .rv-dot{color:var(--muted);font-weight:400;margin:0 .09rem}
   [data-theme="dark"] .row-votes .rv-like{color:#4ade80}
   [data-theme="dark"] .row-votes .rv-dislike{color:#f87171}
-  .row.open .row-votes{display:none}
+  .row.open .row-votes{opacity:0;max-width:0;max-height:0;margin-top:0;pointer-events:none}
   /* description rows (Muaz 02 Jan 2027): vote numbers and the
      description pill share ONE line — numbers tiny at the left,
      description pushed right into the remaining space, sliding
@@ -1216,7 +1223,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* tiny gap between name (incl. client violet underline) and
      description subline (Muaz 02 Jan 2027) */
   .row-subline{display:flex;align-items:baseline;gap:.38rem;flex-wrap:nowrap;
-    min-width:0;margin-top:.22rem}
+    min-width:0;margin-top:.22rem;transition:gap .42s cubic-bezier(.22,1,.36,1)}
   /* description rows a bit more compact (Muaz 02 Jan 2027):
      tighter row padding only when a description is present */
   .row--has-desc .row-main{padding-top:.48rem;padding-bottom:.48rem;min-height:2.85rem}
@@ -1813,7 +1820,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row.open .row-name,body[data-tab="unknown"] .row.open .row-name{font-size:1.11rem}
     .row-desc{font-size:.72rem}
     .row--has-desc .row-main{padding-top:.62rem;padding-bottom:.62rem;min-height:3.15rem}
-    .row.open .row-main{min-height:4rem}
+    .row.open .row-main{min-height:4rem;padding-top:1.12rem;padding-bottom:1.12rem}
+    .row--has-desc.open .row-main{padding-top:.62rem;padding-bottom:.62rem}
     .detail-content{padding:.6rem 1rem 1rem}
     .detail-chip{min-height:2.35rem;font-size:.86rem}
     .vote-box .vote-btn{min-height:2.35rem;font-size:.86rem}
@@ -2413,10 +2421,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v5219"></script>
-<script src="supplylist/bad.js?v=20270102-v5219"></script>
-<script src="supplylist/unknown.js?v=20270102-v5219"></script>
-<script src="supplier-card.js?v=20270102-v5219"></script>
+<script src="supplylist/good.js?v=20270102-v5220"></script>
+<script src="supplylist/bad.js?v=20270102-v5220"></script>
+<script src="supplylist/unknown.js?v=20270102-v5220"></script>
+<script src="supplier-card.js?v=20270102-v5220"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
