@@ -165,5 +165,6 @@ var BAD = [
   ["Al Majd Jameel Gen. Cont. Est.", "9 months' salary pending", "", "critical", "Kala Building", "", "", "fraud", "MJC Supply", "2027-01-01T22:11:00+03:00", "", "ng3GH", "AYTB"],
   ["Barq Al Asad", "Jan–Mar 2026 payment pending, almost 1 year.", "", "critical", "Near Sony Mosque", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "iDC9n"],
   ["Ahmed Ali Al Qaisim Cont. Co.", "Salary delay", "", "critical", "https://maps.app.goo.gl/F3aTLCVD2k7KgmpE8?g_st=ipc", "https://whatsapp.com/channel/0029VbBa0CsCcW4tsnJYQa1B", "", "fraud", "AAQC", "2027-01-01T23:52:00+03:00", "", "0au0t"],
-  ["Nine East Trading Khobar", "Salary delay", "", "critical", "", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "9dxU6"]
+  ["Nine East Trading Khobar", "Salary delay", "", "critical", "", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "9dxU6"],
+  ["SMDC Supply", "Too much negative reports.", "", "critical", "Near Green Asia, Saudi Ishara", "", "", "fraud", "", "2027-01-01T18:22:00+03:00", "Don't work with this supply. This is a Fraud Supply.", "7blRg"]
 ];

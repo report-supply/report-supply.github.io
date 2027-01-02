@@ -803,3 +803,4 @@ v5.2.9  | 02-01-2027 02:17 | 5c6a79e | ◆ Remove pre-v1.0.0 changelog
 v5.2.10 | 02-01-2027 02:38 | 584a8f6 | ◆ Description colour, name gap
 v5.2.11 | 02-01-2027 02:53 | 31cfe13 | ◆ Readable red description
 v5.2.12 | 02-01-2027 03:09 | 8470d49 | ◆ Description dot blink
+v5.2.13 | 02-01-2027 08:51 | 0000000 | ◆ SMDC to Bad FRAUD, desc normal
