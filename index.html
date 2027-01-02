@@ -1068,6 +1068,17 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .row-name.is-scrolling .row-name-track{display:block;max-width:100%;animation:none;transform:none;will-change:auto}
   .row.open .row-name.is-scrolling .row-name-text{padding-right:0;overflow:hidden;text-overflow:ellipsis}
   .row.open .row-name.is-scrolling .row-name-text:last-child{display:none}
+  /* compacting a long name (Muaz hot fix 02 Jan 2027): keep the
+     expanded track layout (block, ellipsis, no mask/duplicate)
+     through the .42s compact transition via .closing, so the
+     slide does not restart mid-transition and jump/stick; JS
+     removes .closing after the transition and the slide then
+     restarts cleanly from the left with its 3s hold */
+  .row.closing .row-name{text-align:left;text-overflow:ellipsis}
+  .row.closing .row-name.is-scrolling{-webkit-mask-image:none;mask-image:none}
+  .row.closing .row-name.is-scrolling .row-name-track{display:block;max-width:100%;animation:none;transform:none;will-change:auto}
+  .row.closing .row-name.is-scrolling .row-name-text{padding-right:0;overflow:hidden;text-overflow:ellipsis}
+  .row.closing .row-name.is-scrolling .row-name-text:last-child{display:none}
   .row.open .row-label{flex:none;white-space:nowrap}
   .row.open .note-mark{color:#fff}
   .row.open .row-label{background:rgba(255,255,255,.24);color:#fff}
@@ -2421,10 +2432,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v5220"></script>
-<script src="supplylist/bad.js?v=20270102-v5220"></script>
-<script src="supplylist/unknown.js?v=20270102-v5220"></script>
-<script src="supplier-card.js?v=20270102-v5220"></script>
+<script src="supplylist/good.js?v=20270102-v5221"></script>
+<script src="supplylist/bad.js?v=20270102-v5221"></script>
+<script src="supplylist/unknown.js?v=20270102-v5221"></script>
+<script src="supplier-card.js?v=20270102-v5221"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -4030,6 +4041,14 @@ listEl.addEventListener("click", function(e){
   var open = listEl.querySelectorAll(".row.open");
   for (var i = 0; i < open.length; i++){
     open[i].classList.remove("open");
+    (function(closingRow){
+      closingRow.classList.add("closing");
+      clearTimeout(closingRow._closingTimer);
+      closingRow._closingTimer = setTimeout(function(){
+        closingRow.classList.remove("closing");
+        updateNameMarquees();
+      }, 460);
+    })(open[i]);
     open[i].querySelector(".row-main").setAttribute("aria-expanded", "false");
     open[i].querySelector(".row-detail").setAttribute("aria-hidden", "true");
     var closedLinks = open[i].querySelectorAll("a.detail-chip, .vote-btn");
@@ -4037,6 +4056,8 @@ listEl.addEventListener("click", function(e){
   }
   if (!wasOpen){
     markNewDotSeen(row);
+    clearTimeout(row._closingTimer);
+    row.classList.remove("closing");
     row.classList.add("open");
     main.setAttribute("aria-expanded", "true");
     row.querySelector(".row-detail").removeAttribute("aria-hidden");

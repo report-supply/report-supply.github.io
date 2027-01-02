@@ -83,7 +83,7 @@ var GOOD = [
   ["IP Supply","","","","https://maps.app.goo.gl/8jJL3crgbuVmFBr76","https://whatsapp.com/channel/0029VbBU9UH0wak1ccrSDA3S","","trusted","Industrial Plannet Gen. Cont. Est.","","","K9h84"],
   ["Asian Innovation","","+966 56 331 9002 / +966 58 013 3908","","Opposite side of Sony Masjid","https://whatsapp.com/channel/0029VbB0WSEK5cDIX6BPL00P","","trusted",["Asia Innovation & PACE","AICCO Supply"],"","","N9p75"],
   ["Al Mirza Supply","","+966 54 684 7591","","","https://whatsapp.com/channel/0029VbBnhO6Fi8xaT2U0621F","","trusted","Almirza Contracting Company","","Mostly, they have welding demands.","K2C38"],
-  ["S.K.C Gen. Cont. Est","","","","","https://whatsapp.com/channel/0029VbCcChd5K3zXOIX56M0S","","trusted","","","","H0S13"],
+  ["S.K.C Gen. Cont. Est","","","","","https://whatsapp.com/channel/0029VbCcChd5K3zXOIX56M0S","","trusted","","","They really support workers; salary sell and advance payments are also available.","H0S13"],
   ["SRC Gen Con. LTD","","","","","","","trusted","","","","t0y43"],
   ["Eid Al Arabia","","+966 57 488 9297","","","https://whatsapp.com/channel/0029Vb7J9RMFMqrY3KyOmi15","","trusted","Eid Al Arabia Manpower Salutation","","","t0m81"],
   ["JAK Supply","","","","","","","","","","","b2G15"],
