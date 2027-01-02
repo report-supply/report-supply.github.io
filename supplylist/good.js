@@ -90,7 +90,7 @@ var GOOD = [
   ["Deematech","","","","","","","","","","","P8z38"],
   ["Falcom United", "", "", "", "", "", "", "delay", "", "", "Someone reported: February 2026 salary is still pending.", "s2x43"],
   ["Accel Service","","","","","","","","","","","K0N74"],
-  ["MIS Supply","","","","","","","delay","Manal Industrial Service","","","M3B36"],
+  ["MIS Supply","","","","","","","","Manal Industrial Service","","One of the most reliable and trusted suppliers in Al Jubail, known for timely payments, professionalism, and strong business relationships. A supplier you can always count on","M3B36"],
   ["Hassan Al Aithan Cont. Ltd","","+966 13 362 7147","","","https://whatsapp.com/channel/0029Vaojwsa7j6g7no2yqK3n","","delay","","","","C9F26"],
   ["GCC Supply","","","","","","","trusted","","","","R1a03"],
   ["JB Global","","","","","","","","","","","b6B30"],
@@ -174,5 +174,10 @@ var GOOD = [
   ["Welldot Company", "", "", "", "", "", "", "", "", "2027-01-02T09:18:00+03:00", "someone worked with this supply 1+ year and has positive feedback.", "LbaPi"],
   ["HAACO Establishment", "", "", "", "", "", "", "delay", "", "2027-01-02T10:29:00+03:00", "Salary late if client side is delaying.", "o4djg"],
   ["Gulf Star", "", "", "", "Al Khobar, Dammam", "", "", "", "", "2027-01-02T10:29:00+03:00", "", "O3wIN"],
-  ["AHCO Supply", "", "", "", "Near SNB Bank, Riyadh Parking", "", "", "", "", "2027-01-02T11:17:00+03:00", "On time payment", "Z7kfm"]
+  ["AHCO Supply", "", "", "", "Near SNB Bank, Riyadh Parking", "", "", "", "", "2027-01-02T11:17:00+03:00", "On time payment", "Z7kfm"],
+  ["Ideal Arabia General Contracting Est.", "", "", "", "", "", "", "", "", "2027-01-02T14:06:00+03:00", "", "2TvdO"],
+  ["Azam Al Arab General Contracting Company", "", "", "", "", "", "", "", "AAA", "2027-01-02T14:06:00+03:00", "", "J8Poa"],
+  ["Ezon Arabia", "", "", "", "", "", "", "", "", "2027-01-02T14:06:00+03:00", "", "SgX4b"],
+  ["Balfour Contracting Company", "", "", "", "", "", "", "", "", "2027-01-02T14:06:00+03:00", "", "5gT5f"],
+  ["Awmar Supply", "", "", "", "", "", "", "", "", "2027-01-02T14:06:00+03:00", "", "w6Lon"]
 ];

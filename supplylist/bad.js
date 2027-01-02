@@ -166,5 +166,7 @@ var BAD = [
   ["Barq Al Asad", "Jan–Mar 2026 payment pending, almost 1 year.", "", "critical", "Near Sony Mosque", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "iDC9n"],
   ["Ahmed Ali Al Qaisim Cont. Co.", "Salary delay", "", "critical", "https://maps.app.goo.gl/F3aTLCVD2k7KgmpE8?g_st=ipc", "https://whatsapp.com/channel/0029VbBa0CsCcW4tsnJYQa1B", "", "fraud", "AAQC", "2027-01-01T23:52:00+03:00", "", "0au0t"],
   ["Nine East Trading Khobar", "Salary delay", "", "critical", "", "", "", "fraud", "", "2027-01-01T23:52:00+03:00", "", "9dxU6"],
-  ["SMDC Supply", "Too much negative reports.", "", "critical", "Near Green Asia, Saudi Ishara", "", "", "fraud", "", "2027-01-01T18:22:00+03:00", "Don't work with this supply. This is a Fraud Supply.", "7blRg"]
+  ["SMDC Supply", "Too much negative reports.", "", "critical", "Near Green Asia, Saudi Ishara", "", "", "fraud", "", "2027-01-01T18:22:00+03:00", "Don't work with this supply. This is a Fraud Supply.", "7blRg"],
+  ["Graviton", "", "", "", "Near Sony Mosque", "", "", "", "", "2027-01-02T14:06:00+03:00", "Someone reported: salary was delayed by one month beyond the agreed payment time, but they hope payment will be on time from now on.", "W5obX"],
+  ["EASCO", "Too much salary delay.", "", "", "https://share.google/87RG5lrqsgHACB4Tp", "", "", "", "", "2027-01-02T14:06:00+03:00", "", "PbsP7"]
 ];
