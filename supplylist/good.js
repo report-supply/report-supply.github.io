@@ -170,5 +170,6 @@ var GOOD = [
   ["JSTC", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "Ru7iD"],
   ["Arcane Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "QAzv3"],
   ["Influx Contracting", "", "", "", "", "", "", "", "", "2027-01-01T23:52:00+03:00", "", "v6fS1"],
-  ["Green Mark Gen. Cont. Est.", "", "", "", "Riyadh Parking, Red Colour Building", "", "", "delay", "", "2027-01-01T23:52:00+03:00", "", "og6LC"]
+  ["Green Mark Gen. Cont. Est.", "", "", "", "Riyadh Parking, Red Colour Building", "", "", "delay", "", "2027-01-01T23:52:00+03:00", "", "og6LC"],
+  ["Welldot Company", "", "", "", "", "", "", "", "", "2027-01-02T09:18:00+03:00", "", "LbaPi"]
 ];
