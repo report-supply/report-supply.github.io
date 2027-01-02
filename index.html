@@ -2432,10 +2432,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v5227"></script>
-<script src="supplylist/bad.js?v=20270102-v5227"></script>
-<script src="supplylist/unknown.js?v=20270102-v5227"></script>
-<script src="supplier-card.js?v=20270102-v5227"></script>
+<script src="supplylist/good.js?v=20270102-v5228"></script>
+<script src="supplylist/bad.js?v=20270102-v5228"></script>
+<script src="supplylist/unknown.js?v=20270102-v5228"></script>
+<script src="supplier-card.js?v=20270102-v5228"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
@@ -3011,11 +3011,14 @@ function rowHTML(item, index, score){
     + ' data-qr-id="' + esc(item[11]||"") + '" data-qr-tab="' + state.tab + '" data-qr-name="' + esc(name) + '" data-qr-num="' + (index < 9 ? '0' + (index + 1) : index + 1) + '" data-qr-note="' + (item[10] ? '1' : '') + '">'
     + ICON_QR + '<span>' + esc(t("qrCard")) + '</span></button>';
   /* Special Note (Muaz 01 Jan 2027): auto-appears just below the
-     Project/Client box for any supplier with client info */
-  var specialNoteChip = client
+     Project/Client box for any supplier with client info.
+     Per-supplier special note (item[13], Muaz 02 Jan 2027) shows
+     the same box with its own text, client or not. */
+  var ownSpecialNote = item[13] ? String(item[13]).trim() : "";
+  var specialNoteChip = (client || ownSpecialNote)
     ? '<span class="detail-chip is-special-note">' + ICON_NOTE
       + '<span class="chip-text"><b>' + esc(t("specialNoteLabel")) + '</b> '
-      + esc(t("specialNote")) + '</span></span>'
+      + esc(ownSpecialNote || t("specialNote")) + '</span></span>'
     : "";
   var detail = '<div class="detail-chips">'
     + voteChip + clientChip + specialNoteChip + altNameChip + noteChip + contactChip + locationChip + groupChip
@@ -4013,7 +4016,7 @@ listEl.addEventListener("click", function(e){
       var qVotes = voteCache[qTab + "|" + qItem[0]] || null;
       window.SupplierCard.share({
         name: qItem[0], tab: qTab, label: qLabel,
-        desc: qItem[1] || "", alt: qItem[8] || "", client: qItem[12] || "", hasNote: !!qItem[10], number: qrBtn.getAttribute("data-qr-num") || "",
+        desc: qItem[1] || "", alt: qItem[8] || "", client: qItem[12] || "", specialNote: qItem[13] || "", hasNote: !!qItem[10], number: qrBtn.getAttribute("data-qr-num") || "",
         location: /^https?:\/\//.test(qItem[4]||"") ? t("viewMaps") : (qItem[4] || ""),
         
         like: qVotes ? (qVotes.like|0) : null, dislike: qVotes ? (qVotes.dislike|0) : null,
@@ -4021,7 +4024,7 @@ listEl.addEventListener("click", function(e){
         dislikeText: qTab === "unknown" ? t("voteBad") : t("dislike"),
         hintText: t(qTab === "bad" ? "cardHintBad" : "cardHintGood"),
         preparingText: t("cardPreparing"), almostText: t("cardAlmost"), readyText: t("cardReady"), failedText: t("cardFailed"),
-        labels: { alt: t("altName"), client: t("projectClient") + ":", notAdded: t("notAdded"),
+        labels: { alt: t("altName"), client: t("projectClient") + ":", specialNote: t("specialNoteLabel"), notAdded: t("notAdded"),
                   location: t("location"), restricted: t("restricted") },
         url: "https://report-supply.github.io/supply/" + (qItem[11]||""), totalText: (GOOD.length+BAD.length+UNKNOWN.length) + " suppliers",
         logoSrc: "icon.svg?v=20261231-logo",
@@ -4978,7 +4981,7 @@ updateCounts();
         var label=x.label?String(x.label).toLowerCase():"";
         return [x.name,x.description||"",x.section==="Good"?(x.phone||""):"",
           label==="fraud"?"critical":"",x.location||"",
-          x.section==="Good"?(x.channel||""):"","",label,x.altName||"",x.addedAt||"",x.note||"",x.uid||x.id||"",x.client||""];
+          x.section==="Good"?(x.channel||""):"","",label,x.altName||"",x.addedAt||"",x.note||"",x.uid||x.id||"",x.client||"",x.specialNote||""];
       }
       var changed=false;
       overrides.forEach(function(o){
@@ -4987,12 +4990,13 @@ updateCounts();
         for(var j=0;j<list.length;j++)
           if(list[j][0].toLowerCase()===String(o.origName).toLowerCase()){i=j;break}
         if(i<0)return;
-        var origId=list[i][11]||"", origClient=list[i][12]||"";
+        var origId=list[i][11]||"", origClient=list[i][12]||"", origSpecial=list[i][13]||"";
         list.splice(i,1);changed=true;
         if(o.deleted||!o.entry)return;
         var target=o.entry.section==="Bad"?BAD:o.entry.section==="Unknown"?UNKNOWN:GOOD;
         var row=toRow(o.entry); if(!row[11]||/^[gbu]\d{3}$/i.test(row[11])||row[11].toLowerCase()===origId.toLowerCase())row[11]=origId; /* SID: stale pre-SID admin uid ignored */
         if(!row[12])row[12]=origClient; /* client kept when admin override predates the field */
+        if(!row[13])row[13]=origSpecial; /* per-supplier special note kept likewise */
         target.splice(Math.min(i,target.length),0,row);
       });
       extra.forEach(function(x){

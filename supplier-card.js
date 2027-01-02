@@ -268,6 +268,8 @@ function buildCard(opts){
       rows.push({k:String(L.alt||"Alt Name").replace(/:\s*$/,""),v:a});});
     if(opts.client)rows.push({k:String(L.client||"Project / Client").replace(/:\s*$/,""),
       v:opts.client+" (payment delaying)",client:true});
+    if(opts.specialNote)rows.push({k:String(L.specialNote||"Special Note:").replace(/:\s*$/,""),
+      v:String(opts.specialNote),client:true});
     var notAdded=String(L.notAdded||"not added yet");
     notAdded=notAdded.charAt(0).toUpperCase()+notAdded.slice(1);
     rows.push({k:String(L.location||"Location").replace(/:\s*$/,""),
