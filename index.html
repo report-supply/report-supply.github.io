@@ -832,7 +832,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   /* description too long for one line: slide like a long supplier
      name (same 12s loop, 3s hold, duplicate track); JS adds
      .is-scrolling only when the text overflows its container */
-  @keyframes desc-pulse{0%,100%{opacity:.62}50%{opacity:1}}
+  @keyframes desc-pulse{0%,100%{opacity:.8}50%{opacity:1}}
   .row-desc-track{display:inline-flex;white-space:nowrap}
   .row-desc-text{white-space:nowrap}
   .row-desc-track .row-desc-text:last-child{display:none}
@@ -1018,7 +1018,8 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row{--desc-color:var(--accent-ink)}
   .row--trusted{--desc-color:var(--trusted-ink)}
   .row--delay{--desc-color:var(--delay-ink)}
-  .row--fraud{--desc-color:var(--critical)}
+  .row--fraud{--desc-color:#991b1b}
+  html[data-theme="dark"] .row--fraud{--desc-color:#fca5a5}
   .row.open{background:color-mix(in srgb,var(--ext-head) 7%,#fff);
     box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ext-head) 55%,transparent)}
   html[data-theme="dark"] .row.open{background:color-mix(in srgb,var(--ext-head) 24%,var(--surface))}
@@ -1045,7 +1046,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open .row-label{background:rgba(255,255,255,.24);color:#fff}
   .row.open .num,body[data-tab] .row.open .num{color:#fff;opacity:.92}
   .row.open .row-main:hover .num{color:#fff}
-  .row.open .row-desc{background:transparent;color:color-mix(in srgb,var(--ext-head) 16%,#fff)}
+  .row.open .row-desc{background:transparent;color:color-mix(in srgb,var(--ext-head) 8%,#fff)}
   .row.open .unknown-vote-preview{display:none}
   .row.open mark.hl{background:rgba(255,235,120,.45);color:#fff}
   .row.open .new-dot{border-color:#fff}
@@ -2384,10 +2385,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v5210"></script>
-<script src="supplylist/bad.js?v=20270102-v5210"></script>
-<script src="supplylist/unknown.js?v=20270102-v5210"></script>
-<script src="supplier-card.js?v=20270102-v5210"></script>
+<script src="supplylist/good.js?v=20270102-v5211"></script>
+<script src="supplylist/bad.js?v=20270102-v5211"></script>
+<script src="supplylist/unknown.js?v=20270102-v5211"></script>
+<script src="supplier-card.js?v=20270102-v5211"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];

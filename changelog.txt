@@ -801,3 +801,4 @@ v5.2.7  | 02-01-2027 02:06 | d97c3d9 | ◆ Smaller description, compact rows
 v5.2.8  | 02-01-2027 02:15 | 8d285d9 | ◆ Label fixed, description pulse
 v5.2.9  | 02-01-2027 02:17 | 5c6a79e | ◆ Remove pre-v1.0.0 changelog
 v5.2.10 | 02-01-2027 02:38 | 584a8f6 | ◆ Description colour, name gap
+v5.2.11 | 02-01-2027 02:53 | 0000000 | ◆ Readable red description
