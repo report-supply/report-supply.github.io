@@ -813,3 +813,4 @@ v5.2.19 | 02-01-2027 09:44 | 7e46d89 | ◆ hidden update
 v5.2.20 | 02-01-2027 09:57 | 30912fc | ◆ Fix expand animation jumps
 v5.2.21 | 02-01-2027 10:04 | dad52e7 | ◆ SKC note, compact animation fix
 v5.2.22 | 02-01-2027 10:06 | 60b4880 | ◆ SKC Supply description added
+v5.2.23 | 02-01-2027 10:29 | 0000000 | ◆ Add HAACO, Gulf Star Good
