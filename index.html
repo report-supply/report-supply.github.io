@@ -1025,7 +1025,11 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
   .row.open{background:color-mix(in srgb,var(--ext-head) 7%,#fff);
     box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ext-head) 55%,transparent)}
   html[data-theme="dark"] .row.open{background:color-mix(in srgb,var(--ext-head) 24%,var(--surface))}
-  .row.open .row-main{background:var(--ext-head);color:#fff}
+  /* expanded header same height with/without description
+     (Muaz option 1, 02 Jan 2027): fixed min-height matching the
+     name+description header, content vertically centred */
+  .row.open .row-main{background:var(--ext-head);color:#fff;
+    min-height:3.45rem;align-items:center}
   .row.open .row-main:hover,.row.open .row-main:active{background:var(--ext-head)}
   /* expanded header icon, same style for all variants (Muaz
      01 Jan 2027): solid white disc + coloured icon inside —
@@ -1790,6 +1794,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-name{font-size:1.02rem}
     .row-desc{font-size:.72rem}
     .row--has-desc .row-main{padding-top:.62rem;padding-bottom:.62rem;min-height:3.15rem}
+    .row.open .row-main{min-height:4rem}
     .detail-content{padding:.6rem 1rem 1rem}
     .detail-chip{min-height:2.35rem;font-size:.86rem}
     .vote-box .vote-btn{min-height:2.35rem;font-size:.86rem}
@@ -1878,6 +1883,7 @@ try { window.loadLangFonts(localStorage.getItem("language") || localStorage.getI
     .row-name{font-size:.92rem}
     .row-desc{font-size:.66rem}
     .row--has-desc .row-main{padding-top:.45rem;padding-bottom:.45rem;min-height:2.7rem}
+    .row.open .row-main{min-height:3.35rem}
     .row-label{font-size:.62rem;padding:.12rem .22rem}
     .row-label--trusted,.row-label--delay{padding:.14rem .24rem}
     .num{font-size:.62rem;min-width:2.05rem;height:1.55rem}
@@ -2387,10 +2393,10 @@ items.forEach(function(el,i){el.addEventListener('click',function(e){if(el.tagNa
 </div>
 
 <!-- Supplier lists live in supplylist/good.js and supplylist/bad.js — edit those files, not this one. -->
-<script src="supplylist/good.js?v=20270102-v5213"></script>
-<script src="supplylist/bad.js?v=20270102-v5213"></script>
-<script src="supplylist/unknown.js?v=20270102-v5213"></script>
-<script src="supplier-card.js?v=20270102-v5213"></script>
+<script src="supplylist/good.js?v=20270102-v5214"></script>
+<script src="supplylist/bad.js?v=20270102-v5214"></script>
+<script src="supplylist/unknown.js?v=20270102-v5214"></script>
+<script src="supplier-card.js?v=20270102-v5214"></script>
 <script>
 /* Supplier data comes from supplylist/good.js + supplylist/bad.js (loaded above). */
 var GOOD = (typeof GOOD !== "undefined" && Array.isArray(GOOD)) ? GOOD : [];
