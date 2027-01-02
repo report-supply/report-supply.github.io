@@ -823,4 +823,4 @@ v5.2.28 | 02-01-2027 11:38 | 2fdd7d1 | ◆ Ammar special note box added
 v5.2.29 | 02-01-2027 11:52 | f31af19 | ◆ Compact supply page, smaller text
 v5.2.30 | 02-01-2027 12:03 | cfb5f2a | ◆ Remove Ammar note, keep special
 v5.2.31 | 02-01-2027 14:06 | 16a08ee | ◆ Add 8 suppliers, MIS/Ammar notes
-v5.2.32 | 02-01-2027 16:07 | 0000000 | ◆ Shohag/Mainuddin TRUSTED to DELAY
+v5.2.32 | 02-01-2027 16:07 | 17dd726 | ◆ Shohag/Mainuddin TRUSTED to DELAY
