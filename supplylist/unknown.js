@@ -22,5 +22,6 @@ var UNKNOWN = [
 ["Al Maha Cities Company","","","","","","","","","2026-12-29T15:25:38.712Z","There Channel has 700 followers, likely they're fraud.","h5K50"],
 ["Ali Masoud Falah Zubaid Contracting Co.","","","","","","","","AMCC Supply","2026-12-30T10:08:14+03:00","","vLy8J"],
 ["Jama Obaid Construction","","","","","","","","","2026-12-31T13:54:06+03:00","","ZrrU8"],
-["Just Brilliant Co Ltd","","","","","","","","","","","b9s87"]
+["Just Brilliant Co Ltd","","","","","","","","","","","b9s87"],
+["Ammar Suleiman ASC","Previously knows as ASG Supply.","","","","","","","","2027-01-02T11:17:00+03:00","Someone reported: worked during Ramadan through a vendor. Salary was due after 2+ months, but after 6 months of trouble, payment was taken at 15 riyal instead of 19 riyal (told: take it, or come back after another 6 months). Then more cutting happened. Medical and the company's Ramadan bonus 2 hours daily were also cut. Many workers still have not received their money. Need more verification.","7hYfO"]
 ];
